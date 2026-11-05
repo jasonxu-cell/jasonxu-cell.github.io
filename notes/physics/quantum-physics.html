@@ -52,7 +52,7 @@
                     <span>Operators</span>
                     <span>Schrodinger</span>
                 </div>
-                <time datetime="2026-10-27">Oct 27, 2026</time>
+                <time datetime="2026-11-05">Nov 5, 2026</time>
             </div>
         </header>
 
@@ -96,44 +96,98 @@
 <p>then</p>
 <p>$$\langle \phi|\psi\rangle=ac^*+bd^*, \qquad |\psi\rangle\langle\phi| = \begin{pmatrix} ac^* &amp; ad^*\\ bc^* &amp; bd^* \end{pmatrix}. $$</p>
 <hr>
-<p>Here we list six postulates of quantum mechanics (different textbooks group and count them differently).</p>
+<p>Here we list six postulates of quantum mechanics.</p>
 <h3 id="statespace-postulate">State-Space Postulate</h3>
 <p>The state of a quantum system is represented by a normalized state vector in a Hilbert space $\mathcal H$: $$|\psi\rangle \in\mathcal H,\qquad\langle \psi|\psi\rangle=1$$ Moreover, if $$ |\psi_1\rangle,\ |\psi_2\rangle $$ are allowed states, then $$ a|\psi_1\rangle+b|\psi_2\rangle,\qquad a,b\in\mathbb{C} $$ (after normalization) is also an allowed state. This is the <span class="obsidian-red">superposition principle</span>; it is a postulate rather than a theorem, and it is consistent with the fact that the Hilbert space is a linear space.</p>
 <h3 id="observable-postulate">Observable Postulate</h3>
 <p>Each observable physical quantity $A$ corresponds to a <span class="obsidian-red">Hermitian operator</span> on the Hilbert space, that is, $$A^\dagger=A$$ In <a href="../math/algebra.html#hermitian-operators-todo">Hermitian Operators (TODO)</a>, we can prove that the eigenvalues of a Hermitian operator are real numbers.</p>
 <p>We define the <span class="obsidian-red">commutator</span> $$[A,B]=AB-BA$$ and the anti-commutator $$\{A,B\}=AB+BA$$ Both are operators. For Hermitian $A$ and $B$, $[A,B]$ is anti-Hermitian, so its expectation values are purely imaginary, while $\{A,B\}$ is Hermitian, so its expectation values are real.</p>
-<p>If $[A,B]=0$, then $$AB=BA$$ In <a href="../math/algebra.html#hermitian-operators-todo">Hermitian Operators (TODO)</a>, for Hermitian operators this is equivalent to $A$ and $B$ having a common eigenbasis, i.e., they can be simultaneously diagonalized.</p>
+<p>If $[A,B]=0$, then $$AB=BA$$ In <a href="../math/algebra.html#hermitian-operators-todo">Hermitian Operators (TODO)</a>, for finite-dimensional Hermitian operators this is equivalent to $A$ and $B$ having a common eigenbasis, i.e., they can be simultaneously diagonalized. For unbounded self-adjoint operators, the corresponding statement requires the spectral theorem and strong commutation of their spectral projections.</p>
+<p>Commonly, in quantum mechanics, we define the position operator $\hat X$ by its action on position eigenstates:$$\hat X|x\rangle=x|x\rangle  $$ and define the wave function of a particle $\psi(x)$ as $$\psi(x)=\langle x|\psi\rangle$$</p>
+<p>Consider a spatial translation operator $\hat{T}(a)$ that shifts a particle&#039;s position to the right by an amount $a$: $$ \hat{T}(a)|x\rangle = |x+a\rangle. $$</p>
+<p>For an arbitrary state $|\psi\rangle$, the translated wave function is given by $$ \begin{aligned} \psi_a(x) &amp;=\langle x|\hat{T}(a)|\psi\rangle\\ &amp;=\langle x-a|\psi\rangle\\ &amp;=\psi(x-a). \end{aligned} $$</p>
+<p>When $a$ is small, we can perform a Taylor expansion: $$ \psi(x-a) = \psi(x) - a\frac{\partial\psi}{\partial x} + O(a^2). $$</p>
+<p>Therefore, in the position representation, the translation operator can be expressed as $$ \hat{T}(a) = 1 - a\frac{\partial}{\partial x} + O(a^2). $$</p>
+<p>On the other hand, the spatial translation operators form a strongly continuous one-parameter unitary group, with $\hat T(a)\hat T(b)=\hat T(a+b)$. According to Stone&#039;s theorem (see <a href="../math/functional-analysis.html#stone-s-theorem-todo">Stone&#039;s Theorem (TODO)</a>), its generator can be written as a self-adjoint operator $\hat{P}$: $$ \boxed{\hat{T}(a) = e^{-\frac{i}{\hbar}a\hat{P}}} $$</p>
+<p>Here, we define the generator as the momentum operator. Expanding the exponential, we have $$ \hat{T}(a) = 1 - \frac{i}{\hbar}a\hat{P} + O(a^2). $$</p>
+<p>Comparing the two expansions, we obtain $$ -\frac{i}{\hbar}\hat{P} = -\frac{\partial}{\partial x}. $$</p>
+<p>Ultimately, we arrive at $$ \boxed{\hat{P} = -i\hbar\frac{\partial}{\partial x}}. $$</p>
 <h3 id="born-probability-postulate">Born Probability Postulate</h3>
-<p>Suppose the system is in the state $|\psi\rangle$ and we measure the observable $A$, whose eigenvalues and eigenstates satisfy $$A|a_n\rangle=a_n|a_n\rangle$$ Then the probability of obtaining $a_n$ is $$P(a_n)=|\langle a_n|\psi\rangle|^2$$ This is the <span class="obsidian-red">Born rule</span>.</p>
-<p>If $|\psi&#039;\rangle=e^{i\alpha}|\psi\rangle$, then $$P&#039;(a_n)=|\langle a_n|\psi&#039;\rangle|^2=|\langle a_n|\psi\rangle e^{i\alpha}|^2=|\langle a_n|\psi\rangle|^2=P(a_n)$$ As a result, all measurement probabilities are exactly the same. So physically, a state is not a specific vector but rather a &quot;ray&quot;: $$ |\psi\rangle \sim e^{i\alpha}|\psi\rangle $$ If $$ |\psi\rangle=\sum_n c_n|a_n\rangle$$ then the expectation value of $A$ is $$ \langle A\rangle = \sum_n a_n P(a_n)= \sum_n a_n |c_n|^2 $$ We can verify that $$\langle A\rangle=\langle \psi|A|\psi\rangle$$</p>
+<p>Suppose the system is in the state $|\psi\rangle$ and we measure the observable $A$. For a discrete eigenvalue $a_n$ with spectral projector $P_n$, the probability of obtaining $a_n$ is $$P(a_n)=\langle\psi|P_n|\psi\rangle$$ This is the <span class="obsidian-red">Born rule</span>. For a non-degenerate eigenvalue with normalized eigenstate $|a_n\rangle$, we have $P_n=|a_n\rangle\langle a_n|$, and therefore $$P(a_n)=|\langle a_n|\psi\rangle|^2$$</p>
+<p>If $|\psi&#039;\rangle=e^{i\alpha}|\psi\rangle$, then $$P&#039;(a_n)=|\langle a_n|\psi&#039;\rangle|^2=|\langle a_n|\psi\rangle e^{i\alpha}|^2=|\langle a_n|\psi\rangle|^2=P(a_n)$$ As a result, all measurement probabilities are exactly the same. So physically, a state is not a specific vector but rather a &quot;ray&quot;: $$ |\psi\rangle \sim e^{i\alpha}|\psi\rangle $$ For a discrete, non-degenerate spectrum, if $$ |\psi\rangle=\sum_n c_n|a_n\rangle$$ then the expectation value of $A$ is $$ \langle A\rangle = \sum_n a_n P(a_n)= \sum_n a_n |c_n|^2 $$ We can verify that $$\langle A\rangle=\langle \psi|A|\psi\rangle$$</p>
 <p>Define the operators $$\Delta A=A-\langle A\rangle, \qquad \Delta B=B-\langle B\rangle $$ and the standard deviations $$\sigma_A=\sqrt{\langle(\Delta A)^2\rangle}, \qquad \sigma_B=\sqrt{\langle(\Delta B)^2\rangle}. $$ Let $$ |\alpha\rangle = \Delta A|\psi\rangle, \qquad |\beta\rangle = \Delta B|\psi\rangle. $$ So we have $$\langle\alpha|\alpha\rangle = \langle\psi|(\Delta A)^2|\psi\rangle=\sigma_A^2, \qquad \langle\beta|\beta\rangle = \langle\psi|(\Delta B)^2|\psi\rangle=\sigma_B^2. $$ Then we use the Cauchy–Schwarz inequality in Hilbert space (see <a href="../math/algebra.html#inner-product-spaces-todo">Inner Product Spaces (TODO)</a>): $$\langle\alpha|\alpha\rangle\langle\beta|\beta\rangle\ge|\langle\alpha|\beta\rangle|^2= \left| \langle\psi| \Delta A\Delta B |\psi\rangle \right|^2$$ $$\sigma_A^2\sigma_B^2\ge|\langle\Delta A\Delta B\rangle|^2$$ Write $$\Delta A\Delta B=\frac{1}{2}[\Delta A,\Delta B]+\frac{1}{2}\{\Delta A,\Delta B\}$$ The expectation value of the first term is purely imaginary and that of the second term is real. Since $[\Delta A,\Delta B]=[A,B]$, dropping the real part gives the <span class="obsidian-red">Robertson uncertainty relation</span>: $$\sigma_A\,\sigma_B \ge \frac12 \left| \langle[A,B]\rangle \right|$$ Keeping both parts gives the <span class="obsidian-red">Schrödinger–Robertson inequality</span>: $$ \boxed{ \sigma_A^2\sigma_B^2 \ge \frac14 \left|\langle[A,B]\rangle\right|^2 + \frac14 \left| \left\langle \{\Delta A,\Delta B\} \right\rangle \right|^2 } $$</p>
-<p>If $[A,B]=0$, $A$ and $B$ share a common eigenbasis. In a common eigenstate, $$\sigma_A\,\sigma_B=0$$ so both $A$ and $B$ have definite values simultaneously (this does not mean every state gives zero). So in quantum mechanics, $[A,B]=0$ means that the two observables are &quot;compatible&quot;.</p>
+<p>In particular, we have <span class="obsidian-red">Heisenberg uncertainty principle</span>: $$ \boxed{\Delta X\Delta P\geq\frac{\hbar}{2}}$$</p>
+<p>In finite dimensions, if $[A,B]=0$, $A$ and $B$ share a common eigenbasis. In a normalized common eigenstate, $$\sigma_A\,\sigma_B=0$$ so both $A$ and $B$ have definite values simultaneously (this does not mean every state gives zero). Thus, in this setting, $[A,B]=0$ means that the two observables are &quot;compatible&quot;.</p>
 <h3 id="postmeasurement-state-postulate">Post-Measurement State Postulate</h3>
-<p>If a measurement of $A$ yields the result $a_n$, the state of the system collapses to the corresponding eigenstate: $$ |\psi\rangle \longrightarrow |a_n\rangle. $$ More generally, expressed using the projection operator $P_n$: $$ |\psi\rangle \longrightarrow \frac{P_n|\psi\rangle} {\sqrt{\langle\psi|P_n|\psi\rangle}}. $$</p>
+<p>If a measurement of $A$ yields a non-degenerate result $a_n$, the state of the system collapses to the corresponding eigenstate: $$ |\psi\rangle \longrightarrow |a_n\rangle. $$ More generally, for an ideal projective measurement, $$ |\psi\rangle \longrightarrow \frac{P_n|\psi\rangle} {\sqrt{\langle\psi|P_n|\psi\rangle}}. $$ For a non-degenerate eigenvalue, the projector is $$P_n=|a_n\rangle \langle a_n|$$ and therefore $$P_n|\psi\rangle=|a_n\rangle \langle a_n|\psi\rangle=c_n|a_n\rangle$$</p>
+<p>For a degenerate eigenvalue, $$P_n=\sum_{\alpha}|a_n,\alpha\rangle\langle a_n,\alpha|$$</p>
 <h3 id="time-evolution-postulate">Time Evolution Postulate</h3>
-<p>A closed system evolves according to the <span class="obsidian-red">Schrödinger equation</span>: $$i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=H|\psi(t)\rangle$$ where $H$ is the Hamiltonian (the quantum counterpart of <a href="mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations">the classical Hamiltonian</a>), i.e., the energy operator of the system.</p>
+<p>A closed system evolves according to the <span class="obsidian-red">Schrödinger equation</span>: $$i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=H|\psi(t)\rangle$$ where $H$ is the Hamiltonian (the quantum counterpart of <a href="mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations">the classical Hamiltonian</a>), i.e., the energy operator of the system. Based on <a href="#observable-postulate">Observable Postulate</a>, it is a Hermitian operator.</p>
+<p>In <a href="mechanism.html#from-hamilton-jacobi-to-the-schr-dinger-equation">From Hamilton–Jacobi to the Schrödinger Equation</a>, we have a rough derivation from classical physics.</p>
 <p>The solution is $$|\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle$$ where $U$ is a unitary operator. For a time-independent $H$, $$U(t,t_0)=e^{-iH(t-t_0)/\hbar}$$</p>
 <p>Therefore, $$\boxed{\text{Without measurement, quantum time evolution is linear, deterministic, and unitary.}}$$</p>
-<h3 id="composite-system-postulate">Composite System Postulate</h3>
+<h3 id="composite-system-postulate-and-identical-particles">Composite System Postulate and Identical Particles</h3>
 <p>If the state space of quantum system A is $\mathcal H_A$ and the state space of quantum system B is $\mathcal H_B$, then the state space of the composite system is $$\mathcal H_{AB}=\mathcal H_A \otimes \mathcal H_B$$ where $\otimes$ is the tensor product: if $\{|i\rangle_A\}$ and $\{|j\rangle_B\}$ are bases of $\mathcal H_A$ and $\mathcal H_B$, then $\{|i\rangle_A\otimes|j\rangle_B\}$ is a basis of $\mathcal H_{AB}$, and $\dim\mathcal H_{AB}=\dim\mathcal H_A\cdot\dim\mathcal H_B$.</p>
-<h3 id="operators-corresponding-to-common-physical-quantities">Operators Corresponding to Common Physical Quantities</h3>
-<p>$$\hat{\mathbf X}=\mathbf x$$ $$\hat{\mathbf P}=-i\hbar\nabla$$ $$\hat{H}=-\frac{\hbar^2}{2m}\nabla^2+V$$ $$\hat{\mathbf L}=\hat{\mathbf X}\times\hat{\mathbf P}$$ $$\hat{\Pi}:\psi(\mathbf r)\mapsto\psi(-\mathbf r)$$</p>
-<h2 id="dynamics">Dynamics</h2>
-<p>Schrödinger Picture Heisenberg Picture Time-dependent Hamiltonian</p>
-<h2 id="one-dimensional-quantum-mechanics-models">One Dimensional Quantum Mechanics Models</h2>
-<p>$$\hat a |n\rangle = \sqrt n |n-1\rangle$$ $$\hat a^\dagger |n\rangle = \sqrt{n+1} |n+1\rangle$$ Particle in 1-D Well 1-D Quantum Tunneling Orthonormal Basis of  Space Quantum Harmonic Oscillator</p>
-<h2 id="rotation-and-spin">Rotation and Spin</h2>
-<p>$$\hat{\mathbf S}=\frac{\hbar}{2}\sigma$$ $$\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}$$</p>
-<p>Rotation Group Representation Spherical Harmonics Addition of Angular Momentum</p>
-<h2 id="three-dimensional-models-in-quantum-mechanics">Three Dimensional Models in Quantum Mechanics</h2>
-<p>Spherical Potential Hydrogen Atom Motion in a Uniform Magnetic Field</p>
-<h2 id="approximations">Approximations</h2>
-<p>Stationary Perturbation Variation Method</p>
+<p>If two microscopic particles possess identical intrinsic physical properties and their individual identities cannot be distinguished by any physical observable within the framework of quantum mechanics, then these two particles are referred to as <span class="obsidian-red">identical particles</span>.</p>
+<p>Define the exchange operator $\hat{P_{12}}$: $$\hat{P_{12}}\Psi(\mathbf r_1,\mathbf r_2)=\Psi(\mathbf r_2,\mathbf r_1)$$ Obviously, $$\hat P_{12}^2=I$$ Consequently, its possible eigenvalues are $+1$ and $-1$. For two identical particles, the symmetrization postulate further requires the physical state to be an eigenstate of $\hat P_{12}$: $$\hat P_{12}|\Psi\rangle=\pm|\Psi\rangle$$</p>
+<p>In three spatial dimensions, the two cases are:</p>
+<ul>
+<li>If $\Psi(\mathbf r_1,\mathbf r_2)=\Psi(\mathbf r_2,\mathbf r_1)$, the particles are <span class="obsidian-red">bosons</span>.</li>
+<li>If $\Psi(\mathbf r_1,\mathbf r_2)=-\Psi(\mathbf r_2,\mathbf r_1)$, the particles are <span class="obsidian-red">fermions</span>.</li>
+</ul>
+<p>For distinct orthonormal single-particle states $\psi_1,\psi_2,\dots,\psi_N$, where $x_i$ denotes the full set of coordinates of particle $i$, the normalized many-body wave functions are:</p>
+<ul>
+<li>For fermions, the Slater determinant is $$\Psi(x_1,x_2,\ldots,x_N)=\frac1{\sqrt{N!}} \begin{vmatrix} \psi_1(x_1)&amp;\psi_2(x_1)&amp;\cdots&amp;\psi_N(x_1)\\ \psi_1(x_2)&amp;\psi_2(x_2)&amp;\cdots&amp;\psi_N(x_2)\\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ \psi_1(x_N)&amp;\psi_2(x_N)&amp;\cdots&amp;\psi_N(x_N) \end{vmatrix}$$</li>
+<li>For bosons, the corresponding permanent is $$\Psi(x_1,x_2,\ldots,x_N)=\frac1{\sqrt{N!}} \begin{vmatrix} \psi_1(x_1)&amp;\psi_2(x_1)&amp;\cdots&amp;\psi_N(x_1)\\ \psi_1(x_2)&amp;\psi_2(x_2)&amp;\cdots&amp;\psi_N(x_2)\\ \vdots&amp;\vdots&amp;\ddots&amp;\vdots\\ \psi_1(x_N)&amp;\psi_2(x_N)&amp;\cdots&amp;\psi_N(x_N) \end{vmatrix}_{\text{perm}}$$</li>
+</ul>
+<p>For bosons, if a single-particle state $\psi_\alpha$ is occupied $n_\alpha$ times, the normalization factor becomes $1/\sqrt{N!\prod_\alpha n_\alpha!}$.</p>
+<p>For fermions, exchanging the first two coordinates gives $$\Psi(x_1,x_2,\ldots,x_N)=-\Psi(x_2,x_1,\ldots,x_N)$$ For an antisymmetric spatial wave function, setting $\mathbf r_1=\mathbf r_2=\mathbf r$ gives $$\Psi(\mathbf r,\mathbf r,\ldots,\mathbf r_N)=-\Psi(\mathbf r,\mathbf r,\ldots,\mathbf r_N)=0$$ Thus, the probability density vanishes when two fermions occupy the same position. The principle is called <span class="obsidian-red">Pauli exclusion principle</span>, which states that two identical fermions cannot occupy the same single-particle quantum state.</p>
+<p>Note that when spin degrees of freedom are included, two fermions with different spin states may have the same spatial position.</p>
+<h3 id="density-matrix-and-von-neumann-entropy">Density Matrix and von Neumann Entropy</h3>
+<h4 id="the-definition-of-density-matrix">The Definition of Density Matrix</h4>
+<p>Quantum systems can exist in pure states or mixed states; both can be described using <span class="obsidian-red">density matrices</span> $\rho$.</p>
+<p>If the state is pure, $$|\psi\rangle=\sum_i c_i|i\rangle,$$ then $$\rho=|\psi\rangle\langle\psi|.$$ If the state is mixed, the system is in the normalized state $|\psi_i\rangle$ with probability $p_i$, where $p_i\geq0$ and $\sum_i p_i=1$. Its density matrix is $$\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|.$$</p>
+<p>We can find that $$\begin{aligned} \rho^\dagger &amp;=\sum_i p_i\left(|\psi_i\rangle\langle\psi_i|\right)^\dagger\\ &amp;=\sum_i p_i|\psi_i\rangle\langle\psi_i|\\ &amp;=\rho. \end{aligned}$$ As a result, $\rho$ is a Hermitian operator.</p>
+<p>Besides, $$\begin{aligned} \operatorname{Tr}(\rho) &amp;=\operatorname{Tr}\left(\sum_i p_i|\psi_i\rangle\langle\psi_i|\right)\\ &amp;=\sum_i p_i\operatorname{Tr}(|\psi_i\rangle\langle\psi_i|)\\ &amp;=\sum_i p_i\langle\psi_i|\psi_i\rangle\\ &amp;=\sum_i p_i=1. \end{aligned}$$ Here we used $$\operatorname{Tr}(|\psi_i\rangle\langle\psi_i|)=\langle\psi_i|\psi_i\rangle,$$ which follows from the cyclicity of the trace: $$\boxed{\operatorname{Tr}(AB)=\operatorname{Tr}(BA)}.$$ The physical significance of $\operatorname{Tr}(\rho)=1$ is that the total probability is normalized to one.</p>
+<p>Furthermore, $$\begin{aligned} \langle\phi|\rho|\phi\rangle &amp;=\left\langle\phi\left|\sum_i p_i|\psi_i\rangle\langle\psi_i|\right|\phi\right\rangle\\ &amp;=\sum_i p_i\langle\phi|\psi_i\rangle\langle\psi_i|\phi\rangle\\ &amp;=\sum_i p_i|\langle\psi_i|\phi\rangle|^2\geq0. \end{aligned}$$ Thus, the density matrix is a positive semi-definite operator.</p>
+<p>Conversely, a Hermitian matrix can be unitarily diagonalized (see <a href="../math/algebra.html#hermitian-operators-todo">Hermitian Operators (TODO)</a>): $$\rho=U\begin{pmatrix} \lambda_1&amp;&amp;0\\ &amp;\ddots&amp;\\ 0&amp;&amp;\lambda_n \end{pmatrix}U^\dagger.$$ Then $\operatorname{Tr}(\rho)=1$ gives $\sum_i\lambda_i=1$, while positive semi-definiteness gives $\lambda_i\geq0$. As a result, $$\boxed{\rho=\sum_i\lambda_i|i\rangle\langle i|},$$ and the eigenvalues $\lambda_i$ can be interpreted as probabilities.</p>
+<p>Therefore, we have the following equivalence: $$\boxed{ \begin{gathered} \rho\text{ is a valid density matrix}\\ \Updownarrow\\ \rho^\dagger=\rho,\qquad \operatorname{Tr}(\rho)=1,\qquad \rho\geq0 \end{gathered}}$$</p>
+<h4 id="the-time-evolution-of-density-matrix">The Time Evolution of Density Matrix</h4>
+<p>For a closed system, the ensemble weights $p_i$ are fixed, and each state $|\psi_i\rangle$ evolves according to the Schrödinger equation: $$i\hbar\frac{\mathrm{d}}{\mathrm{d}t}|\psi_i(t)\rangle=H|\psi_i(t)\rangle.$$ Taking its Hermitian conjugate gives $$-i\hbar\frac{\mathrm{d}}{\mathrm{d}t}\langle\psi_i(t)|=\langle\psi_i(t)|H.$$ Therefore, $$\begin{aligned} \frac{\mathrm{d}\rho}{\mathrm{d}t} &amp;=\sum_i p_i\frac{\mathrm{d}}{\mathrm{d}t}\left(|\psi_i\rangle\langle\psi_i|\right)\\ &amp;=-\frac{i}{\hbar}\sum_i p_i\left(H|\psi_i\rangle\langle\psi_i|-|\psi_i\rangle\langle\psi_i|H\right)\\ &amp;=-\frac{i}{\hbar}(H\rho-\rho H). \end{aligned}$$ As a result, $$\boxed{i\hbar\frac{\mathrm{d}\rho}{\mathrm{d}t}=[H,\rho]}.$$ The solution is $$\boxed{\rho(t)=U(t,t_0)\rho(t_0)U^\dagger(t,t_0)},$$ where $U(t,t_0)$ is unitary. This holds for both time-independent and time-dependent Hamiltonians.</p>
+<p>For a density operator $\rho$, the <span class="obsidian-red">von Neumann entropy</span> is defined as $$\boxed{S(\rho)=-k_B\operatorname{Tr}(\rho\log\rho)},$$ where $k_B$ is the Boltzmann constant and $\log$ is the natural logarithm. If $\rho=\sum_n\lambda_n|n\rangle\langle n|$ is its spectral decomposition, then $$S(\rho)=-k_B\sum_n\lambda_n\log\lambda_n,$$ with the convention $0\log0=0$. Thus, a pure state has $S=0$, whereas a maximally mixed state in a $d$-dimensional Hilbert space has $S=k_B\log d$.</p>
+<h4 id="unitary-evolution-preserves-von-neumann-entropy">Unitary Evolution Preserves von Neumann Entropy</h4>
+<p>For any unitary operator $V$ and any function $f$ defined on the spectrum of $\rho$, the functional calculus gives $$f(V\rho V^\dagger)=Vf(\rho)V^\dagger.$$ In particular, $$\log(U\rho U^\dagger)=U(\log\rho)U^\dagger.$$ Using $\rho(t)=U(t,t_0)\rho(t_0)U^\dagger(t,t_0)$ and the cyclicity of the trace, we obtain $$\begin{aligned} S(\rho(t)) &amp;=-k_B\operatorname{Tr}\left[U\rho(t_0)U^\dagger\log\left(U\rho(t_0)U^\dagger\right)\right]\\ &amp;=-k_B\operatorname{Tr}\left[U\rho(t_0)\log\rho(t_0)U^\dagger\right]\\ &amp;=-k_B\operatorname{Tr}\left[\rho(t_0)\log\rho(t_0)\right]\\ &amp;=S(\rho(t_0)). \end{aligned}$$ Consequently, $$\boxed{\frac{\mathrm{d}S}{\mathrm{d}t}=0\qquad\text{for closed-system unitary evolution}}.$$ Equivalently, unitary conjugation preserves every eigenvalue $\lambda_n$ of the density matrix, so it also preserves every function of those eigenvalues, including the entropy.</p>
+<p>The physical meaning is:</p>
+<ul>
+<li>Conservation of information: ideal closed-system evolution is unitary and reversible. It changes the state and its representation, but does not destroy the information specifying the statistical mixture.</li>
+<li>No unitary transition between pure and mixed states: since $\rho^2$ undergoes the same unitary conjugation, $\operatorname{Tr}(\rho^2)$ is also conserved. A pure state therefore remains pure, and a mixed state retains its degree of mixedness.</li>
+<li>Total entropy versus subsystem entropy: for a closed composite system $AB$, $S(\rho_{AB})$ remains constant, but the entropies $S(\rho_A)$ and $S(\rho_B)$ can change as the subsystems become entangled or exchange information. Constancy of the total entropy does not imply constancy of either subsystem entropy.</li>
+<li>Relation to the second law: the von Neumann entropy discussed here is the fine-grained entropy of an isolated system under ideal unitary dynamics. Thermodynamic entropy increase involves additional ingredients such as coarse graining, statistical assumptions, or interaction with an environment. There is no contradiction between these statements.</li>
+<li>Measurements and open systems: the derivation assumes uninterrupted unitary evolution. Measurement and non-unitary open-system dynamics require a separate analysis, and the entropy need not remain constant in those settings.</li>
+</ul>
+<h2 id="onedimensional-quantum-mechanics-models-todo">One-Dimensional Quantum Mechanics Models (TODO)</h2>
+<h3 id="particle-in-a-1d-well-todo">Particle in a 1-D Well (TODO)</h3>
+<h3 id="1d-quantum-tunneling-todo">1-D Quantum Tunneling (TODO)</h3>
+<h3 id="orthonormal-basis-of-space-todo">Orthonormal Basis of Space (TODO)</h3>
+<h3 id="quantum-harmonic-oscillator-todo">Quantum Harmonic Oscillator (TODO)</h3>
+<p>$$\hat a |n\rangle = \sqrt n |n-1\rangle$$ $$\hat a^\dagger |n\rangle = \sqrt{n+1} |n+1\rangle$$</p>
+<h2 id="rotation-and-spin-todo">Rotation and Spin (TODO)</h2>
+<p>For a spin-$1/2$ particle, $$\hat{\mathbf S}=\frac{\hbar}{2}\mathbf{\sigma}$$ $$\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}$$</p>
+<h3 id="rotation-group-representation-todo">Rotation Group Representation (TODO)</h3>
+<h3 id="spherical-harmonics-todo">Spherical Harmonics (TODO)</h3>
+<h3 id="addition-of-angular-momentum-todo">Addition of Angular Momentum (TODO)</h3>
+<h2 id="threedimensional-models-in-quantum-mechanics-todo">Three-Dimensional Models in Quantum Mechanics (TODO)</h2>
+<h3 id="spherical-potential-todo">Spherical Potential (TODO)</h3>
+<h3 id="hydrogen-atom-todo">Hydrogen Atom (TODO)</h3>
+<h3 id="motion-in-a-uniform-magnetic-field-todo">Motion in a Uniform Magnetic Field (TODO)</h3>
+<h2 id="approximations-todo">Approximations (TODO)</h2>
+<h3 id="stationary-perturbation-theory-todo">Stationary Perturbation Theory (TODO)</h3>
+<h3 id="variational-method-todo">Variational Method (TODO)</h3>
 <p>考试：期中考难度和计算量不大，但是考虑到内容比较杂，所以成绩两极分化严重 T1 两粒子波函数，计算x1-x2和(x1-x2)^2的期望 T2 证明某个矩阵是厄米的（套定义） T3 Heisenberg绘景演化和平均值 T4 两粒子纠缠态下计算力学量的Sx/Sz⊗(sqrt(3)/2Sx+Sz)期望 T5 通过测量区分纯态与混合态</p>
 <p>T1是期中前的内容，考了一个比较意想不到的背景（BB84），但是读明白背景材料了就能写，读不明白也能最前面的几分</p>
 <p>T2-5是期中后的内容，一维模型、角动量、三维模型、微扰论各考了一道题目。因为课时原因后面就没多少模型，猜也猜的到会考那些模型（）像群表示这一块显然不会考，这样基本上每章就是2-3个模型选一个。</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"historical-remarks","level":1,"text":"Historical Remarks"},{"id":"two-clouds-over-classical-physics","level":2,"text":"Two Clouds over Classical Physics"},{"id":"sterngerlach-experiment","level":2,"text":"Stern-Gerlach Experiment"},{"id":"quantum-mechanics-postulates","level":1,"text":"Quantum Mechanics Postulates"},{"id":"mathematical-notes","level":2,"text":"Mathematical Notes"},{"id":"statespace-postulate","level":2,"text":"State-Space Postulate"},{"id":"observable-postulate","level":2,"text":"Observable Postulate"},{"id":"born-probability-postulate","level":2,"text":"Born Probability Postulate"},{"id":"postmeasurement-state-postulate","level":2,"text":"Post-Measurement State Postulate"},{"id":"time-evolution-postulate","level":2,"text":"Time Evolution Postulate"},{"id":"composite-system-postulate","level":2,"text":"Composite System Postulate"},{"id":"operators-corresponding-to-common-physical-quantities","level":2,"text":"Operators Corresponding to Common Physical Quantities"},{"id":"dynamics","level":1,"text":"Dynamics"},{"id":"one-dimensional-quantum-mechanics-models","level":1,"text":"One Dimensional Quantum Mechanics Models"},{"id":"rotation-and-spin","level":1,"text":"Rotation and Spin"},{"id":"three-dimensional-models-in-quantum-mechanics","level":1,"text":"Three Dimensional Models in Quantum Mechanics"},{"id":"approximations","level":1,"text":"Approximations"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"historical-remarks","level":1,"text":"Historical Remarks"},{"id":"two-clouds-over-classical-physics","level":2,"text":"Two Clouds over Classical Physics"},{"id":"sterngerlach-experiment","level":2,"text":"Stern-Gerlach Experiment"},{"id":"quantum-mechanics-postulates","level":1,"text":"Quantum Mechanics Postulates"},{"id":"mathematical-notes","level":2,"text":"Mathematical Notes"},{"id":"statespace-postulate","level":2,"text":"State-Space Postulate"},{"id":"observable-postulate","level":2,"text":"Observable Postulate"},{"id":"born-probability-postulate","level":2,"text":"Born Probability Postulate"},{"id":"postmeasurement-state-postulate","level":2,"text":"Post-Measurement State Postulate"},{"id":"time-evolution-postulate","level":2,"text":"Time Evolution Postulate"},{"id":"composite-system-postulate-and-identical-particles","level":2,"text":"Composite System Postulate and Identical Particles"},{"id":"density-matrix-and-von-neumann-entropy","level":2,"text":"Density Matrix and von Neumann Entropy"},{"id":"the-definition-of-density-matrix","level":3,"text":"The Definition of Density Matrix"},{"id":"the-time-evolution-of-density-matrix","level":3,"text":"The Time Evolution of Density Matrix"},{"id":"unitary-evolution-preserves-von-neumann-entropy","level":3,"text":"Unitary Evolution Preserves von Neumann Entropy"},{"id":"onedimensional-quantum-mechanics-models-todo","level":1,"text":"One-Dimensional Quantum Mechanics Models (TODO)"},{"id":"particle-in-a-1d-well-todo","level":2,"text":"Particle in a 1-D Well (TODO)"},{"id":"1d-quantum-tunneling-todo","level":2,"text":"1-D Quantum Tunneling (TODO)"},{"id":"orthonormal-basis-of-space-todo","level":2,"text":"Orthonormal Basis of Space (TODO)"},{"id":"quantum-harmonic-oscillator-todo","level":2,"text":"Quantum Harmonic Oscillator (TODO)"},{"id":"rotation-and-spin-todo","level":1,"text":"Rotation and Spin (TODO)"},{"id":"rotation-group-representation-todo","level":2,"text":"Rotation Group Representation (TODO)"},{"id":"spherical-harmonics-todo","level":2,"text":"Spherical Harmonics (TODO)"},{"id":"addition-of-angular-momentum-todo","level":2,"text":"Addition of Angular Momentum (TODO)"},{"id":"threedimensional-models-in-quantum-mechanics-todo","level":1,"text":"Three-Dimensional Models in Quantum Mechanics (TODO)"},{"id":"spherical-potential-todo","level":2,"text":"Spherical Potential (TODO)"},{"id":"hydrogen-atom-todo","level":2,"text":"Hydrogen Atom (TODO)"},{"id":"motion-in-a-uniform-magnetic-field-todo","level":2,"text":"Motion in a Uniform Magnetic Field (TODO)"},{"id":"approximations-todo","level":1,"text":"Approximations (TODO)"},{"id":"stationary-perturbation-theory-todo","level":2,"text":"Stationary Perturbation Theory (TODO)"},{"id":"variational-method-todo","level":2,"text":"Variational Method (TODO)"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -213,7 +267,7 @@ $$\langle \phi|\psi\rangle=ac^*+bd^*, \qquad |\psi\rangle\langle\phi| = \begin{p
 
 ---
 
-Here we list six postulates of quantum mechanics (different textbooks group and count them differently).
+Here we list six postulates of quantum mechanics.
 
 ## State-Space Postulate
 
@@ -243,15 +297,63 @@ Both are operators. For Hermitian $A$ and $B$, $[A,B]$ is anti-Hermitian, so its
 
 If $[A,B]=0$, then 
 $$AB=BA$$
-In [Hermitian Operators (TODO)](../math/algebra.html#hermitian-operators-todo), for Hermitian operators this is equivalent to $A$ and $B$ having a common eigenbasis, i.e., they can be simultaneously diagonalized.
+In [Hermitian Operators (TODO)](../math/algebra.html#hermitian-operators-todo), for finite-dimensional Hermitian operators this is equivalent to $A$ and $B$ having a common eigenbasis, i.e., they can be simultaneously diagonalized. For unbounded self-adjoint operators, the corresponding statement requires the spectral theorem and strong commutation of their spectral projections.
+
+Commonly, in quantum mechanics, we define the position operator $\hat X$ by its action on position eigenstates:$$\hat X|x\rangle=x|x\rangle  $$ and define the wave function of a particle $\psi(x)$ as
+$$\psi(x)=\langle x|\psi\rangle$$
+
+Consider a spatial translation operator $\hat{T}(a)$ that shifts a particle's position to the right by an amount $a$:
+$$
+\hat{T}(a)|x\rangle = |x+a\rangle.
+$$
+
+For an arbitrary state $|\psi\rangle$, the translated wave function is given by
+$$
+\begin{aligned}
+\psi_a(x)
+&=\langle x|\hat{T}(a)|\psi\rangle\\
+&=\langle x-a|\psi\rangle\\
+&=\psi(x-a).
+\end{aligned}
+$$
+
+When $a$ is small, we can perform a Taylor expansion:
+$$
+\psi(x-a) = \psi(x) - a\frac{\partial\psi}{\partial x} + O(a^2).
+$$
+
+Therefore, in the position representation, the translation operator can be expressed as
+$$
+\hat{T}(a) = 1 - a\frac{\partial}{\partial x} + O(a^2).
+$$
+
+On the other hand, the spatial translation operators form a strongly continuous one-parameter unitary group, with $\hat T(a)\hat T(b)=\hat T(a+b)$. According to Stone's theorem (see [Stone's Theorem (TODO)](../math/functional-analysis.html#stone-s-theorem-todo)), its generator can be written as a self-adjoint operator $\hat{P}$:
+$$
+\boxed{\hat{T}(a) = e^{-\frac{i}{\hbar}a\hat{P}}}
+$$
+
+Here, we define the generator as the momentum operator. Expanding the exponential, we have
+$$
+\hat{T}(a) = 1 - \frac{i}{\hbar}a\hat{P} + O(a^2).
+$$
+
+Comparing the two expansions, we obtain
+$$
+-\frac{i}{\hbar}\hat{P} = -\frac{\partial}{\partial x}.
+$$
+
+Ultimately, we arrive at
+$$
+\boxed{\hat{P} = -i\hbar\frac{\partial}{\partial x}}.
+$$
+
 
 ## Born Probability Postulate
 
-Suppose the system is in the state $|\psi\rangle$ and we measure the observable $A$, whose eigenvalues and eigenstates satisfy
-$$A|a_n\rangle=a_n|a_n\rangle$$
-Then the probability of obtaining $a_n$ is
+Suppose the system is in the state $|\psi\rangle$ and we measure the observable $A$. For a discrete eigenvalue $a_n$ with spectral projector $P_n$, the probability of obtaining $a_n$ is
+$$P(a_n)=\langle\psi|P_n|\psi\rangle$$
+This is the <span style="color: red;">Born rule</span>. For a non-degenerate eigenvalue with normalized eigenstate $|a_n\rangle$, we have $P_n=|a_n\rangle\langle a_n|$, and therefore
 $$P(a_n)=|\langle a_n|\psi\rangle|^2$$
-This is the <span style="color: red;">Born rule</span>.
 
 If $|\psi'\rangle=e^{i\alpha}|\psi\rangle$, then
 $$P'(a_n)=|\langle a_n|\psi'\rangle|^2=|\langle a_n|\psi\rangle e^{i\alpha}|^2=|\langle a_n|\psi\rangle|^2=P(a_n)$$
@@ -259,7 +361,7 @@ As a result, all measurement probabilities are exactly the same. So physically, 
 $$
 |\psi\rangle \sim e^{i\alpha}|\psi\rangle
 $$
-If
+For a discrete, non-degenerate spectrum, if
 $$ |\psi\rangle=\sum_n c_n|a_n\rangle$$
 then the expectation value of $A$ is
 $$
@@ -289,31 +391,43 @@ $$\sigma_A\,\sigma_B \ge \frac12 \left| \langle[A,B]\rangle \right|$$
 Keeping both parts gives the <span style="color: red;">Schrödinger–Robertson inequality</span>:
 $$ \boxed{ \sigma_A^2\sigma_B^2 \ge \frac14 \left|\langle[A,B]\rangle\right|^2 + \frac14 \left| \left\langle \{\Delta A,\Delta B\} \right\rangle \right|^2 } $$
 
-If $[A,B]=0$, $A$ and $B$ share a common eigenbasis. In a common eigenstate, 
+In particular, we have <span style="color: red;">Heisenberg uncertainty principle</span>:
+$$ \boxed{\Delta X\Delta P\geq\frac{\hbar}{2}}$$
+
+In finite dimensions, if $[A,B]=0$, $A$ and $B$ share a common eigenbasis. In a normalized common eigenstate,
 $$\sigma_A\,\sigma_B=0$$
-so both $A$ and $B$ have definite values simultaneously (this does not mean every state gives zero). So in quantum mechanics, $[A,B]=0$ means that the two observables are "compatible".
+so both $A$ and $B$ have definite values simultaneously (this does not mean every state gives zero). Thus, in this setting, $[A,B]=0$ means that the two observables are "compatible".
 
 ## Post-Measurement State Postulate
 
-If a measurement of $A$ yields the result $a_n$, the state of the system collapses to the corresponding eigenstate:
+If a measurement of $A$ yields a non-degenerate result $a_n$, the state of the system collapses to the corresponding eigenstate:
 $$
 |\psi\rangle
 \longrightarrow
 |a_n\rangle.
 $$
-More generally, expressed using the projection operator $P_n$:
+More generally, for an ideal projective measurement,
 $$
 |\psi\rangle
 \longrightarrow
 \frac{P_n|\psi\rangle}
 {\sqrt{\langle\psi|P_n|\psi\rangle}}.
 $$
+For a non-degenerate eigenvalue, the projector is
+$$P_n=|a_n\rangle \langle a_n|$$
+and therefore
+$$P_n|\psi\rangle=|a_n\rangle \langle a_n|\psi\rangle=c_n|a_n\rangle$$
+
+For a degenerate eigenvalue,
+$$P_n=\sum_{\alpha}|a_n,\alpha\rangle\langle a_n,\alpha|$$
 
 ## Time Evolution Postulate
 
 A closed system evolves according to the <span style="color: red;">Schrödinger equation</span>:
 $$i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=H|\psi(t)\rangle$$
-where $H$ is the Hamiltonian (the quantum counterpart of [the classical Hamiltonian](mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations)), i.e., the energy operator of the system.
+where $H$ is the Hamiltonian (the quantum counterpart of [the classical Hamiltonian](mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations)), i.e., the energy operator of the system. Based on [Observable Postulate](#observable-postulate), it is a Hermitian operator.
+
+In [From Hamilton–Jacobi to the Schrödinger Equation](mechanism.html#from-hamilton-jacobi-to-the-schr-dinger-equation), we have a rough derivation from classical physics.
 
 The solution is 
 $$|\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle$$
@@ -323,52 +437,205 @@ $$U(t,t_0)=e^{-iH(t-t_0)/\hbar}$$
 Therefore, 
 $$\boxed{\text{Without measurement, quantum time evolution is linear, deterministic, and unitary.}}$$
 
-## Composite System Postulate
+## Composite System Postulate and Identical Particles
 
 If the state space of quantum system A is $\mathcal H_A$ and the state space of quantum system B is $\mathcal H_B$, then the state space of the composite system is 
 $$\mathcal H_{AB}=\mathcal H_A \otimes \mathcal H_B$$
 where $\otimes$ is the tensor product: if $\{|i\rangle_A\}$ and $\{|j\rangle_B\}$ are bases of $\mathcal H_A$ and $\mathcal H_B$, then $\{|i\rangle_A\otimes|j\rangle_B\}$ is a basis of $\mathcal H_{AB}$, and $\dim\mathcal H_{AB}=\dim\mathcal H_A\cdot\dim\mathcal H_B$.
 
-## Operators Corresponding to Common Physical Quantities
-$$\hat{\mathbf X}=\mathbf x$$
-$$\hat{\mathbf P}=-i\hbar\nabla$$
-$$\hat{H}=-\frac{\hbar^2}{2m}\nabla^2+V$$
-$$\hat{\mathbf L}=\hat{\mathbf X}\times\hat{\mathbf P}$$
-$$\hat{\Pi}:\psi(\mathbf r)\mapsto\psi(-\mathbf r)$$
-# Dynamics
+If two microscopic particles possess identical intrinsic physical properties and their individual identities cannot be distinguished by any physical observable within the framework of quantum mechanics, then these two particles are referred to as <span style="color: red;">identical particles</span>.
+
+Define the exchange operator $\hat{P_{12}}$:
+$$\hat{P_{12}}\Psi(\mathbf r_1,\mathbf r_2)=\Psi(\mathbf r_2,\mathbf r_1)$$
+Obviously,
+$$\hat P_{12}^2=I$$
+Consequently, its possible eigenvalues are $+1$ and $-1$. For two identical particles, the symmetrization postulate further requires the physical state to be an eigenstate of $\hat P_{12}$:
+$$\hat P_{12}|\Psi\rangle=\pm|\Psi\rangle$$
+
+In three spatial dimensions, the two cases are:
+- If $\Psi(\mathbf r_1,\mathbf r_2)=\Psi(\mathbf r_2,\mathbf r_1)$, the particles are <span style="color: red;">bosons</span>.
+- If $\Psi(\mathbf r_1,\mathbf r_2)=-\Psi(\mathbf r_2,\mathbf r_1)$, the particles are <span style="color: red;">fermions</span>.
+
+For distinct orthonormal single-particle states $\psi_1,\psi_2,\dots,\psi_N$, where $x_i$ denotes the full set of coordinates of particle $i$, the normalized many-body wave functions are:
+- For fermions, the Slater determinant is $$\Psi(x_1,x_2,\ldots,x_N)=\frac1{\sqrt{N!}}
+\begin{vmatrix}
+\psi_1(x_1)&\psi_2(x_1)&\cdots&\psi_N(x_1)\\
+\psi_1(x_2)&\psi_2(x_2)&\cdots&\psi_N(x_2)\\
+\vdots&\vdots&\ddots&\vdots\\
+\psi_1(x_N)&\psi_2(x_N)&\cdots&\psi_N(x_N)
+\end{vmatrix}$$
+- For bosons, the corresponding permanent is $$\Psi(x_1,x_2,\ldots,x_N)=\frac1{\sqrt{N!}}
+\begin{vmatrix}
+\psi_1(x_1)&\psi_2(x_1)&\cdots&\psi_N(x_1)\\
+\psi_1(x_2)&\psi_2(x_2)&\cdots&\psi_N(x_2)\\
+\vdots&\vdots&\ddots&\vdots\\
+\psi_1(x_N)&\psi_2(x_N)&\cdots&\psi_N(x_N)
+\end{vmatrix}_{\text{perm}}$$
+For bosons, if a single-particle state $\psi_\alpha$ is occupied $n_\alpha$ times, the normalization factor becomes $1/\sqrt{N!\prod_\alpha n_\alpha!}$.
+
+For fermions, exchanging the first two coordinates gives
+$$\Psi(x_1,x_2,\ldots,x_N)=-\Psi(x_2,x_1,\ldots,x_N)$$
+For an antisymmetric spatial wave function, setting $\mathbf r_1=\mathbf r_2=\mathbf r$ gives
+$$\Psi(\mathbf r,\mathbf r,\ldots,\mathbf r_N)=-\Psi(\mathbf r,\mathbf r,\ldots,\mathbf r_N)=0$$
+Thus, the probability density vanishes when two fermions occupy the same position. The principle is called <span style="color: red;">Pauli exclusion principle</span>, which states that two identical fermions cannot occupy the same single-particle quantum state.
+
+Note that when spin degrees of freedom are included, two fermions with different spin states may have the same spatial position.
+
+## Density Matrix and von Neumann Entropy
+
+### The Definition of Density Matrix
+
+Quantum systems can exist in pure states or mixed states; both can be described using <span style="color: red;">density matrices</span> $\rho$.
+
+If the state is pure,
+$$|\psi\rangle=\sum_i c_i|i\rangle,$$
+then
+$$\rho=|\psi\rangle\langle\psi|.$$
+If the state is mixed, the system is in the normalized state $|\psi_i\rangle$ with probability $p_i$, where $p_i\geq0$ and $\sum_i p_i=1$. Its density matrix is
+$$\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|.$$
+
+We can find that
+$$\begin{aligned}
+\rho^\dagger
+&=\sum_i p_i\left(|\psi_i\rangle\langle\psi_i|\right)^\dagger\\
+&=\sum_i p_i|\psi_i\rangle\langle\psi_i|\\
+&=\rho.
+\end{aligned}$$
+As a result, $\rho$ is a Hermitian operator.
+
+Besides,
+$$\begin{aligned}
+\operatorname{Tr}(\rho)
+&=\operatorname{Tr}\left(\sum_i p_i|\psi_i\rangle\langle\psi_i|\right)\\
+&=\sum_i p_i\operatorname{Tr}(|\psi_i\rangle\langle\psi_i|)\\
+&=\sum_i p_i\langle\psi_i|\psi_i\rangle\\
+&=\sum_i p_i=1.
+\end{aligned}$$
+Here we used
+$$\operatorname{Tr}(|\psi_i\rangle\langle\psi_i|)=\langle\psi_i|\psi_i\rangle,$$
+which follows from the cyclicity of the trace:
+$$\boxed{\operatorname{Tr}(AB)=\operatorname{Tr}(BA)}.$$
+The physical significance of $\operatorname{Tr}(\rho)=1$ is that the total probability is normalized to one.
+
+Furthermore,
+$$\begin{aligned}
+\langle\phi|\rho|\phi\rangle
+&=\left\langle\phi\left|\sum_i p_i|\psi_i\rangle\langle\psi_i|\right|\phi\right\rangle\\
+&=\sum_i p_i\langle\phi|\psi_i\rangle\langle\psi_i|\phi\rangle\\
+&=\sum_i p_i|\langle\psi_i|\phi\rangle|^2\geq0.
+\end{aligned}$$
+Thus, the density matrix is a positive semi-definite operator.
+
+Conversely, a Hermitian matrix can be unitarily diagonalized (see [Hermitian Operators (TODO)](../math/algebra.html#hermitian-operators-todo)):
+$$\rho=U\begin{pmatrix}
+\lambda_1&&0\\
+&\ddots&\\
+0&&\lambda_n
+\end{pmatrix}U^\dagger.$$
+Then $\operatorname{Tr}(\rho)=1$ gives $\sum_i\lambda_i=1$, while positive semi-definiteness gives $\lambda_i\geq0$. As a result,
+$$\boxed{\rho=\sum_i\lambda_i|i\rangle\langle i|},$$
+and the eigenvalues $\lambda_i$ can be interpreted as probabilities.
+
+Therefore, we have the following equivalence:
+$$\boxed{
+\begin{gathered}
+\rho\text{ is a valid density matrix}\\
+\Updownarrow\\
+\rho^\dagger=\rho,\qquad
+\operatorname{Tr}(\rho)=1,\qquad
+\rho\geq0
+\end{gathered}}$$
+
+### The Time Evolution of Density Matrix
+
+For a closed system, the ensemble weights $p_i$ are fixed, and each state $|\psi_i\rangle$ evolves according to the Schrödinger equation:
+$$i\hbar\frac{\mathrm{d}}{\mathrm{d}t}|\psi_i(t)\rangle=H|\psi_i(t)\rangle.$$
+Taking its Hermitian conjugate gives
+$$-i\hbar\frac{\mathrm{d}}{\mathrm{d}t}\langle\psi_i(t)|=\langle\psi_i(t)|H.$$
+Therefore,
+$$\begin{aligned}
+\frac{\mathrm{d}\rho}{\mathrm{d}t}
+&=\sum_i p_i\frac{\mathrm{d}}{\mathrm{d}t}\left(|\psi_i\rangle\langle\psi_i|\right)\\
+&=-\frac{i}{\hbar}\sum_i p_i\left(H|\psi_i\rangle\langle\psi_i|-|\psi_i\rangle\langle\psi_i|H\right)\\
+&=-\frac{i}{\hbar}(H\rho-\rho H).
+\end{aligned}$$
+As a result,
+$$\boxed{i\hbar\frac{\mathrm{d}\rho}{\mathrm{d}t}=[H,\rho]}.$$
+The solution is
+$$\boxed{\rho(t)=U(t,t_0)\rho(t_0)U^\dagger(t,t_0)},$$
+where $U(t,t_0)$ is unitary. This holds for both time-independent and time-dependent Hamiltonians.
+
+For a density operator $\rho$, the <span style="color: red;">von Neumann entropy</span> is defined as
+$$\boxed{S(\rho)=-k_B\operatorname{Tr}(\rho\log\rho)},$$
+where $k_B$ is the Boltzmann constant and $\log$ is the natural logarithm. If $\rho=\sum_n\lambda_n|n\rangle\langle n|$ is its spectral decomposition, then
+$$S(\rho)=-k_B\sum_n\lambda_n\log\lambda_n,$$
+with the convention $0\log0=0$. Thus, a pure state has $S=0$, whereas a maximally mixed state in a $d$-dimensional Hilbert space has $S=k_B\log d$.
+
+### Unitary Evolution Preserves von Neumann Entropy
+
+For any unitary operator $V$ and any function $f$ defined on the spectrum of $\rho$, the functional calculus gives
+$$f(V\rho V^\dagger)=Vf(\rho)V^\dagger.$$
+In particular,
+$$\log(U\rho U^\dagger)=U(\log\rho)U^\dagger.$$
+Using $\rho(t)=U(t,t_0)\rho(t_0)U^\dagger(t,t_0)$ and the cyclicity of the trace, we obtain
+$$\begin{aligned}
+S(\rho(t))
+&=-k_B\operatorname{Tr}\left[U\rho(t_0)U^\dagger\log\left(U\rho(t_0)U^\dagger\right)\right]\\
+&=-k_B\operatorname{Tr}\left[U\rho(t_0)\log\rho(t_0)U^\dagger\right]\\
+&=-k_B\operatorname{Tr}\left[\rho(t_0)\log\rho(t_0)\right]\\
+&=S(\rho(t_0)).
+\end{aligned}$$
+Consequently,
+$$\boxed{\frac{\mathrm{d}S}{\mathrm{d}t}=0\qquad\text{for closed-system unitary evolution}}.$$
+Equivalently, unitary conjugation preserves every eigenvalue $\lambda_n$ of the density matrix, so it also preserves every function of those eigenvalues, including the entropy.
+
+The physical meaning is:
+
+- Conservation of information: ideal closed-system evolution is unitary and reversible. It changes the state and its representation, but does not destroy the information specifying the statistical mixture.
+- No unitary transition between pure and mixed states: since $\rho^2$ undergoes the same unitary conjugation, $\operatorname{Tr}(\rho^2)$ is also conserved. A pure state therefore remains pure, and a mixed state retains its degree of mixedness.
+- Total entropy versus subsystem entropy: for a closed composite system $AB$, $S(\rho_{AB})$ remains constant, but the entropies $S(\rho_A)$ and $S(\rho_B)$ can change as the subsystems become entangled or exchange information. Constancy of the total entropy does not imply constancy of either subsystem entropy.
+- Relation to the second law: the von Neumann entropy discussed here is the fine-grained entropy of an isolated system under ideal unitary dynamics. Thermodynamic entropy increase involves additional ingredients such as coarse graining, statistical assumptions, or interaction with an environment. There is no contradiction between these statements.
+- Measurements and open systems: the derivation assumes uninterrupted unitary evolution. Measurement and non-unitary open-system dynamics require a separate analysis, and the entropy need not remain constant in those settings.
 
 
+# One-Dimensional Quantum Mechanics Models (TODO)
 
-Schrödinger Picture
-Heisenberg Picture
-Time-dependent Hamiltonian
-# One Dimensional Quantum Mechanics Models
+## Particle in a 1-D Well (TODO)
 
+## 1-D Quantum Tunneling (TODO)
+
+## Orthonormal Basis of Space (TODO)
+
+## Quantum Harmonic Oscillator (TODO)
 
 $$\hat a |n\rangle = \sqrt n |n-1\rangle$$
 $$\hat a^\dagger |n\rangle = \sqrt{n+1} |n+1\rangle$$
-Particle in 1-D Well
-1-D Quantum Tunneling
-Orthonormal Basis of  Space
-Quantum Harmonic Oscillator
-# Rotation and Spin
 
+# Rotation and Spin (TODO)
 
-$$\hat{\mathbf S}=\frac{\hbar}{2}\sigma$$
+For a spin-$1/2$ particle,
+$$\hat{\mathbf S}=\frac{\hbar}{2}\mathbf{\sigma}$$
 $$\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}$$
 
-Rotation Group Representation
-Spherical Harmonics
-Addition of Angular Momentum
-# Three Dimensional Models in Quantum Mechanics
+## Rotation Group Representation (TODO)
 
-Spherical Potential
-Hydrogen Atom
-Motion in a Uniform Magnetic Field
-# Approximations
+## Spherical Harmonics (TODO)
 
-Stationary Perturbation
-Variation Method
+## Addition of Angular Momentum (TODO)
+
+# Three-Dimensional Models in Quantum Mechanics (TODO)
+
+## Spherical Potential (TODO)
+
+## Hydrogen Atom (TODO)
+
+## Motion in a Uniform Magnetic Field (TODO)
+
+# Approximations (TODO)
+
+## Stationary Perturbation Theory (TODO)
+
+## Variational Method (TODO)
 
 考试：期中考难度和计算量不大，但是考虑到内容比较杂，所以成绩两极分化严重  
 T1 两粒子波函数，计算x1-x2和(x1-x2)^2的期望  

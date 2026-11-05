@@ -53,7 +53,7 @@
                     <span>Dynamics</span>
                     <span>Energy</span>
                 </div>
-                <time datetime="2026-10-27">Oct 27, 2026</time>
+                <time datetime="2026-11-05">Nov 5, 2026</time>
             </div>
         </header>
 
@@ -65,6 +65,18 @@
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
 <h2 id="newtonian-mechanics">Newtonian Mechanics</h2>
+<h3 id="newton-s-laws">Newton&#039;s Laws</h3>
+<p>In an inertial frame, for a particle of constant mass $m$,</p>
+<p>$$ \begin{cases} \mathbf{F}=0 \;\Rightarrow\; \dfrac{\mathrm{d}\mathbf{v}}{\mathrm{d}t}=0 &amp; \text{(law of inertia)}\\[2mm] \mathbf{F}=m\mathbf{a} &amp; \text{(equation of motion)}\\[2mm] \mathbf{F}_{12}=-\mathbf{F}_{21} &amp; \text{(third law)} \end{cases} $$</p>
+<p>Here $\mathbf{F}$ is the resultant force; $\mathbf{F}_{12}$ is the force on particle 1 exerted by particle 2, and $\mathbf{F}_{21}$ is the reverse interaction force.</p>
+<h3 id="kinetic-energy-todo">Kinetic Energy (TODO)</h3>
+<h3 id="momentum-todo">Momentum (TODO)</h3>
+<h3 id="angular-momentum-todo">Angular Momentum (TODO)</h3>
+<ul>
+<li>Definition $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ and torque $\mathbf{\tau}=\dfrac{\mathrm{d}\mathbf{L}}{\mathrm{d}t}$ about a fixed origin in an inertial frame.</li>
+<li>Conservation when the net external torque vanishes, provided internal pair forces are equal, opposite, and central; for one particle, a force directed through the chosen origin exerts no torque.</li>
+</ul>
+<h3 id="gravitation-todo">Gravitation (TODO)</h3>
 <h2 id="rigidbody-dynamics">Rigid-Body Dynamics</h2>
 <p>Particle indices $a,b$ range from $1$ to $N$; Cartesian indices $i,j,k$ range from $1$ to $3$. Each dummy index occurs exactly twice in each term. For the constant particle masses, define the symmetric particle-space mass matrix $$M^{\mathrm{p}}_{ab}=m_a\delta_{ab}\qquad\text{(no sum over }a\text{)},$$ and let $e_a=1$ for every particle. Then the total mass is $M=e_aM^{\mathrm{p}}_{ab}e_b$. The entries $r_{ai}$ are the Cartesian components of $\mathbf{r}_a$. The matrix $M^{\mathrm{p}}_{ab}$ acts on particle labels, whereas $I_{ij}$ below acts on Cartesian components.</p>
 <h3 id="rotation-matrices-and-chasles-theorem">Rotation Matrices and Chasles&#039; Theorem</h3>
@@ -176,38 +188,6 @@
 <p>Thus the body symmetry axis precesses uniformly about the fixed angular momentum, at the space-frame rate $J/I_1$. The signed rate $\Omega$ describes the transverse angular velocity in the body frame and is a different quantity.</p>
 <p>If $A=0$ and $J&gt;0$, rotation is purely about the symmetry axis: $\theta_0=0$ or $\pi$, and the separate Euler angles $\varphi,\psi$ are not unique. If $J=0$, all angular velocities vanish. For a spherical top, $I_1=I_2=I_3$, $\Omega=0$ and every body-frame component of $\mathbf{\omega}$ is constant.</p>
 <p>Stability: for a perturbation $\lambda\hat{e}_2+\mu\hat{e}_3$ about $\mathbf{\omega}=\omega_x\hat{e}_1$, $\dot\lambda=\dfrac{I_3-I_1}{I_1}\omega_x\mu$, $\dot\mu=0\Rightarrow\mu=\text{const}$, $\lambda=Ct+D$ — the linearized disturbance about a particular equatorial rotation grows linearly in time when $C\ne0$. For $I_3\ne I_1$ and $\omega_x\ne0$, a small out-of-plane perturbation causes a slow drift of the equatorial direction, so that particular angular-velocity equilibrium is unstable. This differs from the exponential instability of a distinct intermediate axis; the angular velocity can remain close to the equatorial plane while drifting away from its original direction. For a perturbation about $\mathbf{\omega}=\omega_z\hat{e}_3$, $\Omega_3=|\omega_z|\dfrac{|I_3-I_1|}{I_1}$ is real and transverse perturbations remain bounded. In the spherical limit the frequency is zero and the perturbed body-frame angular velocity remains constant.</p>
-<h3 id="the-lagrange-top-symmetric-top-under-gravity">The Lagrange Top (Symmetric Top under Gravity)</h3>
-<p>The <span class="obsidian-red">Lagrange top</span> is a symmetric rigid body ($I_1=I_2$) in a uniform gravitational field, with both its fixed point and centre of mass on the symmetry axis and separated by a distance $l$. Here $I_1,I_2,I_3$ are moments of inertia about the fixed point; if centre-of-mass moments are given, $I_1^{O}=I_1^{C}+ml^2$ and $I_3^{O}=I_3^{C}$. Take the space $z$-axis vertically upward and the body symmetry axis from the fixed point toward the centre of mass, so $V=mgl\cos\theta$:</p>
-<p>$$ L=T-V=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2-mgl\cos\theta . $$</p>
-<p>Conserved momenta ($\varphi,\psi$ cyclic):</p>
-<p>$$ p_\varphi=\frac{\partial L}{\partial\dot\varphi}=(I_1\sin^2\theta+I_3\cos^2\theta)\dot\varphi+I_3\dot\psi\cos\theta=J_z, \tag{1} $$ $$ p_\psi=\frac{\partial L}{\partial\dot\psi}=I_3(\dot\psi+\dot\varphi\cos\theta)=J_{z&#039;} . \tag{2} $$</p>
-<p>Since $L$ has no explicit time dependence, energy is conserved:</p>
-<p>$$ E=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2+mgl\cos\theta=\text{const}. \tag{3} $$</p>
-<p>Equations (1), (2), and (3) are three first integrals of the motion. The remaining Euler–Lagrange equation is</p>
-<p>$$ I_1\ddot\theta=\sin\theta\left[I_1\dot\varphi^2\cos\theta-J_{z&#039;}\dot\varphi+mgl\right]. $$</p>
-<p>This second-order equation fixes the continuation through turning points and must also hold for steady precession. For $0&lt;\theta&lt;\pi$, the conserved momenta give</p>
-<p>$$ p_\theta=\frac{\partial L}{\partial\dot\theta}=I_1\dot\theta\;\Rightarrow\;\dot\theta=\frac{p_\theta}{I_1},\qquad \dot\varphi=\frac{J_z-J_{z&#039;}\cos\theta}{I_1\sin^2\theta},\qquad \dot\psi=\frac{J_{z&#039;}}{I_3}-\frac{J_z-J_{z&#039;}\cos\theta}{I_1\sin^2\theta}\cos\theta . $$</p>
-<p>The Hamiltonian reduction gives an effective one-dimensional problem in $\theta$:</p>
-<p>$$ H=\dot\theta p_\theta+\dot\varphi p_\varphi+\dot\psi p_\psi-L=\frac{p_\theta^2}{2I_1}+\frac{(p_\varphi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+\frac{p_\psi^2}{2I_3}+mgl\cos\theta, $$</p>
-<p>so</p>
-<p>$$ \frac{p_\theta^2}{2I_1}=E-\frac{(J_z-J_{z&#039;}\cos\theta)^2}{2I_1\sin^2\theta}-\frac{J_{z&#039;}^2}{2I_3}-mgl\cos\theta\ge 0 \;\Rightarrow\;\theta\in[\theta_1,\theta_2], $$</p>
-<p>For generic nutating motion, the angle is confined to the allowed interval between two turning angles. To identify steady precession, a double turning point must also satisfy $\mathrm{d}V_{\mathrm{eff}}/\mathrm{d}\theta=0$, where</p>
-<p>$$ V_{\mathrm{eff}}(\theta)=\frac{(J_z-J_{z&#039;}\cos\theta)^2}{2I_1\sin^2\theta}+mgl\cos\theta. $$</p>
-<p>Equivalently, at a constant angle $0&lt;\theta_0&lt;\pi$ the precession rate satisfies</p>
-<p>$$ I_1\dot\varphi^2\cos\theta_0-J_{z&#039;}\dot\varphi+mgl=0. $$</p>
-<p>The expressions with $\sin^2\theta$ in the denominator are Euler-coordinate formulas and do not apply directly at the poles. Finite energy can reach $\theta=0$ only if $J_z=J_{z&#039;}$, and $\theta=\pi$ only if $J_z=-J_{z&#039;}$. Vertical rotation must be described using nonsingular coordinates or vector equations; the individual $\varphi$ and $\psi$ are not defined there.</p>
-<h3 id="newton-s-laws">Newton&#039;s Laws</h3>
-<p>In an inertial frame, for a particle of constant mass $m$,</p>
-<p>$$ \begin{cases} \mathbf{F}=0 \;\Rightarrow\; \dfrac{\mathrm{d}\mathbf{v}}{\mathrm{d}t}=0 &amp; \text{(law of inertia)}\\[2mm] \mathbf{F}=m\mathbf{a} &amp; \text{(equation of motion)}\\[2mm] \mathbf{F}_{12}=-\mathbf{F}_{21} &amp; \text{(third law)} \end{cases} $$</p>
-<p>Here $\mathbf{F}$ is the resultant force; $\mathbf{F}_{12}$ is the force on particle 1 exerted by particle 2, and $\mathbf{F}_{21}$ is the reverse interaction force.</p>
-<h3 id="kinetic-energy-todo">Kinetic Energy (TODO)</h3>
-<h3 id="momentum-todo">Momentum (TODO)</h3>
-<h3 id="angular-momentum-todo">Angular Momentum (TODO)</h3>
-<ul>
-<li>Definition $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ and torque $\mathbf{\tau}=\dfrac{\mathrm{d}\mathbf{L}}{\mathrm{d}t}$ about a fixed origin in an inertial frame.</li>
-<li>Conservation when the net external torque vanishes, provided internal pair forces are equal, opposite, and central; for one particle, a force directed through the chosen origin exerts no torque.</li>
-</ul>
-<h3 id="gravitation-todo">Gravitation (TODO)</h3>
 <h2 id="elasticity">Elasticity</h2>
 <h3 id="introduction-to-stress">Introduction to Stress</h3>
 <h4 id="prerequisites-for-stress">Prerequisites for Stress</h4>
@@ -325,6 +305,9 @@
 <h3 id="general-problems-in-the-theory-of-elasticity">General Problems in the Theory of Elasticity</h3>
 <p>For a homogeneous isotropic linear elastic solid with constant $\lambda,\mu$ and $\rho$, the governing equations are: $$\left\{\begin{matrix} \frac{\partial\sigma_{ij}}{\partial x_j}+f_i=\rho\frac{\partial^2u_{i}}{\partial t^2}\\ \epsilon_{ij}=\frac{1}{2}(\frac{\partial u_{i}}{\partial x_j}+\frac{\partial u_{j}}{\partial x_i}) \\ \epsilon_{ij,kl}+\epsilon_{kl,ij}=\epsilon_{ik,jl}+\epsilon_{jl,ik}\\ \sigma_{ij}=2\mu\epsilon_{ij}+\lambda\theta\delta_{ij} \end{matrix}\right.$$</p>
 <h4 id="elasticity-in-plane">Elasticity in Plane</h4>
+<p>In the plane, we have $$\overleftrightarrow{\sigma}=\begin{pmatrix}\sigma_x&amp;\tau_{xy}\\\tau_{xy}&amp;\sigma_y\end{pmatrix}.$$ $$\left\{\begin{matrix} \epsilon_x=\frac{\partial u}{\partial x}\\ \epsilon_y=\frac{\partial v}{\partial y}\\ \epsilon_{xy}=\frac{1}{2}(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}) \end{matrix}\right.$$ And the compatibility equations $$\frac{\partial^2\epsilon_x}{\partial y^2}+\frac{\partial^2\epsilon_y}{\partial x^2}=2\frac{\partial^2\epsilon_{xy}}{\partial x\partial y}$$</p>
+<p>For plane elasticity problems in which body forces are neglected, one can introduce the <span class="obsidian-red">Airy stress function</span> $\Phi(x,y)$: $$\left\{\begin{matrix} \sigma_x=\frac{\partial^2 \Phi}{\partial y^2}\\ \sigma_y=\frac{\partial^2 \Phi}{\partial x^2}\\ \tau_{xy}=-\frac{\partial \Phi}{\partial x\partial y} \end{matrix}\right.$$</p>
+<p>Then we can find that $$\nabla^4\Phi=0$$</p>
 <h4 id="lam-navier-equations">Lamé–Navier Equations</h4>
 <p>First, $$\sigma_{ij}=\mu(u_{i,j}+u_{j,i})+\lambda u_{k,k}\delta_{ij}$$ Combining this with the momentum-balance equation gives the <span class="obsidian-red">Lamé–Navier equations</span>: $$\mu u_{i,jj}+(\lambda+\mu) u_{j,ji}+f_i=\rho\frac{\partial^2u_{i}}{\partial t^2}$$ In vector form, $$\rho\ddot{\mathbf{u}}=(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u}+\mathbf{f}$$ In the static case without body forces, we have $$(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u}=0$$ Taking the divergence gives $(\lambda+2\mu)\nabla^2\theta=0$. For a stable elastic solid, $\lambda+2\mu&gt;0$, so $$\nabla^2\theta=0.$$ Apply $\nabla^2$ to the static Lamé–Navier equations: $$(\lambda+\mu)\nabla^2(\nabla\theta)+\mu\nabla^2(\nabla^2 \mathbf{u})=0$$ $$(\lambda+\mu)\nabla(\nabla^2\theta)+\mu\nabla^4 \mathbf{u}=0$$ As a result, $$\nabla^4 \mathbf{u}=0.$$ Because differentiation commutes with $\nabla^4$ and the elastic constants are uniform, the smooth interior stress and strain fields also satisfy $$\nabla^4 \overleftrightarrow{\epsilon}=0,\qquad \nabla^4 \overleftrightarrow{\sigma}=0$$</p>
 <h4 id="beltrami-michell-equations">Beltrami–Michell Equations</h4>
@@ -383,19 +366,46 @@
 <h4 id="reflection-and-refraction-of-sv-p-waves-todo">Reflection and Refraction of SV, P Waves (TODO)</h4>
 <h2 id="fluid-mechanics">Fluid Mechanics</h2>
 <h3 id="introduction-to-fluid-mechanics">Introduction to Fluid Mechanics</h3>
+<h4 id="methods-to-describe-fluid">Methods to Describe Fluid</h4>
 <p>To describe fluid, we have two methods:</p>
 <ul>
 <li>Lagrange method: consider the movement of every partial.</li>
 <li>Euler method: use field-based approach to analyze.</li>
 </ul>
-<p>In Lagrange method, we have $$\mathbf r=\mathbf r(x,y,z,t)$$ $$\mathbf v=\frac{\partial \mathbf r(x,y,z,t)}{\partial t},\qquad\mathbf a=\frac{\partial^2 \mathbf r(x,y,z,t)}{\partial t^2}$$ In Euler method, we generally consider the field $\mathbf f(x,y,z,t)$. We can use the following method to get the derivative: $$\begin{align*}\frac{D \mathbf f}{D t}&amp;=\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t+\Delta t)-\mathbf f(M&#039;,t)}{\Delta t}+\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t)-\mathbf f(M,t)}{\Delta t}\\&amp;=\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t+\Delta t)-\mathbf f(M&#039;,t)}{\Delta t}+\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t)-\mathbf f(M,t)}{MM&#039;}\frac{MM&#039;}{\Delta t}\\&amp;=\frac{\partial \mathbf f}{\partial t}(M,t)+(\mathbf v\cdot\nabla)\mathbf f\end{align*}$$ As a result,$$\frac{D}{Dt}=\frac{\partial}{\partial t}+(\mathbf v\cdot\nabla)$$ And we can find that$$\mathbf a=\frac{\partial \mathbf v}{\partial t}+(\mathbf v\cdot\nabla)\mathbf v$$ <span class="obsidian-red">Incompressible fluid</span>: $$\frac{D\rho}{Dt}=\frac{\partial\rho}{\partial t}+\mathbf v\cdot\nabla\rho=0$$ Density remains constant throughout the flow field — <span class="obsidian-red">homogeneous fluid</span>: $$\nabla\rho=0$$ Density remains constant over time within the flow field — <span class="obsidian-red">steady fluid</span>: $$\frac{\partial\rho}{\partial t}=0$$ <span class="obsidian-red">Pathline</span>: The trajectory traced by a single fluid particle over time; belongs to the Lagrangian description. The function can be described as: $$\frac{\mathrm d \mathbf r}{\mathrm d t}=\mathbf v$$ <span class="obsidian-red">Streamline</span>: A curve that is tangent to the velocity vector at every point at a given instant in time; belongs to the Eulerian description. The function can be described as: $$\frac{\mathrm d x}{\mathrm d v_x}=\frac{\mathrm d y}{\mathrm d v_y}=\frac{\mathrm d z}{\mathrm d v_z}$$</p>
+<p>In Lagrange method, we have $$\mathbf r=\mathbf r(x,y,z,t)$$ $$\mathbf v=\frac{\partial \mathbf r(x,y,z,t)}{\partial t},\qquad\mathbf a=\frac{\partial^2 \mathbf r(x,y,z,t)}{\partial t^2}$$ In Euler method, we generally consider the field $\mathbf f(x,y,z,t)$. We can use the following method to get the derivative: $$\begin{align*}\frac{D \mathbf f}{D t}&amp;=\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t+\Delta t)-\mathbf f(M&#039;,t)}{\Delta t}+\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t)-\mathbf f(M,t)}{\Delta t}\\&amp;=\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t+\Delta t)-\mathbf f(M&#039;,t)}{\Delta t}+\lim_{\Delta t\to0}\frac{\mathbf f(M&#039;,t)-\mathbf f(M,t)}{MM&#039;}\frac{MM&#039;}{\Delta t}\\&amp;=\frac{\partial \mathbf f}{\partial t}(M,t)+(\mathbf v\cdot\nabla)\mathbf f\end{align*}$$ As a result, $$\frac{D}{Dt}=\frac{\partial}{\partial t}+(\mathbf v\cdot\nabla)$$ And we can find that$$\mathbf a=\frac{\partial \mathbf v}{\partial t}+(\mathbf v\cdot\nabla)\mathbf v$$</p>
+<h4 id="incompressible-fluid">Incompressible Fluid</h4>
+<p><span class="obsidian-red">Incompressible fluid</span>: $$\frac{D\rho}{Dt}=\frac{\partial\rho}{\partial t}+\mathbf v\cdot\nabla\rho=0$$ Density remains constant throughout the flow field — <span class="obsidian-red">homogeneous fluid</span>: $$\nabla\rho=0$$ Density remains constant over time within the flow field — <span class="obsidian-red">steady fluid</span>: $$\frac{\partial\rho}{\partial t}=0$$</p>
+<h4 id="vortex">Vortex</h4>
+<p>Define <span class="obsidian-red">Vortex</span> $\omega$: $$\omega=\nabla\times\mathbf v$$</p>
+<p>Obviously, vortex is solenoidal field: $$\nabla\cdot\omega=\nabla\cdot(\nabla\times\mathbf v)=0$$</p>
+<p>We can find that velocity circulation $\Gamma$ is equal to the vortex flux $J$: $$\Gamma=\oint _L \mathbf v\cdot\mathrm d \mathbf l=\iint _A (\nabla\times\mathbf v)\cdot\mathrm d \mathbf A=\iint _A \omega\cdot\mathrm d \mathbf A=J$$</p>
+<h4 id="line-of-fluid">Line of Fluid</h4>
+<p><span class="obsidian-red">Pathline</span>: The trajectory traced by a single fluid particle over time; belongs to the Lagrangian description. The function can be described as: $$\frac{\mathrm d \mathbf r}{\mathrm d t}=\mathbf v$$ <span class="obsidian-red">Streamline</span>: A curve that is tangent to the velocity vector at every point at a given instant in time; belongs to the Eulerian description. The function can be described as: $$\frac{\mathrm d x}{\mathrm d v_x}=\frac{\mathrm d y}{\mathrm d v_y}=\frac{\mathrm d z}{\mathrm d v_z}$$</p>
+<p><span class="obsidian-red">Vortex Line</span>: A curve that is tangent to the vorticity at every point at a given instant in time; belongs to the Eulerian description. The function can be described as: $$\frac{\mathrm d x}{\mathrm d \omega_x}=\frac{\mathrm d y}{\mathrm d \omega_y}=\frac{\mathrm d z}{\mathrm d \omega_z}$$</p>
+<p><span class="obsidian-red">Stream tube</span>: At a given instant $t_0$, consider a closed curve $C$ in a flow field such that the curve is not tangent to the velocity direction at every point. By constructing a streamline through each point on the curve $C$, one obtains a tubular surface, which is referred to as a stream tube surface. <img src="../attachments/Screenshot%202026-10-28%20at%2017.29.57-optimized.webp" alt="Screenshot 2026-10-28 at 17.29.57" loading="lazy" decoding="async"> Applying Gauss&#039;s divergence theorem to this stream tube: $$ \iiint_V\nabla\cdot(\rho\mathbf v)\,dV = \oiint_{\partial V}\rho\mathbf v\cdot\mathbf n\,dS=0 $$</p>
+<p>Decomposing this into integrals over three surfaces: $$ \iint_{S_1}\rho\mathbf v\cdot\mathbf n\,dS + \iint_{S_2}\rho\mathbf v\cdot\mathbf n\,dS + \iint_{S_3}\rho\mathbf v\cdot\mathbf n\,dS=0 $$ We can find that： $$ \boxed{ \iint_{S_1}\rho v_n\,dS = \iint_{S_2}\rho v_n\,dS } $$</p>
 <h3 id="basic-equations-of-fluid-mechanics">Basic Equations of Fluid Mechanics</h3>
+<h4 id="continuity-equation">Continuity Equation</h4>
+<p>$$\frac{Dm}{Dt}=0$$ $$\frac{D}{Dt}\iiint_V \rho\mathrm dV=\iiint_V \frac{\partial \rho}{\partial t}\mathrm dV+\iiint_V \nabla\cdot(\rho\mathbf v)\mathrm dV=0$$ $$\frac{\partial \rho}{\partial t}+ \nabla\cdot(\rho\mathbf v)=0$$ Two common cases:</p>
+<ul>
+<li>steady fluid: $\frac{\partial \rho}{\partial t}=0$, $\nabla\cdot(\rho\mathbf v)=0$, then $\rho vS=\text{Constant}$</li>
+<li>incompressible fluid: $\rho=\text{Constant}$, $\nabla\cdot\mathbf v=0$, then $vS=\text{Constant}$</li>
+</ul>
+<h4 id="energy-equation">Energy Equation</h4>
+<h4 id="newton-s-law-of-viscosity">Newton&#039;s Law of Viscosity</h4>
+<h4 id="navierstokes-equation">Navier-Stokes Equation</h4>
 <p>Newton Law: $$\mathbf F=m\mathbf a$$ $$\rho\mathbf f\mathrm d V+\nabla\cdot\sigma\mathrm d V=\rho\mathrm d V(\frac{\partial \mathbf v}{\partial t}+(\mathbf v\cdot\nabla)\mathbf v)$$</p>
-<p>$$\rho(\frac{\partial \mathbf v}{\partial t}+(\mathbf v\cdot\nabla)\mathbf v)=\rho\mathbf f+\nabla\cdot\sigma$$ Consider that $$ \boldsymbol{\sigma}=-p\mathbf I+\boldsymbol{\tau} $$ and for an incompressible Newtonian fluid with constant viscosity: $$ \boldsymbol{\tau} =\mu\left[ \nabla\mathbf v+(\nabla\mathbf v)^T \right] $$ so we have <span class="obsidian-red">Navier-Stokes Equation:</span></p>
+<p>$$\rho(\frac{\partial \mathbf v}{\partial t}+(\mathbf v\cdot\nabla)\mathbf v)=\rho\mathbf f+\nabla\cdot\sigma$$ Consider that $$ \boldsymbol{\sigma}=-p\mathbf I+\boldsymbol{\tau} $$ and for an incompressible Newtonian fluid with constant viscosity: $$ \boldsymbol{\tau} =\mu\left[ \nabla\mathbf v+(\nabla\mathbf v)^T \right] $$ so we have <span class="obsidian-red">Navier-Stokes Equation</span>:</p>
 <p>$$ \boxed{ \rho\left[ \frac{\partial\mathbf v}{\partial t} +(\mathbf v\cdot\nabla)\mathbf v \right] = -\nabla p+\mu\nabla^2\mathbf v+\rho\mathbf f } $$ Euler Equation: $$ \rho\left[ \frac{\partial\mathbf v}{\partial t} +(\mathbf v\cdot\nabla)\mathbf v \right] = -\nabla p+\rho\mathbf f$$ Stokes Equation: $$\nabla p=\mu\nabla^2\mathbf v+\rho\mathbf f$$</p>
 <h3 id="hydrostatics-todo">Hydrostatics (TODO)</h3>
+<h4 id="hydrostatic-force">Hydrostatic Force</h4>
+<h4 id="archimedes-principle">Archimedes&#039; Principle</h4>
+<h4 id="barometric-formula">Barometric Formula</h4>
 <h3 id="ideal-fluid-mechanics-todo">Ideal Fluid Mechanics (TODO)</h3>
+<h4 id="bernoulli-s-equation">Bernoulli&#039;s Equation</h4>
+<h4 id="zhukovsky-s-theorem">Zhukovsky&#039;s Theorem</h4>
 <h3 id="viscous-fluid-mechanics-todo">Viscous Fluid Mechanics (TODO)</h3>
+<h4 id="reynolds-number">Reynolds Number</h4>
 <h2 id="lagrangian-mechanics">Lagrangian Mechanics</h2>
 <p>Particle labels $a,b=1,\dots,N$ and generalized-coordinate indices $j,k,\alpha,\beta=1,\dots,s$ have distinct ranges. A dummy index occurs exactly twice in each term; an index appearing once is free. Here $q=(q_1,\dots,q_s)$ and $\dot q=(\dot q_1,\dots,\dot q_s)$ denote the full coordinate and velocity lists when used as function arguments. Field-theory index ranges are specified separately below.</p>
 <p>For constant particle masses, define the constant symmetric particle mass matrix $\overleftrightarrow{M}^{\mathrm{p}}=(M^{\mathrm{p}}_{ab})$ by</p>
@@ -693,6 +703,26 @@
 <p>By Hamilton&#039;s equations $\dfrac{\partial\dot q_\alpha}{\partial q_\alpha}=\dfrac{\partial^2 H}{\partial q_\alpha\partial p_\alpha}=-\dfrac{\partial\dot p_\alpha}{\partial p_\alpha}$, so those terms cancel and</p>
 <p>$$ \frac{\mathrm{d}\rho}{\mathrm{d}t}=\frac{\partial\rho}{\partial t}+\left(\frac{\partial\rho}{\partial q_\alpha}\dot q_\alpha+\frac{\partial\rho}{\partial p_\alpha}\dot p_\alpha\right)=0 . \;\square $$</p>
 <p>For a stationary ensemble density, $\dfrac{\partial\rho}{\partial t}=0\Rightarrow[\rho,H]=0$. Stationarity alone does not imply thermodynamic equilibrium.</p>
+<h3 id="the-lagrange-top-symmetric-top-under-gravity">The Lagrange Top (Symmetric Top under Gravity)</h3>
+<p>The <span class="obsidian-red">Lagrange top</span> is a symmetric rigid body ($I_1=I_2$) in a uniform gravitational field, with both its fixed point and centre of mass on the symmetry axis and separated by a distance $l$. Here $I_1,I_2,I_3$ are moments of inertia about the fixed point; if centre-of-mass moments are given, $I_1^{O}=I_1^{C}+ml^2$ and $I_3^{O}=I_3^{C}$. Take the space $z$-axis vertically upward and the body symmetry axis from the fixed point toward the centre of mass, so $V=mgl\cos\theta$:</p>
+<p>$$ L=T-V=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2-mgl\cos\theta . $$</p>
+<p>Conserved momenta ($\varphi,\psi$ cyclic):</p>
+<p>$$ p_\varphi=\frac{\partial L}{\partial\dot\varphi}=(I_1\sin^2\theta+I_3\cos^2\theta)\dot\varphi+I_3\dot\psi\cos\theta=J_z, \tag{1} $$ $$ p_\psi=\frac{\partial L}{\partial\dot\psi}=I_3(\dot\psi+\dot\varphi\cos\theta)=J_{z&#039;} . \tag{2} $$</p>
+<p>Since $L$ has no explicit time dependence, energy is conserved:</p>
+<p>$$ E=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2+mgl\cos\theta=\text{const}. \tag{3} $$</p>
+<p>Equations (1), (2), and (3) are three first integrals of the motion. The remaining Euler–Lagrange equation is</p>
+<p>$$ I_1\ddot\theta=\sin\theta\left[I_1\dot\varphi^2\cos\theta-J_{z&#039;}\dot\varphi+mgl\right]. $$</p>
+<p>This second-order equation fixes the continuation through turning points and must also hold for steady precession. For $0&lt;\theta&lt;\pi$, the conserved momenta give</p>
+<p>$$ p_\theta=\frac{\partial L}{\partial\dot\theta}=I_1\dot\theta\;\Rightarrow\;\dot\theta=\frac{p_\theta}{I_1},\qquad \dot\varphi=\frac{J_z-J_{z&#039;}\cos\theta}{I_1\sin^2\theta},\qquad \dot\psi=\frac{J_{z&#039;}}{I_3}-\frac{J_z-J_{z&#039;}\cos\theta}{I_1\sin^2\theta}\cos\theta . $$</p>
+<p>The Hamiltonian reduction gives an effective one-dimensional problem in $\theta$:</p>
+<p>$$ H=\dot\theta p_\theta+\dot\varphi p_\varphi+\dot\psi p_\psi-L=\frac{p_\theta^2}{2I_1}+\frac{(p_\varphi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+\frac{p_\psi^2}{2I_3}+mgl\cos\theta, $$</p>
+<p>so</p>
+<p>$$ \frac{p_\theta^2}{2I_1}=E-\frac{(J_z-J_{z&#039;}\cos\theta)^2}{2I_1\sin^2\theta}-\frac{J_{z&#039;}^2}{2I_3}-mgl\cos\theta\ge 0 \;\Rightarrow\;\theta\in[\theta_1,\theta_2], $$</p>
+<p>For generic nutating motion, the angle is confined to the allowed interval between two turning angles. To identify steady precession, a double turning point must also satisfy $\mathrm{d}V_{\mathrm{eff}}/\mathrm{d}\theta=0$, where</p>
+<p>$$ V_{\mathrm{eff}}(\theta)=\frac{(J_z-J_{z&#039;}\cos\theta)^2}{2I_1\sin^2\theta}+mgl\cos\theta. $$</p>
+<p>Equivalently, at a constant angle $0&lt;\theta_0&lt;\pi$ the precession rate satisfies</p>
+<p>$$ I_1\dot\varphi^2\cos\theta_0-J_{z&#039;}\dot\varphi+mgl=0. $$</p>
+<p>The expressions with $\sin^2\theta$ in the denominator are Euler-coordinate formulas and do not apply directly at the poles. Finite energy can reach $\theta=0$ only if $J_z=J_{z&#039;}$, and $\theta=\pi$ only if $J_z=-J_{z&#039;}$. Vertical rotation must be described using nonsingular coordinates or vector equations; the individual $\varphi$ and $\psi$ are not defined there.</p>
 <h3 id="from-hamilton-jacobi-to-the-schr-dinger-equation">From Hamilton–Jacobi to the Schrödinger Equation</h3>
 <p>For $H=\dfrac{\mathbf{p}^{\,2}}{2m}+V(\mathbf{r})=\dfrac{1}{2m}(p_x^2+p_y^2+p_z^2)+V(\mathbf{r})$, the Hamilton–Jacobi equation is</p>
 <p>$$ \frac{1}{2m}\left[\left(\frac{\partial W}{\partial x}\right)^2+\left(\frac{\partial W}{\partial y}\right)^2+\left(\frac{\partial W}{\partial z}\right)^2\right]+V(\mathbf{r})=E . $$</p>
@@ -800,7 +830,7 @@
 <p>$$ \boxed{\;\frac{\mathrm{d}u_\alpha}{\mathrm{d}\tau}=0\;} $$</p>
 <p>Thus the four-velocity is constant along a massive free particle&#039;s worldline in inertial coordinates: the worldline is a straight timelike geodesic of Minkowski space. This proper-time action does not apply directly to massless particles.</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"newtonian-mechanics","level":1,"text":"Newtonian Mechanics"},{"id":"rigidbody-dynamics","level":1,"text":"Rigid-Body Dynamics"},{"id":"rotation-matrices-and-chasles-theorem","level":2,"text":"Rotation Matrices and Chasles' Theorem"},{"id":"euler-angles","level":2,"text":"Euler Angles"},{"id":"the-inertia-tensor","level":2,"text":"The Inertia Tensor"},{"id":"the-inertia-ellipsoid","level":2,"text":"The Inertia Ellipsoid"},{"id":"euler-s-dynamical-equations","level":2,"text":"Euler's Dynamical Equations"},{"id":"the-free-euler-top","level":2,"text":"The Free (Euler) Top"},{"id":"the-symmetric-euler-top-i1-i2","level":2,"text":"The Symmetric (Euler) Top, $I1=I2$"},{"id":"the-lagrange-top-symmetric-top-under-gravity","level":2,"text":"The Lagrange Top (Symmetric Top under Gravity)"},{"id":"newton-s-laws","level":2,"text":"Newton's Laws"},{"id":"kinetic-energy-todo","level":2,"text":"Kinetic Energy (TODO)"},{"id":"momentum-todo","level":2,"text":"Momentum (TODO)"},{"id":"angular-momentum-todo","level":2,"text":"Angular Momentum (TODO)"},{"id":"gravitation-todo","level":2,"text":"Gravitation (TODO)"},{"id":"elasticity","level":1,"text":"Elasticity"},{"id":"introduction-to-stress","level":2,"text":"Introduction to Stress"},{"id":"prerequisites-for-stress","level":3,"text":"Prerequisites for Stress"},{"id":"cauchy-s-stress-formula","level":3,"text":"Cauchy's Stress Formula"},{"id":"principal-stress","level":3,"text":"Principal Stress"},{"id":"mohr-s-circle","level":3,"text":"Mohr's Circle"},{"id":"cauchy-momentum-equation","level":3,"text":"Cauchy Momentum Equation"},{"id":"introduction-to-strain","level":2,"text":"Introduction to Strain"},{"id":"prerequisites-for-strain","level":3,"text":"Prerequisites for Strain"},{"id":"infinitesimal-strain","level":3,"text":"Infinitesimal Strain"},{"id":"coordinate-system-transformation","level":3,"text":"Coordinate System Transformation"},{"id":"strain-rosette","level":3,"text":"Strain Rosette"},{"id":"saintvenant-compatibility-equations","level":3,"text":"Saint-Venant Compatibility Equations"},{"id":"relationship-between-stress-and-strain","level":2,"text":"Relationship between Stress and Strain"},{"id":"thermodynamic-relations","level":3,"text":"Thermodynamic Relations"},{"id":"hooke-s-law","level":3,"text":"Hooke's Law"},{"id":"torsion-test","level":3,"text":"Torsion Test"},{"id":"energy","level":3,"text":"Energy"},{"id":"other-basic-constants","level":3,"text":"Other Basic Constants"},{"id":"general-problems-in-the-theory-of-elasticity","level":2,"text":"General Problems in the Theory of Elasticity"},{"id":"elasticity-in-plane","level":3,"text":"Elasticity in Plane"},{"id":"lam-navier-equations","level":3,"text":"Lamé–Navier Equations"},{"id":"beltrami-michell-equations","level":3,"text":"Beltrami–Michell Equations"},{"id":"clapeyron-s-theorem","level":3,"text":"Clapeyron's Theorem"},{"id":"uniqueness-theorem","level":3,"text":"Uniqueness Theorem"},{"id":"saintvenant-s-principle","level":3,"text":"Saint-Venant's Principle"},{"id":"elastic-waves","level":2,"text":"Elastic Waves"},{"id":"longitudinal-wave-equations","level":3,"text":"Longitudinal Wave Equations"},{"id":"transverse-wave-on-a-string","level":3,"text":"Transverse Wave on a String"},{"id":"transverse-wave-in-elastic-solids","level":3,"text":"Transverse Wave in Elastic Solids"},{"id":"torsion-wave","level":3,"text":"Torsion Wave"},{"id":"p-wave-and-s-wave","level":3,"text":"P Wave and S Wave"},{"id":"rayleigh-surface-waves","level":3,"text":"Rayleigh Surface Waves"},{"id":"love-surface-waves","level":3,"text":"Love Surface Waves"},{"id":"reflection-and-refraction-of-sh-waves-todo","level":3,"text":"Reflection and Refraction of SH Waves (TODO)"},{"id":"reflection-and-refraction-of-sv-p-waves-todo","level":3,"text":"Reflection and Refraction of SV, P Waves (TODO)"},{"id":"fluid-mechanics","level":1,"text":"Fluid Mechanics"},{"id":"introduction-to-fluid-mechanics","level":2,"text":"Introduction to Fluid Mechanics"},{"id":"basic-equations-of-fluid-mechanics","level":2,"text":"Basic Equations of Fluid Mechanics"},{"id":"hydrostatics-todo","level":2,"text":"Hydrostatics (TODO)"},{"id":"ideal-fluid-mechanics-todo","level":2,"text":"Ideal Fluid Mechanics (TODO)"},{"id":"viscous-fluid-mechanics-todo","level":2,"text":"Viscous Fluid Mechanics (TODO)"},{"id":"lagrangian-mechanics","level":1,"text":"Lagrangian Mechanics"},{"id":"d-alembert-s-principle-and-the-euler-lagrange-equations","level":2,"text":"D'Alembert's Principle and the Euler–Lagrange Equations"},{"id":"the-principle-of-least-action","level":2,"text":"The Principle of Least Action"},{"id":"systems-with-dependent-coordinates-lagrange-multipliers","level":2,"text":"Systems with Dependent Coordinates (Lagrange Multipliers)"},{"id":"integrals-of-motion","level":2,"text":"Integrals of Motion"},{"id":"cyclic-coordinates-and-conservation-laws","level":2,"text":"Cyclic Coordinates and Conservation Laws"},{"id":"noether-s-theorem","level":2,"text":"Noether's Theorem"},{"id":"lagrangian-for-continuous-systems-field-theory","level":2,"text":"Lagrangian for Continuous Systems (Field Theory)"},{"id":"small-oscillations","level":2,"text":"Small Oscillations"},{"id":"damped-systems-and-the-rayleigh-dissipation-function","level":3,"text":"Damped Systems and the Rayleigh Dissipation Function"},{"id":"hamiltonian-mechanics","level":1,"text":"Hamiltonian Mechanics"},{"id":"legendre-transformation","level":2,"text":"Legendre Transformation"},{"id":"the-hamiltonian-and-hamilton-s-canonical-equations","level":2,"text":"The Hamiltonian and Hamilton's Canonical Equations"},{"id":"the-routhian","level":2,"text":"The Routhian"},{"id":"poisson-brackets","level":2,"text":"Poisson Brackets"},{"id":"canonical-transformations-and-generating-functions","level":2,"text":"Canonical Transformations and Generating Functions"},{"id":"the-hamilton-jacobi-equation","level":2,"text":"The Hamilton–Jacobi Equation"},{"id":"symplectic-structure-and-canonical-invariance","level":2,"text":"Symplectic Structure and Canonical Invariance"},{"id":"phase-space-and-liouville-s-theorem","level":2,"text":"Phase Space and Liouville's Theorem"},{"id":"from-hamilton-jacobi-to-the-schr-dinger-equation","level":2,"text":"From Hamilton–Jacobi to the Schrödinger Equation"},{"id":"special-relativity","level":1,"text":"Special Relativity"},{"id":"galilean-transformation","level":2,"text":"Galilean Transformation"},{"id":"einstein-s-two-postulates","level":2,"text":"Einstein's Two Postulates"},{"id":"spacetime-interval","level":2,"text":"Spacetime Interval"},{"id":"lorentz-transformation","level":2,"text":"Lorentz Transformation"},{"id":"the-light-cone","level":2,"text":"The Light Cone"},{"id":"general-lorentz-transformation-arbitrary-boost-direction","level":2,"text":"General Lorentz Transformation (Arbitrary Boost Direction)"},{"id":"velocity-transformation","level":2,"text":"Velocity Transformation"},{"id":"minkowski-space-and-fourvectors","level":2,"text":"Minkowski Space and Four-Vectors"},{"id":"relativistic-lagrangian-of-a-free-particle","level":2,"text":"Relativistic Lagrangian of a Free Particle"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"newtonian-mechanics","level":1,"text":"Newtonian Mechanics"},{"id":"newton-s-laws","level":2,"text":"Newton's Laws"},{"id":"kinetic-energy-todo","level":2,"text":"Kinetic Energy (TODO)"},{"id":"momentum-todo","level":2,"text":"Momentum (TODO)"},{"id":"angular-momentum-todo","level":2,"text":"Angular Momentum (TODO)"},{"id":"gravitation-todo","level":2,"text":"Gravitation (TODO)"},{"id":"rigidbody-dynamics","level":1,"text":"Rigid-Body Dynamics"},{"id":"rotation-matrices-and-chasles-theorem","level":2,"text":"Rotation Matrices and Chasles' Theorem"},{"id":"euler-angles","level":2,"text":"Euler Angles"},{"id":"the-inertia-tensor","level":2,"text":"The Inertia Tensor"},{"id":"the-inertia-ellipsoid","level":2,"text":"The Inertia Ellipsoid"},{"id":"euler-s-dynamical-equations","level":2,"text":"Euler's Dynamical Equations"},{"id":"the-free-euler-top","level":2,"text":"The Free (Euler) Top"},{"id":"the-symmetric-euler-top-i1-i2","level":2,"text":"The Symmetric (Euler) Top, $I1=I2$"},{"id":"elasticity","level":1,"text":"Elasticity"},{"id":"introduction-to-stress","level":2,"text":"Introduction to Stress"},{"id":"prerequisites-for-stress","level":3,"text":"Prerequisites for Stress"},{"id":"cauchy-s-stress-formula","level":3,"text":"Cauchy's Stress Formula"},{"id":"principal-stress","level":3,"text":"Principal Stress"},{"id":"mohr-s-circle","level":3,"text":"Mohr's Circle"},{"id":"cauchy-momentum-equation","level":3,"text":"Cauchy Momentum Equation"},{"id":"introduction-to-strain","level":2,"text":"Introduction to Strain"},{"id":"prerequisites-for-strain","level":3,"text":"Prerequisites for Strain"},{"id":"infinitesimal-strain","level":3,"text":"Infinitesimal Strain"},{"id":"coordinate-system-transformation","level":3,"text":"Coordinate System Transformation"},{"id":"strain-rosette","level":3,"text":"Strain Rosette"},{"id":"saintvenant-compatibility-equations","level":3,"text":"Saint-Venant Compatibility Equations"},{"id":"relationship-between-stress-and-strain","level":2,"text":"Relationship between Stress and Strain"},{"id":"thermodynamic-relations","level":3,"text":"Thermodynamic Relations"},{"id":"hooke-s-law","level":3,"text":"Hooke's Law"},{"id":"torsion-test","level":3,"text":"Torsion Test"},{"id":"energy","level":3,"text":"Energy"},{"id":"other-basic-constants","level":3,"text":"Other Basic Constants"},{"id":"general-problems-in-the-theory-of-elasticity","level":2,"text":"General Problems in the Theory of Elasticity"},{"id":"elasticity-in-plane","level":3,"text":"Elasticity in Plane"},{"id":"lam-navier-equations","level":3,"text":"Lamé–Navier Equations"},{"id":"beltrami-michell-equations","level":3,"text":"Beltrami–Michell Equations"},{"id":"clapeyron-s-theorem","level":3,"text":"Clapeyron's Theorem"},{"id":"uniqueness-theorem","level":3,"text":"Uniqueness Theorem"},{"id":"saintvenant-s-principle","level":3,"text":"Saint-Venant's Principle"},{"id":"elastic-waves","level":2,"text":"Elastic Waves"},{"id":"longitudinal-wave-equations","level":3,"text":"Longitudinal Wave Equations"},{"id":"transverse-wave-on-a-string","level":3,"text":"Transverse Wave on a String"},{"id":"transverse-wave-in-elastic-solids","level":3,"text":"Transverse Wave in Elastic Solids"},{"id":"torsion-wave","level":3,"text":"Torsion Wave"},{"id":"p-wave-and-s-wave","level":3,"text":"P Wave and S Wave"},{"id":"rayleigh-surface-waves","level":3,"text":"Rayleigh Surface Waves"},{"id":"love-surface-waves","level":3,"text":"Love Surface Waves"},{"id":"reflection-and-refraction-of-sh-waves-todo","level":3,"text":"Reflection and Refraction of SH Waves (TODO)"},{"id":"reflection-and-refraction-of-sv-p-waves-todo","level":3,"text":"Reflection and Refraction of SV, P Waves (TODO)"},{"id":"fluid-mechanics","level":1,"text":"Fluid Mechanics"},{"id":"introduction-to-fluid-mechanics","level":2,"text":"Introduction to Fluid Mechanics"},{"id":"methods-to-describe-fluid","level":3,"text":"Methods to Describe Fluid"},{"id":"incompressible-fluid","level":3,"text":"Incompressible Fluid"},{"id":"vortex","level":3,"text":"Vortex"},{"id":"line-of-fluid","level":3,"text":"Line of Fluid"},{"id":"basic-equations-of-fluid-mechanics","level":2,"text":"Basic Equations of Fluid Mechanics"},{"id":"continuity-equation","level":3,"text":"Continuity Equation"},{"id":"energy-equation","level":3,"text":"Energy Equation"},{"id":"newton-s-law-of-viscosity","level":3,"text":"Newton's Law of Viscosity"},{"id":"navierstokes-equation","level":3,"text":"Navier-Stokes Equation"},{"id":"hydrostatics-todo","level":2,"text":"Hydrostatics (TODO)"},{"id":"hydrostatic-force","level":3,"text":"Hydrostatic Force"},{"id":"archimedes-principle","level":3,"text":"Archimedes' Principle"},{"id":"barometric-formula","level":3,"text":"Barometric Formula"},{"id":"ideal-fluid-mechanics-todo","level":2,"text":"Ideal Fluid Mechanics (TODO)"},{"id":"bernoulli-s-equation","level":3,"text":"Bernoulli's Equation"},{"id":"zhukovsky-s-theorem","level":3,"text":"Zhukovsky's Theorem"},{"id":"viscous-fluid-mechanics-todo","level":2,"text":"Viscous Fluid Mechanics (TODO)"},{"id":"reynolds-number","level":3,"text":"Reynolds Number"},{"id":"lagrangian-mechanics","level":1,"text":"Lagrangian Mechanics"},{"id":"d-alembert-s-principle-and-the-euler-lagrange-equations","level":2,"text":"D'Alembert's Principle and the Euler–Lagrange Equations"},{"id":"the-principle-of-least-action","level":2,"text":"The Principle of Least Action"},{"id":"systems-with-dependent-coordinates-lagrange-multipliers","level":2,"text":"Systems with Dependent Coordinates (Lagrange Multipliers)"},{"id":"integrals-of-motion","level":2,"text":"Integrals of Motion"},{"id":"cyclic-coordinates-and-conservation-laws","level":2,"text":"Cyclic Coordinates and Conservation Laws"},{"id":"noether-s-theorem","level":2,"text":"Noether's Theorem"},{"id":"lagrangian-for-continuous-systems-field-theory","level":2,"text":"Lagrangian for Continuous Systems (Field Theory)"},{"id":"small-oscillations","level":2,"text":"Small Oscillations"},{"id":"damped-systems-and-the-rayleigh-dissipation-function","level":3,"text":"Damped Systems and the Rayleigh Dissipation Function"},{"id":"hamiltonian-mechanics","level":1,"text":"Hamiltonian Mechanics"},{"id":"legendre-transformation","level":2,"text":"Legendre Transformation"},{"id":"the-hamiltonian-and-hamilton-s-canonical-equations","level":2,"text":"The Hamiltonian and Hamilton's Canonical Equations"},{"id":"the-routhian","level":2,"text":"The Routhian"},{"id":"poisson-brackets","level":2,"text":"Poisson Brackets"},{"id":"canonical-transformations-and-generating-functions","level":2,"text":"Canonical Transformations and Generating Functions"},{"id":"the-hamilton-jacobi-equation","level":2,"text":"The Hamilton–Jacobi Equation"},{"id":"symplectic-structure-and-canonical-invariance","level":2,"text":"Symplectic Structure and Canonical Invariance"},{"id":"phase-space-and-liouville-s-theorem","level":2,"text":"Phase Space and Liouville's Theorem"},{"id":"the-lagrange-top-symmetric-top-under-gravity","level":2,"text":"The Lagrange Top (Symmetric Top under Gravity)"},{"id":"from-hamilton-jacobi-to-the-schr-dinger-equation","level":2,"text":"From Hamilton–Jacobi to the Schrödinger Equation"},{"id":"special-relativity","level":1,"text":"Special Relativity"},{"id":"galilean-transformation","level":2,"text":"Galilean Transformation"},{"id":"einstein-s-two-postulates","level":2,"text":"Einstein's Two Postulates"},{"id":"spacetime-interval","level":2,"text":"Spacetime Interval"},{"id":"lorentz-transformation","level":2,"text":"Lorentz Transformation"},{"id":"the-light-cone","level":2,"text":"The Light Cone"},{"id":"general-lorentz-transformation-arbitrary-boost-direction","level":2,"text":"General Lorentz Transformation (Arbitrary Boost Direction)"},{"id":"velocity-transformation","level":2,"text":"Velocity Transformation"},{"id":"minkowski-space-and-fourvectors","level":2,"text":"Minkowski Space and Four-Vectors"},{"id":"relativistic-lagrangian-of-a-free-particle","level":2,"text":"Relativistic Lagrangian of a Free Particle"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -815,6 +845,31 @@
 
         <script type="text/plain" id="article-markdown">
 # Newtonian Mechanics
+
+## Newton's Laws
+
+In an inertial frame, for a particle of constant mass $m$,
+
+$$
+\begin{cases}
+\mathbf{F}=0 \;\Rightarrow\; \dfrac{\mathrm{d}\mathbf{v}}{\mathrm{d}t}=0 & \text{(law of inertia)}\\[2mm]
+\mathbf{F}=m\mathbf{a} & \text{(equation of motion)}\\[2mm]
+\mathbf{F}_{12}=-\mathbf{F}_{21} & \text{(third law)}
+\end{cases}
+$$
+
+Here $\mathbf{F}$ is the resultant force; $\mathbf{F}_{12}$ is the force on particle 1 exerted by particle 2, and $\mathbf{F}_{21}$ is the reverse interaction force.
+
+## Kinetic Energy (TODO)
+
+## Momentum (TODO)
+
+## Angular Momentum (TODO)
+
+- Definition $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ and torque $\mathbf{\tau}=\dfrac{\mathrm{d}\mathbf{L}}{\mathrm{d}t}$ about a fixed origin in an inertial frame.
+- Conservation when the net external torque vanishes, provided internal pair forces are equal, opposite, and central; for one particle, a force directed through the chosen origin exerts no torque.
+
+## Gravitation (TODO)
 
 # Rigid-Body Dynamics
 
@@ -1175,95 +1230,6 @@ Thus the body symmetry axis precesses uniformly about the fixed angular momentum
 If $A=0$ and $J>0$, rotation is purely about the symmetry axis: $\theta_0=0$ or $\pi$, and the separate Euler angles $\varphi,\psi$ are not unique. If $J=0$, all angular velocities vanish. For a spherical top, $I_1=I_2=I_3$, $\Omega=0$ and every body-frame component of $\mathbf{\omega}$ is constant.
 
 Stability: for a perturbation $\lambda\hat{e}_2+\mu\hat{e}_3$ about $\mathbf{\omega}=\omega_x\hat{e}_1$, $\dot\lambda=\dfrac{I_3-I_1}{I_1}\omega_x\mu$, $\dot\mu=0\Rightarrow\mu=\text{const}$, $\lambda=Ct+D$ — the linearized disturbance about a particular equatorial rotation grows linearly in time when $C\ne0$. For $I_3\ne I_1$ and $\omega_x\ne0$, a small out-of-plane perturbation causes a slow drift of the equatorial direction, so that particular angular-velocity equilibrium is unstable. This differs from the exponential instability of a distinct intermediate axis; the angular velocity can remain close to the equatorial plane while drifting away from its original direction. For a perturbation about $\mathbf{\omega}=\omega_z\hat{e}_3$, $\Omega_3=|\omega_z|\dfrac{|I_3-I_1|}{I_1}$ is real and transverse perturbations remain bounded. In the spherical limit the frequency is zero and the perturbed body-frame angular velocity remains constant.
-
-## The Lagrange Top (Symmetric Top under Gravity)
-
-The <span style="color: red;">Lagrange top</span> is a symmetric rigid body ($I_1=I_2$) in a uniform gravitational field, with both its fixed point and centre of mass on the symmetry axis and separated by a distance $l$. Here $I_1,I_2,I_3$ are moments of inertia about the fixed point; if centre-of-mass moments are given, $I_1^{O}=I_1^{C}+ml^2$ and $I_3^{O}=I_3^{C}$. Take the space $z$-axis vertically upward and the body symmetry axis from the fixed point toward the centre of mass, so $V=mgl\cos\theta$:
-
-$$
-L=T-V=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2-mgl\cos\theta .
-$$
-
-Conserved momenta ($\varphi,\psi$ cyclic):
-
-$$
-p_\varphi=\frac{\partial L}{\partial\dot\varphi}=(I_1\sin^2\theta+I_3\cos^2\theta)\dot\varphi+I_3\dot\psi\cos\theta=J_z, \tag{1}
-$$
-$$
-p_\psi=\frac{\partial L}{\partial\dot\psi}=I_3(\dot\psi+\dot\varphi\cos\theta)=J_{z'} . \tag{2}
-$$
-
-Since $L$ has no explicit time dependence, energy is conserved:
-
-$$
-E=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2+mgl\cos\theta=\text{const}. \tag{3}
-$$
-
-Equations (1), (2), and (3) are three first integrals of the motion. The remaining Euler–Lagrange equation is
-
-$$
-I_1\ddot\theta=\sin\theta\left[I_1\dot\varphi^2\cos\theta-J_{z'}\dot\varphi+mgl\right].
-$$
-
-This second-order equation fixes the continuation through turning points and must also hold for steady precession. For $0<\theta<\pi$, the conserved momenta give
-
-$$
-p_\theta=\frac{\partial L}{\partial\dot\theta}=I_1\dot\theta\;\Rightarrow\;\dot\theta=\frac{p_\theta}{I_1},\qquad
-\dot\varphi=\frac{J_z-J_{z'}\cos\theta}{I_1\sin^2\theta},\qquad
-\dot\psi=\frac{J_{z'}}{I_3}-\frac{J_z-J_{z'}\cos\theta}{I_1\sin^2\theta}\cos\theta .
-$$
-
-The Hamiltonian reduction gives an effective one-dimensional problem in $\theta$:
-
-$$
-H=\dot\theta p_\theta+\dot\varphi p_\varphi+\dot\psi p_\psi-L=\frac{p_\theta^2}{2I_1}+\frac{(p_\varphi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+\frac{p_\psi^2}{2I_3}+mgl\cos\theta,
-$$
-
-so
-
-$$
-\frac{p_\theta^2}{2I_1}=E-\frac{(J_z-J_{z'}\cos\theta)^2}{2I_1\sin^2\theta}-\frac{J_{z'}^2}{2I_3}-mgl\cos\theta\ge 0
-\;\Rightarrow\;\theta\in[\theta_1,\theta_2],
-$$
-
-For generic nutating motion, the angle is confined to the allowed interval between two turning angles. To identify steady precession, a double turning point must also satisfy $\mathrm{d}V_{\mathrm{eff}}/\mathrm{d}\theta=0$, where
-
-$$
-V_{\mathrm{eff}}(\theta)=\frac{(J_z-J_{z'}\cos\theta)^2}{2I_1\sin^2\theta}+mgl\cos\theta.
-$$
-
-Equivalently, at a constant angle $0<\theta_0<\pi$ the precession rate satisfies
-
-$$
-I_1\dot\varphi^2\cos\theta_0-J_{z'}\dot\varphi+mgl=0.
-$$
-
-The expressions with $\sin^2\theta$ in the denominator are Euler-coordinate formulas and do not apply directly at the poles. Finite energy can reach $\theta=0$ only if $J_z=J_{z'}$, and $\theta=\pi$ only if $J_z=-J_{z'}$. Vertical rotation must be described using nonsingular coordinates or vector equations; the individual $\varphi$ and $\psi$ are not defined there.
-
-## Newton's Laws
-
-In an inertial frame, for a particle of constant mass $m$,
-
-$$
-\begin{cases}
-\mathbf{F}=0 \;\Rightarrow\; \dfrac{\mathrm{d}\mathbf{v}}{\mathrm{d}t}=0 & \text{(law of inertia)}\\[2mm]
-\mathbf{F}=m\mathbf{a} & \text{(equation of motion)}\\[2mm]
-\mathbf{F}_{12}=-\mathbf{F}_{21} & \text{(third law)}
-\end{cases}
-$$
-
-Here $\mathbf{F}$ is the resultant force; $\mathbf{F}_{12}$ is the force on particle 1 exerted by particle 2, and $\mathbf{F}_{21}$ is the reverse interaction force.
-
-## Kinetic Energy (TODO)
-
-## Momentum (TODO)
-
-## Angular Momentum (TODO)
-
-- Definition $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ and torque $\mathbf{\tau}=\dfrac{\mathrm{d}\mathbf{L}}{\mathrm{d}t}$ about a fixed origin in an inertial frame.
-- Conservation when the net external torque vanishes, provided internal pair forces are equal, opposite, and central; for one particle, a force directed through the chosen origin exerts no torque.
-
-## Gravitation (TODO)
 
 # Elasticity
 
@@ -1823,7 +1789,25 @@ $$\left\{\begin{matrix}
 \end{matrix}\right.$$
 ### Elasticity in Plane
 
+In the plane, we have 
+$$\overleftrightarrow{\sigma}=\begin{pmatrix}\sigma_x&\tau_{xy}\\\tau_{xy}&\sigma_y\end{pmatrix}.$$
+$$\left\{\begin{matrix}
+ \epsilon_x=\frac{\partial u}{\partial x}\\
+ \epsilon_y=\frac{\partial v}{\partial y}\\ 
+ \epsilon_{xy}=\frac{1}{2}(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x})
+\end{matrix}\right.$$
+And the compatibility equations
+$$\frac{\partial^2\epsilon_x}{\partial y^2}+\frac{\partial^2\epsilon_y}{\partial x^2}=2\frac{\partial^2\epsilon_{xy}}{\partial x\partial y}$$
 
+For plane elasticity problems in which body forces are neglected, one can introduce the <span style="color: red;">Airy stress function</span> $\Phi(x,y)$:
+$$\left\{\begin{matrix}
+ \sigma_x=\frac{\partial^2 \Phi}{\partial y^2}\\
+ \sigma_y=\frac{\partial^2 \Phi}{\partial x^2}\\ 
+ \tau_{xy}=-\frac{\partial \Phi}{\partial x\partial y}
+\end{matrix}\right.$$
+
+Then we can find that 
+$$\nabla^4\Phi=0$$
 ### Lamé–Navier Equations
 
 First,
@@ -2173,6 +2157,8 @@ For each mode, $c_L$ depends on $kH$, so this layered Love-wave model is dispers
 
 ## Introduction to Fluid Mechanics
 
+### Methods to Describe Fluid
+
 To describe fluid, we have two methods:
 - Lagrange method: consider the movement of every partial.
 - Euler method: use field-based approach to analyze.
@@ -2182,19 +2168,71 @@ $$\mathbf r=\mathbf r(x,y,z,t)$$
 $$\mathbf v=\frac{\partial \mathbf r(x,y,z,t)}{\partial t},\qquad\mathbf a=\frac{\partial^2 \mathbf r(x,y,z,t)}{\partial t^2}$$
 In Euler method, we generally consider the field $\mathbf f(x,y,z,t)$. We can use the following method to get the derivative:
 $$\begin{align*}\frac{D \mathbf f}{D t}&=\lim_{\Delta t\to0}\frac{\mathbf f(M',t+\Delta t)-\mathbf f(M',t)}{\Delta t}+\lim_{\Delta t\to0}\frac{\mathbf f(M',t)-\mathbf f(M,t)}{\Delta t}\\&=\lim_{\Delta t\to0}\frac{\mathbf f(M',t+\Delta t)-\mathbf f(M',t)}{\Delta t}+\lim_{\Delta t\to0}\frac{\mathbf f(M',t)-\mathbf f(M,t)}{MM'}\frac{MM'}{\Delta t}\\&=\frac{\partial \mathbf f}{\partial t}(M,t)+(\mathbf v\cdot\nabla)\mathbf f\end{align*}$$
-As a result,$$\frac{D}{Dt}=\frac{\partial}{\partial t}+(\mathbf v\cdot\nabla)$$
+As a result,
+$$\frac{D}{Dt}=\frac{\partial}{\partial t}+(\mathbf v\cdot\nabla)$$
 And we can find that$$\mathbf a=\frac{\partial \mathbf v}{\partial t}+(\mathbf v\cdot\nabla)\mathbf v$$
+### Incompressible Fluid
+
 <span style="color: red;">Incompressible fluid</span>:
 $$\frac{D\rho}{Dt}=\frac{\partial\rho}{\partial t}+\mathbf v\cdot\nabla\rho=0$$
 Density remains constant throughout the flow field — <span style="color: red;">homogeneous fluid</span>: 
 $$\nabla\rho=0$$
 Density remains constant over time within the flow field — <span style="color: red;">steady fluid</span>:
 $$\frac{\partial\rho}{\partial t}=0$$
+### Vortex
+
+Define <span style="color: red;">Vortex</span> $\omega$:
+$$\omega=\nabla\times\mathbf v$$
+
+Obviously, vortex is solenoidal field:
+$$\nabla\cdot\omega=\nabla\cdot(\nabla\times\mathbf v)=0$$
+
+We can find that velocity circulation $\Gamma$ is equal to the vortex flux $J$:
+$$\Gamma=\oint _L \mathbf v\cdot\mathrm d \mathbf l=\iint _A (\nabla\times\mathbf v)\cdot\mathrm d \mathbf A=\iint _A \omega\cdot\mathrm d \mathbf A=J$$
+### Line of Fluid
+
 <span style="color: red;">Pathline</span>: The trajectory traced by a single fluid particle over time; belongs to the Lagrangian description. The function can be described as:
 $$\frac{\mathrm d \mathbf r}{\mathrm d t}=\mathbf v$$
 <span style="color: red;">Streamline</span>: A curve that is tangent to the velocity vector at every point at a given instant in time; belongs to the Eulerian description. The function can be described as:
 $$\frac{\mathrm d x}{\mathrm d v_x}=\frac{\mathrm d y}{\mathrm d v_y}=\frac{\mathrm d z}{\mathrm d v_z}$$
+
+<span style="color: red;">Vortex Line</span>: A curve that is tangent to the vorticity at every point at a given instant in time; belongs to the Eulerian description. The function can be described as:
+$$\frac{\mathrm d x}{\mathrm d \omega_x}=\frac{\mathrm d y}{\mathrm d \omega_y}=\frac{\mathrm d z}{\mathrm d \omega_z}$$
+
+<span style="color: red;">Stream tube</span>: At a given instant $t_0$, consider a closed curve $C$ in a flow field such that the curve is not tangent to the velocity direction at every point. By constructing a streamline through each point on the curve $C$, one obtains a tubular surface, which is referred to as a stream tube surface.
+![Screenshot 2026-10-28 at 17.29.57](../attachments/Screenshot%202026-10-28%20at%2017.29.57-optimized.webp)
+Applying Gauss's divergence theorem to this stream tube:
+$$
+\iiint_V\nabla\cdot(\rho\mathbf v)\,dV
+=
+\oiint_{\partial V}\rho\mathbf v\cdot\mathbf n\,dS=0
+$$
+
+Decomposing this into integrals over three surfaces:
+$$
+\iint_{S_1}\rho\mathbf v\cdot\mathbf n\,dS
++
+\iint_{S_2}\rho\mathbf v\cdot\mathbf n\,dS
++
+\iint_{S_3}\rho\mathbf v\cdot\mathbf n\,dS=0
+$$
+We can find that：
+$$ \boxed{ \iint_{S_1}\rho v_n\,dS = \iint_{S_2}\rho v_n\,dS } $$
 ## Basic Equations of Fluid Mechanics
+
+### Continuity Equation
+
+$$\frac{Dm}{Dt}=0$$
+$$\frac{D}{Dt}\iiint_V \rho\mathrm dV=\iiint_V \frac{\partial \rho}{\partial t}\mathrm dV+\iiint_V \nabla\cdot(\rho\mathbf v)\mathrm dV=0$$
+$$\frac{\partial \rho}{\partial t}+ \nabla\cdot(\rho\mathbf v)=0$$
+Two common cases:
+- steady fluid: $\frac{\partial \rho}{\partial t}=0$, $\nabla\cdot(\rho\mathbf v)=0$, then $\rho vS=\text{Constant}$
+- incompressible fluid: $\rho=\text{Constant}$, $\nabla\cdot\mathbf v=0$, then $vS=\text{Constant}$
+### Energy Equation
+
+### Newton's Law of Viscosity
+
+### Navier-Stokes Equation
 
 Newton Law:
 $$\mathbf F=m\mathbf a$$
@@ -2210,7 +2248,7 @@ $$
 \nabla\mathbf v+(\nabla\mathbf v)^T
 \right]
 $$
-so we have <span style="color: red;">Navier-Stokes Equation:</span>
+so we have <span style="color: red;">Navier-Stokes Equation</span>:
 
 $$ \boxed{ \rho\left[ \frac{\partial\mathbf v}{\partial t} +(\mathbf v\cdot\nabla)\mathbf v \right] = -\nabla p+\mu\nabla^2\mathbf v+\rho\mathbf f } $$
 Euler Equation:
@@ -2219,9 +2257,21 @@ Stokes Equation:
 $$\nabla p=\mu\nabla^2\mathbf v+\rho\mathbf f$$
 ## Hydrostatics (TODO)
 
+### Hydrostatic Force
+### Archimedes' Principle
+
+### Barometric Formula
+
 ## Ideal Fluid Mechanics (TODO)
 
+### Bernoulli's Equation
+
+### Zhukovsky's Theorem
+
+
 ## Viscous Fluid Mechanics (TODO)
+
+### Reynolds Number
 
 # Lagrangian Mechanics
 
@@ -3106,6 +3156,72 @@ $$
 $$
 
 For a stationary ensemble density, $\dfrac{\partial\rho}{\partial t}=0\Rightarrow[\rho,H]=0$. Stationarity alone does not imply thermodynamic equilibrium.
+
+## The Lagrange Top (Symmetric Top under Gravity)
+
+The <span style="color: red;">Lagrange top</span> is a symmetric rigid body ($I_1=I_2$) in a uniform gravitational field, with both its fixed point and centre of mass on the symmetry axis and separated by a distance $l$. Here $I_1,I_2,I_3$ are moments of inertia about the fixed point; if centre-of-mass moments are given, $I_1^{O}=I_1^{C}+ml^2$ and $I_3^{O}=I_3^{C}$. Take the space $z$-axis vertically upward and the body symmetry axis from the fixed point toward the centre of mass, so $V=mgl\cos\theta$:
+
+$$
+L=T-V=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2-mgl\cos\theta .
+$$
+
+Conserved momenta ($\varphi,\psi$ cyclic):
+
+$$
+p_\varphi=\frac{\partial L}{\partial\dot\varphi}=(I_1\sin^2\theta+I_3\cos^2\theta)\dot\varphi+I_3\dot\psi\cos\theta=J_z, \tag{1}
+$$
+$$
+p_\psi=\frac{\partial L}{\partial\dot\psi}=I_3(\dot\psi+\dot\varphi\cos\theta)=J_{z'} . \tag{2}
+$$
+
+Since $L$ has no explicit time dependence, energy is conserved:
+
+$$
+E=\tfrac12 I_1(\dot\theta^2+\dot\varphi^2\sin^2\theta)+\tfrac12 I_3(\dot\psi+\dot\varphi\cos\theta)^2+mgl\cos\theta=\text{const}. \tag{3}
+$$
+
+Equations (1), (2), and (3) are three first integrals of the motion. The remaining Euler–Lagrange equation is
+
+$$
+I_1\ddot\theta=\sin\theta\left[I_1\dot\varphi^2\cos\theta-J_{z'}\dot\varphi+mgl\right].
+$$
+
+This second-order equation fixes the continuation through turning points and must also hold for steady precession. For $0<\theta<\pi$, the conserved momenta give
+
+$$
+p_\theta=\frac{\partial L}{\partial\dot\theta}=I_1\dot\theta\;\Rightarrow\;\dot\theta=\frac{p_\theta}{I_1},\qquad
+\dot\varphi=\frac{J_z-J_{z'}\cos\theta}{I_1\sin^2\theta},\qquad
+\dot\psi=\frac{J_{z'}}{I_3}-\frac{J_z-J_{z'}\cos\theta}{I_1\sin^2\theta}\cos\theta .
+$$
+
+The Hamiltonian reduction gives an effective one-dimensional problem in $\theta$:
+
+$$
+H=\dot\theta p_\theta+\dot\varphi p_\varphi+\dot\psi p_\psi-L=\frac{p_\theta^2}{2I_1}+\frac{(p_\varphi-p_\psi\cos\theta)^2}{2I_1\sin^2\theta}+\frac{p_\psi^2}{2I_3}+mgl\cos\theta,
+$$
+
+so
+
+$$
+\frac{p_\theta^2}{2I_1}=E-\frac{(J_z-J_{z'}\cos\theta)^2}{2I_1\sin^2\theta}-\frac{J_{z'}^2}{2I_3}-mgl\cos\theta\ge 0
+\;\Rightarrow\;\theta\in[\theta_1,\theta_2],
+$$
+
+For generic nutating motion, the angle is confined to the allowed interval between two turning angles. To identify steady precession, a double turning point must also satisfy $\mathrm{d}V_{\mathrm{eff}}/\mathrm{d}\theta=0$, where
+
+$$
+V_{\mathrm{eff}}(\theta)=\frac{(J_z-J_{z'}\cos\theta)^2}{2I_1\sin^2\theta}+mgl\cos\theta.
+$$
+
+Equivalently, at a constant angle $0<\theta_0<\pi$ the precession rate satisfies
+
+$$
+I_1\dot\varphi^2\cos\theta_0-J_{z'}\dot\varphi+mgl=0.
+$$
+
+The expressions with $\sin^2\theta$ in the denominator are Euler-coordinate formulas and do not apply directly at the poles. Finite energy can reach $\theta=0$ only if $J_z=J_{z'}$, and $\theta=\pi$ only if $J_z=-J_{z'}$. Vertical rotation must be described using nonsingular coordinates or vector equations; the individual $\varphi$ and $\psi$ are not defined there.
+
+
 
 ## From Hamilton–Jacobi to the Schrödinger Equation
 
