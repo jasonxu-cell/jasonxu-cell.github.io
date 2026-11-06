@@ -52,7 +52,7 @@
                     <span>Operators</span>
                     <span>Schrodinger</span>
                 </div>
-                <time datetime="2026-11-05">Nov 5, 2026</time>
+                <time datetime="2026-11-06">Nov 6, 2026</time>
             </div>
         </header>
 
@@ -64,23 +64,63 @@
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
 <h2 id="historical-remarks">Historical Remarks</h2>
-<h3 id="two-clouds-over-classical-physics">Two Clouds over Classical Physics</h3>
+<h3 id="discovery-of-electron">Discovery of Electron</h3>
+<p>In 1859, Plücker discovered cathode rays.</p>
+<p>Thomson performed the following experiment to measure the charge-to-mass ratio of the electron.</p>
+<p><img src="../attachments/81f6be23-6f2f-4248-9342-6290769295d0-optimized.webp" alt="81f6be23-6f2f-4248-9342-6290769295d0" loading="lazy" decoding="async"></p>
+<ul>
+<li>When no electromagnetic field is applied, the charge strikes the center of the screen.</li>
+<li>With only an electric field $E$ applied, the electrons shift by $h$.</li>
+<li>Upon applying a magnetic field $B$, the electrons return to the center.</li>
+</ul>
+<p>We can find that $$\left\{\begin{matrix} (\frac{Ee}{m}\frac{l}{v})/v=\frac{h}{L} \\ evB=eE \end{matrix}\right.$$ As a result, $$\frac{e}{m}=\frac{Eh}{LlB^2}\approx 7.6\times10^{10} C/kg$$</p>
+<p>It is significantly higher than hydrogen ion, so we can find that it is a new particle with negative charge.</p>
+<h3 id="blackbody-radiation">Black-body Radiation</h3>
 <p>In his 1900 lecture &quot;Nineteenth-Century Clouds over the Dynamical Theory of Heat and Light&quot;, Lord Kelvin pointed out two &quot;clouds&quot; over classical physics:</p>
 <ul>
 <li>The ether: the null result of the Michelson–Morley experiment.</li>
 <li>The Maxwell–Boltzmann doctrine of equipartition of energy: it fails to explain, e.g., the measured specific heats of gases, and it is closely related to the black-body radiation problem (classical equipartition cannot reproduce the black-body spectrum).</li>
 </ul>
-<p>Black-body radiation is introduced in <a href="thermodynamics-and-statistical-physics.html#black-body">Black Body</a>. In 1900, Planck explained the black-body spectrum by assuming that the energy of the oscillators is quantized, $E=nh\nu$; this is the idea of <span class="obsidian-red">energy quantization</span>. In 1905, Einstein went further and proposed that light itself consists of quanta with energy $E=h\nu$, which explains the <a href="optics.html#photoelectric-effect">Photoelectric Effect</a>. Millikan&#039;s photoelectric experiments later confirmed Einstein&#039;s equation and provided a measurement of the Planck constant $h$.</p>
+<p>Considering about a cube with E&amp;M standing wave:</p>
+<p>We have $$E_1=\epsilon_1\cos k_1x_1\sin k_2x_2\sin k_3x_3$$ $$E_2=\epsilon_2\sin k_1x_1\cos k_2x_2\sin k_3x_3$$ $$E_3=\epsilon_3\sin k_1x_1\sin k_2x_2\cos k_3x_3$$ where $$k_i=\frac{n_i\pi}{a},n_i\in\mathbb{Z} $$ Use Maxwell relation</p>
+<p>$$\nabla \cdot\mathbf{E}=0\Rightarrow k_1\epsilon_1+k_2\epsilon_2+k_3\epsilon_3=0$$</p>
+<p>$$(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2})\mathbf{E}=0\Rightarrow n_1^2+n_2^2+n_3^2=\frac{\omega^2}{c^2}\frac{a^2}{\pi^2}$$</p>
+<p>So we have $$\# \text{modes in sphere}=N\approx \frac{4}{3}\pi\frac{\omega^3}{c^3}\frac{a^3}{\pi^3}\times2(\text{polarization})\times\frac{1}{8}(\text{only positive}) $$</p>
+<p>Considering $(\omega,\omega+\mathrm{d}\omega)$, then $$\mathrm{d} N\approx \frac{\omega^2}{c^3}\frac{V}{\pi^2} \mathrm{d}\omega$$ To transform it into energy, we use <span class="obsidian-red">equipartition</span>, which consider every one has the same energy $k_B T$ $$\rho(\omega,T)=\frac{\mathrm{d}E}{V\mathrm{d}\omega}=k_B T\frac{\omega^2}{\pi^2 c^3}$$ <span class="obsidian-red">Rayleigh-Jeans Formula</span>: $$J(\omega,T)=\frac{k_BT}{8\pi^3c^2}\omega^2$$ <span class="obsidian-red">UV disaster</span></p>
+<p>Planck $$\epsilon=\hbar\omega$$</p>
+<p><span class="obsidian-red">Partition function</span> $$Z=\sum_{n=0}^{+\infty}e^{-\frac{E_n}{k_BT}}$$ $$E=-\frac{\mathrm{d}}{\mathrm{d}\beta}\log Z=\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}$$</p>
+<p>When $$k_BT \gg\hbar\omega$$ we have $$E\to k_BT$$ $$\rho=\frac{\mathrm{d}E}{V\mathrm{d}\omega}=\frac{\mathrm{d}N}{V\mathrm{d}\omega}\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}$$ $$J(\omega,T)=\frac{1}{8\pi^3c^2}\frac{\hbar\omega^3}{e^{\hbar\omega/k_BT}-1}$$</p>
+<p>$$\hbar=1.05\times10^{-34}J\cdot s$$ $$h=2\pi\hbar$$ In 1900, Planck explained the black-body spectrum by assuming that the energy of the oscillators is quantized, $E=nh\nu$; this is the idea of <span class="obsidian-red">energy quantization</span>. In 1905, Einstein went further and proposed that light itself consists of quanta with energy $E=h\nu$, which explains the <a href="optics.html#photoelectric-effect">Photoelectric Effect</a>. Millikan&#039;s photoelectric experiments later confirmed Einstein&#039;s equation and provided a measurement of the Planck constant $h$.</p>
+<h3 id="establishment-of-the-nuclear-model-of-the-atom">Establishment of the Nuclear Model of the Atom</h3>
+<p>In 1896, Becquerel discovered the phenomenon of radioactivity, and the rays he identified were named $\alpha$ rays. It is verified as Helium nucleus by Ernest Rutherford.</p>
+<p>In 1909, under the guidance of Ernest Rutherford, Hans Geiger and Ernest Marsden conducted the famous alpha-particle gold-foil scattering experiment.</p>
+<p>In 1911, based on the results of scattering experiments, Rutherford proposed a nuclear structure model of the atom, believing that the positive charge and most of the mass of the atom are concentrated in a very small nucleus.</p>
+<h3 id="bohr-atomic-model">Bohr Atomic Model</h3>
+<p>To solve the problem proposed by nuclear model of the atom, Bohr established the Bohr atomic model in 1913. It was based on three hypothesis:</p>
+<ul>
+<li>asdf</li>
+<li>asdf</li>
+</ul>
+<p>-</p>
+<p>One of the significant early experimental pieces of evidence supporting the Bohr model of the atom is the Franck–Hertz experiment (1914). The core objective of it was to verify that the internal energy of atoms is quantized rather than continuously variable.</p>
 <h3 id="sterngerlach-experiment">Stern-Gerlach Experiment</h3>
-<p>Scientists wondered whether other physical quantities are also discrete. The Stern–Gerlach experiment is a classic experiment showing that the component of an atom&#039;s angular momentum (magnetic moment) along a given direction is not continuous but can only take certain discrete values.</p>
+<p>Scientists wondered whether other physical quantities are also discrete. The Stern–Gerlach experiment (1922) is a classic experiment showing that the component of an atom&#039;s angular momentum (magnetic moment) along a given direction is not continuous but can only take certain discrete values.</p>
+<p><img src="../attachments/Screenshot%202026-11-06%20at%2015.14.47-optimized.webp" alt="Screenshot 2026-11-06 at 15.14.47" loading="lazy" decoding="async"></p>
 <p>Ag: $[\mathrm{Kr}]\,4d^{10}5s^1$. The magnetic moment of a silver atom comes from the spin of its single unpaired $5s$ electron (the orbital angular momentum is $L=0$).</p>
 <p>$$H=-\mathbf{\mu}\cdot\mathbf{B}$$</p>
 <p>$$\mathbf{\mu}=-g\frac{e}{2m}\mathbf{S},\qquad e&gt;0,\ g\approx 2$$</p>
 <p>$$\mathbf{F}=\nabla(\mathbf{\mu}\cdot\mathbf{B}),\qquad F_z\approx\mu_z\frac{\partial B_z}{\partial z}$$</p>
 <p>S-G sequential experiment:</p>
-<p><img src="../attachments/S-G%20sequence%20experiment.jpg" alt="S-G sequence experiment" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
+<p><img src="../attachments/S-G%20sequence%20experiment.jpg" alt="S-G sequence experiment" loading="lazy" decoding="async" style="width: min(100%, 600px);"></p>
 <p>Explanation: the first S-G apparatus along $z$ acts as a filter and selects $|z+\rangle$. A subsequent measurement along a perpendicular axis ($x$ or $y$) gives the two outcomes with probability $1/2$ each. Measuring $z$ again after that gives $z+$ and $z-$ with probability $1/2$ each again, because the perpendicular measurement destroys the earlier $z$ information.</p>
 <p>A general spin state is $$|\psi\rangle=c_1|z+\rangle+c_2|z-\rangle,\qquad c_1,c_2\in\mathbb{C},\qquad |c_1|^2+|c_2|^2=1$$ In the $z$ basis, $$\left | z+  \right \rangle = \begin{pmatrix} 1\\0\end{pmatrix},\left | z-  \right \rangle = \begin{pmatrix} 0\\1\end{pmatrix}$$ $$\left | x\pm  \right \rangle =\frac{1}{\sqrt{2}} \begin{pmatrix} 1\\\pm 1\end{pmatrix}$$ $$\left | y+  \right \rangle =\frac{1}{\sqrt{2}} \begin{pmatrix} 1\\i\end{pmatrix},\left | y-  \right \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1\\-i\end{pmatrix}$$</p>
+<h3 id="the-compton-effect-and-the-de-broglie-hypothesis">The Compton Effect and the de Broglie Hypothesis</h3>
+<p>In 1923, French physicist Louis de Broglie proposed that not only does light exhibit wave-particle duality, but material particles—such as electrons—also possess wave-like properties.</p>
+<p>We can use the following formula to calculate the wave length. $$\lambda=\frac{h}{p}$$ We have two experiments to verify the hypothesis.</p>
+<h4 id="compton-effect">Compton Effect</h4>
+<p>In 1923,</p>
+<h4 id="davisson-germer-experiment">Davisson–Germer Experiment</h4>
+<p>In 1927,</p>
 <h2 id="quantum-mechanics-postulates">Quantum Mechanics Postulates</h2>
 <h3 id="mathematical-notes">Mathematical Notes</h3>
 <p>The following discussion takes place in a Hilbert space (see <a href="../math/functional-analysis.html#hilbert-space">Hilbert Space</a>).</p>
@@ -111,7 +151,7 @@
 <p>On the other hand, the spatial translation operators form a strongly continuous one-parameter unitary group, with $\hat T(a)\hat T(b)=\hat T(a+b)$. According to Stone&#039;s theorem (see <a href="../math/functional-analysis.html#stone-s-theorem-todo">Stone&#039;s Theorem (TODO)</a>), its generator can be written as a self-adjoint operator $\hat{P}$: $$ \boxed{\hat{T}(a) = e^{-\frac{i}{\hbar}a\hat{P}}} $$</p>
 <p>Here, we define the generator as the momentum operator. Expanding the exponential, we have $$ \hat{T}(a) = 1 - \frac{i}{\hbar}a\hat{P} + O(a^2). $$</p>
 <p>Comparing the two expansions, we obtain $$ -\frac{i}{\hbar}\hat{P} = -\frac{\partial}{\partial x}. $$</p>
-<p>Ultimately, we arrive at $$ \boxed{\hat{P} = -i\hbar\frac{\partial}{\partial x}}. $$</p>
+<p>Ultimately, we arrive at $$ \hat{P} = -i\hbar\frac{\partial}{\partial x} $$ In three dimension, we have $$ \boxed{\hat{P} = -i\hbar\nabla}. $$</p>
 <h3 id="born-probability-postulate">Born Probability Postulate</h3>
 <p>Suppose the system is in the state $|\psi\rangle$ and we measure the observable $A$. For a discrete eigenvalue $a_n$ with spectral projector $P_n$, the probability of obtaining $a_n$ is $$P(a_n)=\langle\psi|P_n|\psi\rangle$$ This is the <span class="obsidian-red">Born rule</span>. For a non-degenerate eigenvalue with normalized eigenstate $|a_n\rangle$, we have $P_n=|a_n\rangle\langle a_n|$, and therefore $$P(a_n)=|\langle a_n|\psi\rangle|^2$$</p>
 <p>If $|\psi&#039;\rangle=e^{i\alpha}|\psi\rangle$, then $$P&#039;(a_n)=|\langle a_n|\psi&#039;\rangle|^2=|\langle a_n|\psi\rangle e^{i\alpha}|^2=|\langle a_n|\psi\rangle|^2=P(a_n)$$ As a result, all measurement probabilities are exactly the same. So physically, a state is not a specific vector but rather a &quot;ray&quot;: $$ |\psi\rangle \sim e^{i\alpha}|\psi\rangle $$ For a discrete, non-degenerate spectrum, if $$ |\psi\rangle=\sum_n c_n|a_n\rangle$$ then the expectation value of $A$ is $$ \langle A\rangle = \sum_n a_n P(a_n)= \sum_n a_n |c_n|^2 $$ We can verify that $$\langle A\rangle=\langle \psi|A|\psi\rangle$$</p>
@@ -124,8 +164,8 @@
 <h3 id="time-evolution-postulate">Time Evolution Postulate</h3>
 <p>A closed system evolves according to the <span class="obsidian-red">Schrödinger equation</span>: $$i\hbar\frac{\partial}{\partial t}|\psi(t)\rangle=H|\psi(t)\rangle$$ where $H$ is the Hamiltonian (the quantum counterpart of <a href="mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations">the classical Hamiltonian</a>), i.e., the energy operator of the system. Based on <a href="#observable-postulate">Observable Postulate</a>, it is a Hermitian operator.</p>
 <p>In <a href="mechanism.html#from-hamilton-jacobi-to-the-schr-dinger-equation">From Hamilton–Jacobi to the Schrödinger Equation</a>, we have a rough derivation from classical physics.</p>
-<p>The solution is $$|\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle$$ where $U$ is a unitary operator. For a time-independent $H$, $$U(t,t_0)=e^{-iH(t-t_0)/\hbar}$$</p>
-<p>Therefore, $$\boxed{\text{Without measurement, quantum time evolution is linear, deterministic, and unitary.}}$$</p>
+<p>We can get the Hamiltonian as $$H=\frac{p^2}{2m}+V=-\frac{\hbar^2}{2m}\nabla^2+V $$</p>
+<p>If operator $H$ is not related to the time $t$, we can find that $$\frac{\partial}{\partial t}|\psi(t)\rangle=\frac{H}{i\hbar}|\psi(t)\rangle$$ As a result, we can use <a href="../math/algebra.html">Algebra</a> to solve that $$|\psi(t)\rangle=e^{-\frac{i}{\hbar}Ht}|\psi(0)\rangle$$ We can define the time-evolution operator $U$ : $$U(t,t_0)=e^{-iH(t-t_0)/\hbar}$$ Therefore, $$\boxed{\text{Without measurement, quantum time evolution is linear, deterministic, and unitary.}}$$</p>
 <h3 id="composite-system-postulate-and-identical-particles">Composite System Postulate and Identical Particles</h3>
 <p>If the state space of quantum system A is $\mathcal H_A$ and the state space of quantum system B is $\mathcal H_B$, then the state space of the composite system is $$\mathcal H_{AB}=\mathcal H_A \otimes \mathcal H_B$$ where $\otimes$ is the tensor product: if $\{|i\rangle_A\}$ and $\{|j\rangle_B\}$ are bases of $\mathcal H_A$ and $\mathcal H_B$, then $\{|i\rangle_A\otimes|j\rangle_B\}$ is a basis of $\mathcal H_{AB}$, and $\dim\mathcal H_{AB}=\dim\mathcal H_A\cdot\dim\mathcal H_B$.</p>
 <p>If two microscopic particles possess identical intrinsic physical properties and their individual identities cannot be distinguished by any physical observable within the framework of quantum mechanics, then these two particles are referred to as <span class="obsidian-red">identical particles</span>.</p>
@@ -165,21 +205,38 @@
 <li>Relation to the second law: the von Neumann entropy discussed here is the fine-grained entropy of an isolated system under ideal unitary dynamics. Thermodynamic entropy increase involves additional ingredients such as coarse graining, statistical assumptions, or interaction with an environment. There is no contradiction between these statements.</li>
 <li>Measurements and open systems: the derivation assumes uninterrupted unitary evolution. Measurement and non-unitary open-system dynamics require a separate analysis, and the entropy need not remain constant in those settings.</li>
 </ul>
-<h2 id="onedimensional-quantum-mechanics-models-todo">One-Dimensional Quantum Mechanics Models (TODO)</h2>
-<h3 id="particle-in-a-1d-well-todo">Particle in a 1-D Well (TODO)</h3>
-<h3 id="1d-quantum-tunneling-todo">1-D Quantum Tunneling (TODO)</h3>
-<h3 id="orthonormal-basis-of-space-todo">Orthonormal Basis of Space (TODO)</h3>
-<h3 id="quantum-harmonic-oscillator-todo">Quantum Harmonic Oscillator (TODO)</h3>
-<p>$$\hat a |n\rangle = \sqrt n |n-1\rangle$$ $$\hat a^\dagger |n\rangle = \sqrt{n+1} |n+1\rangle$$</p>
+<h2 id="onedimensional-quantum-mechanics-models">One-Dimensional Quantum Mechanics Models</h2>
+<p>For a time-independent potential $V(x)$, the one-dimensional Schrödinger equation is $$i\hbar\frac{\partial\psi}{\partial t}=\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V(x)\right]\psi.$$ To find stationary states, use the separation ansatz $$\psi(x,t)=u(x)T(t).$$ Substitution and division by $u(x)T(t)$ give $$i\hbar\frac{T&#039;(t)}{T(t)}=-\frac{\hbar^2}{2m}\frac{u&#039;&#039;(x)}{u(x)}+V(x).$$ The left-hand side depends only on $t$, while the right-hand side depends only on $x$. Both must therefore equal a constant $E$: $$i\hbar\frac{T&#039;}{T}=E,\qquad -\frac{\hbar^2}{2m}u&#039;&#039;+V(x)u=Eu.$$ The time dependence is $$T(t)=T(0)e^{-iEt/\hbar}.$$ For bound states, the normalizability of $u$ restricts the allowed energies to a discrete set $E_n$, giving the stationary states $$\psi_n(x,t)=u_n(x)e^{-iE_nt/\hbar}.$$ Scattering states instead form a continuous energy spectrum and are not individually normalizable.</p>
+<h3 id="particle-in-an-infinite-square-well">Particle in an Infinite Square Well</h3>
+<p>Consider the potential $$V(x)=\begin{cases} 0,&amp;0&lt;x&lt;a,\\ \infty,&amp;x&lt;0\ \text{or}\ x&gt;a. \end{cases}$$ The wave function vanishes outside the well, and the boundary conditions at the infinite walls are $$u(0)=u(a)=0.$$ Inside the well, the time-independent Schrödinger equation becomes $$-\frac{\hbar^2}{2m}u&#039;&#039;=Eu,$$ or $$u&#039;&#039;+k^2u=0,\qquad k^2=\frac{2mE}{\hbar^2}.$$ Its general solution is $$u(x)=A\sin(kx)+B\cos(kx).$$ The condition $u(0)=0$ gives $B=0$, while $u(a)=0$ requires $$\sin(ka)=0.$$ Excluding the identically zero solution, the allowed wave numbers are $$k_n=\frac{n\pi}{a},\qquad n=1,2,\ldots,$$ and the corresponding energies are $$\boxed{E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}}.$$ The spatial eigenfunctions are $u_n(x)=A_n\sin(k_nx)$. Normalization requires $$\int_0^a|u_n(x)|^2\,\mathrm{d}x=1,$$ so, up to an overall phase, $$\boxed{u_n(x)=\sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right),\qquad0&lt;x&lt;a}.$$ <img src="../attachments/download-1.svg" alt="download-1" loading="lazy" decoding="async"></p>
+<p>A general normalized state in the well can be expanded as $$\boxed{\psi(x,t)=\sum_{n=1}^{\infty}c_n\sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right)e^{-iE_nt/\hbar}},$$ where $\sum_{n=1}^{\infty}|c_n|^2=1$.</p>
+<h3 id="1d-quantum-tunneling">1-D Quantum Tunneling</h3>
+<h4 id="rectangular-barrier-and-boundary-conditions">Rectangular Barrier and Boundary Conditions</h4>
+<p>Consider a particle of mass $m$ incident from the left on the rectangular potential barrier $$V(x)=\begin{cases} V_0,&amp;0\leq x\leq a,\\ 0,&amp;x&lt;0\ \text{or}\ x&gt;a, \end{cases} \qquad V_0&gt;0.$$ For a stationary scattering state with energy $E&gt;0$, $$\Psi(x,t)=u(x)e^{-iEt/\hbar},$$ and the time-independent Schrödinger equation is $$-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+V(x)u=Eu.$$ Outside the barrier, define $$k=\frac{\sqrt{2mE}}{\hbar}.$$ Since the potential is piecewise constant and finite, both $u$ and its first derivative must be continuous at $x=0$ and $x=a$. Continuity of $u$ follows from the Schrödinger equation; integrating it across an infinitesimal interval containing either discontinuity gives continuity of $u&#039;$.</p>
+<p>First consider the classically forbidden case $0&lt;E&lt;V_0$. Inside the barrier, define $$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.$$ For incidence from the left, there is no incoming wave from $x=+\infty$, so the spatial wave function has the form $$u(x)=\begin{cases} e^{ikx}+re^{-ikx},&amp;x&lt;0,\\ Ce^{\kappa x}+De^{-\kappa x},&amp;0\leq x\leq a,\\ \tau e^{ik(x-a)},&amp;x&gt;a. \end{cases}$$ Here $r$ and $\tau$ are the reflection and transmission amplitudes. The factor $e^{-ika}$ in the transmitted wave is only a phase convention and does not affect probabilities.</p>
+<p>At $x=0$, continuity of $u$ and $u&#039;$ gives $$1+r=C+D,$$ $$ik(1-r)=\kappa(C-D).$$ At $x=a$, the same conditions give $$Ce^{\kappa a}+De^{-\kappa a}=\tau,$$ $$\kappa\left(Ce^{\kappa a}-De^{-\kappa a}\right)=ik\tau.$$ Solving the last two equations for $C$ and $D$ yields $$C=\frac{\tau}{2}e^{-\kappa a}\left(1+\frac{ik}{\kappa}\right),\qquad D=\frac{\tau}{2}e^{\kappa a}\left(1-\frac{ik}{\kappa}\right).$$ Substitution into the conditions at $x=0$ gives $$1+r=\tau\left[\cosh(\kappa a)-\frac{ik}{\kappa}\sinh(\kappa a)\right],$$ $$1-r=\tau\left[\cosh(\kappa a)+\frac{i\kappa}{k}\sinh(\kappa a)\right].$$ Adding these equations, we obtain the transmission amplitude $$\boxed{\tau=\frac{2}{2\cosh(\kappa a)+i\left(\dfrac{\kappa}{k}-\dfrac{k}{\kappa}\right)\sinh(\kappa a)}}.$$</p>
+<h4 id="transmission-and-reflection-coefficients">Transmission and Reflection Coefficients</h4>
+<p>The probability current associated with a one-dimensional stationary wave function is $$j=\frac{\hbar}{m}\operatorname{Im}\left(u^*\frac{\mathrm{d}u}{\mathrm{d}x}\right).$$ The incident and transmitted currents are therefore $$j_{\mathrm{inc}}=\frac{\hbar k}{m},\qquad j_{\mathrm{tr}}=\frac{\hbar k}{m}|\tau|^2.$$ The <span class="obsidian-red">transmission coefficient</span> is $$T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}=|\tau|^2.$$ Taking the squared modulus of $\tau$ and using $\cosh^2z-\sinh^2z=1$ gives $$\boxed{T=\left[1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right]^{-1},\qquad0&lt;E&lt;V_0}.$$ The reflection coefficient is $R=|r|^2$. Eliminating $\tau$ from the matching equations gives $$r=-\frac{i\tau}{2}\left(\frac{k}{\kappa}+\frac{\kappa}{k}\right)\sinh(\kappa a),$$ and hence $$R=\frac{\dfrac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)}{1+\dfrac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)}.$$ Thus, probability conservation is explicitly satisfied: $$\boxed{R+T=1}.$$</p>
+<p>For $E&gt;V_0$, the particle propagates inside the barrier with wave number $$q=\frac{\sqrt{2m(E-V_0)}}{\hbar},$$ so that $$u(x)=Ce^{iqx}+De^{-iqx},\qquad0\leq x\leq a.$$ The matching calculation can be obtained from the preceding result by the analytic continuation $\kappa=iq$. The transmission coefficient becomes $$\boxed{T=\left[1+\frac{V_0^2}{4E(E-V_0)}\sin^2(qa)\right]^{-1},\qquad E&gt;V_0}.$$ At the boundary $E=V_0$, the wave function inside the barrier is linear, $u=C+Dx$. Taking the limit of either expression gives $$\boxed{T=\left(1+\frac{ma^2V_0}{2\hbar^2}\right)^{-1},\qquad E=V_0}.$$</p>
+<h4 id="limiting-cases-and-physical-interpretation">Limiting Cases and Physical Interpretation</h4>
+<p>For a thick or high barrier, $\kappa a\gg1$, so $\sinh(\kappa a)\simeq e^{\kappa a}/2$. When the exponential term dominates the denominator, $$T\simeq\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a},$$ and therefore $$\boxed{T\propto\exp\left[-\frac{2a}{\hbar}\sqrt{2m(V_0-E)}\right]}.$$ The exponential dependence on $a$ and $\sqrt{V_0-E}$ is the most important feature of tunneling. Even though $|\tau|$ can be very small, it is not exactly zero for a finite barrier.</p>
+<p>Inside a barrier with $E&lt;V_0$, the wave function is a combination of growing and decaying exponentials rather than an oscillatory traveling wave. Both exponentials are generally required by the two boundaries. The nonzero transmitted amplitude results from the wave function and its derivative remaining continuous across the entire barrier; tunneling does not require an external source to supply the energy difference $V_0-E$.</p>
+<p>For $E&gt;V_0$, transmission is generally nonzero but reflection can still occur because the wave number changes at the boundaries. Perfect transmission occurs at the resonances $$qa=n\pi,\qquad n=1,2,\ldots,$$ or equivalently $$\boxed{E_n=V_0+\frac{n^2\pi^2\hbar^2}{2ma^2}}.$$ As $E\to\infty$, $T\to1$, recovering the classical expectation. In contrast, for $0&lt;E&lt;V_0$, a classical particle would always be reflected, whereas quantum mechanics predicts $T&gt;0$.</p>
+<p>For a smoothly varying barrier, the thick-barrier result generalizes to the WKB estimate $$\boxed{T\simeq\exp\left[-2\int_{x_1}^{x_2}\kappa(x)\,\mathrm{d}x\right],\qquad \kappa(x)=\frac{\sqrt{2m[V(x)-E]}}{\hbar}},$$ where $x_1$ and $x_2$ are the classical turning points satisfying $V(x_1)=V(x_2)=E$.</p>
+<p>Tunneling explains, among other phenomena, alpha decay of atomic nuclei, the current in tunnel diodes, and the strong distance dependence of the current in a scanning tunneling microscope. In a tunneling-rate problem, the transmission coefficient is typically multiplied by an attempt frequency describing how often the particle reaches the barrier.</p>
+<h3 id="quantum-harmonic-oscillator">Quantum Harmonic Oscillator</h3>
+<p>The <span class="obsidian-red">quantum harmonic oscillator</span> has the potential $$V(x)=\frac{1}{2}m\omega^2x^2,$$ where $\omega$ is the classical angular frequency. Its time-independent Schrödinger equation is $$-\frac{\hbar^2}{2m}u&#039;&#039;(x)+\frac{1}{2}m\omega^2x^2u(x)=Eu(x).$$ Introduce the dimensionless variables $$\xi=\sqrt{\frac{m\omega}{\hbar}}x,\qquad \lambda=\frac{2E}{\hbar\omega}.$$ The equation then becomes $$\frac{\mathrm{d}^2u}{\mathrm{d}\xi^2}+(\lambda-\xi^2)u=0.$$ The Gaussian decay required at infinity motivates the substitution $$u(\xi)=e^{-\xi^2/2}\varphi(\xi).$$ Since $$\frac{\mathrm{d}^2u}{\mathrm{d}\xi^2} =e^{-\xi^2/2}\left[\varphi&#039;&#039;-2\xi\varphi&#039;+(\xi^2-1)\varphi\right],$$ we obtain $$\boxed{\varphi&#039;&#039;-2\xi\varphi&#039;+(\lambda-1)\varphi=0}.$$ Requiring $u$ to be normalizable terminates the power-series solution for $\varphi$ and imposes the quantization condition (see <a href="../math/equations-of-mathematical-physics.html#hermite-equation-and-hermite-polynomials">Hermite Equation and Hermite Polynomials</a> for the detailed power-series argument) $$\lambda=2n+1,\qquad n=0,1,2,\ldots.$$ The equation consequently reduces to the Hermite equation $$\varphi_n&#039;&#039;-2\xi\varphi_n&#039;+2n\varphi_n=0.$$ Its polynomial solutions are the physicists&#039; Hermite polynomials $H_n(\xi)$, so $\varphi_n(\xi)=H_n(\xi)$. The energy levels are therefore $$\boxed{E_n=\hbar\omega\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\ldots}.$$ In particular, the ground state has nonzero zero-point energy $E_0=\hbar\omega/2$.</p>
+<p>The normalized eigenfunctions are $$\boxed{u_n(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}H_n(\xi)e^{-\xi^2/2}},$$ where $\xi=\sqrt{m\omega/\hbar}\,x$. They satisfy $$\int_{-\infty}^{\infty}u_m^*(x)u_n(x)\,\mathrm{d}x=\delta_{mn}.$$ <img src="../attachments/download-2.svg" alt="download-2" loading="lazy" decoding="async"></p>
+<p>A general normalized state can be expanded as $$\boxed{\psi(x,t)=\sum_{n=0}^{\infty}c_nu_n(x)e^{-iE_nt/\hbar}},$$ where $\sum_{n=0}^{\infty}|c_n|^2=1$.</p>
+<h2 id="threedimensional-models-in-quantum-mechanics-todo">Three-Dimensional Models in Quantum Mechanics (TODO)</h2>
+<h3 id="spherical-potential-todo">Spherical Potential (TODO)</h3>
+<h3 id="hydrogen-atom-todo">Hydrogen Atom (TODO)</h3>
+<h3 id="motion-in-a-uniform-magnetic-field-todo">Motion in a Uniform Magnetic Field (TODO)</h3>
 <h2 id="rotation-and-spin-todo">Rotation and Spin (TODO)</h2>
 <p>For a spin-$1/2$ particle, $$\hat{\mathbf S}=\frac{\hbar}{2}\mathbf{\sigma}$$ $$\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}$$</p>
 <h3 id="rotation-group-representation-todo">Rotation Group Representation (TODO)</h3>
 <h3 id="spherical-harmonics-todo">Spherical Harmonics (TODO)</h3>
 <h3 id="addition-of-angular-momentum-todo">Addition of Angular Momentum (TODO)</h3>
-<h2 id="threedimensional-models-in-quantum-mechanics-todo">Three-Dimensional Models in Quantum Mechanics (TODO)</h2>
-<h3 id="spherical-potential-todo">Spherical Potential (TODO)</h3>
-<h3 id="hydrogen-atom-todo">Hydrogen Atom (TODO)</h3>
-<h3 id="motion-in-a-uniform-magnetic-field-todo">Motion in a Uniform Magnetic Field (TODO)</h3>
 <h2 id="approximations-todo">Approximations (TODO)</h2>
 <h3 id="stationary-perturbation-theory-todo">Stationary Perturbation Theory (TODO)</h3>
 <h3 id="variational-method-todo">Variational Method (TODO)</h3>
@@ -187,7 +244,7 @@
 <p>T1是期中前的内容，考了一个比较意想不到的背景（BB84），但是读明白背景材料了就能写，读不明白也能最前面的几分</p>
 <p>T2-5是期中后的内容，一维模型、角动量、三维模型、微扰论各考了一道题目。因为课时原因后面就没多少模型，猜也猜的到会考那些模型（）像群表示这一块显然不会考，这样基本上每章就是2-3个模型选一个。</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"historical-remarks","level":1,"text":"Historical Remarks"},{"id":"two-clouds-over-classical-physics","level":2,"text":"Two Clouds over Classical Physics"},{"id":"sterngerlach-experiment","level":2,"text":"Stern-Gerlach Experiment"},{"id":"quantum-mechanics-postulates","level":1,"text":"Quantum Mechanics Postulates"},{"id":"mathematical-notes","level":2,"text":"Mathematical Notes"},{"id":"statespace-postulate","level":2,"text":"State-Space Postulate"},{"id":"observable-postulate","level":2,"text":"Observable Postulate"},{"id":"born-probability-postulate","level":2,"text":"Born Probability Postulate"},{"id":"postmeasurement-state-postulate","level":2,"text":"Post-Measurement State Postulate"},{"id":"time-evolution-postulate","level":2,"text":"Time Evolution Postulate"},{"id":"composite-system-postulate-and-identical-particles","level":2,"text":"Composite System Postulate and Identical Particles"},{"id":"density-matrix-and-von-neumann-entropy","level":2,"text":"Density Matrix and von Neumann Entropy"},{"id":"the-definition-of-density-matrix","level":3,"text":"The Definition of Density Matrix"},{"id":"the-time-evolution-of-density-matrix","level":3,"text":"The Time Evolution of Density Matrix"},{"id":"unitary-evolution-preserves-von-neumann-entropy","level":3,"text":"Unitary Evolution Preserves von Neumann Entropy"},{"id":"onedimensional-quantum-mechanics-models-todo","level":1,"text":"One-Dimensional Quantum Mechanics Models (TODO)"},{"id":"particle-in-a-1d-well-todo","level":2,"text":"Particle in a 1-D Well (TODO)"},{"id":"1d-quantum-tunneling-todo","level":2,"text":"1-D Quantum Tunneling (TODO)"},{"id":"orthonormal-basis-of-space-todo","level":2,"text":"Orthonormal Basis of Space (TODO)"},{"id":"quantum-harmonic-oscillator-todo","level":2,"text":"Quantum Harmonic Oscillator (TODO)"},{"id":"rotation-and-spin-todo","level":1,"text":"Rotation and Spin (TODO)"},{"id":"rotation-group-representation-todo","level":2,"text":"Rotation Group Representation (TODO)"},{"id":"spherical-harmonics-todo","level":2,"text":"Spherical Harmonics (TODO)"},{"id":"addition-of-angular-momentum-todo","level":2,"text":"Addition of Angular Momentum (TODO)"},{"id":"threedimensional-models-in-quantum-mechanics-todo","level":1,"text":"Three-Dimensional Models in Quantum Mechanics (TODO)"},{"id":"spherical-potential-todo","level":2,"text":"Spherical Potential (TODO)"},{"id":"hydrogen-atom-todo","level":2,"text":"Hydrogen Atom (TODO)"},{"id":"motion-in-a-uniform-magnetic-field-todo","level":2,"text":"Motion in a Uniform Magnetic Field (TODO)"},{"id":"approximations-todo","level":1,"text":"Approximations (TODO)"},{"id":"stationary-perturbation-theory-todo","level":2,"text":"Stationary Perturbation Theory (TODO)"},{"id":"variational-method-todo","level":2,"text":"Variational Method (TODO)"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"historical-remarks","level":1,"text":"Historical Remarks"},{"id":"discovery-of-electron","level":2,"text":"Discovery of Electron"},{"id":"blackbody-radiation","level":2,"text":"Black-body Radiation"},{"id":"establishment-of-the-nuclear-model-of-the-atom","level":2,"text":"Establishment of the Nuclear Model of the Atom"},{"id":"bohr-atomic-model","level":2,"text":"Bohr Atomic Model"},{"id":"sterngerlach-experiment","level":2,"text":"Stern-Gerlach Experiment"},{"id":"the-compton-effect-and-the-de-broglie-hypothesis","level":2,"text":"The Compton Effect and the de Broglie Hypothesis"},{"id":"compton-effect","level":3,"text":"Compton Effect"},{"id":"davisson-germer-experiment","level":3,"text":"Davisson–Germer Experiment"},{"id":"quantum-mechanics-postulates","level":1,"text":"Quantum Mechanics Postulates"},{"id":"mathematical-notes","level":2,"text":"Mathematical Notes"},{"id":"statespace-postulate","level":2,"text":"State-Space Postulate"},{"id":"observable-postulate","level":2,"text":"Observable Postulate"},{"id":"born-probability-postulate","level":2,"text":"Born Probability Postulate"},{"id":"postmeasurement-state-postulate","level":2,"text":"Post-Measurement State Postulate"},{"id":"time-evolution-postulate","level":2,"text":"Time Evolution Postulate"},{"id":"composite-system-postulate-and-identical-particles","level":2,"text":"Composite System Postulate and Identical Particles"},{"id":"density-matrix-and-von-neumann-entropy","level":2,"text":"Density Matrix and von Neumann Entropy"},{"id":"the-definition-of-density-matrix","level":3,"text":"The Definition of Density Matrix"},{"id":"the-time-evolution-of-density-matrix","level":3,"text":"The Time Evolution of Density Matrix"},{"id":"unitary-evolution-preserves-von-neumann-entropy","level":3,"text":"Unitary Evolution Preserves von Neumann Entropy"},{"id":"onedimensional-quantum-mechanics-models","level":1,"text":"One-Dimensional Quantum Mechanics Models"},{"id":"particle-in-an-infinite-square-well","level":2,"text":"Particle in an Infinite Square Well"},{"id":"1d-quantum-tunneling","level":2,"text":"1-D Quantum Tunneling"},{"id":"rectangular-barrier-and-boundary-conditions","level":3,"text":"Rectangular Barrier and Boundary Conditions"},{"id":"transmission-and-reflection-coefficients","level":3,"text":"Transmission and Reflection Coefficients"},{"id":"limiting-cases-and-physical-interpretation","level":3,"text":"Limiting Cases and Physical Interpretation"},{"id":"quantum-harmonic-oscillator","level":2,"text":"Quantum Harmonic Oscillator"},{"id":"threedimensional-models-in-quantum-mechanics-todo","level":1,"text":"Three-Dimensional Models in Quantum Mechanics (TODO)"},{"id":"spherical-potential-todo","level":2,"text":"Spherical Potential (TODO)"},{"id":"hydrogen-atom-todo","level":2,"text":"Hydrogen Atom (TODO)"},{"id":"motion-in-a-uniform-magnetic-field-todo","level":2,"text":"Motion in a Uniform Magnetic Field (TODO)"},{"id":"rotation-and-spin-todo","level":1,"text":"Rotation and Spin (TODO)"},{"id":"rotation-group-representation-todo","level":2,"text":"Rotation Group Representation (TODO)"},{"id":"spherical-harmonics-todo","level":2,"text":"Spherical Harmonics (TODO)"},{"id":"addition-of-angular-momentum-todo","level":2,"text":"Addition of Angular Momentum (TODO)"},{"id":"approximations-todo","level":1,"text":"Approximations (TODO)"},{"id":"stationary-perturbation-theory-todo","level":2,"text":"Stationary Perturbation Theory (TODO)"},{"id":"variational-method-todo","level":2,"text":"Variational Method (TODO)"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -203,17 +260,101 @@
         <script type="text/plain" id="article-markdown">
 # Historical Remarks
 
-## Two Clouds over Classical Physics
+## Discovery of Electron
+
+In 1859, Plücker discovered cathode rays.
+
+Thomson performed the following experiment to measure the charge-to-mass ratio of the electron.
+
+![81f6be23-6f2f-4248-9342-6290769295d0](../attachments/81f6be23-6f2f-4248-9342-6290769295d0-optimized.webp)
+
+- When no electromagnetic field is applied, the charge strikes the center of the screen.
+- With only an electric field $E$ applied, the electrons shift by $h$.
+- Upon applying a magnetic field $B$, the electrons return to the center.
+
+We can find that
+$$\left\{\begin{matrix}
+(\frac{Ee}{m}\frac{l}{v})/v=\frac{h}{L} \\
+evB=eE
+\end{matrix}\right.$$
+As a result,
+$$\frac{e}{m}=\frac{Eh}{LlB^2}\approx 7.6\times10^{10} C/kg$$
+
+It is significantly higher than hydrogen ion, so we can find that it is a new particle with negative charge.
+
+## Black-body Radiation
 
 In his 1900 lecture "Nineteenth-Century Clouds over the Dynamical Theory of Heat and Light", Lord Kelvin pointed out two "clouds" over classical physics:
 - The ether: the null result of the Michelson–Morley experiment.
 - The Maxwell–Boltzmann doctrine of equipartition of energy: it fails to explain, e.g., the measured specific heats of gases, and it is closely related to the black-body radiation problem (classical equipartition cannot reproduce the black-body spectrum).
 
-Black-body radiation is introduced in [Black Body](thermodynamics-and-statistical-physics.html#black-body). In 1900, Planck explained the black-body spectrum by assuming that the energy of the oscillators is quantized, $E=nh\nu$; this is the idea of <span style="color: red;">energy quantization</span>. In 1905, Einstein went further and proposed that light itself consists of quanta with energy $E=h\nu$, which explains the [Photoelectric Effect](optics.html#photoelectric-effect). Millikan's photoelectric experiments later confirmed Einstein's equation and provided a measurement of the Planck constant $h$.
+Considering about a cube with E&M standing wave:
+
+We have
+$$E_1=\epsilon_1\cos k_1x_1\sin k_2x_2\sin k_3x_3$$
+$$E_2=\epsilon_2\sin k_1x_1\cos k_2x_2\sin k_3x_3$$
+$$E_3=\epsilon_3\sin k_1x_1\sin k_2x_2\cos k_3x_3$$
+where
+$$k_i=\frac{n_i\pi}{a},n_i\in\mathbb{Z} $$
+Use Maxwell relation
+
+$$\nabla \cdot\mathbf{E}=0\Rightarrow k_1\epsilon_1+k_2\epsilon_2+k_3\epsilon_3=0$$
+
+$$(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2})\mathbf{E}=0\Rightarrow n_1^2+n_2^2+n_3^2=\frac{\omega^2}{c^2}\frac{a^2}{\pi^2}$$
+
+So we have
+$$\# \text{modes in sphere}=N\approx \frac{4}{3}\pi\frac{\omega^3}{c^3}\frac{a^3}{\pi^3}\times2(\text{polarization})\times\frac{1}{8}(\text{only positive}) $$
+
+Considering $(\omega,\omega+\mathrm{d}\omega)$, then
+$$\mathrm{d} N\approx \frac{\omega^2}{c^3}\frac{V}{\pi^2} \mathrm{d}\omega$$
+To transform it into energy, we use <span style="color: red;">equipartition</span>, which consider every one has the same energy $k_B T$
+$$\rho(\omega,T)=\frac{\mathrm{d}E}{V\mathrm{d}\omega}=k_B T\frac{\omega^2}{\pi^2 c^3}$$
+<span style="color: red;">Rayleigh-Jeans Formula</span>:
+$$J(\omega,T)=\frac{k_BT}{8\pi^3c^2}\omega^2$$
+<span style="color: red;">UV disaster</span>
+
+Planck
+$$\epsilon=\hbar\omega$$
+
+<span style="color: red;">Partition function</span>
+$$Z=\sum_{n=0}^{+\infty}e^{-\frac{E_n}{k_BT}}$$
+$$E=-\frac{\mathrm{d}}{\mathrm{d}\beta}\log Z=\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}$$
+
+When
+$$k_BT \gg\hbar\omega$$
+we have
+$$E\to k_BT$$
+$$\rho=\frac{\mathrm{d}E}{V\mathrm{d}\omega}=\frac{\mathrm{d}N}{V\mathrm{d}\omega}\frac{\hbar\omega}{e^{\hbar\omega/k_BT}-1}$$
+$$J(\omega,T)=\frac{1}{8\pi^3c^2}\frac{\hbar\omega^3}{e^{\hbar\omega/k_BT}-1}$$
+
+$$\hbar=1.05\times10^{-34}J\cdot s$$
+$$h=2\pi\hbar$$
+In 1900, Planck explained the black-body spectrum by assuming that the energy of the oscillators is quantized, $E=nh\nu$; this is the idea of <span style="color: red;">energy quantization</span>. In 1905, Einstein went further and proposed that light itself consists of quanta with energy $E=h\nu$, which explains the [Photoelectric Effect](optics.html#photoelectric-effect). Millikan's photoelectric experiments later confirmed Einstein's equation and provided a measurement of the Planck constant $h$.
+## Establishment of the Nuclear Model of the Atom
+
+In 1896, Becquerel discovered the phenomenon of radioactivity, and the rays he identified were named $\alpha$ rays. It is verified as Helium nucleus by Ernest Rutherford.
+
+In 1909, under the guidance of Ernest Rutherford, Hans Geiger and Ernest Marsden conducted the famous alpha-particle gold-foil scattering experiment. 
+
+
+
+In 1911, based on the results of scattering experiments, Rutherford proposed a nuclear structure model of the atom, believing that the positive charge and most of the mass of the atom are concentrated in a very small nucleus.
+
+
+## Bohr Atomic Model
+
+To solve the problem proposed by nuclear model of the atom, Bohr established the Bohr atomic model in 1913. It was based on three hypothesis:
+- asdf
+- asdf
+- 
+
+One of the significant early experimental pieces of evidence supporting the Bohr model of the atom is the Franck–Hertz experiment (1914). The core objective of it was to verify that the internal energy of atoms is quantized rather than continuously variable.
 
 ## Stern-Gerlach Experiment
 
-Scientists wondered whether other physical quantities are also discrete. The Stern–Gerlach experiment is a classic experiment showing that the component of an atom's angular momentum (magnetic moment) along a given direction is not continuous but can only take certain discrete values.
+Scientists wondered whether other physical quantities are also discrete. The Stern–Gerlach experiment (1922) is a classic experiment showing that the component of an atom's angular momentum (magnetic moment) along a given direction is not continuous but can only take certain discrete values.
+
+![Screenshot 2026-11-06 at 15.14.47](../attachments/Screenshot%202026-11-06%20at%2015.14.47-optimized.webp)
 
 Ag: $[\mathrm{Kr}]\,4d^{10}5s^1$. The magnetic moment of a silver atom comes from the spin of its single unpaired $5s$ electron (the orbital angular momentum is $L=0$).
 
@@ -225,7 +366,7 @@ $$\mathbf{F}=\nabla(\mathbf{\mu}\cdot\mathbf{B}),\qquad F_z\approx\mu_z\frac{\pa
 
 S-G sequential experiment:
 
-![S-G sequence experiment](../attachments/S-G%20sequence%20experiment.jpg){width=450}
+![S-G sequence experiment](../attachments/S-G%20sequence%20experiment.jpg){width=600}
 
 Explanation: the first S-G apparatus along $z$ acts as a filter and selects $|z+\rangle$. A subsequent measurement along a perpendicular axis ($x$ or $y$) gives the two outcomes with probability $1/2$ each. Measuring $z$ again after that gives $z+$ and $z-$ with probability $1/2$ each again, because the perpendicular measurement destroys the earlier $z$ information.
 
@@ -235,6 +376,21 @@ In the $z$ basis,
 $$\left | z+  \right \rangle = \begin{pmatrix} 1\\0\end{pmatrix},\left | z-  \right \rangle = \begin{pmatrix} 0\\1\end{pmatrix}$$
 $$\left | x\pm  \right \rangle =\frac{1}{\sqrt{2}} \begin{pmatrix} 1\\\pm 1\end{pmatrix}$$
 $$\left | y+  \right \rangle =\frac{1}{\sqrt{2}} \begin{pmatrix} 1\\i\end{pmatrix},\left | y-  \right \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} 1\\-i\end{pmatrix}$$
+## The Compton Effect and the de Broglie Hypothesis
+
+In 1923, French physicist Louis de Broglie proposed that not only does light exhibit wave-particle duality, but material particles—such as electrons—also possess wave-like properties. 
+
+We can use the following formula to calculate the wave length.
+$$\lambda=\frac{h}{p}$$
+We have two experiments to verify the hypothesis.
+### Compton Effect
+
+In 1923,
+
+### Davisson–Germer Experiment
+
+In 1927,
+
 
 # Quantum Mechanics Postulates
 
@@ -344,9 +500,12 @@ $$
 
 Ultimately, we arrive at
 $$
-\boxed{\hat{P} = -i\hbar\frac{\partial}{\partial x}}.
+\hat{P} = -i\hbar\frac{\partial}{\partial x}
 $$
-
+In three dimension, we have
+$$
+\boxed{\hat{P} = -i\hbar\nabla}.
+$$
 
 ## Born Probability Postulate
 
@@ -429,11 +588,15 @@ where $H$ is the Hamiltonian (the quantum counterpart of [the classical Hamilton
 
 In [From Hamilton–Jacobi to the Schrödinger Equation](mechanism.html#from-hamilton-jacobi-to-the-schr-dinger-equation), we have a rough derivation from classical physics.
 
-The solution is 
-$$|\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle$$
-where $U$ is a unitary operator. For a time-independent $H$, 
-$$U(t,t_0)=e^{-iH(t-t_0)/\hbar}$$
+We can get the Hamiltonian as
+$$H=\frac{p^2}{2m}+V=-\frac{\hbar^2}{2m}\nabla^2+V $$
 
+If operator $H$ is not related to the time $t$, we can find that 
+$$\frac{\partial}{\partial t}|\psi(t)\rangle=\frac{H}{i\hbar}|\psi(t)\rangle$$
+As a result, we can use [Algebra](../math/algebra.html) to solve that
+$$|\psi(t)\rangle=e^{-\frac{i}{\hbar}Ht}|\psi(0)\rangle$$
+We can define the time-evolution operator $U$ :
+$$U(t,t_0)=e^{-iH(t-t_0)/\hbar}$$
 Therefore, 
 $$\boxed{\text{Without measurement, quantum time evolution is linear, deterministic, and unitary.}}$$
 
@@ -598,18 +761,187 @@ The physical meaning is:
 - Measurements and open systems: the derivation assumes uninterrupted unitary evolution. Measurement and non-unitary open-system dynamics require a separate analysis, and the entropy need not remain constant in those settings.
 
 
-# One-Dimensional Quantum Mechanics Models (TODO)
+# One-Dimensional Quantum Mechanics Models
 
-## Particle in a 1-D Well (TODO)
+For a time-independent potential $V(x)$, the one-dimensional Schrödinger equation is
+$$i\hbar\frac{\partial\psi}{\partial t}=\left[-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}+V(x)\right]\psi.$$
+To find stationary states, use the separation ansatz
+$$\psi(x,t)=u(x)T(t).$$
+Substitution and division by $u(x)T(t)$ give
+$$i\hbar\frac{T'(t)}{T(t)}=-\frac{\hbar^2}{2m}\frac{u''(x)}{u(x)}+V(x).$$
+The left-hand side depends only on $t$, while the right-hand side depends only on $x$. Both must therefore equal a constant $E$:
+$$i\hbar\frac{T'}{T}=E,\qquad
+-\frac{\hbar^2}{2m}u''+V(x)u=Eu.$$
+The time dependence is
+$$T(t)=T(0)e^{-iEt/\hbar}.$$
+For bound states, the normalizability of $u$ restricts the allowed energies to a discrete set $E_n$, giving the stationary states
+$$\psi_n(x,t)=u_n(x)e^{-iE_nt/\hbar}.$$
+Scattering states instead form a continuous energy spectrum and are not individually normalizable.
 
-## 1-D Quantum Tunneling (TODO)
+## Particle in an Infinite Square Well
 
-## Orthonormal Basis of Space (TODO)
+Consider the potential
+$$V(x)=\begin{cases}
+0,&0<x<a,\\
+\infty,&x<0\ \text{or}\ x>a.
+\end{cases}$$
+The wave function vanishes outside the well, and the boundary conditions at the infinite walls are
+$$u(0)=u(a)=0.$$
+Inside the well, the time-independent Schrödinger equation becomes
+$$-\frac{\hbar^2}{2m}u''=Eu,$$
+or
+$$u''+k^2u=0,\qquad k^2=\frac{2mE}{\hbar^2}.$$
+Its general solution is
+$$u(x)=A\sin(kx)+B\cos(kx).$$
+The condition $u(0)=0$ gives $B=0$, while $u(a)=0$ requires
+$$\sin(ka)=0.$$
+Excluding the identically zero solution, the allowed wave numbers are
+$$k_n=\frac{n\pi}{a},\qquad n=1,2,\ldots,$$
+and the corresponding energies are
+$$\boxed{E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}}.$$
+The spatial eigenfunctions are $u_n(x)=A_n\sin(k_nx)$. Normalization requires
+$$\int_0^a|u_n(x)|^2\,\mathrm{d}x=1,$$
+so, up to an overall phase,
+$$\boxed{u_n(x)=\sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right),\qquad0<x<a}.$$
+![download-1](../attachments/download-1.svg)
 
-## Quantum Harmonic Oscillator (TODO)
+A general normalized state in the well can be expanded as
+$$\boxed{\psi(x,t)=\sum_{n=1}^{\infty}c_n\sqrt{\frac{2}{a}}\sin\left(\frac{n\pi x}{a}\right)e^{-iE_nt/\hbar}},$$
+where $\sum_{n=1}^{\infty}|c_n|^2=1$.
+## 1-D Quantum Tunneling
 
-$$\hat a |n\rangle = \sqrt n |n-1\rangle$$
-$$\hat a^\dagger |n\rangle = \sqrt{n+1} |n+1\rangle$$
+### Rectangular Barrier and Boundary Conditions
+
+Consider a particle of mass $m$ incident from the left on the rectangular potential barrier
+$$V(x)=\begin{cases}
+V_0,&0\leq x\leq a,\\
+0,&x<0\ \text{or}\ x>a,
+\end{cases}
+\qquad V_0>0.$$
+For a stationary scattering state with energy $E>0$,
+$$\Psi(x,t)=u(x)e^{-iEt/\hbar},$$
+and the time-independent Schrödinger equation is
+$$-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2u}{\mathrm{d}x^2}+V(x)u=Eu.$$
+Outside the barrier, define
+$$k=\frac{\sqrt{2mE}}{\hbar}.$$
+Since the potential is piecewise constant and finite, both $u$ and its first derivative must be continuous at $x=0$ and $x=a$. Continuity of $u$ follows from the Schrödinger equation; integrating it across an infinitesimal interval containing either discontinuity gives continuity of $u'$.
+
+First consider the classically forbidden case $0<E<V_0$. Inside the barrier, define
+$$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.$$
+For incidence from the left, there is no incoming wave from $x=+\infty$, so the spatial wave function has the form
+$$u(x)=\begin{cases}
+e^{ikx}+re^{-ikx},&x<0,\\
+Ce^{\kappa x}+De^{-\kappa x},&0\leq x\leq a,\\
+\tau e^{ik(x-a)},&x>a.
+\end{cases}$$
+Here $r$ and $\tau$ are the reflection and transmission amplitudes. The factor $e^{-ika}$ in the transmitted wave is only a phase convention and does not affect probabilities.
+
+At $x=0$, continuity of $u$ and $u'$ gives
+$$1+r=C+D,$$
+$$ik(1-r)=\kappa(C-D).$$
+At $x=a$, the same conditions give
+$$Ce^{\kappa a}+De^{-\kappa a}=\tau,$$
+$$\kappa\left(Ce^{\kappa a}-De^{-\kappa a}\right)=ik\tau.$$
+Solving the last two equations for $C$ and $D$ yields
+$$C=\frac{\tau}{2}e^{-\kappa a}\left(1+\frac{ik}{\kappa}\right),\qquad
+D=\frac{\tau}{2}e^{\kappa a}\left(1-\frac{ik}{\kappa}\right).$$
+Substitution into the conditions at $x=0$ gives
+$$1+r=\tau\left[\cosh(\kappa a)-\frac{ik}{\kappa}\sinh(\kappa a)\right],$$
+$$1-r=\tau\left[\cosh(\kappa a)+\frac{i\kappa}{k}\sinh(\kappa a)\right].$$
+Adding these equations, we obtain the transmission amplitude
+$$\boxed{\tau=\frac{2}{2\cosh(\kappa a)+i\left(\dfrac{\kappa}{k}-\dfrac{k}{\kappa}\right)\sinh(\kappa a)}}.$$
+
+### Transmission and Reflection Coefficients
+
+The probability current associated with a one-dimensional stationary wave function is
+$$j=\frac{\hbar}{m}\operatorname{Im}\left(u^*\frac{\mathrm{d}u}{\mathrm{d}x}\right).$$
+The incident and transmitted currents are therefore
+$$j_{\mathrm{inc}}=\frac{\hbar k}{m},\qquad
+j_{\mathrm{tr}}=\frac{\hbar k}{m}|\tau|^2.$$
+The <span style="color: red;">transmission coefficient</span> is
+$$T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}=|\tau|^2.$$
+Taking the squared modulus of $\tau$ and using $\cosh^2z-\sinh^2z=1$ gives
+$$\boxed{T=\left[1+\frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right]^{-1},\qquad0<E<V_0}.$$
+The reflection coefficient is $R=|r|^2$. Eliminating $\tau$ from the matching equations gives
+$$r=-\frac{i\tau}{2}\left(\frac{k}{\kappa}+\frac{\kappa}{k}\right)\sinh(\kappa a),$$
+and hence
+$$R=\frac{\dfrac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)}{1+\dfrac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)}.$$
+Thus, probability conservation is explicitly satisfied:
+$$\boxed{R+T=1}.$$
+
+For $E>V_0$, the particle propagates inside the barrier with wave number
+$$q=\frac{\sqrt{2m(E-V_0)}}{\hbar},$$
+so that
+$$u(x)=Ce^{iqx}+De^{-iqx},\qquad0\leq x\leq a.$$
+The matching calculation can be obtained from the preceding result by the analytic continuation $\kappa=iq$. The transmission coefficient becomes
+$$\boxed{T=\left[1+\frac{V_0^2}{4E(E-V_0)}\sin^2(qa)\right]^{-1},\qquad E>V_0}.$$
+At the boundary $E=V_0$, the wave function inside the barrier is linear, $u=C+Dx$. Taking the limit of either expression gives
+$$\boxed{T=\left(1+\frac{ma^2V_0}{2\hbar^2}\right)^{-1},\qquad E=V_0}.$$
+
+### Limiting Cases and Physical Interpretation
+
+For a thick or high barrier, $\kappa a\gg1$, so $\sinh(\kappa a)\simeq e^{\kappa a}/2$. When the exponential term dominates the denominator,
+$$T\simeq\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a},$$
+and therefore
+$$\boxed{T\propto\exp\left[-\frac{2a}{\hbar}\sqrt{2m(V_0-E)}\right]}.$$
+The exponential dependence on $a$ and $\sqrt{V_0-E}$ is the most important feature of tunneling. Even though $|\tau|$ can be very small, it is not exactly zero for a finite barrier.
+
+Inside a barrier with $E<V_0$, the wave function is a combination of growing and decaying exponentials rather than an oscillatory traveling wave. Both exponentials are generally required by the two boundaries. The nonzero transmitted amplitude results from the wave function and its derivative remaining continuous across the entire barrier; tunneling does not require an external source to supply the energy difference $V_0-E$.
+
+For $E>V_0$, transmission is generally nonzero but reflection can still occur because the wave number changes at the boundaries. Perfect transmission occurs at the resonances
+$$qa=n\pi,\qquad n=1,2,\ldots,$$
+or equivalently
+$$\boxed{E_n=V_0+\frac{n^2\pi^2\hbar^2}{2ma^2}}.$$
+As $E\to\infty$, $T\to1$, recovering the classical expectation. In contrast, for $0<E<V_0$, a classical particle would always be reflected, whereas quantum mechanics predicts $T>0$.
+
+For a smoothly varying barrier, the thick-barrier result generalizes to the WKB estimate
+$$\boxed{T\simeq\exp\left[-2\int_{x_1}^{x_2}\kappa(x)\,\mathrm{d}x\right],\qquad
+\kappa(x)=\frac{\sqrt{2m[V(x)-E]}}{\hbar}},$$
+where $x_1$ and $x_2$ are the classical turning points satisfying $V(x_1)=V(x_2)=E$.
+
+Tunneling explains, among other phenomena, alpha decay of atomic nuclei, the current in tunnel diodes, and the strong distance dependence of the current in a scanning tunneling microscope. In a tunneling-rate problem, the transmission coefficient is typically multiplied by an attempt frequency describing how often the particle reaches the barrier.
+## Quantum Harmonic Oscillator
+
+The <span style="color: red;">quantum harmonic oscillator</span> has the potential
+$$V(x)=\frac{1}{2}m\omega^2x^2,$$
+where $\omega$ is the classical angular frequency. Its time-independent Schrödinger equation is
+$$-\frac{\hbar^2}{2m}u''(x)+\frac{1}{2}m\omega^2x^2u(x)=Eu(x).$$
+Introduce the dimensionless variables
+$$\xi=\sqrt{\frac{m\omega}{\hbar}}x,\qquad
+\lambda=\frac{2E}{\hbar\omega}.$$
+The equation then becomes
+$$\frac{\mathrm{d}^2u}{\mathrm{d}\xi^2}+(\lambda-\xi^2)u=0.$$
+The Gaussian decay required at infinity motivates the substitution
+$$u(\xi)=e^{-\xi^2/2}\varphi(\xi).$$
+Since
+$$\frac{\mathrm{d}^2u}{\mathrm{d}\xi^2}
+=e^{-\xi^2/2}\left[\varphi''-2\xi\varphi'+(\xi^2-1)\varphi\right],$$
+we obtain
+$$\boxed{\varphi''-2\xi\varphi'+(\lambda-1)\varphi=0}.$$
+Requiring $u$ to be normalizable terminates the power-series solution for $\varphi$ and imposes the quantization condition (see [Hermite Equation and Hermite Polynomials](../math/equations-of-mathematical-physics.html#hermite-equation-and-hermite-polynomials) for the detailed power-series argument)
+$$\lambda=2n+1,\qquad n=0,1,2,\ldots.$$
+The equation consequently reduces to the Hermite equation
+$$\varphi_n''-2\xi\varphi_n'+2n\varphi_n=0.$$
+Its polynomial solutions are the physicists' Hermite polynomials $H_n(\xi)$, so $\varphi_n(\xi)=H_n(\xi)$. The energy levels are therefore
+$$\boxed{E_n=\hbar\omega\left(n+\frac{1}{2}\right),\qquad n=0,1,2,\ldots}.$$
+In particular, the ground state has nonzero zero-point energy $E_0=\hbar\omega/2$.
+
+The normalized eigenfunctions are
+$$\boxed{u_n(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}H_n(\xi)e^{-\xi^2/2}},$$
+where $\xi=\sqrt{m\omega/\hbar}\,x$. They satisfy
+$$\int_{-\infty}^{\infty}u_m^*(x)u_n(x)\,\mathrm{d}x=\delta_{mn}.$$
+![download-2](../attachments/download-2.svg)
+
+A general normalized state can be expanded as
+$$\boxed{\psi(x,t)=\sum_{n=0}^{\infty}c_nu_n(x)e^{-iE_nt/\hbar}},$$
+where $\sum_{n=0}^{\infty}|c_n|^2=1$.
+# Three-Dimensional Models in Quantum Mechanics (TODO)
+
+## Spherical Potential (TODO)
+
+## Hydrogen Atom (TODO)
+
+## Motion in a Uniform Magnetic Field (TODO)
 
 # Rotation and Spin (TODO)
 
@@ -623,13 +955,6 @@ $$\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}$$
 
 ## Addition of Angular Momentum (TODO)
 
-# Three-Dimensional Models in Quantum Mechanics (TODO)
-
-## Spherical Potential (TODO)
-
-## Hydrogen Atom (TODO)
-
-## Motion in a Uniform Magnetic Field (TODO)
 
 # Approximations (TODO)
 
