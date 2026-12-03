@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Mathematical Statistics, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Mathematical Statistics | Yang">
+    <meta property="og:description" content="Study notes by Yang on Mathematical Statistics, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/math/mathematical-statistics.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mathematical Statistics | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Mathematical Statistics, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Mathematical Statistics | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../math.html" class="article-back-link">&larr; Mathematics</a>
+            <h1>Mathematical Statistics</h1>
+            <p>Corresponding courses in USTC:<br>
+            Probability Theory and Mathematical Statistics (STAT2002)</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Estimation</span>
+                    <span>Hypothesis Testing</span>
+                    <span>Bayesian Inference</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>Given data, how do we estimate an unknown quantity, and how uncertain is the estimate?</li>
+<li>When does a difference in the data reflect a real effect and not chance, the analysis choices, or the composition of the sample?</li>
+<li>How do we combine prior physical knowledge with observations, and how do we check that the resulting model is trustworthy?</li>
+<li>How do we model counts, proportions, outliers and unlabelled data, and what changes when observations are correlated in space?</li>
+</ul>
+<p>Probability theory, in <a href="probability-theory.html#random-variables-and-distributions">Random Variables and Distributions</a>, reasons from a known distribution to data. Statistics goes the other way.</p>
+<h2 id="estimation">Estimation</h2>
+<p>A <span class="obsidian-red">statistical model</span> is a family of distributions $\{p(y\mid\theta)\}$ indexed by a parameter $\theta$; the data $y=(y_1,\dots,y_n)$ are assumed drawn from one member. A statistic is a function of the data, and an estimator $\hat\theta$ is a statistic used to approximate $\theta$. The sample mean and the sample variance are $$\bar y=\frac1n\sum_{i=1}^ny_i,\qquad s^2=\frac{1}{n-1}\sum_{i=1}^n(y_i-\bar y)^2.$$</p>
+<p>An estimator is judged by its sampling distribution:</p>
+<ul>
+<li>bias: $E[\hat\theta]-\theta$; unbiased if it vanishes. $s^2$ is unbiased for $\sigma^2$, which is the reason for the divisor $n-1$.</li>
+<li>mean squared error: $E\big[(\hat\theta-\theta)^2\big]=\operatorname{Var}(\hat\theta)+\text{bias}^2$.</li>
+<li>consistency: $\hat\theta\to\theta$ in probability as $n\to\infty$.</li>
+<li>standard error: the standard deviation of $\hat\theta$, or an estimate of it. For $\bar y$ it is $s/\sqrt n$.</li>
+</ul>
+<h3 id="maximum-likelihood">Maximum Likelihood</h3>
+<p>For observed data, the <span class="obsidian-red">likelihood</span> is the model density regarded as a function of the parameter, $L(\theta)=p(y\mid\theta)$, and $\ell(\theta)=\ln L(\theta)$. The maximum likelihood estimator (MLE) is $$\hat\theta=\arg\max_\theta\ell(\theta).$$ For independent $y_i\sim N(\mu,\sigma^2)$, $\hat\mu=\bar y$ and $\hat\sigma^2=\frac1n\sum(y_i-\bar y)^2$; for Bernoulli$(p)$ data with $k$ successes, $\hat p=k/n$. With independent normal errors of known variance, maximizing the likelihood is the same as least squares in <a href="numerical_analysis.html#fitting">Fitting</a>.</p>
+<p>The Fisher information of one observation is $$I(\theta)=E\Big[\Big(\frac{\partial}{\partial\theta}\ln p(y\mid\theta)\Big)^2\Big]=-E\Big[\frac{\partial^2}{\partial\theta^2}\ln p(y\mid\theta)\Big].$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Cramér–Rao Bound and Asymptotic Normality</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Under regularity conditions, every unbiased estimator from $n$ independent observations satisfies $\operatorname{Var}(\hat\theta)\ge\dfrac{1}{nI(\theta)}$, and the MLE attains the bound asymptotically: $$\sqrt n(\hat\theta-\theta)\xrightarrow{\ d\ }N\big(0,I(\theta)^{-1}\big).$$</p></div></div>
+<h3 id="confidence-intervals">Confidence Intervals</h3>
+<p>A $1-\alpha$ <span class="obsidian-red">confidence interval</span> is a random interval $[L(y),U(y)]$ with $$P_\theta\big(L(y)\le\theta\le U(y)\big)\ge1-\alpha\quad\text{for every }\theta.$$ The probability refers to the procedure over repeated data sets. It is not the probability that $\theta$ lies in the one interval computed. For a normal mean with unknown variance, $$\bar y\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n},$$ where the $t$ quantile exceeds the normal quantile $1.96$ for small $n$ (for $n=10$ and $\alpha=0.05$ it is $2.262$). By the central limit theorem in <a href="probability-theory.html#limit-theorems">Limit Theorems</a>, $\hat\theta\pm1.96\,\mathrm{se}$ is an approximate $95\%$ interval for most estimators when $n$ is large.</p>
+<h2 id="principal-component-analysis">Principal Component Analysis</h2>
+<p>For data vectors $\mathbf x_1,\dots,\mathbf x_n\in\mathbb R^d$ with mean $\bar{\mathbf x}$, the sample covariance matrix is $$S=\frac{1}{n-1}\sum_{i=1}^n(\mathbf x_i-\bar{\mathbf x})(\mathbf x_i-\bar{\mathbf x})^\top.$$ <span class="obsidian-red">Principal component analysis</span> (PCA) finds the orthogonal directions along which the data vary most.</p>
+<ol>
+<li>Calculate the data covariance matrix.</li>
+<li>Perform SVD decomposition on the covariance matrix.</li>
+<li>Identify the principal axes (corresponding to the larger eigenvalues).</li>
+<li>Project the data onto the principal axes.</li>
+<li>Reconstruct the low-dimensional data by projecting it back onto the original axes.</li>
+</ol>
+<p>Since $S$ is symmetric positive semidefinite, its singular value decomposition coincides with its eigendecomposition $S=V\Lambda V^\top$, $\lambda_1\ge\cdots\ge\lambda_d\ge0$. The first principal axis $\mathbf v_1$ maximizes the variance $\mathbf v^\top S\mathbf v$ of the projected data over unit vectors, by the Rayleigh quotient bound in <a href="algebra.html#hermitian-operators">Hermitian Operators</a>, and the maximum is $\lambda_1$; each later axis does the same among directions orthogonal to the earlier ones. Equivalently, if $X$ is the centred data matrix with rows $(\mathbf x_i-\bar{\mathbf x})^\top$ and $X=U\Sigma V^\top$, then $S=\dfrac{1}{n-1}V\Sigma^\top\Sigma V^\top$, so the principal axes are the right singular vectors of $X$ and $\lambda_i=\sigma_i^2/(n-1)$.</p>
+<p>Keeping the first $k$ axes, the fraction of variance retained is $\sum_{i\le k}\lambda_i\big/\sum_i\lambda_i$, and by <a href="algebra.html#eckartyoungmirsky-theorem">Eckart-Young-Mirsky Theorem</a> the reconstruction is the best rank-$k$ approximation of $X$ in the least-squares sense. The components depend on the units of the variables, so variables on different scales are usually standardized first.</p>
+<p>The eigendecomposition of an arbitrary square matrix is not a substitute for the SVD. A grey-scale image is in general a non-symmetric matrix $A$: its eigenvalues may be complex, its eigenvectors are not orthogonal, and truncating $A=P\Lambda P^{-1}$ to the largest $|\lambda_i|$ is not a best approximation in any norm. The truncated SVD is, by the theorem just cited. The two coincide only for symmetric positive semidefinite matrices such as $S$.</p>
+<h3 id="space-time-data">Space–Time Data</h3>
+<p>For a field observed at $p$ locations and $n$ times, such as a set of GNSS position time series or a stack of InSAR displacement maps, arrange the data as $X\in\mathbb R^{n\times p}$ with one row per epoch and one column per location, and remove the time mean of each column. In $X=U\Sigma V^\top$,</p>
+<ul>
+<li>the columns of $V$ are spatial patterns, called empirical orthogonal functions in geophysics;</li>
+<li>the columns of $U\Sigma$ are the time series of their amplitudes;</li>
+<li>component $j$ contributes $\sigma_j\mathbf u_j\mathbf v_j^\top$ to the data and the fraction $\sigma_j^2/\sum_i\sigma_i^2$ of the variance.</li>
+</ul>
+<p>When $p\gg n$, the economy-size SVD of $X$ is far cheaper than forming the $p\times p$ covariance matrix. A signal common to all locations, such as a regional seasonal motion or a reference-frame error (common-mode error), appears as a leading component with a nearly uniform spatial pattern, and subtracting it is a standard way of reducing the scatter of the individual series.</p>
+<p>Points to keep in mind when interpreting the components:</p>
+<ul>
+<li>The sign of each pair $(\mathbf u_j,\mathbf v_j)$ is arbitrary; only their product is determined.</li>
+<li>The components are orthogonal by construction. Physical processes need not be, so a component is in general a mixture of processes, and one process may be spread over several components.</li>
+<li>Variables with different units or noise levels must be standardized, but standardizing displacements in a common unit discards the relative amplitudes, which are usually the signal.</li>
+<li>A component is determined only as well as its eigenvalue is separated from its neighbours. By North&#039;s rule of thumb the sampling error of $\lambda_j$ is about $\lambda_j\sqrt{2/n}$, and components whose eigenvalues differ by less than this are an arbitrary rotation of one another.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $119$ InSAR displacement maps of $2500$ pixels over a subsiding oilfield, with velocities between $-77$ and $-17$ mm/yr, the first component carries $99.84\%$ of the variance. Reconstruction with $K$ components gives root-mean-square displacement residuals of $1.81$, $0.78$ and $0.44$ mm for $K=1,3,5$. The whole field is described by one spatial pattern multiplied by one time function. This shows that the subsidence has a fixed shape and a common history; it does not show that a single physical process is responsible.</p></div></div>
+<h2 id="hypothesis-testing">Hypothesis Testing</h2>
+<p>A test compares a null hypothesis $H_0$ with an alternative $H_1$ using a test statistic $T(y)$ whose distribution under $H_0$ is known. The <span class="obsidian-red">p-value</span> is the probability, under $H_0$, of a statistic at least as extreme as the one observed: $$p=P_{H_0}\big(T(Y)\ge T(y_{\text{obs}})\big).$$ $H_0$ is rejected at level $\alpha$ if $p\le\alpha$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>$H_0$ true</th><th>$H_0$ false</th></tr></thead><tbody><tr><td>Reject $H_0$</td><td>Type I error, probability $\alpha$</td><td>Correct, probability $1-\beta$ (power)</td></tr><tr><td>Do not reject</td><td>Correct</td><td>Type II error, probability $\beta$</td></tr></tbody></table></div>
+<p>Points that are often misread:</p>
+<ul>
+<li>Under $H_0$ the p-value is uniformly distributed on $[0,1]$. It is not the probability that $H_0$ is true.</li>
+<li>Failing to reject is not evidence for $H_0$. A wide confidence interval that includes zero is compatible both with no effect and with a large one; only an interval that excludes all effects of practical size supports their absence.</li>
+<li>A test at level $\alpha$ rejects exactly when the $1-\alpha$ confidence interval excludes the null value, so the interval carries strictly more information.</li>
+<li>Statistical significance depends on $n$; with enough data, negligible effects become significant.</li>
+</ul>
+<p>Common tests: the $t$ test for a mean or a difference of means; the $\chi^2$ test for counts; the likelihood ratio test, where under $H_0$ the statistic $2\big[\ell(\hat\theta)-\ell(\hat\theta_0)\big]$ is asymptotically $\chi^2_k$ with $k$ the number of constrained parameters (Wilks); and the permutation test, which obtains the null distribution by recomputing the statistic after randomly shuffling the group labels and needs no distributional assumption.</p>
+<h3 id="multiple-testing">Multiple Testing</h3>
+<p>If $m$ true null hypotheses are each tested at level $\alpha$, the expected number of false rejections is $m\alpha$, and for independent tests the probability of at least one is $1-(1-\alpha)^m$: already $40\%$ for $m=10$ and $\alpha=0.05$. Two error rates are controlled in practice. With $V$ false rejections among $R$ rejections,</p>
+<ul>
+<li>the family-wise error rate is $\mathrm{FWER}=P(V\ge1)$;</li>
+<li>the <span class="obsidian-red">false discovery rate</span> is $\mathrm{FDR}=E\big[V/\max(R,1)\big]$.</li>
+</ul>
+<p>The Bonferroni correction rejects $H_i$ when $p_i\le\alpha/m$. By the union bound, $\mathrm{FWER}\le m_0\cdot\alpha/m\le\alpha$, with no assumption on dependence, but the power is low for large $m$.</p>
+<p>The <span class="obsidian-red">Benjamini–Hochberg procedure</span> at level $q$: sort the p-values $p_{(1)}\le\cdots\le p_{(m)}$, find $$k=\max\Big\{i:\ p_{(i)}\le\frac{i}{m}q\Big\},$$ and reject the $k$ hypotheses with the smallest p-values (none if no such $i$ exists).</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Benjamini–Hochberg</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If the p-values are independent and $m_0$ of the $m$ null hypotheses are true, the procedure has $\mathrm{FDR}=\dfrac{m_0}{m}q\le q$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $H_i$ be a true null, so $p_i$ is uniform. Let $R^{(i)}$ be the number of rejections when $p_i$ is replaced by $0$; it depends only on the other p-values. If $H_i$ is rejected and $R=r$, then $p_i\le rq/m$, and lowering $p_i$ to $0$ does not change the rejected set, so $R^{(i)}=r$. Conversely, if $R^{(i)}=r$ and $p_i\le rq/m$, then $H_i$ is rejected and $R=r$. Hence $$E\Big[\frac{\mathbf 1\{H_i\text{ rejected}\}}{\max(R,1)}\Big]=\sum_{r=1}^m\frac1rP\Big(p_i\le\frac{rq}{m},\,R^{(i)}=r\Big)=\sum_{r=1}^m\frac1r\cdot\frac{rq}{m}P\big(R^{(i)}=r\big)=\frac qm,$$ using the independence of $p_i$ and $R^{(i)}$, and $R^{(i)}\ge1$. Summing over the $m_0$ true nulls gives the claim. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Ten p-values: $0.001,\ 0.008,\ 0.012,\ 0.021,\ 0.024,\ 0.041,\ 0.060,\ 0.074,\ 0.205,\ 0.512$. With $q=0.05$ the thresholds are $0.005i$. The largest $i$ with $p_{(i)}\le0.005i$ is $i=5$ ($0.024\le0.025$), so five hypotheses are rejected, including $p_{(2)}=0.008$ and $p_{(3)}=0.012$, which lie above or at their own thresholds only loosely but are carried by the step-up rule. Bonferroni ($p\le0.005$) rejects one; testing each at $0.05$ rejects six.</p></div></div>
+<p>Multiplicity also arises without a list of tests. When the endpoint, the subgroup, the filter settings or the exclusion rules are chosen after looking at the data, the nominal p-value no longer has its stated meaning. The remedy is to fix these choices in advance (pre-registration) and to label everything else as exploratory.</p>
+<h2 id="bayesian-inference">Bayesian Inference</h2>
+<p>In the Bayesian approach the parameter is itself given a distribution. The <span class="obsidian-red">prior</span> $p(\theta)$ expresses what is known before the data, and by Bayes&#039; theorem in <a href="probability-theory.html#probability-space-and-conditional-probability">Probability Space and Conditional Probability</a> the <span class="obsidian-red">posterior</span> is $$\boxed{p(\theta\mid y)=\frac{p(y\mid\theta)\,p(\theta)}{p(y)}\ \propto\ \text{likelihood}\times\text{prior}}$$ with the marginal likelihood (evidence) $p(y)=\int p(y\mid\theta)p(\theta)\,\mathrm{d}\theta$. Inference is summarized by the posterior mean, the posterior mode (MAP), and <span class="obsidian-red">credible intervals</span>, which do have the direct reading &quot;$\theta$ lies here with probability $0.95$, given the model and the data&quot;. Prediction of new data integrates over the parameter: $$p(\tilde y\mid y)=\int p(\tilde y\mid\theta)\,p(\theta\mid y)\,\mathrm{d}\theta.$$</p>
+<p>A prior is conjugate to a likelihood if the posterior belongs to the same family.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr></thead><tbody><tr><td>Binomial$(n,\theta)$, $k$ successes</td><td>Beta$(a,b)$</td><td>Beta$(a+k,\ b+n-k)$</td></tr><tr><td>Poisson$(\lambda)$, $n$ counts with sum $S$</td><td>Gamma$(\alpha,\beta)$</td><td>Gamma$(\alpha+S,\ \beta+n)$</td></tr><tr><td>$N(\mu,\sigma^2)$, $\sigma^2$ known, $n$ observations</td><td>$N(\mu_0,\tau^2)$</td><td>$N\Big(\dfrac{\mu_0/\tau^2+n\bar y/\sigma^2}{1/\tau^2+n/\sigma^2},\ \dfrac{1}{1/\tau^2+n/\sigma^2}\Big)$</td></tr></tbody></table></div>
+<p>In the normal case precisions add, and the posterior mean is the precision-weighted average of the prior mean and the data mean. As $n\to\infty$ the data dominate and the posterior concentrates around the MLE; with little or uninformative data the posterior stays close to the prior.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Prior Beta$(2,2)$ and $6$ successes in $18$ trials give the posterior Beta$(8,14)$, with mean $\frac{8}{22}=0.364$, mode $\frac{7}{20}=0.35$ and central $95\%$ credible interval $[0.181,\ 0.570]$. The MLE is $\frac{6}{18}=0.333$; the prior pulls the estimate slightly toward $\frac12$.</p></div></div>
+<p>Two properties must be checked in every application. A parameter is <span class="obsidian-red">identifiable</span> if different values give different distributions of the data; if the likelihood is flat in some direction, the posterior there equals the prior, however many observations are collected. And the conclusion should be reported with its sensitivity to the prior: if reasonable priors move the answer substantially, the data have not settled the question.</p>
+<h3 id="hierarchical-models">Hierarchical Models</h3>
+<p>When there are many related units (stations, pixels, events), each with its own parameter $\theta_j$, a <span class="obsidian-red">hierarchical model</span> gives the $\theta_j$ a common distribution whose hyperparameters $\phi$ are themselves estimated: $$y_j\sim p(y\mid\theta_j),\qquad \theta_j\sim p(\theta\mid\phi),\qquad \phi\sim p(\phi).$$ For normal data $y_j\sim N(\theta_j,\sigma_j^2)$ and $\theta_j\sim N(\mu,\tau^2)$, $$E[\theta_j\mid y_j,\mu,\tau]=(1-B_j)y_j+B_j\mu,\qquad B_j=\frac{\sigma_j^2}{\sigma_j^2+\tau^2}.$$ Each estimate is shrunk toward the common mean, more strongly when its own data are noisy. For $y_j=10$, $\sigma_j=4$, $\mu=0$, $\tau=2$, the shrinkage factor is $B_j=0.8$ and the posterior mean is $2$. This partial pooling lies between analysing every unit separately ($\tau\to\infty$) and assuming all units identical ($\tau\to0$).</p>
+<h2 id="markov-chain-monte-carlo">Markov Chain Monte Carlo</h2>
+<p>Posterior expectations $E[g(\theta)\mid y]=\int g(\theta)p(\theta\mid y)\,\mathrm{d}\theta$ rarely have closed forms, and the normalizing constant $p(y)$ is usually unknown. <span class="obsidian-red">Markov chain Monte Carlo</span> (MCMC) constructs a Markov chain whose stationary distribution is the posterior and uses the time average along the chain, which converges by the ergodic theorem in <a href="probability-theory.html#markov-chains">Markov Chains</a>.</p>
+<h3 id="monte-carlo-integration">Monte Carlo Integration</h3>
+<p>The simplest use of random numbers is with independent draws. To estimate $I=\int_\Omega g(\mathbf x)\,\mathrm{d}\mathbf x$, draw $\mathbf x_1,\dots,\mathbf x_n$ uniformly in a region $\Omega$ of volume $V$ and take $$\hat I=\frac Vn\sum_{i=1}^ng(\mathbf x_i),\qquad E[\hat I]=I,\qquad \operatorname{sd}(\hat I)=\frac{V\sigma_g}{\sqrt n},$$ with $\sigma_g$ the standard deviation of $g(\mathbf x)$. This is <span class="obsidian-red">Monte Carlo integration</span>. The error decreases as $n^{-1/2}$ whatever the dimension, whereas a quadrature rule of order $k$ on a grid of $n$ points in $d$ dimensions has error $n^{-k/d}$; Monte Carlo is the better method once $d&gt;2k$.</p>
+<p>The volume of a region is the case where $g$ is its indicator function: enclose the region in a box of volume $V$ and count the fraction $\hat p$ of points that fall inside. The count is binomial, so $$\hat V_{\text{region}}=V\hat p,\qquad \frac{\operatorname{sd}(\hat p)}{p}=\sqrt{\frac{1-p}{np}}.$$</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The unit ball in $\mathbb R^N$ has volume $$V_N=\frac{\pi^{N/2}}{\Gamma\big(\frac N2+1\big)},$$ which is $\pi$, $\frac43\pi$, $5.264$ and $2.550$ for $N=2,3,5,10$. It is enclosed in the cube $[-1,1]^N$ of volume $2^N$, and a point is inside if $\sum_kx_k^2\le1$. The fraction of the cube occupied is $0.785$, $0.524$, $0.164$ and $2.49\times10^{-3}$, and it is $2.5\times10^{-8}$ for $N=20$. With $n=10^6$ points the relative standard error is $0.05\%$ for $N=2$ and $2.0\%$ for $N=10$; a run for $N=10$ gave $2.494$. For $N=20$ the expected number of hits is $0.025$, and the estimate is almost certainly zero.</p></div></div>
+<p>The example shows why independent uniform sampling fails in high dimension: almost all of the volume of the cube is in its corners, away from where the integrand lives. A posterior distribution occupies a similarly negligible fraction of the parameter space. The remedy is to draw the points from a density concentrated where the integrand is large, which is importance sampling when that density can be sampled directly and Markov chain Monte Carlo when it cannot.</p>
+<h3 id="metropolis-hastings-algorithm">Metropolis–Hastings Algorithm</h3>
+<p>Let $\pi(\theta)$ be the target density, known up to a constant, and $q(\theta&#039;\mid\theta)$ a proposal density. From the current state $\theta$:</p>
+<ol>
+<li>Draw a proposal $\theta&#039;\sim q(\cdot\mid\theta)$.</li>
+<li>Compute the acceptance probability</li>
+</ol>
+<p>$$\alpha(\theta,\theta&#039;)=\min\Big(1,\ \frac{\pi(\theta&#039;)\,q(\theta\mid\theta&#039;)}{\pi(\theta)\,q(\theta&#039;\mid\theta)}\Big).$$</p>
+<ol>
+<li>With probability $\alpha$ move to $\theta&#039;$; otherwise stay at $\theta$, and count the current state again.</li>
+</ol>
+<p>Only the ratio $\pi(\theta&#039;)/\pi(\theta)$ enters, so the normalizing constant is never needed. For a symmetric proposal, $q(\theta&#039;\mid\theta)=q(\theta\mid\theta&#039;)$, the ratio reduces to $\pi(\theta&#039;)/\pi(\theta)$: moves uphill are always accepted and moves downhill sometimes.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The Metropolis–Hastings chain satisfies detailed balance with respect to $\pi$, so $\pi$ is a stationary distribution.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $\theta&#039;\ne\theta$ the transition density is $q(\theta&#039;\mid\theta)\alpha(\theta,\theta&#039;)$, and $$\pi(\theta)q(\theta&#039;\mid\theta)\alpha(\theta,\theta&#039;)=\min\big(\pi(\theta)q(\theta&#039;\mid\theta),\ \pi(\theta&#039;)q(\theta\mid\theta&#039;)\big),$$ which is symmetric in $\theta$ and $\theta&#039;$. Hence $\pi(\theta)P(\theta\to\theta&#039;)=\pi(\theta&#039;)P(\theta&#039;\to\theta)$. $\square$</p></div></div>
+<p>Stationarity alone does not guarantee convergence; the chain must also be irreducible and aperiodic, which holds for instance when $q$ is positive everywhere.</p>
+<p>Gibbs sampling updates one component at a time from its full conditional distribution $p(\theta_i\mid\theta_{-i},y)$. It is the Metropolis–Hastings algorithm with that conditional as the proposal, for which the acceptance probability is exactly $1$. Hamiltonian Monte Carlo uses the gradient of $\ln\pi$ to propose distant states with high acceptance, and is the standard choice for high-dimensional continuous models.</p>
+<h3 id="convergence-diagnostics">Convergence Diagnostics</h3>
+<p>The draws are correlated and the early ones depend on the starting point, so the output must be checked before it is used.</p>
+<ul>
+<li>Burn-in: discard the initial part of the chain.</li>
+<li>Step size: for a random-walk proposal, steps that are too small are accepted but move slowly, and steps that are too large are rejected. Acceptance rates of roughly $0.2$ to $0.5$ work well; the asymptotically optimal value in high dimension is $0.234$.</li>
+<li>Several chains: run chains from dispersed starting points and compare the between-chain variance with the within-chain variance. The statistic $\hat R$ tends to $1$ at convergence; values above about $1.01$ indicate that the chains have not mixed.</li>
+<li>Effective sample size: with autocorrelations $\rho_k$, $n$ draws carry the information of</li>
+</ul>
+<p>$$n_{\text{eff}}=\frac{n}{1+2\sum_{k\ge1}\rho_k}$$ independent ones. For autocorrelation $\rho_k=0.9^k$, $n_{\text{eff}}=n/19$. The Monte Carlo standard error of a posterior mean is the posterior standard deviation divided by $\sqrt{n_{\text{eff}}}$.</p>
+<p>No diagnostic can prove convergence. A chain trapped in one mode of a multimodal posterior looks perfectly healthy.</p>
+<h2 id="model-checking-and-calibration">Model Checking and Calibration</h2>
+<p>A posterior is conditional on the model. Three questions are distinct and are tested separately: is the computation correct, does the model reproduce the data it was fitted to, and does it predict data it has not seen.</p>
+<h3 id="simulationbased-calibration">Simulation-Based Calibration</h3>
+<p><span class="obsidian-red">Simulation-based calibration</span> (SBC) tests the inference algorithm against the model itself. Repeat many times: draw $\theta^*\sim p(\theta)$, simulate $y\sim p(y\mid\theta^*)$, obtain posterior draws $\theta_1,\dots,\theta_L$ from $p(\theta\mid y)$, and record the rank of $\theta^*$ among them.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If the posterior draws are exact and independent, the rank of $\theta^*$ is uniformly distributed on $\{0,1,\dots,L\}$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The pair $(\theta^*,y)$ has the joint density $p(\theta)p(y\mid\theta)=p(y)p(\theta\mid y)$, so conditionally on $y$, $\theta^*$ is itself a draw from the posterior. Then $\theta^*,\theta_1,\dots,\theta_L$ are $L+1$ independent draws from the same continuous distribution, and by symmetry each of the $L+1$ possible ranks has probability $\frac{1}{L+1}$. $\square$</p></div></div>
+<p>A histogram of ranks that is $\cup$-shaped means the computed posteriors are too narrow, $\cap$-shaped too wide, and sloped means biased. Passing SBC shows that the inference is self-consistent under the assumed model. It says nothing about whether the model describes real data.</p>
+<h3 id="posterior-predictive-checks">Posterior Predictive Checks</h3>
+<p>A <span class="obsidian-red">posterior predictive check</span> compares the observed data with data replicated from the fitted model. Choose a test quantity $T(y)$, such as a tail fraction, a maximum or a spatial correlation; draw $\theta\sim p(\theta\mid y)$ and $y^{\text{rep}}\sim p(y\mid\theta)$; and locate $T(y_{\text{obs}})$ in the distribution of $T(y^{\text{rep}})$. The posterior predictive p-value is $P\big(T(y^{\text{rep}})\ge T(y_{\text{obs}})\mid y_{\text{obs}}\big)$, and values near $0$ or $1$ expose an aspect of the data that the model cannot reproduce. Because the data are used twice, these checks are conservative; a failure is informative, a pass less so.</p>
+<h3 id="crossvalidation">Cross-Validation</h3>
+<p>Predictive performance is measured on data not used for fitting. In $K$-fold <span class="obsidian-red">cross-validation</span> the data are split into $K$ parts, and each part is predicted from a model fitted to the others. The usual score is the expected log predictive density $$\mathrm{ELPD}=\sum_{i=1}^n\ln p(y_i\mid y_{-k(i)}),$$ where $y_{-k(i)}$ is the data without the fold containing $i$. Models are compared by the difference in ELPD together with its standard error, computed from the pointwise differences.</p>
+<p>For spatially or temporally correlated data, random folds leak information: a held-out point is predicted from its neighbours. Folds must then be whole blocks (spatial tiles, time windows), so that test data are separated from training data by more than the correlation length.</p>
+<h3 id="calibration">Calibration</h3>
+<p>Probabilistic output is <span class="obsidian-red">calibrated</span> if events assigned probability $p$ occur with frequency $p$. It is assessed with a reliability diagram, plotting observed frequency against predicted probability in bins, and it requires data with known outcomes. Calibration is separate from discrimination (ranking positives above negatives, measured by the area under the ROC curve, AUC): a model can rank well and still give probabilities that are far too high or too low. Without labelled outcomes, absolute probabilities cannot be validated, and only relative statements can be defended.</p>
+<h2 id="resampling-methods">Resampling Methods</h2>
+<h3 id="bootstrap">Bootstrap</h3>
+<p>The <span class="obsidian-red">bootstrap</span> estimates the sampling distribution of a statistic $\hat\theta=T(y_1,\dots,y_n)$ by treating the sample as the population.</p>
+<ol>
+<li>Draw $y_1^*,\dots,y_n^*$ from the data with replacement.</li>
+<li>Compute $\hat\theta^*=T(y_1^*,\dots,y_n^*)$.</li>
+<li>Repeat $B$ times (thousands for intervals).</li>
+</ol>
+<p>The standard deviation of the $\hat\theta^*$ estimates the standard error, and the percentile interval is $[\hat\theta^*_{(\alpha/2)},\hat\theta^*_{(1-\alpha/2)}]$. Each resample contains on average a fraction $1-(1-\frac1n)^n\approx1-e^{-1}=63.2\%$ of the distinct observations.</p>
+<p>The method rests on the empirical distribution $\hat F_n$ converging to the true $F$, so that the variation of $\hat\theta^*$ around $\hat\theta$ mimics that of $\hat\theta$ around $\theta$. It works for smooth statistics such as means, differences, quantiles and regression coefficients. It fails for extremes such as the sample maximum, for very small samples, and for heavy tails with infinite variance.</p>
+<p>A bootstrap interval is conditional on everything held fixed during resampling. If the events are resampled but their locations, the velocity model and the fitted mechanisms are kept, the interval reflects sampling variability only and omits the uncertainty of those upstream steps.</p>
+<h3 id="block-bootstrap">Block Bootstrap</h3>
+<p>The ordinary bootstrap assumes independent observations. Earthquakes cluster in time and space, and pixels are spatially correlated; resampling them one by one treats correlated values as independent information and yields intervals that are too narrow. The <span class="obsidian-red">block bootstrap</span> resamples whole blocks, such as calendar months, clusters or spatial tiles, chosen so that the dependence between blocks is negligible. The effective sample size is then closer to the number of blocks than to the number of observations, and with few blocks the intervals are wide and themselves imprecise.</p>
+<h2 id="observational-studies-and-confounding">Observational Studies and Confounding</h2>
+<p>In an experiment the investigator assigns the treatment, and randomization makes the groups comparable in every respect. In an observational study the groups (deep and shallow earthquakes, cold and warm terrain) are given, and they generally differ in other ways as well.</p>
+<p>A <span class="obsidian-red">confounder</span> is a variable associated with both the grouping and the outcome. It produces an association that is not caused by the grouping, and it can reverse the direction of a comparison.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Simpson&#039;s Paradox</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Success counts for two treatments, by case severity:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Treatment A</th><th>Treatment B</th></tr></thead><tbody><tr><td>Mild cases</td><td>$81/87=93\%$</td><td>$234/270=87\%$</td></tr><tr><td>Severe cases</td><td>$192/263=73\%$</td><td>$55/80=69\%$</td></tr><tr><td>All cases</td><td>$273/350=78\%$</td><td>$289/350=83\%$</td></tr></tbody></table></div>
+<p>A is better within each group and worse overall, because A was given mostly to severe cases. Severity is a confounder, and the pooled comparison measures the mix of cases.</p></div></div>
+<p>Ways to control a measured confounder:</p>
+<ul>
+<li>Stratification: compare within levels of the confounder and combine the within-stratum differences.</li>
+<li>Matching: pair each unit of one group with a similar unit of the other (same month, nearby location, similar magnitude) and analyse the paired differences. Units without a match are dropped, so the conclusion applies only to the matched population.</li>
+<li>Regression adjustment: include the confounder as a covariate. This relies on the assumed functional form and extrapolates where the groups do not overlap.</li>
+</ul>
+<p>None of these addresses confounders that were not measured. A variable that lies on the causal path between the grouping and the outcome should not be adjusted for, since that removes part of the effect under study.</p>
+<p>Sensitivity of the conclusion is examined with further analyses designed to fail if the interpretation is wrong:</p>
+<ul>
+<li>A <span class="obsidian-red">negative control</span> is a comparison in which the proposed cause cannot act, such as a region where the effect is physically impossible. A signal that appears there as well measures the bias of the method.</li>
+<li>A placebo test repeats the analysis with a deliberately irrelevant version of the explanatory variable, such as a shifted threshold or a sign-reversed residual. If the result is equally strong, it does not come from the mechanism claimed.</li>
+<li>Robustness analysis repeats the estimate under every defensible choice of processing and reports the whole range, including the choices under which the result disappears.</li>
+<li>Pre-registration fixes the endpoint, the grouping, the inclusion rules and the pass criteria before the outcome is seen. Analyses designed after seeing the results are exploratory, and their p-values and intervals should be labelled as such.</li>
+</ul>
+<h2 id="generalized-linear-models">Generalized Linear Models</h2>
+<p>Least squares, in <a href="numerical_analysis.html#fitting">Fitting</a>, models a response whose mean is a linear function of covariates and whose errors are normal with constant variance. Counts, proportions and binary outcomes violate both assumptions: their means are restricted to an interval or a half-line, and their variances depend on their means.</p>
+<h3 id="exponential-families-and-link-functions">Exponential Families and Link Functions</h3>
+<p>A <span class="obsidian-red">generalized linear model</span> (GLM) has three parts.</p>
+<ul>
+<li>A distribution for the response $y_i$ from an exponential family,</li>
+</ul>
+<p>$$p(y\mid\theta,\phi)=\exp\Big(\frac{y\theta-b(\theta)}{\phi}+c(y,\phi)\Big),$$ with natural parameter $\theta$ and dispersion $\phi$.</p>
+<ul>
+<li>A linear predictor $\eta_i=\mathbf x_i^\top\mathbf{\beta}$ built from the covariates $\mathbf x_i$.</li>
+<li>A <span class="obsidian-red">link function</span> $g$ connecting the mean $\mu_i=E[y_i]$ to the predictor, $g(\mu_i)=\eta_i$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For the exponential family above, $E[y]=b&#039;(\theta)$ and $\operatorname{Var}(y)=\phi\,b&#039;&#039;(\theta)$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The density integrates to $1$ for every $\theta$. Differentiating $\int p\,\mathrm{d}y=1$ once under the integral gives $\int\dfrac{y-b&#039;(\theta)}{\phi}p\,\mathrm{d}y=0$, i.e. $E[y]=b&#039;(\theta)$. Differentiating again gives $\int\Big[\dfrac{(y-b&#039;(\theta))^2}{\phi^2}-\dfrac{b&#039;&#039;(\theta)}{\phi}\Big]p\,\mathrm{d}y=0$, i.e. $\operatorname{Var}(y)=\phi\,b&#039;&#039;(\theta)$. $\square$</p></div></div>
+<p>So the variance is a function of the mean, $\operatorname{Var}(y)=\phi V(\mu)$, fixed by the choice of family. The link for which $\eta=\theta$ is the canonical link.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Family</th><th>Response</th><th>$V(\mu)$</th><th>Canonical link</th><th>Model</th></tr></thead><tbody><tr><td>Normal</td><td>Real</td><td>$1$</td><td>Identity, $\eta=\mu$</td><td>Linear regression</td></tr><tr><td>Bernoulli, binomial</td><td>$0/1$, or $k$ of $n$</td><td>$\mu(1-\mu)$</td><td>Logit, $\eta=\ln\dfrac{\mu}{1-\mu}$</td><td>Logistic regression</td></tr><tr><td>Poisson</td><td>Counts</td><td>$\mu$</td><td>Log, $\eta=\ln\mu$</td><td>Poisson regression</td></tr></tbody></table></div>
+<p>For any GLM with canonical link, the log-likelihood is $\ell(\mathbf{\beta})=\dfrac1\phi\sum_i\big[y_i\eta_i-b(\eta_i)\big]+\text{const}$, and since $b&#039;(\eta_i)=\mu_i$ and $b&#039;&#039;(\eta_i)=V(\mu_i)$, $$\frac{\partial\ell}{\partial\mathbf{\beta}}=\frac1\phi X^\top(\mathbf y-\mathbf{\mu}),\qquad -\frac{\partial^2\ell}{\partial\mathbf{\beta}\,\partial\mathbf{\beta}^\top}=\frac1\phi X^\top WX,\quad W=\operatorname{diag}\big(V(\mu_i)\big),$$ where $X$ is the matrix with rows $\mathbf x_i^\top$. The Hessian is negative semidefinite, so the log-likelihood is concave and has no local maxima other than the global one. The likelihood equations $X^\top(\mathbf y-\mathbf{\mu})=0$ state that the residuals are orthogonal to every covariate, as in least squares, but they are nonlinear in $\mathbf{\beta}$ because $\mathbf{\mu}$ is.</p>
+<p>Newton&#039;s method for these equations is $$\mathbf{\beta}^{\text{new}}=\mathbf{\beta}+(X^\top WX)^{-1}X^\top(\mathbf y-\mathbf{\mu})=(X^\top WX)^{-1}X^\top W\mathbf z,\qquad \mathbf z=\mathbf{\eta}+W^{-1}(\mathbf y-\mathbf{\mu}).$$ Each step is a weighted least-squares fit of the working response $\mathbf z$ on $X$ with weights $W$, both recomputed from the current estimate. The algorithm is called <span class="obsidian-red">iteratively reweighted least squares</span> (IRLS). At convergence the asymptotic covariance of the estimate, by the theorem in <a href="#maximum-likelihood">Maximum Likelihood</a>, is $$\operatorname{Cov}(\hat{\mathbf{\beta}})\approx\phi\,(X^\top WX)^{-1}.$$</p>
+<p>Goodness of fit is measured by the <span class="obsidian-red">deviance</span>, twice the difference between the log-likelihood of the saturated model, which has one parameter per observation and reproduces the data exactly, and that of the fitted model: $$D=2\big[\ell_{\text{sat}}-\ell(\hat{\mathbf{\beta}})\big].$$ For the normal family it is the residual sum of squares divided by $\sigma^2$. The difference in deviance between two nested models is the likelihood ratio statistic of <a href="#hypothesis-testing">Hypothesis Testing</a>, asymptotically $\chi^2$ with degrees of freedom equal to the number of extra parameters.</p>
+<h3 id="logistic-regression">Logistic Regression</h3>
+<p>For a binary response with $P(y_i=1)=\pi_i$, <span class="obsidian-red">logistic regression</span> sets $$\ln\frac{\pi_i}{1-\pi_i}=\mathbf x_i^\top\mathbf{\beta},\qquad \pi_i=\frac{1}{1+e^{-\mathbf x_i^\top\mathbf{\beta}}}.$$ The quantity $\dfrac{\pi}{1-\pi}$ is the odds. Increasing covariate $j$ by one unit, with the others fixed, adds $\beta_j$ to the log-odds, so it multiplies the odds by the odds ratio $e^{\beta_j}$. The effect on the probability itself is not constant: $\dfrac{\partial\pi}{\partial x_j}=\beta_j\pi(1-\pi)$ is largest at $\pi=\frac12$, where it equals $\beta_j/4$, and vanishes near $0$ and $1$.</p>
+<p>With grouped data, $k_i$ successes in $n_i$ trials at covariate $\mathbf x_i$, the log-likelihood is $\sum_i\big[k_i\eta_i-n_i\ln(1+e^{\eta_i})\big]$, the weights are $W_{ii}=n_i\pi_i(1-\pi_i)$, and the deviance is $$D=2\sum_i\Big[k_i\ln\frac{k_i}{n_i\hat\pi_i}+(n_i-k_i)\ln\frac{n_i-k_i}{n_i(1-\hat\pi_i)}\Big].$$</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A detector is tested at five signal levels $x=0,1,2,3,4$ with $20$ trials each, giving $1,3,8,14,18$ detections. Starting from $\mathbf{\beta}=0$, IRLS gives $(-2.04,0.90)$, $(-2.79,1.21)$, $(-2.986,1.285)$ and converges at the fifth step to $$\hat\beta_0=-2.997\pm0.605,\qquad \hat\beta_1=1.290\pm0.243.$$ Each unit of signal multiplies the odds of detection by $e^{1.290}=3.63$, with $95\%$ interval $[2.26,5.85]$. The detection probability is $\frac12$ at $x=-\hat\beta_0/\hat\beta_1=2.32$. The deviance is $0.010$ on $5-2=3$ degrees of freedom: the model fits.</p></div></div>
+<p>Three practical points.</p>
+<ul>
+<li>Separation: if some linear combination of the covariates divides the successes from the failures perfectly, the likelihood increases without bound as $\|\mathbf{\beta}\|\to\infty$ and no maximum exists. A prior on $\mathbf{\beta}$, or a penalty, restores a finite estimate.</li>
+<li>Rare events: with few events the estimates are biased away from zero and the normal approximation to their distribution is poor. The information is governed by the number of events, not by the number of observations.</li>
+<li>Discrimination and calibration: the fitted probabilities are checked as described in <a href="#calibration">Calibration</a>. Maximizing the Bernoulli likelihood is the same as minimizing the cross-entropy loss of <a href="../cs/artificial_intelligence.html#linear-neural-networks-for-classification">Linear Neural Networks for Classification</a>.</li>
+</ul>
+<h3 id="poisson-regression">Poisson Regression</h3>
+<p>For counts $y_i$ accumulated over an exposure $t_i$ (time, area, number of trials), the model is $$y_i\sim\text{Poisson}(\mu_i),\qquad \ln\mu_i=\ln t_i+\mathbf x_i^\top\mathbf{\beta}.$$ The term $\ln t_i$, an <span class="obsidian-red">offset</span>, enters with coefficient fixed at $1$, so that $\mu_i/t_i=e^{\mathbf x_i^\top\mathbf{\beta}}$ is the rate. A unit increase of covariate $j$ multiplies the rate by $e^{\beta_j}$, the rate ratio. The weights are $W_{ii}=\mu_i$ and the deviance is $$D=2\sum_i\Big[y_i\ln\frac{y_i}{\hat\mu_i}-(y_i-\hat\mu_i)\Big].$$ The Poisson model is the natural one for a detector counting independent events, as in <a href="probability-theory.html#poisson-process">Poisson Process</a>, and for numbers of earthquakes in space–time bins. A binomial count with small probability and large $n$ is nearly Poisson with mean $n\pi$, so for rare events the two regressions give almost the same result.</p>
+<h3 id="overdispersion">Overdispersion</h3>
+<p>The binomial and Poisson families have no free dispersion: $\phi=1$ and the variance is determined by the mean. Real counts usually vary more than this, because the probability or rate differs between units in ways the covariates do not capture, or because the events are not independent. This is <span class="obsidian-red">overdispersion</span>. It is detected by the Pearson statistic $$X^2=\sum_i\frac{(y_i-\hat\mu_i)^2}{V(\hat\mu_i)},\qquad \hat\phi=\frac{X^2}{n-p},$$ with $p$ the number of fitted coefficients; $\hat\phi$ well above $1$ indicates overdispersion. The estimates $\hat{\mathbf{\beta}}$ remain consistent, but the standard errors are too small by the factor $\sqrt\phi$, and tests reject far too often.</p>
+<p>Three remedies, in increasing order of modelling effort:</p>
+<ul>
+<li>Quasi-likelihood: keep the estimates and multiply the covariance by $\hat\phi$.</li>
+<li>Negative binomial for counts: let the Poisson rate itself be Gamma distributed with mean $\mu$ and shape $r$. Then</li>
+</ul>
+<p>$$\operatorname{Var}(y)=\mu+\frac{\mu^2}{r},$$ which exceeds the Poisson variance by a term quadratic in the mean.</p>
+<ul>
+<li>Beta-binomial for proportions: let the success probability be drawn from $\text{Beta}(a,b)$ and then $k\sim\text{Binomial}(n,\pi)$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\pi\sim\text{Beta}(a,b)$ and $k\mid\pi\sim\text{Binomial}(n,\pi)$, then with $\bar\pi=\dfrac{a}{a+b}$ and $\rho=\dfrac{1}{a+b+1}$, $$E[k]=n\bar\pi,\qquad \operatorname{Var}(k)=n\bar\pi(1-\bar\pi)\big[1+(n-1)\rho\big].$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$E[k]=E\big[E[k\mid\pi]\big]=nE[\pi]=n\bar\pi$. By the law of total variance, $$\operatorname{Var}(k)=E\big[n\pi(1-\pi)\big]+\operatorname{Var}(n\pi)=n\big(\bar\pi-E[\pi^2]\big)+n^2\operatorname{Var}(\pi).$$ For the Beta distribution $\operatorname{Var}(\pi)=\rho\,\bar\pi(1-\bar\pi)$, so $E[\pi^2]=\bar\pi^2+\rho\bar\pi(1-\bar\pi)$ and $$\operatorname{Var}(k)=n\bar\pi(1-\bar\pi)(1-\rho)+n^2\rho\,\bar\pi(1-\bar\pi)=n\bar\pi(1-\bar\pi)\big[1+(n-1)\rho\big].\qquad\square$$</p></div></div>
+<p>The parameter $\rho$ is the correlation between two trials of the same unit. The inflation factor $1+(n-1)\rho$ grows with $n$, so even a weak correlation matters for large groups.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A scene contains $n=50$ pixels and the false positive rate is $\bar\pi=0.02$, so one false detection is expected per scene. If the pixels are independent, $\operatorname{Var}(k)=0.98$ and $P(k\ge4)=0.018$. If the rate varies from scene to scene with $\rho=0.1$, i.e. $\text{Beta}(0.18,8.82)$, the variance is $0.98\times5.9=5.78$ and $P(k\ge4)=0.094$. A threshold calibrated under independence is exceeded five times as often by false positives alone.</p></div></div>
+<p>This is why a false positive rate should be modelled per scene, orbit or station, and not as one global constant: clusters of false detections otherwise pass for signal.</p>
+<h2 id="robust-and-mixture-models">Robust and Mixture Models</h2>
+<h3 id="heavytailed-likelihoods">Heavy-Tailed Likelihoods</h3>
+<p>The normal likelihood penalizes a residual $r=(y-\mu)/\sigma$ by $r^2/2$. A single gross error then dominates the fit, since the estimate moves to reduce the largest squared residual. Real data contain such errors: mispicked arrivals, bad pixels, mislabelled observations.</p>
+<p>Replacing the normal by a <span class="obsidian-red">Student&#039;s t distribution</span> with $\nu$ degrees of freedom, $$p(y\mid\mu,\sigma)\propto\frac1\sigma\Big(1+\frac{r^2}{\nu}\Big)^{-\frac{\nu+1}{2}},$$ changes the penalty to $\dfrac{\nu+1}{2}\ln\Big(1+\dfrac{r^2}{\nu}\Big)$, which grows only logarithmically. The tails are far heavier: for $\nu=4$, $P(|r|&gt;4)=0.016$, against $6\times10^{-5}$ for the normal. As $\nu\to\infty$ the normal is recovered, and $\nu=1$ is the Cauchy distribution.</p>
+<p>Setting the derivative of the log-likelihood with respect to $\mu$ to zero gives $$\sum_iw_i(y_i-\mu)=0,\qquad \boxed{w_i=\frac{\nu+1}{\nu+r_i^2}}$$ so the estimate is a weighted mean with weights that decrease with the size of the residual. Since the weights depend on $\mu$, the equation is solved by iterating, which is again IRLS. For $\nu=4$ the weight is $1.25$ at $r=0$, $1$ at $r=1$, $0.17$ at $r=5$ and $0.05$ at $r=10$: outliers are not deleted, but they lose their influence continuously.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Six measurements: $9.8,\ 10.1,\ 10.0,\ 9.9,\ 10.2,\ 15.0$. The mean is $10.83$ and the median $10.05$. The t location estimate with $\nu=4$ and scale $0.15$ is $10.01$; the weight of the last point is $0.0045$.</p></div></div>
+<p>The t distribution is a scale mixture of normals: if $\lambda\sim\text{Gamma}\big(\frac\nu2,\frac\nu2\big)$ and $y\mid\lambda\sim N(\mu,\sigma^2/\lambda)$, then $y$ is t distributed. The weight $w_i$ is the conditional expectation of $\lambda_i$ given the residual. An outlier is thus interpreted as an observation with an unusually large variance, which the data identify.</p>
+<p>Related choices are the Laplace distribution, whose penalty $|r|$ leads to the median and to $L_1$ regression, and the Huber loss, quadratic for small residuals and linear for large ones. Robust methods protect the estimate against a minority of bad points. They do not help when the errors are systematic, and a robust likelihood with a misjudged scale can still fail a predictive check on the spread of the residuals.</p>
+<h3 id="finite-mixture-models">Finite Mixture Models</h3>
+<p>When the data come from several populations and the membership is not observed, the density is a <span class="obsidian-red">mixture model</span> $$p(y)=\sum_{k=1}^K\pi_k\,p_k(y\mid\theta_k),\qquad \pi_k\ge0,\quad\sum_k\pi_k=1.$$ Introduce the latent label $z_i\in\{1,\dots,K\}$ with $P(z_i=k)=\pi_k$. By Bayes&#039; theorem the posterior probability that observation $i$ belongs to component $k$, its responsibility, is $$\gamma_{ik}=P(z_i=k\mid y_i)=\frac{\pi_kp_k(y_i\mid\theta_k)}{\sum_j\pi_jp_j(y_i\mid\theta_j)}.$$</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A background population $N(0,1)$ has weight $0.9$ and a signal population $N(2,1)$ has weight $0.1$. An observation at $y=1$ has responsibility $0.10$ for the signal, the same as the prior; at $y=2$ it is $0.45$, and at $y=3$ it is $0.86$. Even at the centre of the signal distribution, an observation is more likely background, because background is nine times more common.</p></div></div>
+<p>The log-likelihood $\sum_i\ln\sum_k\pi_kp_k(y_i\mid\theta_k)$ contains the logarithm of a sum and has no closed-form maximum. The <span class="obsidian-red">EM algorithm</span> alternates two steps.</p>
+<ul>
+<li>E step: compute the responsibilities $\gamma_{ik}$ with the current parameters.</li>
+<li>M step: maximize the expected complete-data log-likelihood $\sum_i\sum_k\gamma_{ik}\ln\big[\pi_kp_k(y_i\mid\theta_k)\big]$. For normal components,</li>
+</ul>
+<p>$$\pi_k=\frac1n\sum_i\gamma_{ik},\qquad \mu_k=\frac{\sum_i\gamma_{ik}y_i}{\sum_i\gamma_{ik}},\qquad \sigma_k^2=\frac{\sum_i\gamma_{ik}(y_i-\mu_k)^2}{\sum_i\gamma_{ik}}.$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>An EM iteration never decreases the likelihood.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For any distribution $q(z)$ over the labels, Jensen&#039;s inequality gives $$\ln p(y\mid\theta)=\ln\sum_zq(z)\frac{p(y,z\mid\theta)}{q(z)}\ge\sum_zq(z)\ln\frac{p(y,z\mid\theta)}{q(z)}=:F(q,\theta),$$ with equality if and only if $q(z)=p(z\mid y,\theta)$. The E step sets $q$ to this posterior at the current $\theta^{(t)}$, so $F(q,\theta^{(t)})=\ln p(y\mid\theta^{(t)})$. The M step maximizes $F(q,\theta)$ over $\theta$. Hence $$\ln p(y\mid\theta^{(t+1)})\ge F(q,\theta^{(t+1)})\ge F(q,\theta^{(t)})=\ln p(y\mid\theta^{(t)}).\qquad\square$$</p></div></div>
+<p>Difficulties:</p>
+<ul>
+<li>Local maxima: the result depends on the starting values, so several starts are compared.</li>
+<li>Degeneracy: a normal component centred on one data point with variance tending to zero gives unbounded likelihood. Variances are bounded below or given a prior.</li>
+<li>Label switching: the likelihood is unchanged when the components are permuted, which complicates MCMC.</li>
+<li>Identifiability: the components can be separated only as far as their distributions differ. If a competing explanation produces the same distribution of the observable as the signal, the mixture weight of the signal is not identifiable from that observable, as discussed in <a href="#bayesian-inference">Bayesian Inference</a>.</li>
+</ul>
+<p>A mixture of a null distribution with an alternative is the model behind <a href="#multiple-testing">Multiple Testing</a>: with a fraction $\pi_0$ of nulls, the responsibility of the null component for an observation is its local false discovery rate.</p>
+<h3 id="learning-from-positive-and-unlabelled-data">Learning from Positive and Unlabelled Data</h3>
+<p>In many detection problems confirmed positives are few and nothing is confirmed negative: some locations are known to contain the target, and all others are simply unexamined. This is <span class="obsidian-red">positive–unlabelled learning</span> (PU learning). Let $y\in\{0,1\}$ be the true class and $s\in\{0,1\}$ indicate that an example is labelled. Only positives are ever labelled, so $P(s=1\mid y=0)=0$.</p>
+<p>Treating the unlabelled examples as negatives estimates $P(s=1\mid\mathbf x)$, not $P(y=1\mid\mathbf x)$. The two are related under one assumption.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Suppose the labelled positives are selected completely at random from the positives, i.e. $P(s=1\mid\mathbf x,y=1)=c$ does not depend on $\mathbf x$. Then $$P(y=1\mid\mathbf x)=\frac{P(s=1\mid\mathbf x)}{c}.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$P(s=1\mid\mathbf x)=P(s=1\mid\mathbf x,y=1)P(y=1\mid\mathbf x)+P(s=1\mid\mathbf x,y=0)P(y=0\mid\mathbf x)=c\,P(y=1\mid\mathbf x)$. $\square$</p></div></div>
+<p>The label frequency $c$ can be estimated as the average of the fitted $P(s=1\mid\mathbf x)$ over held-out labelled examples, since for these $P(y=1\mid\mathbf x)$ is $1$ wherever the classes are separable. The prevalence follows as $P(y=1)=P(s=1)/c$. For example, with $c=0.2$ a fitted value $P(s=1\mid\mathbf x)=0.05$ corresponds to $P(y=1\mid\mathbf x)=0.25$, and a labelled fraction of $1\%$ to a prevalence of $5\%$.</p>
+<p>What can and cannot be concluded:</p>
+<ul>
+<li>The ranking of examples by $P(s=1\mid\mathbf x)$ is the same as by $P(y=1\mid\mathbf x)$. Discrimination can therefore be assessed from positive and unlabelled data alone.</li>
+<li>Absolute probabilities depend on $c$, which is not identifiable without the selection assumption or an independent estimate of the prevalence. Calibration in the sense of <a href="#calibration">Calibration</a> cannot be established from such data.</li>
+<li>The selection assumption is usually false. Positives are confirmed where detection is easiest, for instance at well-observed sites, so $c$ depends on $\mathbf x$, and the classifier partly learns where people have looked.</li>
+</ul>
+<h2 id="spatial-statistics">Spatial Statistics</h2>
+<p>Measurements taken close together are alike. A map of $n$ pixels therefore contains less information than $n$ independent values, and methods that ignore this give standard errors that are too small, tests that reject too often and cross-validation scores that are too good.</p>
+<h3 id="spatial-autocorrelation">Spatial Autocorrelation</h3>
+<p>Let $z_1,\dots,z_n$ be values at $n$ locations and $w_{ij}\ge0$ weights expressing proximity, for instance $w_{ij}=1$ for adjacent cells and $0$ otherwise, with $w_{ii}=0$. <span class="obsidian-red">Moran&#039;s I</span> is $$I=\frac{n}{\sum_{i,j}w_{ij}}\cdot\frac{\sum_{i,j}w_{ij}(z_i-\bar z)(z_j-\bar z)}{\sum_i(z_i-\bar z)^2}.$$ It is a correlation coefficient between each value and its neighbours. Under the hypothesis of no spatial association its expectation is $-\dfrac{1}{n-1}$; positive values indicate clustering of like values and negative values alternation. On a $4\times4$ grid with edge-sharing neighbours, a checkerboard pattern gives $I=-1$ and a linear gradient gives $I=0.67$. Significance is assessed by a permutation test, shuffling the values over the locations.</p>
+<p>The cost of ignoring the correlation is quantified by the variance of the mean. For values with common variance $\sigma^2$ and correlations $\rho_{ij}$, $$\operatorname{Var}(\bar z)=\frac{\sigma^2}{n^2}\sum_{i,j}\rho_{ij}=\frac{\sigma^2}{n_{\text{eff}}},\qquad n_{\text{eff}}=\frac{n^2}{\sum_{i,j}\rho_{ij}}.$$ For $100$ points on a line at unit spacing with $\rho_{ij}=e^{-|i-j|/5}$, $n_{\text{eff}}=10.5$: the standard error of the mean is three times larger than the independent formula $\sigma/\sqrt n$ gives. This is the spatial counterpart of the effective sample size in <a href="#convergence-diagnostics">Convergence Diagnostics</a>, and the reason for the block structure in <a href="#block-bootstrap">Block Bootstrap</a> and in the cross-validation folds of <a href="#crossvalidation">Cross-Validation</a>.</p>
+<p>Residuals should be tested as well as the raw data. Spatially correlated residuals from a regression mean that the model omits a spatially structured variable, and that its standard errors are wrong.</p>
+<h3 id="variogram-and-covariance-functions">Variogram and Covariance Functions</h3>
+<p>A random field $Z(\mathbf s)$ is second-order stationary if its mean is constant and its covariance depends only on the separation, $\operatorname{Cov}\big(Z(\mathbf s),Z(\mathbf s+\mathbf h)\big)=C(\mathbf h)$; it is isotropic if $C$ depends only on $h=|\mathbf h|$. The <span class="obsidian-red">semivariogram</span> is $$\gamma(\mathbf h)=\frac12E\Big[\big(Z(\mathbf s+\mathbf h)-Z(\mathbf s)\big)^2\Big]=C(\mathbf 0)-C(\mathbf h).$$ It is estimated by averaging squared differences over all pairs of points whose separation falls in a bin around $h$: $$\hat\gamma(h)=\frac{1}{2N(h)}\sum_{|\mathbf s_i-\mathbf s_j|\approx h}\big(z_i-z_j\big)^2.$$ Three features summarize it.</p>
+<ul>
+<li>Sill: the value at which $\gamma$ levels off, equal to the variance $C(\mathbf 0)$.</li>
+<li>Range: the distance at which the sill is reached; points farther apart are uncorrelated.</li>
+<li>Nugget: the limit of $\gamma(h)$ as $h\to0$, which is nonzero when there is measurement error or variation at scales below the sampling interval.</li>
+</ul>
+<p>A model fitted to $\hat\gamma$ must correspond to a positive definite covariance. Common isotropic choices, with sill $\sigma^2$ and length scale $a$:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Model</th><th>$C(h)$</th><th>Behaviour</th></tr></thead><tbody><tr><td>Exponential</td><td>$\sigma^2e^{-h/a}$</td><td>Continuous but not differentiable; practical range $3a$, where $C=0.05\,\sigma^2$</td></tr><tr><td>Gaussian</td><td>$\sigma^2e^{-h^2/a^2}$</td><td>Infinitely smooth</td></tr><tr><td>Spherical</td><td>$\sigma^2\Big(1-\dfrac{3h}{2a}+\dfrac{h^3}{2a^3}\Big)$ for $h\le a$, else $0$</td><td>Exactly zero beyond $a$</td></tr><tr><td>Matérn</td><td>$\sigma^2\dfrac{2^{1-\nu}}{\Gamma(\nu)}\Big(\dfrac ha\Big)^\nu K_\nu\Big(\dfrac ha\Big)$</td><td>Smoothness set by $\nu$; exponential for $\nu=\frac12$</td></tr></tbody></table></div>
+<p>A trend in the mean violates stationarity and shows up as a variogram that keeps rising; it should be removed, or modelled, before the covariance is estimated.</p>
+<h3 id="kriging">Kriging</h3>
+<p><span class="obsidian-red">Kriging</span> predicts the field at an unobserved location $\mathbf s_0$ by a weighted sum of the observations, $\hat Z(\mathbf s_0)=\sum_i\lambda_iz_i$, choosing the weights to be unbiased and of minimum variance. If the mean is constant but unknown, unbiasedness requires $\sum_i\lambda_i=1$ (ordinary kriging).</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With $C_{ij}=C(\mathbf s_i-\mathbf s_j)$ and $c_i=C(\mathbf s_i-\mathbf s_0)$, the ordinary kriging weights solve $$\begin{pmatrix}C&amp;\mathbf 1\\\mathbf 1^\top&amp;0\end{pmatrix}\begin{pmatrix}\mathbf{\lambda}\\m\end{pmatrix}=\begin{pmatrix}\mathbf c\\1\end{pmatrix},$$ and the prediction variance is $\sigma_K^2=C(\mathbf 0)-\mathbf{\lambda}^\top\mathbf c-m$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With $\sum_i\lambda_i=1$ the mean cancels from the prediction error, whose variance is $$E\Big[\big(\hat Z(\mathbf s_0)-Z(\mathbf s_0)\big)^2\Big]=\mathbf{\lambda}^\top C\mathbf{\lambda}-2\mathbf{\lambda}^\top\mathbf c+C(\mathbf 0).$$ Minimizing it under the constraint with a Lagrange multiplier $2m$ gives $C\mathbf{\lambda}+m\mathbf 1=\mathbf c$ together with $\mathbf 1^\top\mathbf{\lambda}=1$. Substituting $C\mathbf{\lambda}=\mathbf c-m\mathbf 1$ into the variance gives $\mathbf{\lambda}^\top\mathbf c-m-2\mathbf{\lambda}^\top\mathbf c+C(\mathbf 0)$. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Covariance $C(h)=e^{-h/2}$. Observations $z=1$ at $x=0$ and $z=3$ at $x=2$; predict at $x=1$. By symmetry $\lambda=(0.5,0.5)$, the prediction is $2.0$ and $\sigma_K^2=0.47$. If the second observation is at $x=1.5$ instead, the weights are $(0.34,0.66)$, the prediction is $2.33$ and $\sigma_K^2=0.32$.</p></div></div>
+<p>Properties:</p>
+<ul>
+<li>Kriging interpolates exactly when there is no nugget, and the prediction variance vanishes at the data points and grows with distance from them.</li>
+<li>The weights depend on the configuration of the data and on the covariance model, not on the observed values. Clustered observations share their weight, so redundancy is accounted for automatically.</li>
+<li>The prediction variance is correct only if the covariance model is. It does not include the uncertainty of the estimated variogram.</li>
+</ul>
+<p>If the field is Gaussian with known mean, the kriging predictor is the conditional expectation of $Z(\mathbf s_0)$ given the data, from the conditioning formula in <a href="probability-theory.html#multivariate-normal-distribution">Multivariate Normal Distribution</a>. The same computation is called Gaussian process regression in machine learning, where the covariance function is the kernel.</p>
+<h3 id="conditional-autoregressive-models">Conditional Autoregressive Models</h3>
+<p>For data on a grid or on irregular regions, it is often easier to specify how each value depends on its neighbours than to specify a covariance function. A Gaussian <span class="obsidian-red">Markov random field</span> is a multivariate normal vector $\mathbf{\phi}$ in which each component, given all the others, depends only on its neighbours. It is described by its precision matrix $Q=\Sigma^{-1}$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\mathbf{\phi}\sim N(\mathbf 0,Q^{-1})$, then $$\phi_i\mid\mathbf{\phi}_{-i}\sim N\Big(-\frac{1}{Q_{ii}}\sum_{j\ne i}Q_{ij}\phi_j,\ \frac{1}{Q_{ii}}\Big).$$ In particular $\phi_i$ and $\phi_j$ are conditionally independent given the rest if and only if $Q_{ij}=0$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The joint density is proportional to $\exp\big(-\frac12\mathbf{\phi}^\top Q\mathbf{\phi}\big)$. As a function of $\phi_i$ alone the exponent is $-\frac12Q_{ii}\phi_i^2-\phi_i\sum_{j\ne i}Q_{ij}\phi_j+\text{const}$. Completing the square gives a normal density with the stated mean and variance. The conditional distribution involves $\phi_j$ only through $Q_{ij}$. $\square$</p></div></div>
+<p>The <span class="obsidian-red">conditional autoregressive</span> (CAR) model chooses, for a neighbourhood structure with adjacency matrix $W$ and $n_i$ neighbours of site $i$, $$\phi_i\mid\mathbf{\phi}_{-i}\sim N\Big(\frac{\rho}{n_i}\sum_{j\sim i}\phi_j,\ \frac{1}{\tau n_i}\Big),\qquad Q=\tau(D-\rho W),\quad D=\operatorname{diag}(n_i).$$ Each value is pulled toward the average of its neighbours, with strength $\rho$ and precision proportional to the number of neighbours. $Q$ is positive definite for $|\rho|&lt;1$. The matrix is sparse, with nonzero entries only for neighbours, which makes computation feasible for hundreds of thousands of sites where a dense covariance matrix would not be.</p>
+<p>The limiting case $\rho=1$ is the intrinsic CAR model. Then $Q=\tau(D-W)$ is singular, since its rows sum to zero, and $$\mathbf{\phi}^\top Q\mathbf{\phi}=\tau\sum_{i\sim j}(\phi_i-\phi_j)^2:$$ the prior penalizes differences between neighbours and says nothing about the overall level. It is an improper prior, used with a constraint $\sum_i\phi_i=0$ and a separate intercept.</p>
+<p>In a hierarchical model of the kind described in <a href="#hierarchical-models">Hierarchical Models</a>, the spatial field enters the linear predictor of a GLM, $$g(\mu_i)=\mathbf x_i^\top\mathbf{\beta}+\phi_i,\qquad \mathbf{\phi}\sim\text{CAR}(\rho,\tau),$$ so that neighbouring sites share information. Two cautions apply.</p>
+<ul>
+<li>Spatial confounding: if a covariate is itself smooth in space, the spatial field can absorb its effect, and the estimate of $\beta$ changes or loses precision when $\mathbf{\phi}$ is added. Whether the adjusted or the unadjusted coefficient is the relevant one depends on the scientific question, as with any adjustment in <a href="#observational-studies-and-confounding">Observational Studies and Confounding</a>.</li>
+<li>Smoothing versus evidence: a spatial prior produces a smooth, plausible map whether or not the data are informative. Where the likelihood is weak, the posterior map shows the structure of the prior and of the covariates. The comparison of posterior with prior, and the checks of <a href="#model-checking-and-calibration">Model Checking and Calibration</a> on spatially held-out blocks, are what distinguish the two.</li>
+</ul>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"estimation","level":1,"text":"Estimation"},{"id":"maximum-likelihood","level":2,"text":"Maximum Likelihood"},{"id":"confidence-intervals","level":2,"text":"Confidence Intervals"},{"id":"principal-component-analysis","level":1,"text":"Principal Component Analysis"},{"id":"space-time-data","level":2,"text":"Space–Time Data"},{"id":"hypothesis-testing","level":1,"text":"Hypothesis Testing"},{"id":"multiple-testing","level":2,"text":"Multiple Testing"},{"id":"bayesian-inference","level":1,"text":"Bayesian Inference"},{"id":"hierarchical-models","level":2,"text":"Hierarchical Models"},{"id":"markov-chain-monte-carlo","level":1,"text":"Markov Chain Monte Carlo"},{"id":"monte-carlo-integration","level":2,"text":"Monte Carlo Integration"},{"id":"metropolis-hastings-algorithm","level":2,"text":"Metropolis–Hastings Algorithm"},{"id":"convergence-diagnostics","level":2,"text":"Convergence Diagnostics"},{"id":"model-checking-and-calibration","level":1,"text":"Model Checking and Calibration"},{"id":"simulationbased-calibration","level":2,"text":"Simulation-Based Calibration"},{"id":"posterior-predictive-checks","level":2,"text":"Posterior Predictive Checks"},{"id":"crossvalidation","level":2,"text":"Cross-Validation"},{"id":"calibration","level":2,"text":"Calibration"},{"id":"resampling-methods","level":1,"text":"Resampling Methods"},{"id":"bootstrap","level":2,"text":"Bootstrap"},{"id":"block-bootstrap","level":2,"text":"Block Bootstrap"},{"id":"observational-studies-and-confounding","level":1,"text":"Observational Studies and Confounding"},{"id":"generalized-linear-models","level":1,"text":"Generalized Linear Models"},{"id":"exponential-families-and-link-functions","level":2,"text":"Exponential Families and Link Functions"},{"id":"logistic-regression","level":2,"text":"Logistic Regression"},{"id":"poisson-regression","level":2,"text":"Poisson Regression"},{"id":"overdispersion","level":2,"text":"Overdispersion"},{"id":"robust-and-mixture-models","level":1,"text":"Robust and Mixture Models"},{"id":"heavytailed-likelihoods","level":2,"text":"Heavy-Tailed Likelihoods"},{"id":"finite-mixture-models","level":2,"text":"Finite Mixture Models"},{"id":"learning-from-positive-and-unlabelled-data","level":2,"text":"Learning from Positive and Unlabelled Data"},{"id":"spatial-statistics","level":1,"text":"Spatial Statistics"},{"id":"spatial-autocorrelation","level":2,"text":"Spatial Autocorrelation"},{"id":"variogram-and-covariance-functions","level":2,"text":"Variogram and Covariance Functions"},{"id":"kriging","level":2,"text":"Kriging"},{"id":"conditional-autoregressive-models","level":2,"text":"Conditional Autoregressive Models"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- Given data, how do we estimate an unknown quantity, and how uncertain is the estimate?
+- When does a difference in the data reflect a real effect and not chance, the analysis choices, or the composition of the sample?
+- How do we combine prior physical knowledge with observations, and how do we check that the resulting model is trustworthy?
+- How do we model counts, proportions, outliers and unlabelled data, and what changes when observations are correlated in space?
+
+Probability theory, in [Random Variables and Distributions](probability-theory.html#random-variables-and-distributions), reasons from a known distribution to data. Statistics goes the other way.
+
+# Estimation
+
+A <span style="color: red;">statistical model</span> is a family of distributions $\{p(y\mid\theta)\}$ indexed by a parameter $\theta$; the data $y=(y_1,\dots,y_n)$ are assumed drawn from one member. A statistic is a function of the data, and an estimator $\hat\theta$ is a statistic used to approximate $\theta$. The sample mean and the sample variance are
+$$\bar y=\frac1n\sum_{i=1}^ny_i,\qquad s^2=\frac{1}{n-1}\sum_{i=1}^n(y_i-\bar y)^2.$$
+
+An estimator is judged by its sampling distribution:
+
+- bias: $E[\hat\theta]-\theta$; unbiased if it vanishes. $s^2$ is unbiased for $\sigma^2$, which is the reason for the divisor $n-1$.
+- mean squared error: $E\big[(\hat\theta-\theta)^2\big]=\operatorname{Var}(\hat\theta)+\text{bias}^2$.
+- consistency: $\hat\theta\to\theta$ in probability as $n\to\infty$.
+- standard error: the standard deviation of $\hat\theta$, or an estimate of it. For $\bar y$ it is $s/\sqrt n$.
+
+## Maximum Likelihood
+
+For observed data, the <span style="color: red;">likelihood</span> is the model density regarded as a function of the parameter, $L(\theta)=p(y\mid\theta)$, and $\ell(\theta)=\ln L(\theta)$. The maximum likelihood estimator (MLE) is
+$$\hat\theta=\arg\max_\theta\ell(\theta).$$
+For independent $y_i\sim N(\mu,\sigma^2)$, $\hat\mu=\bar y$ and $\hat\sigma^2=\frac1n\sum(y_i-\bar y)^2$; for Bernoulli$(p)$ data with $k$ successes, $\hat p=k/n$. With independent normal errors of known variance, maximizing the likelihood is the same as least squares in [Fitting](numerical_analysis.html#fitting).
+
+The Fisher information of one observation is
+$$I(\theta)=E\Big[\Big(\frac{\partial}{\partial\theta}\ln p(y\mid\theta)\Big)^2\Big]=-E\Big[\frac{\partial^2}{\partial\theta^2}\ln p(y\mid\theta)\Big].$$
+
+>[!THEOREM] Cramér–Rao Bound and Asymptotic Normality
+>Under regularity conditions, every unbiased estimator from $n$ independent observations satisfies $\operatorname{Var}(\hat\theta)\ge\dfrac{1}{nI(\theta)}$, and the MLE attains the bound asymptotically:
+>$$\sqrt n(\hat\theta-\theta)\xrightarrow{\ d\ }N\big(0,I(\theta)^{-1}\big).$$
+
+## Confidence Intervals
+
+A $1-\alpha$ <span style="color: red;">confidence interval</span> is a random interval $[L(y),U(y)]$ with
+$$P_\theta\big(L(y)\le\theta\le U(y)\big)\ge1-\alpha\quad\text{for every }\theta.$$
+The probability refers to the procedure over repeated data sets. It is not the probability that $\theta$ lies in the one interval computed. For a normal mean with unknown variance,
+$$\bar y\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n},$$
+where the $t$ quantile exceeds the normal quantile $1.96$ for small $n$ (for $n=10$ and $\alpha=0.05$ it is $2.262$). By the central limit theorem in [Limit Theorems](probability-theory.html#limit-theorems), $\hat\theta\pm1.96\,\mathrm{se}$ is an approximate $95\%$ interval for most estimators when $n$ is large.
+
+# Principal Component Analysis
+
+For data vectors $\mathbf x_1,\dots,\mathbf x_n\in\mathbb R^d$ with mean $\bar{\mathbf x}$, the sample covariance matrix is
+$$S=\frac{1}{n-1}\sum_{i=1}^n(\mathbf x_i-\bar{\mathbf x})(\mathbf x_i-\bar{\mathbf x})^\top.$$
+<span style="color: red;">Principal component analysis</span> (PCA) finds the orthogonal directions along which the data vary most.
+
+1. Calculate the data covariance matrix.
+2. Perform SVD decomposition on the covariance matrix.
+3. Identify the principal axes (corresponding to the larger eigenvalues).
+4. Project the data onto the principal axes.
+5. Reconstruct the low-dimensional data by projecting it back onto the original axes.
+
+Since $S$ is symmetric positive semidefinite, its singular value decomposition coincides with its eigendecomposition $S=V\Lambda V^\top$, $\lambda_1\ge\cdots\ge\lambda_d\ge0$. The first principal axis $\mathbf v_1$ maximizes the variance $\mathbf v^\top S\mathbf v$ of the projected data over unit vectors, by the Rayleigh quotient bound in [Hermitian Operators](algebra.html#hermitian-operators), and the maximum is $\lambda_1$; each later axis does the same among directions orthogonal to the earlier ones. Equivalently, if $X$ is the centred data matrix with rows $(\mathbf x_i-\bar{\mathbf x})^\top$ and $X=U\Sigma V^\top$, then $S=\dfrac{1}{n-1}V\Sigma^\top\Sigma V^\top$, so the principal axes are the right singular vectors of $X$ and $\lambda_i=\sigma_i^2/(n-1)$.
+
+Keeping the first $k$ axes, the fraction of variance retained is $\sum_{i\le k}\lambda_i\big/\sum_i\lambda_i$, and by [Eckart-Young-Mirsky Theorem](algebra.html#eckartyoungmirsky-theorem) the reconstruction is the best rank-$k$ approximation of $X$ in the least-squares sense. The components depend on the units of the variables, so variables on different scales are usually standardized first.
+
+The eigendecomposition of an arbitrary square matrix is not a substitute for the SVD. A grey-scale image is in general a non-symmetric matrix $A$: its eigenvalues may be complex, its eigenvectors are not orthogonal, and truncating $A=P\Lambda P^{-1}$ to the largest $|\lambda_i|$ is not a best approximation in any norm. The truncated SVD is, by the theorem just cited. The two coincide only for symmetric positive semidefinite matrices such as $S$.
+
+## Space–Time Data
+
+For a field observed at $p$ locations and $n$ times, such as a set of GNSS position time series or a stack of InSAR displacement maps, arrange the data as $X\in\mathbb R^{n\times p}$ with one row per epoch and one column per location, and remove the time mean of each column. In $X=U\Sigma V^\top$,
+
+- the columns of $V$ are spatial patterns, called empirical orthogonal functions in geophysics;
+- the columns of $U\Sigma$ are the time series of their amplitudes;
+- component $j$ contributes $\sigma_j\mathbf u_j\mathbf v_j^\top$ to the data and the fraction $\sigma_j^2/\sum_i\sigma_i^2$ of the variance.
+
+When $p\gg n$, the economy-size SVD of $X$ is far cheaper than forming the $p\times p$ covariance matrix. A signal common to all locations, such as a regional seasonal motion or a reference-frame error (common-mode error), appears as a leading component with a nearly uniform spatial pattern, and subtracting it is a standard way of reducing the scatter of the individual series.
+
+Points to keep in mind when interpreting the components:
+
+- The sign of each pair $(\mathbf u_j,\mathbf v_j)$ is arbitrary; only their product is determined.
+- The components are orthogonal by construction. Physical processes need not be, so a component is in general a mixture of processes, and one process may be spread over several components.
+- Variables with different units or noise levels must be standardized, but standardizing displacements in a common unit discards the relative amplitudes, which are usually the signal.
+- A component is determined only as well as its eigenvalue is separated from its neighbours. By North's rule of thumb the sampling error of $\lambda_j$ is about $\lambda_j\sqrt{2/n}$, and components whose eigenvalues differ by less than this are an arbitrary rotation of one another.
+
+>[!EXAMPLE]
+>For $119$ InSAR displacement maps of $2500$ pixels over a subsiding oilfield, with velocities between $-77$ and $-17$ mm/yr, the first component carries $99.84\%$ of the variance. Reconstruction with $K$ components gives root-mean-square displacement residuals of $1.81$, $0.78$ and $0.44$ mm for $K=1,3,5$. The whole field is described by one spatial pattern multiplied by one time function. This shows that the subsidence has a fixed shape and a common history; it does not show that a single physical process is responsible.
+
+# Hypothesis Testing
+
+A test compares a null hypothesis $H_0$ with an alternative $H_1$ using a test statistic $T(y)$ whose distribution under $H_0$ is known. The <span style="color: red;">p-value</span> is the probability, under $H_0$, of a statistic at least as extreme as the one observed:
+$$p=P_{H_0}\big(T(Y)\ge T(y_{\text{obs}})\big).$$
+$H_0$ is rejected at level $\alpha$ if $p\le\alpha$.
+
+| | $H_0$ true | $H_0$ false |
+| --- | --- | --- |
+| Reject $H_0$ | Type I error, probability $\alpha$ | Correct, probability $1-\beta$ (power) |
+| Do not reject | Correct | Type II error, probability $\beta$ |
+
+Points that are often misread:
+
+- Under $H_0$ the p-value is uniformly distributed on $[0,1]$. It is not the probability that $H_0$ is true.
+- Failing to reject is not evidence for $H_0$. A wide confidence interval that includes zero is compatible both with no effect and with a large one; only an interval that excludes all effects of practical size supports their absence.
+- A test at level $\alpha$ rejects exactly when the $1-\alpha$ confidence interval excludes the null value, so the interval carries strictly more information.
+- Statistical significance depends on $n$; with enough data, negligible effects become significant.
+
+Common tests: the $t$ test for a mean or a difference of means; the $\chi^2$ test for counts; the likelihood ratio test, where under $H_0$ the statistic $2\big[\ell(\hat\theta)-\ell(\hat\theta_0)\big]$ is asymptotically $\chi^2_k$ with $k$ the number of constrained parameters (Wilks); and the permutation test, which obtains the null distribution by recomputing the statistic after randomly shuffling the group labels and needs no distributional assumption.
+
+## Multiple Testing
+
+If $m$ true null hypotheses are each tested at level $\alpha$, the expected number of false rejections is $m\alpha$, and for independent tests the probability of at least one is $1-(1-\alpha)^m$: already $40\%$ for $m=10$ and $\alpha=0.05$. Two error rates are controlled in practice. With $V$ false rejections among $R$ rejections,
+
+- the family-wise error rate is $\mathrm{FWER}=P(V\ge1)$;
+- the <span style="color: red;">false discovery rate</span> is $\mathrm{FDR}=E\big[V/\max(R,1)\big]$.
+
+The Bonferroni correction rejects $H_i$ when $p_i\le\alpha/m$. By the union bound, $\mathrm{FWER}\le m_0\cdot\alpha/m\le\alpha$, with no assumption on dependence, but the power is low for large $m$.
+
+The <span style="color: red;">Benjamini–Hochberg procedure</span> at level $q$: sort the p-values $p_{(1)}\le\cdots\le p_{(m)}$, find
+$$k=\max\Big\{i:\ p_{(i)}\le\frac{i}{m}q\Big\},$$
+and reject the $k$ hypotheses with the smallest p-values (none if no such $i$ exists).
+
+>[!THEOREM] Benjamini–Hochberg
+>If the p-values are independent and $m_0$ of the $m$ null hypotheses are true, the procedure has $\mathrm{FDR}=\dfrac{m_0}{m}q\le q$.
+
+>[!PROOF]
+>Let $H_i$ be a true null, so $p_i$ is uniform. Let $R^{(i)}$ be the number of rejections when $p_i$ is replaced by $0$; it depends only on the other p-values. If $H_i$ is rejected and $R=r$, then $p_i\le rq/m$, and lowering $p_i$ to $0$ does not change the rejected set, so $R^{(i)}=r$. Conversely, if $R^{(i)}=r$ and $p_i\le rq/m$, then $H_i$ is rejected and $R=r$. Hence
+>$$E\Big[\frac{\mathbf 1\{H_i\text{ rejected}\}}{\max(R,1)}\Big]=\sum_{r=1}^m\frac1rP\Big(p_i\le\frac{rq}{m},\,R^{(i)}=r\Big)=\sum_{r=1}^m\frac1r\cdot\frac{rq}{m}P\big(R^{(i)}=r\big)=\frac qm,$$
+>using the independence of $p_i$ and $R^{(i)}$, and $R^{(i)}\ge1$. Summing over the $m_0$ true nulls gives the claim. $\square$
+
+>[!EXAMPLE]
+>Ten p-values: $0.001,\ 0.008,\ 0.012,\ 0.021,\ 0.024,\ 0.041,\ 0.060,\ 0.074,\ 0.205,\ 0.512$. With $q=0.05$ the thresholds are $0.005i$. The largest $i$ with $p_{(i)}\le0.005i$ is $i=5$ ($0.024\le0.025$), so five hypotheses are rejected, including $p_{(2)}=0.008$ and $p_{(3)}=0.012$, which lie above or at their own thresholds only loosely but are carried by the step-up rule. Bonferroni ($p\le0.005$) rejects one; testing each at $0.05$ rejects six.
+
+Multiplicity also arises without a list of tests. When the endpoint, the subgroup, the filter settings or the exclusion rules are chosen after looking at the data, the nominal p-value no longer has its stated meaning. The remedy is to fix these choices in advance (pre-registration) and to label everything else as exploratory.
+
+# Bayesian Inference
+
+In the Bayesian approach the parameter is itself given a distribution. The <span style="color: red;">prior</span> $p(\theta)$ expresses what is known before the data, and by Bayes' theorem in [Probability Space and Conditional Probability](probability-theory.html#probability-space-and-conditional-probability) the <span style="color: red;">posterior</span> is
+$$\boxed{p(\theta\mid y)=\frac{p(y\mid\theta)\,p(\theta)}{p(y)}\ \propto\ \text{likelihood}\times\text{prior}}$$
+with the marginal likelihood (evidence) $p(y)=\int p(y\mid\theta)p(\theta)\,\mathrm{d}\theta$. Inference is summarized by the posterior mean, the posterior mode (MAP), and <span style="color: red;">credible intervals</span>, which do have the direct reading "$\theta$ lies here with probability $0.95$, given the model and the data". Prediction of new data integrates over the parameter:
+$$p(\tilde y\mid y)=\int p(\tilde y\mid\theta)\,p(\theta\mid y)\,\mathrm{d}\theta.$$
+
+A prior is conjugate to a likelihood if the posterior belongs to the same family.
+
+| Likelihood | Prior | Posterior |
+| --- | --- | --- |
+| Binomial$(n,\theta)$, $k$ successes | Beta$(a,b)$ | Beta$(a+k,\ b+n-k)$ |
+| Poisson$(\lambda)$, $n$ counts with sum $S$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+S,\ \beta+n)$ |
+| $N(\mu,\sigma^2)$, $\sigma^2$ known, $n$ observations | $N(\mu_0,\tau^2)$ | $N\Big(\dfrac{\mu_0/\tau^2+n\bar y/\sigma^2}{1/\tau^2+n/\sigma^2},\ \dfrac{1}{1/\tau^2+n/\sigma^2}\Big)$ |
+
+In the normal case precisions add, and the posterior mean is the precision-weighted average of the prior mean and the data mean. As $n\to\infty$ the data dominate and the posterior concentrates around the MLE; with little or uninformative data the posterior stays close to the prior.
+
+>[!EXAMPLE]
+>Prior Beta$(2,2)$ and $6$ successes in $18$ trials give the posterior Beta$(8,14)$, with mean $\frac{8}{22}=0.364$, mode $\frac{7}{20}=0.35$ and central $95\%$ credible interval $[0.181,\ 0.570]$. The MLE is $\frac{6}{18}=0.333$; the prior pulls the estimate slightly toward $\frac12$.
+
+Two properties must be checked in every application. A parameter is <span style="color: red;">identifiable</span> if different values give different distributions of the data; if the likelihood is flat in some direction, the posterior there equals the prior, however many observations are collected. And the conclusion should be reported with its sensitivity to the prior: if reasonable priors move the answer substantially, the data have not settled the question.
+
+## Hierarchical Models
+
+When there are many related units (stations, pixels, events), each with its own parameter $\theta_j$, a <span style="color: red;">hierarchical model</span> gives the $\theta_j$ a common distribution whose hyperparameters $\phi$ are themselves estimated:
+$$y_j\sim p(y\mid\theta_j),\qquad \theta_j\sim p(\theta\mid\phi),\qquad \phi\sim p(\phi).$$
+For normal data $y_j\sim N(\theta_j,\sigma_j^2)$ and $\theta_j\sim N(\mu,\tau^2)$,
+$$E[\theta_j\mid y_j,\mu,\tau]=(1-B_j)y_j+B_j\mu,\qquad B_j=\frac{\sigma_j^2}{\sigma_j^2+\tau^2}.$$
+Each estimate is shrunk toward the common mean, more strongly when its own data are noisy. For $y_j=10$, $\sigma_j=4$, $\mu=0$, $\tau=2$, the shrinkage factor is $B_j=0.8$ and the posterior mean is $2$. This partial pooling lies between analysing every unit separately ($\tau\to\infty$) and assuming all units identical ($\tau\to0$).
+
+# Markov Chain Monte Carlo
+
+Posterior expectations $E[g(\theta)\mid y]=\int g(\theta)p(\theta\mid y)\,\mathrm{d}\theta$ rarely have closed forms, and the normalizing constant $p(y)$ is usually unknown. <span style="color: red;">Markov chain Monte Carlo</span> (MCMC) constructs a Markov chain whose stationary distribution is the posterior and uses the time average along the chain, which converges by the ergodic theorem in [Markov Chains](probability-theory.html#markov-chains).
+
+## Monte Carlo Integration
+
+The simplest use of random numbers is with independent draws. To estimate $I=\int_\Omega g(\mathbf x)\,\mathrm{d}\mathbf x$, draw $\mathbf x_1,\dots,\mathbf x_n$ uniformly in a region $\Omega$ of volume $V$ and take
+$$\hat I=\frac Vn\sum_{i=1}^ng(\mathbf x_i),\qquad E[\hat I]=I,\qquad \operatorname{sd}(\hat I)=\frac{V\sigma_g}{\sqrt n},$$
+with $\sigma_g$ the standard deviation of $g(\mathbf x)$. This is <span style="color: red;">Monte Carlo integration</span>. The error decreases as $n^{-1/2}$ whatever the dimension, whereas a quadrature rule of order $k$ on a grid of $n$ points in $d$ dimensions has error $n^{-k/d}$; Monte Carlo is the better method once $d>2k$.
+
+The volume of a region is the case where $g$ is its indicator function: enclose the region in a box of volume $V$ and count the fraction $\hat p$ of points that fall inside. The count is binomial, so
+$$\hat V_{\text{region}}=V\hat p,\qquad \frac{\operatorname{sd}(\hat p)}{p}=\sqrt{\frac{1-p}{np}}.$$
+
+>[!EXAMPLE]
+>The unit ball in $\mathbb R^N$ has volume
+>$$V_N=\frac{\pi^{N/2}}{\Gamma\big(\frac N2+1\big)},$$
+>which is $\pi$, $\frac43\pi$, $5.264$ and $2.550$ for $N=2,3,5,10$. It is enclosed in the cube $[-1,1]^N$ of volume $2^N$, and a point is inside if $\sum_kx_k^2\le1$. The fraction of the cube occupied is $0.785$, $0.524$, $0.164$ and $2.49\times10^{-3}$, and it is $2.5\times10^{-8}$ for $N=20$. With $n=10^6$ points the relative standard error is $0.05\%$ for $N=2$ and $2.0\%$ for $N=10$; a run for $N=10$ gave $2.494$. For $N=20$ the expected number of hits is $0.025$, and the estimate is almost certainly zero.
+
+The example shows why independent uniform sampling fails in high dimension: almost all of the volume of the cube is in its corners, away from where the integrand lives. A posterior distribution occupies a similarly negligible fraction of the parameter space. The remedy is to draw the points from a density concentrated where the integrand is large, which is importance sampling when that density can be sampled directly and Markov chain Monte Carlo when it cannot.
+
+## Metropolis–Hastings Algorithm
+
+Let $\pi(\theta)$ be the target density, known up to a constant, and $q(\theta'\mid\theta)$ a proposal density. From the current state $\theta$:
+
+1. Draw a proposal $\theta'\sim q(\cdot\mid\theta)$.
+2. Compute the acceptance probability
+   $$\alpha(\theta,\theta')=\min\Big(1,\ \frac{\pi(\theta')\,q(\theta\mid\theta')}{\pi(\theta)\,q(\theta'\mid\theta)}\Big).$$
+3. With probability $\alpha$ move to $\theta'$; otherwise stay at $\theta$, and count the current state again.
+
+Only the ratio $\pi(\theta')/\pi(\theta)$ enters, so the normalizing constant is never needed. For a symmetric proposal, $q(\theta'\mid\theta)=q(\theta\mid\theta')$, the ratio reduces to $\pi(\theta')/\pi(\theta)$: moves uphill are always accepted and moves downhill sometimes.
+
+>[!THEOREM]
+>The Metropolis–Hastings chain satisfies detailed balance with respect to $\pi$, so $\pi$ is a stationary distribution.
+
+>[!PROOF]
+>For $\theta'\ne\theta$ the transition density is $q(\theta'\mid\theta)\alpha(\theta,\theta')$, and
+>$$\pi(\theta)q(\theta'\mid\theta)\alpha(\theta,\theta')=\min\big(\pi(\theta)q(\theta'\mid\theta),\ \pi(\theta')q(\theta\mid\theta')\big),$$
+>which is symmetric in $\theta$ and $\theta'$. Hence $\pi(\theta)P(\theta\to\theta')=\pi(\theta')P(\theta'\to\theta)$. $\square$
+
+Stationarity alone does not guarantee convergence; the chain must also be irreducible and aperiodic, which holds for instance when $q$ is positive everywhere.
+
+Gibbs sampling updates one component at a time from its full conditional distribution $p(\theta_i\mid\theta_{-i},y)$. It is the Metropolis–Hastings algorithm with that conditional as the proposal, for which the acceptance probability is exactly $1$. Hamiltonian Monte Carlo uses the gradient of $\ln\pi$ to propose distant states with high acceptance, and is the standard choice for high-dimensional continuous models.
+
+## Convergence Diagnostics
+
+The draws are correlated and the early ones depend on the starting point, so the output must be checked before it is used.
+
+- Burn-in: discard the initial part of the chain.
+- Step size: for a random-walk proposal, steps that are too small are accepted but move slowly, and steps that are too large are rejected. Acceptance rates of roughly $0.2$ to $0.5$ work well; the asymptotically optimal value in high dimension is $0.234$.
+- Several chains: run chains from dispersed starting points and compare the between-chain variance with the within-chain variance. The statistic $\hat R$ tends to $1$ at convergence; values above about $1.01$ indicate that the chains have not mixed.
+- Effective sample size: with autocorrelations $\rho_k$, $n$ draws carry the information of
+  $$n_{\text{eff}}=\frac{n}{1+2\sum_{k\ge1}\rho_k}$$
+  independent ones. For autocorrelation $\rho_k=0.9^k$, $n_{\text{eff}}=n/19$. The Monte Carlo standard error of a posterior mean is the posterior standard deviation divided by $\sqrt{n_{\text{eff}}}$.
+
+No diagnostic can prove convergence. A chain trapped in one mode of a multimodal posterior looks perfectly healthy.
+
+# Model Checking and Calibration
+
+A posterior is conditional on the model. Three questions are distinct and are tested separately: is the computation correct, does the model reproduce the data it was fitted to, and does it predict data it has not seen.
+
+## Simulation-Based Calibration
+
+<span style="color: red;">Simulation-based calibration</span> (SBC) tests the inference algorithm against the model itself. Repeat many times: draw $\theta^*\sim p(\theta)$, simulate $y\sim p(y\mid\theta^*)$, obtain posterior draws $\theta_1,\dots,\theta_L$ from $p(\theta\mid y)$, and record the rank of $\theta^*$ among them.
+
+>[!THEOREM]
+>If the posterior draws are exact and independent, the rank of $\theta^*$ is uniformly distributed on $\{0,1,\dots,L\}$.
+
+>[!PROOF]
+>The pair $(\theta^*,y)$ has the joint density $p(\theta)p(y\mid\theta)=p(y)p(\theta\mid y)$, so conditionally on $y$, $\theta^*$ is itself a draw from the posterior. Then $\theta^*,\theta_1,\dots,\theta_L$ are $L+1$ independent draws from the same continuous distribution, and by symmetry each of the $L+1$ possible ranks has probability $\frac{1}{L+1}$. $\square$
+
+A histogram of ranks that is $\cup$-shaped means the computed posteriors are too narrow, $\cap$-shaped too wide, and sloped means biased. Passing SBC shows that the inference is self-consistent under the assumed model. It says nothing about whether the model describes real data.
+
+## Posterior Predictive Checks
+
+A <span style="color: red;">posterior predictive check</span> compares the observed data with data replicated from the fitted model. Choose a test quantity $T(y)$, such as a tail fraction, a maximum or a spatial correlation; draw $\theta\sim p(\theta\mid y)$ and $y^{\text{rep}}\sim p(y\mid\theta)$; and locate $T(y_{\text{obs}})$ in the distribution of $T(y^{\text{rep}})$. The posterior predictive p-value is $P\big(T(y^{\text{rep}})\ge T(y_{\text{obs}})\mid y_{\text{obs}}\big)$, and values near $0$ or $1$ expose an aspect of the data that the model cannot reproduce. Because the data are used twice, these checks are conservative; a failure is informative, a pass less so.
+
+## Cross-Validation
+
+Predictive performance is measured on data not used for fitting. In $K$-fold <span style="color: red;">cross-validation</span> the data are split into $K$ parts, and each part is predicted from a model fitted to the others. The usual score is the expected log predictive density
+$$\mathrm{ELPD}=\sum_{i=1}^n\ln p(y_i\mid y_{-k(i)}),$$
+where $y_{-k(i)}$ is the data without the fold containing $i$. Models are compared by the difference in ELPD together with its standard error, computed from the pointwise differences.
+
+For spatially or temporally correlated data, random folds leak information: a held-out point is predicted from its neighbours. Folds must then be whole blocks (spatial tiles, time windows), so that test data are separated from training data by more than the correlation length.
+
+## Calibration
+
+Probabilistic output is <span style="color: red;">calibrated</span> if events assigned probability $p$ occur with frequency $p$. It is assessed with a reliability diagram, plotting observed frequency against predicted probability in bins, and it requires data with known outcomes. Calibration is separate from discrimination (ranking positives above negatives, measured by the area under the ROC curve, AUC): a model can rank well and still give probabilities that are far too high or too low. Without labelled outcomes, absolute probabilities cannot be validated, and only relative statements can be defended.
+
+# Resampling Methods
+
+## Bootstrap
+
+The <span style="color: red;">bootstrap</span> estimates the sampling distribution of a statistic $\hat\theta=T(y_1,\dots,y_n)$ by treating the sample as the population.
+
+1. Draw $y_1^*,\dots,y_n^*$ from the data with replacement.
+2. Compute $\hat\theta^*=T(y_1^*,\dots,y_n^*)$.
+3. Repeat $B$ times (thousands for intervals).
+
+The standard deviation of the $\hat\theta^*$ estimates the standard error, and the percentile interval is $[\hat\theta^*_{(\alpha/2)},\hat\theta^*_{(1-\alpha/2)}]$. Each resample contains on average a fraction $1-(1-\frac1n)^n\approx1-e^{-1}=63.2\%$ of the distinct observations.
+
+The method rests on the empirical distribution $\hat F_n$ converging to the true $F$, so that the variation of $\hat\theta^*$ around $\hat\theta$ mimics that of $\hat\theta$ around $\theta$. It works for smooth statistics such as means, differences, quantiles and regression coefficients. It fails for extremes such as the sample maximum, for very small samples, and for heavy tails with infinite variance.
+
+A bootstrap interval is conditional on everything held fixed during resampling. If the events are resampled but their locations, the velocity model and the fitted mechanisms are kept, the interval reflects sampling variability only and omits the uncertainty of those upstream steps.
+
+## Block Bootstrap
+
+The ordinary bootstrap assumes independent observations. Earthquakes cluster in time and space, and pixels are spatially correlated; resampling them one by one treats correlated values as independent information and yields intervals that are too narrow. The <span style="color: red;">block bootstrap</span> resamples whole blocks, such as calendar months, clusters or spatial tiles, chosen so that the dependence between blocks is negligible. The effective sample size is then closer to the number of blocks than to the number of observations, and with few blocks the intervals are wide and themselves imprecise.
+
+# Observational Studies and Confounding
+
+In an experiment the investigator assigns the treatment, and randomization makes the groups comparable in every respect. In an observational study the groups (deep and shallow earthquakes, cold and warm terrain) are given, and they generally differ in other ways as well.
+
+A <span style="color: red;">confounder</span> is a variable associated with both the grouping and the outcome. It produces an association that is not caused by the grouping, and it can reverse the direction of a comparison.
+
+>[!EXAMPLE] Simpson's Paradox
+>Success counts for two treatments, by case severity:
+>
+>| | Treatment A | Treatment B |
+>| --- | --- | --- |
+>| Mild cases | $81/87=93\%$ | $234/270=87\%$ |
+>| Severe cases | $192/263=73\%$ | $55/80=69\%$ |
+>| All cases | $273/350=78\%$ | $289/350=83\%$ |
+>
+>A is better within each group and worse overall, because A was given mostly to severe cases. Severity is a confounder, and the pooled comparison measures the mix of cases.
+
+Ways to control a measured confounder:
+
+- Stratification: compare within levels of the confounder and combine the within-stratum differences.
+- Matching: pair each unit of one group with a similar unit of the other (same month, nearby location, similar magnitude) and analyse the paired differences. Units without a match are dropped, so the conclusion applies only to the matched population.
+- Regression adjustment: include the confounder as a covariate. This relies on the assumed functional form and extrapolates where the groups do not overlap.
+
+None of these addresses confounders that were not measured. A variable that lies on the causal path between the grouping and the outcome should not be adjusted for, since that removes part of the effect under study.
+
+Sensitivity of the conclusion is examined with further analyses designed to fail if the interpretation is wrong:
+
+- A <span style="color: red;">negative control</span> is a comparison in which the proposed cause cannot act, such as a region where the effect is physically impossible. A signal that appears there as well measures the bias of the method.
+- A placebo test repeats the analysis with a deliberately irrelevant version of the explanatory variable, such as a shifted threshold or a sign-reversed residual. If the result is equally strong, it does not come from the mechanism claimed.
+- Robustness analysis repeats the estimate under every defensible choice of processing and reports the whole range, including the choices under which the result disappears.
+- Pre-registration fixes the endpoint, the grouping, the inclusion rules and the pass criteria before the outcome is seen. Analyses designed after seeing the results are exploratory, and their p-values and intervals should be labelled as such.
+
+# Generalized Linear Models
+
+Least squares, in [Fitting](numerical_analysis.html#fitting), models a response whose mean is a linear function of covariates and whose errors are normal with constant variance. Counts, proportions and binary outcomes violate both assumptions: their means are restricted to an interval or a half-line, and their variances depend on their means.
+
+## Exponential Families and Link Functions
+
+A <span style="color: red;">generalized linear model</span> (GLM) has three parts.
+
+- A distribution for the response $y_i$ from an exponential family,
+  $$p(y\mid\theta,\phi)=\exp\Big(\frac{y\theta-b(\theta)}{\phi}+c(y,\phi)\Big),$$
+  with natural parameter $\theta$ and dispersion $\phi$.
+- A linear predictor $\eta_i=\mathbf x_i^\top\mathbf{\beta}$ built from the covariates $\mathbf x_i$.
+- A <span style="color: red;">link function</span> $g$ connecting the mean $\mu_i=E[y_i]$ to the predictor, $g(\mu_i)=\eta_i$.
+
+>[!THEOREM]
+>For the exponential family above, $E[y]=b'(\theta)$ and $\operatorname{Var}(y)=\phi\,b''(\theta)$.
+
+>[!PROOF]
+>The density integrates to $1$ for every $\theta$. Differentiating $\int p\,\mathrm{d}y=1$ once under the integral gives $\int\dfrac{y-b'(\theta)}{\phi}p\,\mathrm{d}y=0$, i.e. $E[y]=b'(\theta)$. Differentiating again gives $\int\Big[\dfrac{(y-b'(\theta))^2}{\phi^2}-\dfrac{b''(\theta)}{\phi}\Big]p\,\mathrm{d}y=0$, i.e. $\operatorname{Var}(y)=\phi\,b''(\theta)$. $\square$
+
+So the variance is a function of the mean, $\operatorname{Var}(y)=\phi V(\mu)$, fixed by the choice of family. The link for which $\eta=\theta$ is the canonical link.
+
+| Family | Response | $V(\mu)$ | Canonical link | Model |
+| --- | --- | --- | --- | --- |
+| Normal | Real | $1$ | Identity, $\eta=\mu$ | Linear regression |
+| Bernoulli, binomial | $0/1$, or $k$ of $n$ | $\mu(1-\mu)$ | Logit, $\eta=\ln\dfrac{\mu}{1-\mu}$ | Logistic regression |
+| Poisson | Counts | $\mu$ | Log, $\eta=\ln\mu$ | Poisson regression |
+
+For any GLM with canonical link, the log-likelihood is $\ell(\mathbf{\beta})=\dfrac1\phi\sum_i\big[y_i\eta_i-b(\eta_i)\big]+\text{const}$, and since $b'(\eta_i)=\mu_i$ and $b''(\eta_i)=V(\mu_i)$,
+$$\frac{\partial\ell}{\partial\mathbf{\beta}}=\frac1\phi X^\top(\mathbf y-\mathbf{\mu}),\qquad -\frac{\partial^2\ell}{\partial\mathbf{\beta}\,\partial\mathbf{\beta}^\top}=\frac1\phi X^\top WX,\quad W=\operatorname{diag}\big(V(\mu_i)\big),$$
+where $X$ is the matrix with rows $\mathbf x_i^\top$. The Hessian is negative semidefinite, so the log-likelihood is concave and has no local maxima other than the global one. The likelihood equations $X^\top(\mathbf y-\mathbf{\mu})=0$ state that the residuals are orthogonal to every covariate, as in least squares, but they are nonlinear in $\mathbf{\beta}$ because $\mathbf{\mu}$ is.
+
+Newton's method for these equations is
+$$\mathbf{\beta}^{\text{new}}=\mathbf{\beta}+(X^\top WX)^{-1}X^\top(\mathbf y-\mathbf{\mu})=(X^\top WX)^{-1}X^\top W\mathbf z,\qquad \mathbf z=\mathbf{\eta}+W^{-1}(\mathbf y-\mathbf{\mu}).$$
+Each step is a weighted least-squares fit of the working response $\mathbf z$ on $X$ with weights $W$, both recomputed from the current estimate. The algorithm is called <span style="color: red;">iteratively reweighted least squares</span> (IRLS). At convergence the asymptotic covariance of the estimate, by the theorem in [Maximum Likelihood](#maximum-likelihood), is
+$$\operatorname{Cov}(\hat{\mathbf{\beta}})\approx\phi\,(X^\top WX)^{-1}.$$
+
+Goodness of fit is measured by the <span style="color: red;">deviance</span>, twice the difference between the log-likelihood of the saturated model, which has one parameter per observation and reproduces the data exactly, and that of the fitted model:
+$$D=2\big[\ell_{\text{sat}}-\ell(\hat{\mathbf{\beta}})\big].$$
+For the normal family it is the residual sum of squares divided by $\sigma^2$. The difference in deviance between two nested models is the likelihood ratio statistic of [Hypothesis Testing](#hypothesis-testing), asymptotically $\chi^2$ with degrees of freedom equal to the number of extra parameters.
+
+## Logistic Regression
+
+For a binary response with $P(y_i=1)=\pi_i$, <span style="color: red;">logistic regression</span> sets
+$$\ln\frac{\pi_i}{1-\pi_i}=\mathbf x_i^\top\mathbf{\beta},\qquad \pi_i=\frac{1}{1+e^{-\mathbf x_i^\top\mathbf{\beta}}}.$$
+The quantity $\dfrac{\pi}{1-\pi}$ is the odds. Increasing covariate $j$ by one unit, with the others fixed, adds $\beta_j$ to the log-odds, so it multiplies the odds by the odds ratio $e^{\beta_j}$. The effect on the probability itself is not constant: $\dfrac{\partial\pi}{\partial x_j}=\beta_j\pi(1-\pi)$ is largest at $\pi=\frac12$, where it equals $\beta_j/4$, and vanishes near $0$ and $1$.
+
+With grouped data, $k_i$ successes in $n_i$ trials at covariate $\mathbf x_i$, the log-likelihood is $\sum_i\big[k_i\eta_i-n_i\ln(1+e^{\eta_i})\big]$, the weights are $W_{ii}=n_i\pi_i(1-\pi_i)$, and the deviance is
+$$D=2\sum_i\Big[k_i\ln\frac{k_i}{n_i\hat\pi_i}+(n_i-k_i)\ln\frac{n_i-k_i}{n_i(1-\hat\pi_i)}\Big].$$
+
+>[!EXAMPLE]
+>A detector is tested at five signal levels $x=0,1,2,3,4$ with $20$ trials each, giving $1,3,8,14,18$ detections. Starting from $\mathbf{\beta}=0$, IRLS gives $(-2.04,0.90)$, $(-2.79,1.21)$, $(-2.986,1.285)$ and converges at the fifth step to
+>$$\hat\beta_0=-2.997\pm0.605,\qquad \hat\beta_1=1.290\pm0.243.$$
+>Each unit of signal multiplies the odds of detection by $e^{1.290}=3.63$, with $95\%$ interval $[2.26,5.85]$. The detection probability is $\frac12$ at $x=-\hat\beta_0/\hat\beta_1=2.32$. The deviance is $0.010$ on $5-2=3$ degrees of freedom: the model fits.
+
+Three practical points.
+
+- Separation: if some linear combination of the covariates divides the successes from the failures perfectly, the likelihood increases without bound as $\|\mathbf{\beta}\|\to\infty$ and no maximum exists. A prior on $\mathbf{\beta}$, or a penalty, restores a finite estimate.
+- Rare events: with few events the estimates are biased away from zero and the normal approximation to their distribution is poor. The information is governed by the number of events, not by the number of observations.
+- Discrimination and calibration: the fitted probabilities are checked as described in [Calibration](#calibration). Maximizing the Bernoulli likelihood is the same as minimizing the cross-entropy loss of [Linear Neural Networks for Classification](../cs/artificial_intelligence.html#linear-neural-networks-for-classification).
+
+## Poisson Regression
+
+For counts $y_i$ accumulated over an exposure $t_i$ (time, area, number of trials), the model is
+$$y_i\sim\text{Poisson}(\mu_i),\qquad \ln\mu_i=\ln t_i+\mathbf x_i^\top\mathbf{\beta}.$$
+The term $\ln t_i$, an <span style="color: red;">offset</span>, enters with coefficient fixed at $1$, so that $\mu_i/t_i=e^{\mathbf x_i^\top\mathbf{\beta}}$ is the rate. A unit increase of covariate $j$ multiplies the rate by $e^{\beta_j}$, the rate ratio. The weights are $W_{ii}=\mu_i$ and the deviance is
+$$D=2\sum_i\Big[y_i\ln\frac{y_i}{\hat\mu_i}-(y_i-\hat\mu_i)\Big].$$
+The Poisson model is the natural one for a detector counting independent events, as in [Poisson Process](probability-theory.html#poisson-process), and for numbers of earthquakes in space–time bins. A binomial count with small probability and large $n$ is nearly Poisson with mean $n\pi$, so for rare events the two regressions give almost the same result.
+
+## Overdispersion
+
+The binomial and Poisson families have no free dispersion: $\phi=1$ and the variance is determined by the mean. Real counts usually vary more than this, because the probability or rate differs between units in ways the covariates do not capture, or because the events are not independent. This is <span style="color: red;">overdispersion</span>. It is detected by the Pearson statistic
+$$X^2=\sum_i\frac{(y_i-\hat\mu_i)^2}{V(\hat\mu_i)},\qquad \hat\phi=\frac{X^2}{n-p},$$
+with $p$ the number of fitted coefficients; $\hat\phi$ well above $1$ indicates overdispersion. The estimates $\hat{\mathbf{\beta}}$ remain consistent, but the standard errors are too small by the factor $\sqrt\phi$, and tests reject far too often.
+
+Three remedies, in increasing order of modelling effort:
+
+- Quasi-likelihood: keep the estimates and multiply the covariance by $\hat\phi$.
+- Negative binomial for counts: let the Poisson rate itself be Gamma distributed with mean $\mu$ and shape $r$. Then
+  $$\operatorname{Var}(y)=\mu+\frac{\mu^2}{r},$$
+  which exceeds the Poisson variance by a term quadratic in the mean.
+- Beta-binomial for proportions: let the success probability be drawn from $\text{Beta}(a,b)$ and then $k\sim\text{Binomial}(n,\pi)$.
+
+>[!THEOREM]
+>If $\pi\sim\text{Beta}(a,b)$ and $k\mid\pi\sim\text{Binomial}(n,\pi)$, then with $\bar\pi=\dfrac{a}{a+b}$ and $\rho=\dfrac{1}{a+b+1}$,
+>$$E[k]=n\bar\pi,\qquad \operatorname{Var}(k)=n\bar\pi(1-\bar\pi)\big[1+(n-1)\rho\big].$$
+
+>[!PROOF]
+>$E[k]=E\big[E[k\mid\pi]\big]=nE[\pi]=n\bar\pi$. By the law of total variance,
+>$$\operatorname{Var}(k)=E\big[n\pi(1-\pi)\big]+\operatorname{Var}(n\pi)=n\big(\bar\pi-E[\pi^2]\big)+n^2\operatorname{Var}(\pi).$$
+>For the Beta distribution $\operatorname{Var}(\pi)=\rho\,\bar\pi(1-\bar\pi)$, so $E[\pi^2]=\bar\pi^2+\rho\bar\pi(1-\bar\pi)$ and
+>$$\operatorname{Var}(k)=n\bar\pi(1-\bar\pi)(1-\rho)+n^2\rho\,\bar\pi(1-\bar\pi)=n\bar\pi(1-\bar\pi)\big[1+(n-1)\rho\big].\qquad\square$$
+
+The parameter $\rho$ is the correlation between two trials of the same unit. The inflation factor $1+(n-1)\rho$ grows with $n$, so even a weak correlation matters for large groups.
+
+>[!EXAMPLE]
+>A scene contains $n=50$ pixels and the false positive rate is $\bar\pi=0.02$, so one false detection is expected per scene. If the pixels are independent, $\operatorname{Var}(k)=0.98$ and $P(k\ge4)=0.018$. If the rate varies from scene to scene with $\rho=0.1$, i.e. $\text{Beta}(0.18,8.82)$, the variance is $0.98\times5.9=5.78$ and $P(k\ge4)=0.094$. A threshold calibrated under independence is exceeded five times as often by false positives alone.
+
+This is why a false positive rate should be modelled per scene, orbit or station, and not as one global constant: clusters of false detections otherwise pass for signal.
+
+# Robust and Mixture Models
+
+## Heavy-Tailed Likelihoods
+
+The normal likelihood penalizes a residual $r=(y-\mu)/\sigma$ by $r^2/2$. A single gross error then dominates the fit, since the estimate moves to reduce the largest squared residual. Real data contain such errors: mispicked arrivals, bad pixels, mislabelled observations.
+
+Replacing the normal by a <span style="color: red;">Student's t distribution</span> with $\nu$ degrees of freedom,
+$$p(y\mid\mu,\sigma)\propto\frac1\sigma\Big(1+\frac{r^2}{\nu}\Big)^{-\frac{\nu+1}{2}},$$
+changes the penalty to $\dfrac{\nu+1}{2}\ln\Big(1+\dfrac{r^2}{\nu}\Big)$, which grows only logarithmically. The tails are far heavier: for $\nu=4$, $P(|r|>4)=0.016$, against $6\times10^{-5}$ for the normal. As $\nu\to\infty$ the normal is recovered, and $\nu=1$ is the Cauchy distribution.
+
+Setting the derivative of the log-likelihood with respect to $\mu$ to zero gives
+$$\sum_iw_i(y_i-\mu)=0,\qquad \boxed{w_i=\frac{\nu+1}{\nu+r_i^2}}$$
+so the estimate is a weighted mean with weights that decrease with the size of the residual. Since the weights depend on $\mu$, the equation is solved by iterating, which is again IRLS. For $\nu=4$ the weight is $1.25$ at $r=0$, $1$ at $r=1$, $0.17$ at $r=5$ and $0.05$ at $r=10$: outliers are not deleted, but they lose their influence continuously.
+
+>[!EXAMPLE]
+>Six measurements: $9.8,\ 10.1,\ 10.0,\ 9.9,\ 10.2,\ 15.0$. The mean is $10.83$ and the median $10.05$. The t location estimate with $\nu=4$ and scale $0.15$ is $10.01$; the weight of the last point is $0.0045$.
+
+The t distribution is a scale mixture of normals: if $\lambda\sim\text{Gamma}\big(\frac\nu2,\frac\nu2\big)$ and $y\mid\lambda\sim N(\mu,\sigma^2/\lambda)$, then $y$ is t distributed. The weight $w_i$ is the conditional expectation of $\lambda_i$ given the residual. An outlier is thus interpreted as an observation with an unusually large variance, which the data identify.
+
+Related choices are the Laplace distribution, whose penalty $|r|$ leads to the median and to $L_1$ regression, and the Huber loss, quadratic for small residuals and linear for large ones. Robust methods protect the estimate against a minority of bad points. They do not help when the errors are systematic, and a robust likelihood with a misjudged scale can still fail a predictive check on the spread of the residuals.
+
+## Finite Mixture Models
+
+When the data come from several populations and the membership is not observed, the density is a <span style="color: red;">mixture model</span>
+$$p(y)=\sum_{k=1}^K\pi_k\,p_k(y\mid\theta_k),\qquad \pi_k\ge0,\quad\sum_k\pi_k=1.$$
+Introduce the latent label $z_i\in\{1,\dots,K\}$ with $P(z_i=k)=\pi_k$. By Bayes' theorem the posterior probability that observation $i$ belongs to component $k$, its responsibility, is
+$$\gamma_{ik}=P(z_i=k\mid y_i)=\frac{\pi_kp_k(y_i\mid\theta_k)}{\sum_j\pi_jp_j(y_i\mid\theta_j)}.$$
+
+>[!EXAMPLE]
+>A background population $N(0,1)$ has weight $0.9$ and a signal population $N(2,1)$ has weight $0.1$. An observation at $y=1$ has responsibility $0.10$ for the signal, the same as the prior; at $y=2$ it is $0.45$, and at $y=3$ it is $0.86$. Even at the centre of the signal distribution, an observation is more likely background, because background is nine times more common.
+
+The log-likelihood $\sum_i\ln\sum_k\pi_kp_k(y_i\mid\theta_k)$ contains the logarithm of a sum and has no closed-form maximum. The <span style="color: red;">EM algorithm</span> alternates two steps.
+
+- E step: compute the responsibilities $\gamma_{ik}$ with the current parameters.
+- M step: maximize the expected complete-data log-likelihood $\sum_i\sum_k\gamma_{ik}\ln\big[\pi_kp_k(y_i\mid\theta_k)\big]$. For normal components,
+  $$\pi_k=\frac1n\sum_i\gamma_{ik},\qquad \mu_k=\frac{\sum_i\gamma_{ik}y_i}{\sum_i\gamma_{ik}},\qquad \sigma_k^2=\frac{\sum_i\gamma_{ik}(y_i-\mu_k)^2}{\sum_i\gamma_{ik}}.$$
+
+>[!THEOREM]
+>An EM iteration never decreases the likelihood.
+
+>[!PROOF]
+>For any distribution $q(z)$ over the labels, Jensen's inequality gives
+>$$\ln p(y\mid\theta)=\ln\sum_zq(z)\frac{p(y,z\mid\theta)}{q(z)}\ge\sum_zq(z)\ln\frac{p(y,z\mid\theta)}{q(z)}=:F(q,\theta),$$
+>with equality if and only if $q(z)=p(z\mid y,\theta)$. The E step sets $q$ to this posterior at the current $\theta^{(t)}$, so $F(q,\theta^{(t)})=\ln p(y\mid\theta^{(t)})$. The M step maximizes $F(q,\theta)$ over $\theta$. Hence
+>$$\ln p(y\mid\theta^{(t+1)})\ge F(q,\theta^{(t+1)})\ge F(q,\theta^{(t)})=\ln p(y\mid\theta^{(t)}).\qquad\square$$
+
+Difficulties:
+
+- Local maxima: the result depends on the starting values, so several starts are compared.
+- Degeneracy: a normal component centred on one data point with variance tending to zero gives unbounded likelihood. Variances are bounded below or given a prior.
+- Label switching: the likelihood is unchanged when the components are permuted, which complicates MCMC.
+- Identifiability: the components can be separated only as far as their distributions differ. If a competing explanation produces the same distribution of the observable as the signal, the mixture weight of the signal is not identifiable from that observable, as discussed in [Bayesian Inference](#bayesian-inference).
+
+A mixture of a null distribution with an alternative is the model behind [Multiple Testing](#multiple-testing): with a fraction $\pi_0$ of nulls, the responsibility of the null component for an observation is its local false discovery rate.
+
+## Learning from Positive and Unlabelled Data
+
+In many detection problems confirmed positives are few and nothing is confirmed negative: some locations are known to contain the target, and all others are simply unexamined. This is <span style="color: red;">positive–unlabelled learning</span> (PU learning). Let $y\in\{0,1\}$ be the true class and $s\in\{0,1\}$ indicate that an example is labelled. Only positives are ever labelled, so $P(s=1\mid y=0)=0$.
+
+Treating the unlabelled examples as negatives estimates $P(s=1\mid\mathbf x)$, not $P(y=1\mid\mathbf x)$. The two are related under one assumption.
+
+>[!THEOREM]
+>Suppose the labelled positives are selected completely at random from the positives, i.e. $P(s=1\mid\mathbf x,y=1)=c$ does not depend on $\mathbf x$. Then
+>$$P(y=1\mid\mathbf x)=\frac{P(s=1\mid\mathbf x)}{c}.$$
+
+>[!PROOF]
+>$P(s=1\mid\mathbf x)=P(s=1\mid\mathbf x,y=1)P(y=1\mid\mathbf x)+P(s=1\mid\mathbf x,y=0)P(y=0\mid\mathbf x)=c\,P(y=1\mid\mathbf x)$. $\square$
+
+The label frequency $c$ can be estimated as the average of the fitted $P(s=1\mid\mathbf x)$ over held-out labelled examples, since for these $P(y=1\mid\mathbf x)$ is $1$ wherever the classes are separable. The prevalence follows as $P(y=1)=P(s=1)/c$. For example, with $c=0.2$ a fitted value $P(s=1\mid\mathbf x)=0.05$ corresponds to $P(y=1\mid\mathbf x)=0.25$, and a labelled fraction of $1\%$ to a prevalence of $5\%$.
+
+What can and cannot be concluded:
+
+- The ranking of examples by $P(s=1\mid\mathbf x)$ is the same as by $P(y=1\mid\mathbf x)$. Discrimination can therefore be assessed from positive and unlabelled data alone.
+- Absolute probabilities depend on $c$, which is not identifiable without the selection assumption or an independent estimate of the prevalence. Calibration in the sense of [Calibration](#calibration) cannot be established from such data.
+- The selection assumption is usually false. Positives are confirmed where detection is easiest, for instance at well-observed sites, so $c$ depends on $\mathbf x$, and the classifier partly learns where people have looked.
+
+# Spatial Statistics
+
+Measurements taken close together are alike. A map of $n$ pixels therefore contains less information than $n$ independent values, and methods that ignore this give standard errors that are too small, tests that reject too often and cross-validation scores that are too good.
+
+## Spatial Autocorrelation
+
+Let $z_1,\dots,z_n$ be values at $n$ locations and $w_{ij}\ge0$ weights expressing proximity, for instance $w_{ij}=1$ for adjacent cells and $0$ otherwise, with $w_{ii}=0$. <span style="color: red;">Moran's I</span> is
+$$I=\frac{n}{\sum_{i,j}w_{ij}}\cdot\frac{\sum_{i,j}w_{ij}(z_i-\bar z)(z_j-\bar z)}{\sum_i(z_i-\bar z)^2}.$$
+It is a correlation coefficient between each value and its neighbours. Under the hypothesis of no spatial association its expectation is $-\dfrac{1}{n-1}$; positive values indicate clustering of like values and negative values alternation. On a $4\times4$ grid with edge-sharing neighbours, a checkerboard pattern gives $I=-1$ and a linear gradient gives $I=0.67$. Significance is assessed by a permutation test, shuffling the values over the locations.
+
+The cost of ignoring the correlation is quantified by the variance of the mean. For values with common variance $\sigma^2$ and correlations $\rho_{ij}$,
+$$\operatorname{Var}(\bar z)=\frac{\sigma^2}{n^2}\sum_{i,j}\rho_{ij}=\frac{\sigma^2}{n_{\text{eff}}},\qquad n_{\text{eff}}=\frac{n^2}{\sum_{i,j}\rho_{ij}}.$$
+For $100$ points on a line at unit spacing with $\rho_{ij}=e^{-|i-j|/5}$, $n_{\text{eff}}=10.5$: the standard error of the mean is three times larger than the independent formula $\sigma/\sqrt n$ gives. This is the spatial counterpart of the effective sample size in [Convergence Diagnostics](#convergence-diagnostics), and the reason for the block structure in [Block Bootstrap](#block-bootstrap) and in the cross-validation folds of [Cross-Validation](#crossvalidation).
+
+Residuals should be tested as well as the raw data. Spatially correlated residuals from a regression mean that the model omits a spatially structured variable, and that its standard errors are wrong.
+
+## Variogram and Covariance Functions
+
+A random field $Z(\mathbf s)$ is second-order stationary if its mean is constant and its covariance depends only on the separation, $\operatorname{Cov}\big(Z(\mathbf s),Z(\mathbf s+\mathbf h)\big)=C(\mathbf h)$; it is isotropic if $C$ depends only on $h=|\mathbf h|$. The <span style="color: red;">semivariogram</span> is
+$$\gamma(\mathbf h)=\frac12E\Big[\big(Z(\mathbf s+\mathbf h)-Z(\mathbf s)\big)^2\Big]=C(\mathbf 0)-C(\mathbf h).$$
+It is estimated by averaging squared differences over all pairs of points whose separation falls in a bin around $h$:
+$$\hat\gamma(h)=\frac{1}{2N(h)}\sum_{|\mathbf s_i-\mathbf s_j|\approx h}\big(z_i-z_j\big)^2.$$
+Three features summarize it.
+
+- Sill: the value at which $\gamma$ levels off, equal to the variance $C(\mathbf 0)$.
+- Range: the distance at which the sill is reached; points farther apart are uncorrelated.
+- Nugget: the limit of $\gamma(h)$ as $h\to0$, which is nonzero when there is measurement error or variation at scales below the sampling interval.
+
+A model fitted to $\hat\gamma$ must correspond to a positive definite covariance. Common isotropic choices, with sill $\sigma^2$ and length scale $a$:
+
+| Model | $C(h)$ | Behaviour |
+| --- | --- | --- |
+| Exponential | $\sigma^2e^{-h/a}$ | Continuous but not differentiable; practical range $3a$, where $C=0.05\,\sigma^2$ |
+| Gaussian | $\sigma^2e^{-h^2/a^2}$ | Infinitely smooth |
+| Spherical | $\sigma^2\Big(1-\dfrac{3h}{2a}+\dfrac{h^3}{2a^3}\Big)$ for $h\le a$, else $0$ | Exactly zero beyond $a$ |
+| Matérn | $\sigma^2\dfrac{2^{1-\nu}}{\Gamma(\nu)}\Big(\dfrac ha\Big)^\nu K_\nu\Big(\dfrac ha\Big)$ | Smoothness set by $\nu$; exponential for $\nu=\frac12$ |
+
+A trend in the mean violates stationarity and shows up as a variogram that keeps rising; it should be removed, or modelled, before the covariance is estimated.
+
+## Kriging
+
+<span style="color: red;">Kriging</span> predicts the field at an unobserved location $\mathbf s_0$ by a weighted sum of the observations, $\hat Z(\mathbf s_0)=\sum_i\lambda_iz_i$, choosing the weights to be unbiased and of minimum variance. If the mean is constant but unknown, unbiasedness requires $\sum_i\lambda_i=1$ (ordinary kriging).
+
+>[!THEOREM]
+>With $C_{ij}=C(\mathbf s_i-\mathbf s_j)$ and $c_i=C(\mathbf s_i-\mathbf s_0)$, the ordinary kriging weights solve
+>$$\begin{pmatrix}C&\mathbf 1\\\mathbf 1^\top&0\end{pmatrix}\begin{pmatrix}\mathbf{\lambda}\\m\end{pmatrix}=\begin{pmatrix}\mathbf c\\1\end{pmatrix},$$
+>and the prediction variance is $\sigma_K^2=C(\mathbf 0)-\mathbf{\lambda}^\top\mathbf c-m$.
+
+>[!PROOF]
+>With $\sum_i\lambda_i=1$ the mean cancels from the prediction error, whose variance is
+>$$E\Big[\big(\hat Z(\mathbf s_0)-Z(\mathbf s_0)\big)^2\Big]=\mathbf{\lambda}^\top C\mathbf{\lambda}-2\mathbf{\lambda}^\top\mathbf c+C(\mathbf 0).$$
+>Minimizing it under the constraint with a Lagrange multiplier $2m$ gives $C\mathbf{\lambda}+m\mathbf 1=\mathbf c$ together with $\mathbf 1^\top\mathbf{\lambda}=1$. Substituting $C\mathbf{\lambda}=\mathbf c-m\mathbf 1$ into the variance gives $\mathbf{\lambda}^\top\mathbf c-m-2\mathbf{\lambda}^\top\mathbf c+C(\mathbf 0)$. $\square$
+
+>[!EXAMPLE]
+>Covariance $C(h)=e^{-h/2}$. Observations $z=1$ at $x=0$ and $z=3$ at $x=2$; predict at $x=1$. By symmetry $\lambda=(0.5,0.5)$, the prediction is $2.0$ and $\sigma_K^2=0.47$. If the second observation is at $x=1.5$ instead, the weights are $(0.34,0.66)$, the prediction is $2.33$ and $\sigma_K^2=0.32$.
+
+Properties:
+
+- Kriging interpolates exactly when there is no nugget, and the prediction variance vanishes at the data points and grows with distance from them.
+- The weights depend on the configuration of the data and on the covariance model, not on the observed values. Clustered observations share their weight, so redundancy is accounted for automatically.
+- The prediction variance is correct only if the covariance model is. It does not include the uncertainty of the estimated variogram.
+
+If the field is Gaussian with known mean, the kriging predictor is the conditional expectation of $Z(\mathbf s_0)$ given the data, from the conditioning formula in [Multivariate Normal Distribution](probability-theory.html#multivariate-normal-distribution). The same computation is called Gaussian process regression in machine learning, where the covariance function is the kernel.
+
+## Conditional Autoregressive Models
+
+For data on a grid or on irregular regions, it is often easier to specify how each value depends on its neighbours than to specify a covariance function. A Gaussian <span style="color: red;">Markov random field</span> is a multivariate normal vector $\mathbf{\phi}$ in which each component, given all the others, depends only on its neighbours. It is described by its precision matrix $Q=\Sigma^{-1}$.
+
+>[!THEOREM]
+>If $\mathbf{\phi}\sim N(\mathbf 0,Q^{-1})$, then
+>$$\phi_i\mid\mathbf{\phi}_{-i}\sim N\Big(-\frac{1}{Q_{ii}}\sum_{j\ne i}Q_{ij}\phi_j,\ \frac{1}{Q_{ii}}\Big).$$
+>In particular $\phi_i$ and $\phi_j$ are conditionally independent given the rest if and only if $Q_{ij}=0$.
+
+>[!PROOF]
+>The joint density is proportional to $\exp\big(-\frac12\mathbf{\phi}^\top Q\mathbf{\phi}\big)$. As a function of $\phi_i$ alone the exponent is $-\frac12Q_{ii}\phi_i^2-\phi_i\sum_{j\ne i}Q_{ij}\phi_j+\text{const}$. Completing the square gives a normal density with the stated mean and variance. The conditional distribution involves $\phi_j$ only through $Q_{ij}$. $\square$
+
+The <span style="color: red;">conditional autoregressive</span> (CAR) model chooses, for a neighbourhood structure with adjacency matrix $W$ and $n_i$ neighbours of site $i$,
+$$\phi_i\mid\mathbf{\phi}_{-i}\sim N\Big(\frac{\rho}{n_i}\sum_{j\sim i}\phi_j,\ \frac{1}{\tau n_i}\Big),\qquad Q=\tau(D-\rho W),\quad D=\operatorname{diag}(n_i).$$
+Each value is pulled toward the average of its neighbours, with strength $\rho$ and precision proportional to the number of neighbours. $Q$ is positive definite for $|\rho|<1$. The matrix is sparse, with nonzero entries only for neighbours, which makes computation feasible for hundreds of thousands of sites where a dense covariance matrix would not be.
+
+The limiting case $\rho=1$ is the intrinsic CAR model. Then $Q=\tau(D-W)$ is singular, since its rows sum to zero, and
+$$\mathbf{\phi}^\top Q\mathbf{\phi}=\tau\sum_{i\sim j}(\phi_i-\phi_j)^2:$$
+the prior penalizes differences between neighbours and says nothing about the overall level. It is an improper prior, used with a constraint $\sum_i\phi_i=0$ and a separate intercept.
+
+In a hierarchical model of the kind described in [Hierarchical Models](#hierarchical-models), the spatial field enters the linear predictor of a GLM,
+$$g(\mu_i)=\mathbf x_i^\top\mathbf{\beta}+\phi_i,\qquad \mathbf{\phi}\sim\text{CAR}(\rho,\tau),$$
+so that neighbouring sites share information. Two cautions apply.
+
+- Spatial confounding: if a covariate is itself smooth in space, the spatial field can absorb its effect, and the estimate of $\beta$ changes or loses precision when $\mathbf{\phi}$ is added. Whether the adjusted or the unadjusted coefficient is the relevant one depends on the scientific question, as with any adjustment in [Observational Studies and Confounding](#observational-studies-and-confounding).
+- Smoothing versus evidence: a spatial prior produces a smooth, plausible map whether or not the data are informative. Where the likelihood is weak, the posterior map shows the structure of the prior and of the covariates. The comparison of posterior with prior, and the checks of [Model Checking and Calibration](#model-checking-and-calibration) on spatially held-out blocks, are what distinguish the two.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

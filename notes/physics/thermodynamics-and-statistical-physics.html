@@ -52,7 +52,7 @@
                     <span>Ensembles</span>
                     <span>Phase Transitions</span>
                 </div>
-                <time datetime="2026-11-06">Nov 6, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -63,12 +63,243 @@
             </aside>
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
-<h2 id="thermodynamic-processes-todo">Thermodynamic Processes (TODO)</h2>
+<h2 id="temperature-and-ideal-gases">Temperature and Ideal Gases</h2>
+<h3 id="thermal-equilibrium-and-temperature">Thermal Equilibrium and Temperature</h3>
+<p>A thermodynamic system is a macroscopic body made of a very large number of molecules. Left to itself it reaches an <span class="obsidian-red">equilibrium state</span>, in which its macroscopic properties no longer change and are fixed by a few state variables: the pressure $p$, the volume $V$, the temperature $T$ and the amount of substance $\nu$. A relation $f(p,V,T)=0$ among them is an <span class="obsidian-red">equation of state</span>. A quantity that depends only on the state, and not on how the state was reached, is a state function.</p>
+<p>Two systems in thermal contact exchange energy until they are in thermal equilibrium with each other. The <span class="obsidian-red">zeroth law of thermodynamics</span> states that if A and B are each in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. Systems in mutual equilibrium therefore share a common property, the temperature, and C can serve as a thermometer.</p>
+<p>The <span class="obsidian-red">thermodynamic temperature</span> $T$ is measured in kelvin. For any gas the product $pV$ at fixed temperature tends to a limit as $p\to0$ that is the same function of temperature for all gases, so the constant-volume gas thermometer defines a scale independent of the working substance, $T\propto\lim_{p\to0}pV$. The Celsius temperature is $t=T-273.15$; the triple point of water is at $273.16$ K.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Constant</th><th>Value</th></tr></thead><tbody><tr><td>Boltzmann constant $k_B$</td><td>$1.381\times10^{-23}$ J/K</td></tr><tr><td>Avogadro constant $N_A$</td><td>$6.022\times10^{23}$ mol⁻¹</td></tr><tr><td>Gas constant $R=N_Ak_B$</td><td>$8.314$ J/(mol·K)</td></tr><tr><td>Standard atmosphere</td><td>$1.013\times10^5$ Pa $=760$ mmHg</td></tr><tr><td>Molar volume at $0\,^\circ$C and $1$ atm</td><td>$22.4$ L/mol</td></tr><tr><td>Number density at $0\,^\circ$C and $1$ atm</td><td>$2.69\times10^{25}$ m⁻³</td></tr></tbody></table></div>
+<h3 id="ideal-gas-law">Ideal Gas Law</h3>
+<p>An ideal gas is one whose molecules have negligible size and interact only in collisions. Its equation of state is the <span class="obsidian-red">ideal gas law</span> $$\boxed{pV=\nu RT=Nk_BT},\qquad p=nk_BT,\qquad\rho=\frac{pM}{RT},$$ where $N$ is the number of molecules, $n=N/V$ the number density and $M$ the molar mass. Real gases obey it when the density is low. The laws of Boyle ($pV$ constant at fixed $T$), Charles ($V/T$ constant at fixed $p$) and Gay-Lussac ($p/T$ constant at fixed $V$) are its special cases for a fixed amount of gas.</p>
+<p>In a mixture each component fills the whole volume and contributes the <span class="obsidian-red">partial pressure</span> it would have alone. Dalton&#039;s law states that the total pressure is the sum, $$p=\sum_ip_i,\qquad p_iV=\nu_iRT,$$ so the mixture behaves as a single gas with $\nu=\sum\nu_i$ and mean molar mass $\bar M=\sum\nu_iM_i\big/\sum\nu_i$. For dry air ($78\%$ N₂, $21\%$ O₂, $1\%$ Ar by amount) $\bar M=29.0$ g/mol.</p>
+<p>Most problems reduce to counting moles. When gas is redistributed among vessels or leaks from one to another, the total amount is conserved, $$\sum_i\frac{p_iV_i}{T_i}=\text{const},$$ and mechanical equilibrium of pistons or liquid columns supplies the remaining equations.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Two equal vessels joined by a thin tube hold gas at $p_0$ and $300$ K. One is heated to $400$ K while the other stays at $300$ K. The pressure is common, and $\dfrac{pV}{300}+\dfrac{pV}{400}=\dfrac{2p_0V}{300}$ gives $p=\dfrac87p_0=1.14\,p_0$. The hot vessel now holds $3/7$ of the gas.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A pump of stroke volume $\Delta V$ is connected to a vessel of volume $V$ at pressure $p_0$, and the temperature is kept constant. Compressing atmospheric air into the vessel adds the same amount each stroke, so after $N$ strokes $p_N=p_0\left(1+\dfrac{N\Delta V}{V}\right)$. Evacuating the vessel removes the same fraction each stroke, so $$p_N=p_0\left(\frac{V}{V+\Delta V}\right)^N.$$ The first grows linearly and the second decays geometrically; a vacuum pump never reaches zero pressure.</p></div></div>
+<h3 id="barometric-formula">Barometric Formula</h3>
+<p>A gas at rest in uniform gravity satisfies the hydrostatic balance $\dfrac{\mathrm{d}p}{\mathrm{d}z}=-\rho g$ of <a href="mechanism.html#hydrostatics">Hydrostatics</a>, with $z$ upward. Unlike that of a liquid, the density of a gas depends on the pressure. For an ideal gas of molar mass $M$ at temperature $T$, $\rho=\dfrac{pM}{RT}$, and the hydrostatic equation becomes $\dfrac{\mathrm{d}p}{\mathrm{d}z}=-\dfrac{Mg}{RT}\,p$. For an isothermal atmosphere this integrates to the <span class="obsidian-red">barometric formula</span> $$\boxed{p=p_0\,e^{-z/H},\qquad H=\frac{RT}{Mg}}$$ The density and the number density fall off in the same way. The scale height $H$ is $8.4$ km for air at $288$ K. The pressure is halved every $5.8$ km: it is $0.52$ of the sea-level value at $5500$ m and $0.35$ at the summit of Everest. The exponent is $-\dfrac{mgz}{k_BT}$ per molecule, the Boltzmann factor for the potential energy.</p>
 <ul>
-<li>Adiabatic process and isothermal process; any reversible process can be decomposed into a combination of adiabatic and isothermal processes.</li>
+<li>The scale height is the thickness the atmosphere would have if its density were uniform and equal to the value at the ground. The mass of gas above unit area is $p_0/g$ whatever the temperature profile.</li>
+<li>The real troposphere cools with height, by about $6.5$ K/km, and the pressure falls somewhat faster. For $T=T_0-\Gamma z$ the same equation gives $p=p_0\left(1-\dfrac{\Gamma z}{T_0}\right)^{Mg/R\Gamma}$. With $\Gamma=6.5$ K/km and $T_0=288$ K the exponent is $5.26$, and the pressure at the summit of Everest is $0.31\,p_0$.</li>
+</ul>
+<h3 id="thermal-expansion">Thermal Expansion</h3>
+<p>A solid rod of length $l$ lengthens on heating by $\Delta l=\alpha l\,\Delta T$, where $\alpha$ is the <span class="obsidian-red">coefficient of linear expansion</span>, of order $10^{-5}$ K⁻¹ for metals. The volume coefficient is defined by $$\beta=\frac1V\left(\frac{\partial V}{\partial T}\right)_p,$$ and for an isotropic solid $\beta=3\alpha$, since $V\propto l^3$; an area grows with coefficient $2\alpha$. A hole in a plate expands as if it were filled with the same material. For an ideal gas at constant pressure $\beta=1/T$.</p>
+<ul>
+<li>Thermal stress: a rod prevented from expanding is under the compressive stress $\sigma=E\alpha\,\Delta T$, with $E$ Young&#039;s modulus (<a href="mechanism.html#hooke-s-law">Hooke&#039;s Law</a>). For steel, $E=2\times10^{11}$ Pa and $\alpha=1.2\times10^{-5}$ K⁻¹ give $72$ MPa for a rise of $30$ K.</li>
+<li>Bimetallic strip: two bonded layers with coefficients $\alpha_1&lt;\alpha_2$ bend toward the side of $\alpha_1$ on heating. For equal thicknesses and equal moduli the curvature is $\dfrac1R=\dfrac{3(\alpha_2-\alpha_1)\Delta T}{2h}$, with $h$ the total thickness.</li>
+<li>Pendulum clock: the period $T_0\propto\sqrt l$ changes by $\dfrac{\Delta T_0}{T_0}=\dfrac12\alpha\,\Delta T$, so a clock with a steel pendulum loses about $0.5$ s per day for each kelvin of warming.</li>
+<li>Liquid in a vessel: the level shows the apparent expansion $\beta_{\text{app}}=\beta_{\text{liquid}}-\beta_{\text{vessel}}$.</li>
+<li>Water is anomalous: its density is greatest at $4\,^\circ$C, so $\beta&lt;0$ between $0$ and $4\,^\circ$C. A lake cools from the top and freezes at the surface.</li>
+</ul>
+<p>The response of the volume to pressure is measured by the isothermal compressibility $\kappa_T=-\dfrac1V\left(\dfrac{\partial V}{\partial p}\right)_T$. Since $p$, $V$ and $T$ are tied by the equation of state, the three partial derivatives satisfy $\left(\dfrac{\partial p}{\partial T}\right)_V\left(\dfrac{\partial T}{\partial V}\right)_p\left(\dfrac{\partial V}{\partial p}\right)_T=-1$, and therefore $$\left(\frac{\partial p}{\partial T}\right)_V=\frac{\beta}{\kappa_T}.$$ A liquid heated in a rigid closed vessel develops a large pressure: for water at $20\,^\circ$C, $\beta=2.1\times10^{-4}$ K⁻¹ and $\kappa_T=4.6\times10^{-10}$ Pa⁻¹ give $4.5$ atm per kelvin.</p>
+<h2 id="kinetic-theory-of-gases">Kinetic Theory of Gases</h2>
+<h3 id="molecular-picture">Molecular Picture</h3>
+<p>Matter is made of molecules in perpetual random motion, which attract each other at moderate separations and repel strongly when close. A mole contains $N_A$ molecules. The size of a molecule can be estimated from the volume per molecule in the liquid, where molecules are nearly in contact: for water, $\dfrac{18\ \text{cm}^3}{N_A}=3.0\times10^{-29}$ m³, a cube of side $3.1\times10^{-10}$ m. A monolayer oil film of known volume and area gives the same order. In a gas at $0\,^\circ$C and $1$ atm the mean spacing is $n^{-1/3}=3.3$ nm, about ten diameters, which is why the ideal-gas model works.</p>
+<p>The force between two neutral molecules is often modelled by the Lennard-Jones potential $$U(r)=4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12}-\left(\frac{\sigma}{r}\right)^6\right],$$ which vanishes at $r=\sigma$ and has its minimum $-\varepsilon$ at $r_0=2^{1/6}\sigma$. The three states of matter differ in the ratio of the thermal energy $k_BT$ to the depth $\varepsilon$: in a gas $k_BT\gg\varepsilon$ and the molecules move freely; in a liquid the two are comparable, the molecules stay in contact but change neighbours; in a solid $k_BT\ll\varepsilon$ and they vibrate about fixed sites. The ordered arrangement in crystals is described in <a href="solid-state-physics.html#crystals-and-amorphous-solids">Crystals and Amorphous Solids</a>.</p>
+<h3 id="pressure-and-temperature-of-an-ideal-gas">Pressure and Temperature of an Ideal Gas</h3>
+<p>Pressure is the momentum delivered to a wall per unit area and time by molecular impacts. Take the wall normal to $x$. Molecules of mass $m$ with velocity component $v_x&gt;0$ reach an area $A$ in time $\mathrm{d}t$ if they lie within the distance $v_x\,\mathrm{d}t$, and each transfers $2mv_x$ on elastic reflection. Summing over the half of the molecules moving toward the wall, $$p=nm\langle v_x^2\rangle=\frac13nm\langle v^2\rangle=\frac23n\bar\varepsilon,$$ where $\bar\varepsilon=\frac12m\langle v^2\rangle$ is the mean translational kinetic energy and isotropy gives $\langle v_x^2\rangle=\frac13\langle v^2\rangle$. The assumption of elastic reflection is not essential: in equilibrium the wall returns on average what it receives.</p>
+<p>Comparing with $p=nk_BT$ gives the microscopic meaning of temperature, $$\boxed{\bar\varepsilon=\frac32k_BT},\qquad v_{\text{rms}}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3k_BT}{m}}=\sqrt{\frac{3RT}{M}}.$$ Temperature measures the mean kinetic energy of random translational motion and has no meaning for a single molecule. The <span class="obsidian-red">root-mean-square speed</span> at $300$ K is $517$ m/s for N₂ and $1930$ m/s for H₂.</p>
+<p>For particles of any energy–momentum relation the same argument gives $$p=\frac13n\langle\mathbf{p}\cdot\mathbf{v}\rangle.$$ For a nonrelativistic gas $\mathbf{p}\cdot\mathbf{v}=2\varepsilon$ and $p=\frac23u$, with $u$ the kinetic energy density; for an ultra-relativistic gas or for photons $\mathbf{p}\cdot\mathbf{v}=\varepsilon$ and $p=\frac13u$.</p>
+<h3 id="equipartition-and-heat-capacities">Equipartition and Heat Capacities</h3>
+<p>The number of <span class="obsidian-red">degrees of freedom</span> $i$ of a molecule is the number of independent quadratic terms in its energy. The <span class="obsidian-red">equipartition theorem</span> states that in equilibrium at temperature $T$ each such term has the mean energy $\frac12k_BT$. The internal energy of an ideal gas, which has no interaction energy, is then $$\boxed{U=\frac i2\nu RT},\qquad C_V=\frac i2R,\qquad C_p=\frac{i+2}{2}R,\qquad\gamma=\frac{C_p}{C_V}=\frac{i+2}{i},$$ where $C_V$ and $C_p$ are the molar heat capacities at constant volume and constant pressure. The internal energy of an ideal gas depends on the temperature alone.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Molecule</th><th>Translation</th><th>Rotation</th><th>$i$</th><th>$C_V$</th><th>$\gamma$</th></tr></thead><tbody><tr><td>Monatomic (He, Ar)</td><td>$3$</td><td>$0$</td><td>$3$</td><td>$\frac32R$</td><td>$5/3$</td></tr><tr><td>Diatomic (H₂, N₂, O₂)</td><td>$3$</td><td>$2$</td><td>$5$</td><td>$\frac52R$</td><td>$7/5$</td></tr><tr><td>Nonlinear polyatomic (H₂O, CH₄)</td><td>$3$</td><td>$3$</td><td>$6$</td><td>$3R$</td><td>$4/3$</td></tr></tbody></table></div>
+<p>A linear molecule has two rotational degrees of freedom, since rotation about its own axis carries no energy. Each vibrational mode adds two quadratic terms, kinetic and potential, so a diatomic gas with vibration excited has $C_V=\frac72R$. Whether a degree of freedom takes part depends on the temperature: energy levels are discrete, and a motion whose level spacing is much greater than $k_BT$ is frozen out. For H₂, $C_V$ is $\frac32R$ below about $50$ K, $\frac52R$ at room temperature and approaches $\frac72R$ only above a few thousand kelvin. Classical physics cannot explain this; it is one of the two clouds mentioned in <a href="quantum-physics.html#blackbody-radiation">Black-Body Radiation</a>.</p>
+<ul>
+<li>Mixtures: internal energies add, so $C_V=\sum\nu_iC_{V,i}\big/\sum\nu_i$ and $\gamma=\sum\nu_iC_{p,i}\big/\sum\nu_iC_{V,i}$. The ratio $\gamma$ of a mixture is not the average of the component values.</li>
+<li>Solids: each atom is a three-dimensional oscillator with six quadratic terms, so the molar heat capacity is $3R=24.9$ J/(mol·K), the Dulong–Petit law. For copper this gives $392$ J/(kg·K) against the measured $385$. The law fails at low temperature, and for hard light solids such as diamond already at room temperature.</li>
+</ul>
+<h3 id="maxwell-speed-distribution">Maxwell Speed Distribution</h3>
+<p>In equilibrium the molecular velocities are distributed isotropically, and the fraction of molecules with speed between $v$ and $v+\mathrm{d}v$ is $f(v)\,\mathrm{d}v$, where $$\boxed{f(v)=4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2e^{-mv^2/2k_BT}}$$ is the <span class="obsidian-red">Maxwell speed distribution</span>, normalized to $\int_0^\infty f\,\mathrm{d}v=1$. It is the product of the Boltzmann factor $e^{-\varepsilon/k_BT}$ and the volume $4\pi v^2\,\mathrm{d}v$ of a shell in velocity space. Each Cartesian component is distributed as a Gaussian, $$g(v_x)=\sqrt{\frac{m}{2\pi k_BT}}\,e^{-mv_x^2/2k_BT},\qquad\langle v_x\rangle=0,\qquad\langle v_x^2\rangle=\frac{k_BT}{m}.$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Speed</th><th>Definition</th><th>Value</th></tr></thead><tbody><tr><td>Most probable $v_p$</td><td>$f&#039;(v_p)=0$</td><td>$\sqrt{\dfrac{2k_BT}{m}}$</td></tr><tr><td>Mean $\bar v$</td><td>$\int_0^\infty vf\,\mathrm{d}v$</td><td>$\sqrt{\dfrac{8k_BT}{\pi m}}$</td></tr><tr><td>Root mean square $v_{\text{rms}}$</td><td>$\left(\int_0^\infty v^2f\,\mathrm{d}v\right)^{1/2}$</td><td>$\sqrt{\dfrac{3k_BT}{m}}$</td></tr></tbody></table></div>
+<p>The three are in the ratio $v_p:\bar v:v_{\text{rms}}=1:1.128:1.225$. Raising the temperature or lowering the mass shifts the peak to higher speed and lowers it, the area staying equal to one. The averages follow from the integrals $I_k=\int_0^\infty x^ke^{-ax^2}\,\mathrm{d}x$: $$I_0=\frac12\sqrt{\frac{\pi}{a}},\quad I_1=\frac1{2a},\quad I_2=\frac14\sqrt{\frac{\pi}{a^3}},\quad I_3=\frac1{2a^2},\quad I_4=\frac38\sqrt{\frac{\pi}{a^5}},\quad I_5=\frac1{a^3},$$ each obtained from the one two places before by $I_{k+2}=-\dfrac{\partial I_k}{\partial a}$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The fraction of molecules whose speed lies within $1\%$ of $v_p$ on either side is $f(v_p)\,\Delta v$ with $\Delta v=0.02\,v_p$. Since $f(v_p)=\dfrac{4}{\sqrt\pi\,e\,v_p}$, the fraction is $\dfrac{4\times0.02}{\sqrt\pi\,e}=1.66\%$, the same for every gas and temperature.</p></div></div>
+<h3 id="boltzmann-distribution">Boltzmann Distribution</h3>
+<p>In an external field the density of a gas in equilibrium is not uniform. A molecule at position $\mathbf{r}$ has potential energy $\varepsilon_p(\mathbf{r})$, and the number density follows the <span class="obsidian-red">Boltzmann distribution</span> $$\boxed{n(\mathbf{r})=n_0\,e^{-\varepsilon_p(\mathbf{r})/k_BT}}$$ while the velocity distribution is Maxwellian with the same $T$ everywhere. More generally, the number of molecules in a state of energy $\varepsilon$ is proportional to $e^{-\varepsilon/k_BT}$; for two levels, $\dfrac{N_2}{N_1}=e^{-(\varepsilon_2-\varepsilon_1)/k_BT}$.</p>
+<ul>
+<li>Uniform gravity: $\varepsilon_p=mgz$ gives $n=n_0e^{-mgz/k_BT}$, the isothermal atmosphere of <a href="#barometric-formula">Barometric Formula</a>, obtained there from hydrostatic balance. The mean height of a molecule is $\langle z\rangle=\dfrac{k_BT}{mg}$.</li>
+<li>Rotating vessel: in the frame rotating at $\omega$ the centrifugal potential energy is $-\frac12m\omega^2r^2$, so $n(r)=n(0)\,e^{m\omega^2r^2/2k_BT}$. Heavier molecules are concentrated more strongly at the rim, which is the principle of the gas centrifuge.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A tall column of ideal gas stands in uniform gravity. Its mean potential energy per mole is $N_Amg\langle z\rangle=RT$, so the total energy per mole is $(C_V+R)T$ and the heat capacity of the column at constant volume of the vessel is $C_V+R=C_p$. Heating the column raises its centre of mass.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In a centrifuge with rim speed $\omega r=500$ m/s at $300$ K, the two isotopic forms of UF₆ differ in mass by $3$ u. The ratio of their abundances at the rim relative to the axis differs by the factor $e^{\Delta m\,\omega^2r^2/2k_BT}=e^{0.150}=1.16$.</p></div></div>
+<h3 id="molecular-flux-and-effusion">Molecular Flux and Effusion</h3>
+<p>The number of molecules striking unit area of a wall per unit time is $$\boxed{\Gamma=\int_0^\infty nv_x\,g(v_x)\,\mathrm{d}v_x=n\sqrt{\frac{k_BT}{2\pi m}}=\frac14n\bar v}=\frac{p}{\sqrt{2\pi mk_BT}}.$$ <span class="obsidian-red">Effusion</span> is the escape of gas through a hole that is small compared with the mean free path, so that the molecules leave one by one without disturbing the equilibrium inside. The escape rate is $\Gamma A$ for a hole of area $A$.</p>
+<ul>
+<li>Graham&#039;s law: at equal pressure and temperature the effusion rates of two gases are in the ratio $\sqrt{M_2/M_1}$. The escaping gas is enriched in the light component.</li>
+<li>Leak into vacuum: $\dfrac{\mathrm{d}N}{\mathrm{d}t}=-\dfrac{N}{V}\dfrac{\bar vA}{4}$ gives $p=p_0e^{-t/\tau}$ with $\tau=\dfrac{4V}{A\bar v}$ at constant temperature. For $1$ L of air at $300$ K and a hole of $0.01$ mm², $\tau=850$ s.</li>
+<li>Faster molecules strike the hole more often, so the mean kinetic energy of the escaping molecules is $2k_BT$ and not $\frac32k_BT$. A thermally insulated vessel cools as it leaks.</li>
+<li>Thermal transpiration: two vessels at $T_1$ and $T_2$ joined by a small hole reach a steady state when the fluxes balance, $\dfrac{p_1}{\sqrt{T_1}}=\dfrac{p_2}{\sqrt{T_2}}$, and not when the pressures are equal. With a wide opening, where the gas flows as a fluid, the condition is $p_1=p_2$.</li>
+<li>Evaporation: in equilibrium the flux of vapour molecules condensing on a liquid surface equals the flux leaving it, so the greatest possible rate of evaporation into vacuum is $\Gamma$ evaluated at the saturated vapour pressure, a mass flux $p_s\sqrt{\dfrac{M}{2\pi RT}}$.</li>
+</ul>
+<h3 id="mean-free-path">Mean Free Path</h3>
+<p>Molecules of effective diameter $d$ collide when their centres come within $d$. A molecule moving through stationary targets sweeps a cylinder of cross-section $\pi d^2$; allowing for the motion of the targets replaces its speed by the mean relative speed $\sqrt2\,\bar v$. The collision frequency and the <span class="obsidian-red">mean free path</span>, the mean distance between successive collisions, are $$Z=\sqrt2\,\pi d^2n\bar v,\qquad\boxed{\lambda=\frac{\bar v}{Z}=\frac{1}{\sqrt2\,\pi d^2n}=\frac{k_BT}{\sqrt2\,\pi d^2p}}$$ At fixed temperature $\lambda\propto1/p$. For air at $0\,^\circ$C and $1$ atm, with $d=3.7\times10^{-10}$ m, $\lambda=6.1\times10^{-8}$ m and $Z=7\times10^9$ s⁻¹: the free path is about twenty times the mean spacing and more than a hundred diameters.</p>
+<p>The probability that a molecule travels a distance $x$ without a collision is $e^{-x/\lambda}$, so a beam is attenuated exponentially. When $\lambda$ exceeds the size of the container, as in a good vacuum, molecules collide mainly with the walls and the gas no longer behaves as a continuous fluid.</p>
+<h3 id="transport-phenomena">Transport Phenomena</h3>
+<p>A gas that is not uniform relaxes toward equilibrium by molecular transport. Molecules crossing a plane carry the property they acquired at their last collision, about one free path away, and the net flux of that property is proportional to its gradient.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Phenomenon</th><th>Transported quantity</th><th>Law</th><th>Coefficient</th></tr></thead><tbody><tr><td>Viscosity</td><td>Momentum</td><td>Shear stress $\tau=\eta\dfrac{\mathrm{d}u}{\mathrm{d}z}$</td><td>$\eta=\frac13\rho\bar v\lambda$</td></tr><tr><td>Thermal conduction</td><td>Energy</td><td>$q=-k\dfrac{\mathrm{d}T}{\mathrm{d}z}$</td><td>$k=\frac13\rho\bar v\lambda c_V$</td></tr><tr><td>Diffusion</td><td>Molecules</td><td>$J=-D\dfrac{\mathrm{d}n}{\mathrm{d}z}$</td><td>$D=\frac13\bar v\lambda$</td></tr></tbody></table></div>
+<p>Here $u$ is the flow velocity, $c_V$ the specific heat capacity at constant volume and $D$ the <span class="obsidian-red">diffusion coefficient</span>. The numerical factor $\frac13$ is only an estimate.</p>
+<p>Since $\rho\lambda$ does not depend on the density, the viscosity and thermal conductivity of a gas are independent of pressure and increase with temperature as $\sqrt T$, in contrast with liquids, whose viscosity falls on heating. Maxwell&#039;s prediction of this result and its experimental confirmation were an early success of the theory. It fails at low pressure, when $\lambda$ reaches the size of the apparatus: the conductivity then becomes proportional to $p$, which is why a vacuum flask insulates. The diffusion coefficient varies as $1/p$.</p>
+<h3 id="brownian-motion">Brownian Motion</h3>
+<p>A small particle suspended in a fluid moves irregularly because the impacts of the molecules on it do not balance exactly. The particle is itself a large molecule in thermal equilibrium, with mean kinetic energy $\frac32k_BT$. Its displacement is a random walk: for $N$ independent steps of length $l$, $\langle x^2\rangle=Nl^2$, proportional to the time. In terms of the diffusion coefficient, $$\langle x^2\rangle=2Dt$$ for each coordinate, so the distance travelled grows as $\sqrt t$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Einstein Relation</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A particle that acquires the drift velocity $\mu F$ under a force $F$, with mobility $\mu$, has the diffusion coefficient $$\boxed{D=\mu k_BT}$$ For a sphere of radius $a$ in a fluid of viscosity $\eta$, Stokes&#039; law gives $\mu=\dfrac{1}{6\pi\eta a}$ and $D=\dfrac{k_BT}{6\pi\eta a}$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let the particles settle under their weight $mg$, corrected for buoyancy. In equilibrium the density follows the <a href="#boltzmann-distribution">Boltzmann Distribution</a>, $n\propto e^{-mgz/k_BT}$, so $\dfrac{\mathrm{d}n}{\mathrm{d}z}=-\dfrac{mg}{k_BT}n$. The downward drift flux $n\mu mg$ must be balanced by the upward diffusion flux $-D\dfrac{\mathrm{d}n}{\mathrm{d}z}=\dfrac{Dmg}{k_BT}n$, which gives $D=\mu k_BT$.</p></div></div>
+<p>Perrin measured both the sedimentation profile and the displacements of microscopic particles and obtained $k_B$, hence $N_A=R/k_B$; this was the decisive evidence for the reality of molecules.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A sphere of radius $0.5\ \mu$m in water at $20\,^\circ$C ($\eta=1.0\times10^{-3}$ Pa·s) has $D=4.3\times10^{-13}$ m²/s. Its root-mean-square displacement along one axis is $0.93\ \mu$m in one second and $7.2\ \mu$m in one minute.</p></div></div>
+<h2 id="first-law-of-thermodynamics">First Law of Thermodynamics</h2>
+<h3 id="work-heat-and-internal-energy">Work, Heat and Internal Energy</h3>
+<p>A <span class="obsidian-red">quasi-static process</span> is one carried out so slowly that the system passes through a succession of equilibrium states; it is represented by a curve in the $p$–$V$ plane. A process is reversible if the system and its surroundings can both be returned to their initial states; this requires a quasi-static process without friction or other dissipation.</p>
+<p>When the volume of a fluid changes quasi-statically by $\mathrm{d}V$, the work done on it by the surroundings is $\delta W=-p\,\mathrm{d}V$. The work done by the gas, $$W&#039;=-W=\int_{V_1}^{V_2}p\,\mathrm{d}V,$$ is the area under the curve in the $p$–$V$ plane and depends on the path. For a cycle it is the enclosed area, positive when the cycle is traversed clockwise. Heat $Q$ is energy transferred because of a temperature difference; it also depends on the path. Work and heat are quantities of transfer, not properties of a state.</p>
+<p>The <span class="obsidian-red">internal energy</span> $U$ is the total kinetic energy of the random motion of the molecules together with the potential energy of their interaction. It is a state function. The <span class="obsidian-red">first law of thermodynamics</span> is the conservation of energy including heat: $$\boxed{\Delta U=Q+W},\qquad\mathrm{d}U=\delta Q-p\,\mathrm{d}V,$$ with $Q$ the heat absorbed by the system and $W$ the work done on it. A machine that delivers work in a cycle without any input of energy, a perpetual motion machine of the first kind, is impossible. In a free expansion into vacuum no work is done, even though the volume changes, because the process is not quasi-static.</p>
+<h3 id="heat-capacity-and-enthalpy">Heat Capacity and Enthalpy</h3>
+<p>The <span class="obsidian-red">heat capacity</span> of a body in a given process is $C=\dfrac{\delta Q}{\mathrm{d}T}$; it depends on the process. Per unit mass it is the specific heat capacity $c$, per mole the molar heat capacity. At constant volume no work is done, and at constant pressure the heat absorbed is the change of the <span class="obsidian-red">enthalpy</span> $H=U+pV$: $$C_V=\left(\frac{\partial U}{\partial T}\right)_V,\qquad C_p=\left(\frac{\partial H}{\partial T}\right)_p.$$ For an ideal gas $U$ depends on $T$ alone, so $\mathrm{d}U=\nu C_V\,\mathrm{d}T$ in every process, whether or not the volume is constant, and $H=U+\nu RT$ gives <span class="obsidian-red">Mayer&#039;s relation</span> $$\boxed{C_p-C_V=R}$$ The difference is the work done by one mole in expanding against constant pressure through one kelvin. For solids and liquids the two heat capacities are nearly equal.</p>
+<p>In calorimetry, bodies exchanging heat in an insulated enclosure satisfy $\sum Q_i=0$, with $Q=mc\,\Delta T$ for a temperature change and $Q=\pm mL$ for a change of phase. Before writing the balance one must determine the final state: whether all of a solid melts or all of a vapour condenses is decided by comparing the heat available with the heat required.</p>
+<h3 id="processes-of-an-ideal-gas">Processes of an Ideal Gas</h3>
+<p>For $\nu$ moles of an ideal gas going from state 1 to state 2, with $W&#039;$ the work done by the gas and $Q$ the heat absorbed:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Process</th><th>Equation</th><th>$W&#039;$</th><th>$Q$</th><th>Molar heat capacity</th></tr></thead><tbody><tr><td>Isochoric</td><td>$p/T$ constant</td><td>$0$</td><td>$\nu C_V\Delta T$</td><td>$C_V$</td></tr><tr><td>Isobaric</td><td>$V/T$ constant</td><td>$p\,\Delta V=\nu R\,\Delta T$</td><td>$\nu C_p\Delta T$</td><td>$C_p$</td></tr><tr><td>Isothermal</td><td>$pV$ constant</td><td>$\nu RT\ln\dfrac{V_2}{V_1}$</td><td>$W&#039;$</td><td>$\infty$</td></tr><tr><td>Adiabatic</td><td>$pV^\gamma$ constant</td><td>$\dfrac{p_1V_1-p_2V_2}{\gamma-1}$</td><td>$0$</td><td>$0$</td></tr><tr><td>Polytropic</td><td>$pV^n$ constant</td><td>$\dfrac{p_1V_1-p_2V_2}{n-1}$</td><td>$\nu C_n\Delta T$</td><td>$C_n$</td></tr></tbody></table></div>
+<p>In every case $\Delta U=\nu C_V\Delta T$. A <span class="obsidian-red">polytropic process</span> is one of constant molar heat capacity $C_n$. From $\nu C_n\,\mathrm{d}T=\nu C_V\,\mathrm{d}T+p\,\mathrm{d}V$ and the gas law, it satisfies $pV^n=\text{const}$ with $$n=\frac{C_n-C_p}{C_n-C_V},\qquad C_n=C_V-\frac{R}{n-1}=C_V\,\frac{n-\gamma}{n-1}.$$ The values $n=0,1,\gamma,\infty$ give the isobaric, isothermal, adiabatic and isochoric processes. For $1&lt;n&lt;\gamma$ the heat capacity is negative: the gas absorbs heat while its temperature falls, because it does more work than the heat it receives.</p>
+<p>For a process given as a curve $p(V)$, the temperature follows from $T=pV/\nu R$ and the heat from $\delta Q=\nu C_V\,\mathrm{d}T+p\,\mathrm{d}V$, which in terms of $p$ and $V$ reads $$\delta Q=\frac{C_p}{R}\,p\,\mathrm{d}V+\frac{C_V}{R}\,V\,\mathrm{d}p.$$ The temperature is stationary where the curve touches an isotherm, and the heat exchange changes sign where it touches an adiabat. These two points are generally different.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>One mole of monatomic gas expands along the straight line from $(V_0,3p_0)$ to $(3V_0,p_0)$, that is $p=4p_0-\dfrac{p_0}{V_0}V$. The temperature $T=pV/R$ is greatest at $V=2V_0$, where $T_{\max}=\dfrac{4p_0V_0}{R}$. With $\mathrm{d}p=-\dfrac{p_0}{V_0}\mathrm{d}V$, $$\frac{\delta Q}{\mathrm{d}V}=\frac52p-\frac32\frac{p_0}{V_0}V=10p_0-4\frac{p_0}{V_0}V,$$ which vanishes at $V=2.5V_0$. The gas absorbs heat from $V_0$ to $2.5V_0$, in total $Q=\Delta U+W&#039;=1.125\,p_0V_0+3.375\,p_0V_0=4.5\,p_0V_0$, and rejects heat afterwards. Between $2V_0$ and $2.5V_0$ it absorbs heat while cooling. In computing the efficiency of a cycle containing such a segment, only the heat absorbed up to $2.5V_0$ counts as input.</p></div></div>
+<h3 id="adiabatic-process">Adiabatic Process</h3>
+<p>An <span class="obsidian-red">adiabatic process</span> is one without exchange of heat, $\delta Q=0$. It is realized when the system is thermally insulated or when the process is too fast for heat to flow. For a quasi-static adiabatic process of an ideal gas, $\nu C_V\,\mathrm{d}T=-p\,\mathrm{d}V$; eliminating $\mathrm{d}T$ with $p\,\mathrm{d}V+V\,\mathrm{d}p=\nu R\,\mathrm{d}T$ gives $\dfrac{\mathrm{d}p}{p}+\gamma\dfrac{\mathrm{d}V}{V}=0$, hence $$\boxed{pV^\gamma=\text{const}},\qquad TV^{\gamma-1}=\text{const},\qquad T^\gamma p^{1-\gamma}=\text{const}.$$ The work done by the gas comes entirely from its internal energy, $W&#039;=-\Delta U=\nu C_V(T_1-T_2)=\dfrac{p_1V_1-p_2V_2}{\gamma-1}$: an adiabatic expansion cools the gas and a compression heats it. Through any point of the $p$–$V$ plane the adiabat is steeper than the isotherm by the factor $\gamma$, $$\left(\frac{\partial p}{\partial V}\right)_S=\gamma\left(\frac{\partial p}{\partial V}\right)_T=-\gamma\frac pV,$$ so the adiabatic bulk modulus is $\gamma p$ and the isothermal one $p$. The adiabatic value governs sound (<a href="mechanism.html#travelling-waves">Travelling Waves</a>).</p>
+<p>These relations hold only for quasi-static adiabatic processes. In a sudden expansion against a constant external pressure $p_{\text{ext}}$ the work is $p_{\text{ext}}\Delta V$, and the final state must be found from the first law directly.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Rüchardt&#039;s method for $\gamma$. A ball of mass $m$ fits a vertical tube of cross-section $A$ on a vessel of volume $V$. At rest the gas pressure is $p=p_0+mg/A$. A displacement $x$ changes the volume by $Ax$ adiabatically and the pressure by $-\gamma pAx/V$, so $$m\ddot x=-\frac{\gamma pA^2}{V}x,\qquad T_0=2\pi\sqrt{\frac{mV}{\gamma pA^2}}.$$ For $m=10$ g, $A=1$ cm², $V=5$ L and air, $T_0=1.17$ s.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>An evacuated insulated vessel is opened to the atmosphere at $T_0$ and closed when the pressures are equal. The gas that enters occupied the volume $V_0$ outside, and the atmosphere does the work $p_0V_0=\nu RT_0$ in pushing it in. Then $\nu C_VT=\nu C_VT_0+\nu RT_0$, so $T=\gamma T_0$: air at $300$ K enters at $420$ K, independently of the size of the vessel.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Adiabatic atmosphere. Air that rises and sinks without exchanging heat satisfies $T^\gamma p^{1-\gamma}=\text{const}$, so $\dfrac{\mathrm{d}T}{T}=\dfrac{\gamma-1}{\gamma}\dfrac{\mathrm{d}p}{p}$. With the hydrostatic balance $\mathrm{d}p=-\dfrac{pMg}{RT}\,\mathrm{d}z$ of <a href="#barometric-formula">Barometric Formula</a>, $$\frac{\mathrm{d}T}{\mathrm{d}z}=-\frac{\gamma-1}{\gamma}\frac{Mg}{R}=-\frac{Mg}{C_p}=-9.8\ \text{K/km}.$$ The temperature falls linearly, and $p=p_0\left(1-\dfrac{z}{z_0}\right)^{\gamma/(\gamma-1)}$ with $z_0=\dfrac{C_pT_0}{Mg}=29.5$ km for $T_0=288$ K. An atmosphere whose temperature falls faster than this is unstable to convection. The observed mean gradient is $6.5$ K/km, smaller because condensing water vapour releases latent heat. The same argument for a general fluid is in <a href="../geoscience/geodynamics.html#advection-and-the-adiabat">Advection and the Adiabat</a>.</p></div></div>
+<h3 id="free-expansion-and-throttling">Free Expansion and Throttling</h3>
+<p>In Joule&#039;s free expansion a gas in an insulated vessel expands into an evacuated one. Then $Q=0$ and $W=0$, so $U$ is unchanged. For an ideal gas the temperature does not change, which is the experimental evidence that its internal energy is independent of volume. The process is irreversible and passes through no equilibrium states, so the adiabatic relation $pV^\gamma=\text{const}$ does not apply.</p>
+<p>In a throttling process a gas is forced steadily through a porous plug or a valve from a region of pressure $p_1$ to one of lower pressure $p_2$, with thermal insulation. A portion of gas occupying $V_1$ before and $V_2$ after receives the work $p_1V_1$ from the gas behind and does $p_2V_2$ on the gas ahead, so $$U_1+p_1V_1=U_2+p_2V_2:$$ the enthalpy is conserved. For an ideal gas $H$ depends on $T$ alone and the temperature is unchanged. For a steady flow in general, the energy balance per unit mass is $h+\frac12v^2+gz=\text{const}$ with $h$ the specific enthalpy, when no heat or shaft work is supplied.</p>
+<h2 id="second-law-of-thermodynamics">Second Law of Thermodynamics</h2>
+<h3 id="heat-engines-and-refrigerators">Heat Engines and Refrigerators</h3>
+<p>A heat engine takes a working substance through a cycle in which it absorbs the heat $Q_1$ from hot bodies, rejects $Q_2$ to cold ones and delivers the work $W&#039;=Q_1-Q_2$. Its <span class="obsidian-red">efficiency</span> is $$\eta=\frac{W&#039;}{Q_1}=1-\frac{Q_2}{Q_1}.$$ $Q_1$ is the sum of the heat over those parts of the cycle where heat is absorbed, not the net heat. Run in reverse, the cycle is a refrigerator: the work $W$ removes $Q_2$ from the cold body and delivers $Q_1=Q_2+W$ to the hot one. Its <span class="obsidian-red">coefficient of performance</span> is $\varepsilon=\dfrac{Q_2}{W}$; used as a heat pump, the useful quantity is $\dfrac{Q_1}{W}=\varepsilon+1$, which exceeds one.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Cycle</th><th>Processes</th><th>Efficiency with an ideal gas</th></tr></thead><tbody><tr><td>Carnot</td><td>Two isotherms, two adiabats</td><td>$1-\dfrac{T_2}{T_1}$</td></tr><tr><td>Otto (petrol engine)</td><td>Two adiabats, two isochores</td><td>$1-r^{1-\gamma}$</td></tr><tr><td>Diesel</td><td>Two adiabats, an isobar, an isochore</td><td>$1-\dfrac{\rho^\gamma-1}{\gamma\,r^{\gamma-1}(\rho-1)}$</td></tr><tr><td>Brayton (gas turbine)</td><td>Two adiabats, two isobars</td><td>$1-\left(\dfrac{p_{\min}}{p_{\max}}\right)^{(\gamma-1)/\gamma}$</td></tr><tr><td>Stirling</td><td>Two isotherms, two isochores</td><td>$1-\dfrac{T_2}{T_1}$ with an ideal regenerator</td></tr></tbody></table></div>
+<p>Here $r=V_{\max}/V_{\min}$ is the compression ratio and $\rho$ the ratio of the volumes at the end and the beginning of the isobaric heating. For air, $r=8$ gives $56\%$ for the Otto cycle, and $r=18$, $\rho=2$ gives $63\%$ for the Diesel cycle. In the Stirling cycle the heat rejected along one isochore equals the heat absorbed along the other; a regenerator stores it and returns it, so that heat is exchanged with the reservoirs only along the isotherms. Without it the efficiency is $$\eta=\frac{R(T_1-T_2)\ln r}{RT_1\ln r+C_V(T_1-T_2)}.$$</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A monatomic ideal gas goes round the rectangle $(p_0,V_0)\to(2p_0,V_0)\to(2p_0,2V_0)\to(p_0,2V_0)\to(p_0,V_0)$. The work is the area $p_0V_0$. Heat is absorbed on the isochoric heating, $\frac32(2p_0V_0-p_0V_0)=1.5\,p_0V_0$, and on the isobaric expansion, $\frac52(4p_0V_0-2p_0V_0)=5\,p_0V_0$. So $\eta=\dfrac{1}{6.5}=15.4\%$, while a Carnot engine between the extreme temperatures, which are in the ratio $4:1$, would reach $75\%$.</p></div></div>
+<h3 id="statements-of-the-second-law">Statements of the Second Law</h3>
+<p>Processes in nature have a direction. Heat flows from hot to cold, a gas expands into vacuum, friction turns work into heat, two gases mix; none of these reverses by itself, although the reverse would conserve energy. The <span class="obsidian-red">second law of thermodynamics</span> expresses this in two equivalent statements.</p>
+<ul>
+<li>Clausius: heat cannot pass from a colder to a hotter body with no other effect.</li>
+<li>Kelvin: no process is possible whose sole result is the absorption of heat from a single reservoir and its complete conversion into work. An engine that did this, a perpetual motion machine of the second kind, is impossible.</li>
+</ul>
+<p>The words &quot;no other effect&quot; and &quot;sole result&quot; matter: a refrigerator moves heat from cold to hot at the cost of work, and an isothermally expanding gas converts heat entirely into work while its volume changes.</p>
+<p>The statements are equivalent. If the Kelvin statement were false, the work obtained from a single reservoir at $T_2$ could drive a refrigerator between $T_2$ and a hotter $T_1$; the net effect would be heat passing from $T_2$ to $T_1$ with nothing else changed. If the Clausius statement were false, the heat $Q_2$ rejected by an engine could be returned to the hot reservoir for nothing, leaving an engine that converts $Q_1-Q_2$ from one reservoir entirely into work.</p>
+<p>All the irreversible processes above are linked in the same way: if one could be undone without other change, so could each of the others. Reversible processes are an idealization, the limit of no friction and of heat exchange across vanishing temperature differences.</p>
+<h3 id="carnot-cycle-and-carnot-s-theorem">Carnot Cycle and Carnot&#039;s Theorem</h3>
+<p>The <span class="obsidian-red">Carnot cycle</span> works between two reservoirs at $T_1&gt;T_2$: isothermal expansion at $T_1$ from $V_1$ to $V_2$, adiabatic expansion to $V_3$ at $T_2$, isothermal compression to $V_4$ and adiabatic compression back to $V_1$. For an ideal gas, $$Q_1=\nu RT_1\ln\frac{V_2}{V_1},\qquad Q_2=\nu RT_2\ln\frac{V_3}{V_4},$$ and the two adiabats give $T_1V_2^{\gamma-1}=T_2V_3^{\gamma-1}$ and $T_1V_1^{\gamma-1}=T_2V_4^{\gamma-1}$, so $\dfrac{V_2}{V_1}=\dfrac{V_3}{V_4}$. Therefore $$\frac{Q_2}{Q_1}=\frac{T_2}{T_1},\qquad\boxed{\eta_C=1-\frac{T_2}{T_1}}$$ Reversed, the cycle is a refrigerator with $\varepsilon=\dfrac{T_2}{T_1-T_2}$. Between $0\,^\circ$C and $20\,^\circ$C this is $13.7$: moving heat across a small temperature difference costs little work.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Carnot&#039;s Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>All reversible engines working between the same two reservoirs have the same efficiency, whatever the working substance, and no engine working between those reservoirs is more efficient.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let an engine A have $\eta_A&gt;\eta_R$, where R is reversible. Run R backwards as a refrigerator and adjust the sizes so that A exactly supplies the work R needs. With the same work $W$, A absorbs $Q_1=W/\eta_A$ from the hot reservoir and R delivers $Q_1&#039;=W/\eta_R&gt;Q_1$ to it. The pair uses no work and carries the heat $Q_1&#039;-Q_1&gt;0$ from the cold reservoir to the hot one, contradicting the Clausius statement. Hence $\eta_A\le\eta_R$. If A is also reversible the argument with the roles exchanged gives $\eta_R\le\eta_A$, so the two are equal.</p></div></div>
+<p>Since the efficiency of a reversible engine depends only on the two reservoirs, the ratio $Q_2/Q_1$ can be used to define the ratio of their temperatures. This thermodynamic scale is independent of any substance and coincides with the ideal-gas scale by the calculation above. The efficiency of a real engine satisfies $\eta\le1-\dfrac{T_{\min}}{T_{\max}}$, with $T_{\max}$ and $T_{\min}$ the extreme temperatures in its cycle.</p>
+<h3 id="clausius-equality-and-entropy">Clausius Equality and Entropy</h3>
+<p>Count heat absorbed by the system as positive. For a Carnot cycle $\dfrac{Q_1}{T_1}+\dfrac{Q_2}{T_2}=0$.</p>
+<p>A reversible process between two states can be replaced by an adiabat, an isotherm and a second adiabat joining the same states, the isotherm being chosen so that the areas under the two paths in the $p$–$V$ plane are equal. The work is then the same, and since $\Delta U$ is the same, so is the heat. Any reversible process can therefore be approximated as closely as desired by a succession of adiabatic and isothermal steps, and any reversible cycle by a mesh of Carnot cycles whose interior segments cancel. Summing the Carnot relation over the mesh gives the Clausius equality $$\oint\frac{\delta Q_{\text{rev}}}{T}=0.$$ The integral of $\delta Q_{\text{rev}}/T$ between two states is therefore independent of the path and defines a state function, the <span class="obsidian-red">entropy</span> $S$: $$\boxed{\mathrm{d}S=\frac{\delta Q_{\text{rev}}}{T}},\qquad S_2-S_1=\int_1^2\frac{\delta Q_{\text{rev}}}{T}.$$ Its unit is J/K. Combined with the first law, $T\,\mathrm{d}S=\mathrm{d}U+p\,\mathrm{d}V$, which contains only state functions and so holds between neighbouring equilibrium states however the change is made. To find the entropy change in an irreversible process, compute the integral along any reversible path joining the same end states.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>System and change</th><th>Entropy change</th></tr></thead><tbody><tr><td>Ideal gas, $(T_1,V_1)\to(T_2,V_2)$</td><td>$\nu C_V\ln\dfrac{T_2}{T_1}+\nu R\ln\dfrac{V_2}{V_1}$</td></tr><tr><td>Ideal gas, $(T_1,p_1)\to(T_2,p_2)$</td><td>$\nu C_p\ln\dfrac{T_2}{T_1}-\nu R\ln\dfrac{p_2}{p_1}$</td></tr><tr><td>Body of constant heat capacity $mc$</td><td>$mc\ln\dfrac{T_2}{T_1}$</td></tr><tr><td>Change of phase at temperature $T$</td><td>$\dfrac{mL}{T}$</td></tr><tr><td>Reservoir at $T$ receiving heat $Q$</td><td>$\dfrac QT$</td></tr></tbody></table></div>
+<p>A reversible adiabatic process is isentropic; for an ideal gas, constant $S$ reproduces $TV^{\gamma-1}=\text{const}$. In the $T$–$S$ plane the heat absorbed in a reversible process is the area under the curve, $Q=\int T\,\mathrm{d}S$; a Carnot cycle is a rectangle, and the efficiency of any cycle can be read from its areas.</p>
+<h3 id="principle-of-entropy-increase">Principle of Entropy Increase</h3>
+<p>For a cycle containing irreversible parts, Carnot&#039;s theorem gives the Clausius inequality $\oint\dfrac{\delta Q}{T}\le0$, where $T$ is the temperature of the reservoir supplying $\delta Q$. Applying it to a cycle made of an arbitrary process from 1 to 2 and a reversible return, $$S_2-S_1\ge\int_1^2\frac{\delta Q}{T}.$$ For a thermally isolated system this is the <span class="obsidian-red">principle of entropy increase</span> $$\boxed{\Delta S\ge0}$$ with equality only for reversible processes. An isolated system evolves toward the state of greatest entropy, which is equilibrium. The entropy of a part of a system may fall, provided the entropy of the rest rises by at least as much.</p>
+<ul>
+<li>Free expansion of an ideal gas from $V_1$ to $V_2$: $\Delta S=\nu R\ln\dfrac{V_2}{V_1}&gt;0$, although $Q=0$. The relation $\mathrm{d}S=\delta Q/T$ holds only for reversible processes.</li>
+<li>Heat $Q$ passing from a reservoir at $T_1$ to one at $T_2&lt;T_1$: $\Delta S=Q\left(\dfrac1{T_2}-\dfrac1{T_1}\right)&gt;0$.</li>
+<li>Mixing of different ideal gases at the same $T$ and $p$, with mole fractions $x_i$: each expands into the whole volume, so $\Delta S=-\nu R\sum_ix_i\ln x_i&gt;0$. For identical gases there is no change.</li>
+<li>Work $W$ dissipated by friction into a body at $T$: $\Delta S=W/T$.</li>
+</ul>
+<p>An irreversible process wastes the capacity to do work. If the total entropy of a system and its surroundings at $T_0$ rises by $\Delta S$, the work obtained is less than in the reversible process between the same states by $T_0\Delta S$. The greatest work is obtained in a reversible process, for which the total entropy is unchanged; this condition alone often determines the final state.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Two equal masses of water, $1$ kg each, are at $T_1=373$ K and $T_2=273$ K. Mixed directly, they reach $\frac12(T_1+T_2)=323$ K and $$\Delta S=mc\ln\frac{(T_1+T_2)^2}{4T_1T_2}=102\ \text{J/K}.$$ If instead a reversible engine runs between them until they reach a common temperature $T_f$, then $\Delta S=mc\ln\dfrac{T_f^2}{T_1T_2}=0$ gives $T_f=\sqrt{T_1T_2}=319$ K, and the work obtained is $mc\left(T_1+T_2-2\sqrt{T_1T_2}\right)=32.6$ kJ.</p></div></div>
+<h3 id="statistical-meaning-of-entropy">Statistical Meaning of Entropy</h3>
+<p>A macrostate, specified by a few variables, can be realized by a very large number $\Omega$ of microstates, each a complete specification of the positions and velocities of all the molecules. For an isolated system all accessible microstates are equally probable, so a macrostate is the more probable the more microstates it contains. Boltzmann&#039;s relation $$\boxed{S=k_B\ln\Omega}$$ identifies entropy as the measure of this multiplicity. It is additive because the number of microstates of two independent systems is the product $\Omega_1\Omega_2$.</p>
+<p>For $N$ molecules of an ideal gas the number of ways of placing them in space is proportional to $V^N$, so doubling the volume gives $\Delta S=Nk_B\ln2=\nu R\ln2$, in agreement with the thermodynamic result. The probability of finding all the molecules again in the original half is $2^{-N}$: about $10^{-30}$ for $N=100$, and inconceivably small for a mole. The second law is therefore statistical. A decrease of entropy is not forbidden but overwhelmingly improbable for a macroscopic system, while for small systems fluctuations are observable, the relative fluctuation of an extensive quantity being of order $1/\sqrt N$. <a href="#brownian-motion">Brownian Motion</a> is such a fluctuation.</p>
+<p>As $T\to0$ a system settles into its ground state and its entropy tends to a constant, taken as zero. This is the third law of thermodynamics; one of its consequences is that absolute zero cannot be reached in a finite number of steps.</p>
+<h2 id="real-gases">Real Gases</h2>
+<h3 id="van-der-waals-equation">Van der Waals Equation</h3>
+<p>The ideal gas law neglects the size of the molecules and their attraction. The <span class="obsidian-red">van der Waals equation</span> corrects for both. For one mole, $$\boxed{\left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT}$$ and for $\nu$ moles $\left(p+\dfrac{a\nu^2}{V^2}\right)(V-\nu b)=\nu RT$.</p>
+<ul>
+<li>The constant $b$ is the volume excluded by the molecules. Two molecules of diameter $d$ cannot bring their centres closer than $d$, which excludes a sphere of volume $\frac43\pi d^3$ per pair, so $b=\frac23\pi N_Ad^3$, four times the volume of the molecules themselves.</li>
+<li>The term $a/V_m^2$ is the internal pressure. A molecule near the wall is pulled inward by the others; the pull on each is proportional to the density and so is the number striking the wall, which reduces the pressure by an amount proportional to $n^2$.</li>
+</ul>
+<p>The attraction gives the gas a potential energy, and the molar internal energy is $$U_m=C_VT-\frac{a}{V_m}.$$ It depends on the volume. In a free expansion $U$ is constant, so the gas cools: $$\Delta T=-\frac{a}{C_V}\left(\frac1{V_{m1}}-\frac1{V_{m2}}\right).$$ For nitrogen, $a=0.137$ Pa·m⁶/mol² and $b=3.87\times10^{-5}$ m³/mol; one mole expanding freely from $1$ L to $2$ L cools by $3.3$ K. The work done by one mole in an isothermal expansion is $$W&#039;=RT\ln\frac{V_{m2}-b}{V_{m1}-b}+a\left(\frac1{V_{m2}}-\frac1{V_{m1}}\right).$$</p>
+<h3 id="critical-point-and-liquefaction">Critical Point and Liquefaction</h3>
+<p>Compressed isothermally, a real gas at low temperature begins to condense at a definite pressure, and the pressure then stays constant while the volume decreases until all is liquid; further compression raises the pressure steeply. The horizontal segment of the isotherm shortens as the temperature rises and vanishes at the <span class="obsidian-red">critical point</span>. Above the critical temperature $T_c$ no pressure can liquefy the gas, and there is no distinction between liquid and vapour.</p>
+<p>On the critical isotherm the critical point is a horizontal point of inflection, $$\left(\frac{\partial p}{\partial V_m}\right)_T=0,\qquad\left(\frac{\partial^2p}{\partial V_m^2}\right)_T=0.$$ Applied to the van der Waals equation these give $$\boxed{V_c=3b,\qquad T_c=\frac{8a}{27Rb},\qquad p_c=\frac{a}{27b^2}},\qquad\frac{p_cV_c}{RT_c}=\frac38.$$ Measured values of the last ratio lie between $0.23$ and $0.31$; the equation is qualitative near the critical point. For CO₂, $T_c=304$ K and $p_c=7.38$ MPa; for nitrogen $T_c=126$ K and for helium $5.2$ K, so these must be cooled before they can be liquefied.</p>
+<p>In units of the critical values, $\pi=p/p_c$, $\varphi=V_m/V_c$ and $\tau=T/T_c$, the equation contains no constants of the substance, $$\left(\pi+\frac{3}{\varphi^2}\right)(3\varphi-1)=8\tau,$$ which is the law of corresponding states.</p>
+<p>Below $T_c$ a van der Waals isotherm has a loop in place of the horizontal segment. The part where $\left(\dfrac{\partial p}{\partial V}\right)_T&gt;0$ is unstable and is never observed. The true isotherm is the horizontal line that cuts off equal areas above and below the loop, the Maxwell construction, which follows from $\oint\mathrm{d}S=0$ around the reversible isothermal cycle formed by the loop and the line. The remaining parts of the loop are metastable states: a supersaturated vapour, which has not yet condensed, and a superheated liquid, which has not yet boiled.</p>
+<h3 id="joule-thomson-effect">Joule–Thomson Effect</h3>
+<p>In throttling (<a href="#free-expansion-and-throttling">Free Expansion and Throttling</a>) a real gas changes its temperature, the <span class="obsidian-red">Joule–Thomson effect</span>. For a van der Waals gas at low density, $pV_m\approx RT+\dfrac{bRT-a}{V_m}$, so the molar enthalpy is $$H_m=U_m+pV_m\approx C_pT+\left(b-\frac{2a}{RT}\right)p.$$ Keeping $H_m$ constant gives the Joule–Thomson coefficient $$\mu=\left(\frac{\partial T}{\partial p}\right)_H\approx\frac1{C_p}\left(\frac{2a}{RT}-b\right).$$ The pressure falls in throttling, so the gas cools when $\mu&gt;0$, that is below the <span class="obsidian-red">inversion temperature</span> $T_i=\dfrac{2a}{Rb}=\dfrac{27}{4}T_c$, where the attraction dominates, and warms above it, where the repulsion dominates. Measured inversion temperatures are about $620$ K for nitrogen, $200$ K for hydrogen and $40$ K for helium. Nitrogen and oxygen can be liquefied by throttling from room temperature, the cold gas being used to precool the incoming stream; hydrogen and helium must first be cooled below their inversion temperatures.</p>
+<h2 id="phase-transitions">Phase Transitions</h2>
+<h3 id="latent-heat">Latent Heat</h3>
+<p>A <span class="obsidian-red">phase</span> is a physically homogeneous part of a system, separated from other parts by a boundary: solid, liquid and vapour are the common ones. In a first-order transition between two phases at given pressure, the temperature stays constant while heat is absorbed or released and the specific volume changes discontinuously. The heat absorbed per unit mass is the <span class="obsidian-red">latent heat</span> $L$. Since the transition takes place at constant pressure, $L$ is the change of specific enthalpy, $$L=\Delta h=\Delta u+p\,\Delta v,$$ and the entropy changes by $L/T$ per unit mass. Evaporation, melting and sublimation absorb heat; condensation, freezing and deposition release the same amount. At the triple point $L_{\text{sublimation}}=L_{\text{fusion}}+L_{\text{vaporization}}$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Quantity for water</th><th>Value</th></tr></thead><tbody><tr><td>Specific heat capacity of ice</td><td>$2.1\times10^3$ J/(kg·K)</td></tr><tr><td>Specific heat capacity of liquid water</td><td>$4.19\times10^3$ J/(kg·K)</td></tr><tr><td>Specific heat capacity of steam at constant pressure</td><td>$2.0\times10^3$ J/(kg·K)</td></tr><tr><td>Latent heat of fusion at $0\,^\circ$C</td><td>$3.34\times10^5$ J/kg</td></tr><tr><td>Latent heat of vaporization at $100\,^\circ$C</td><td>$2.26\times10^6$ J/kg</td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>At $100\,^\circ$C and $1$ atm the specific volume of water rises from $1.04\times10^{-3}$ to $1.673$ m³/kg on boiling. The work done against the atmosphere is $p\,\Delta v=1.69\times10^5$ J/kg, only $7.5\%$ of the latent heat; the rest increases the internal energy by separating the molecules.</p></div></div>
+<h3 id="saturated-vapour-and-humidity">Saturated Vapour and Humidity</h3>
+<p>In a closed space above a liquid, evaporation and condensation reach a dynamic equilibrium. The vapour is then saturated, and its pressure, the <span class="obsidian-red">saturated vapour pressure</span> $p_s(T)$, depends only on the temperature and the substance. It is independent of the volume and of the presence of other gases, and it rises steeply with temperature.</p>
+<ul>
+<li>Compressing a saturated vapour isothermally does not raise its pressure: vapour condenses. Expanding it evaporates more liquid, until none is left and the vapour becomes unsaturated. An unsaturated vapour is treated as an ideal gas.</li>
+<li>In problems with a gas and a vapour in a cylinder, apply the gas law to the dry gas, and for the vapour assume one state, saturated with liquid present or unsaturated, then check the assumption: an unsaturated vapour must have $p&lt;p_s$, and a saturated one must leave a positive mass of liquid.</li>
+<li>Boiling is evaporation into bubbles inside the liquid. It occurs when $p_s(T)$ equals the external pressure, so the boiling point rises with pressure.</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>$t$ (°C)</th><th>$0$</th><th>$10$</th><th>$20$</th><th>$30$</th><th>$40$</th><th>$60$</th><th>$80$</th><th>$100$</th></tr></thead><tbody><tr><td>$p_s$ of water (kPa)</td><td>$0.611$</td><td>$1.228$</td><td>$2.339$</td><td>$4.246$</td><td>$7.384$</td><td>$19.9$</td><td>$47.4$</td><td>$101.3$</td></tr></tbody></table></div>
+<p>The absolute humidity of air is the density of the water vapour in it, and the <span class="obsidian-red">relative humidity</span> is the ratio of the partial pressure of the vapour to the saturated pressure at the same temperature, $$B=\frac{p}{p_s(T)}.$$ The <span class="obsidian-red">dew point</span> is the temperature at which the vapour becomes saturated when the air is cooled at constant pressure. Since the molar mass of water is less than that of air, humid air is less dense than dry air at the same pressure and temperature.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Air at $20\,^\circ$C has a dew point of $10\,^\circ$C. The vapour pressure is $p_s(10\,^\circ\text{C})=1.228$ kPa, so $B=\dfrac{1.228}{2.339}=52.5\%$, and the absolute humidity is $\dfrac{pM}{RT}=9.1$ g/m³.</p></div></div>
+<h3 id="clapeyron-equation">Clapeyron Equation</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Clapeyron Equation</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Along the coexistence curve of two phases the pressure and temperature are related by $$\boxed{\frac{\mathrm{d}p}{\mathrm{d}T}=\frac{L}{T(v_2-v_1)}}$$ where $L$ is the latent heat of the transition from phase 1 to phase 2 and $v_1$, $v_2$ are the specific volumes.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Take unit mass round a Carnot cycle: convert it from phase 1 to phase 2 at $T$ and $p$, absorbing $L$; lower the temperature adiabatically by $\mathrm{d}T$; convert it back at $T-\mathrm{d}T$ and $p-\mathrm{d}p$; and return adiabatically. The cycle is a thin strip in the $p$–$v$ plane of area $(v_2-v_1)\,\mathrm{d}p$, which is the work done. By the efficiency of the <a href="#carnot-cycle-and-carnot-s-theorem">Carnot Cycle and Carnot&#039;s Theorem</a>, $\dfrac{(v_2-v_1)\,\mathrm{d}p}{L}=\dfrac{\mathrm{d}T}{T}$.</p></div></div>
+<p>For evaporation or sublimation far from the critical point, $v_1\ll v_2$ and the vapour is nearly ideal, $v_2=\dfrac{RT}{Mp}$. Then $$\frac{\mathrm{d}p}{\mathrm{d}T}=\frac{LMp}{RT^2},\qquad p_s(T)=p_0\exp\left[-\frac{LM}{R}\left(\frac1T-\frac1{T_0}\right)\right]$$ for constant $L$: the saturated vapour pressure is a Boltzmann factor, with $LM/N_A$ the energy needed to remove one molecule from the liquid.</p>
+<ul>
+<li>For water at $100\,^\circ$C, $\dfrac{\mathrm{d}p}{\mathrm{d}T}=3.56$ kPa/K. Near sea level the boiling point falls by $1$ K for each $300$ m of altitude, and at $0.31$ atm, the pressure on the summit of Everest, water boils at about $70\,^\circ$C.</li>
+<li>For melting ice, $v_2-v_1=-9.1\times10^{-5}$ m³/kg is negative, so $\dfrac{\mathrm{d}p}{\mathrm{d}T}=-1.34\times10^7$ Pa/K: the melting point falls by $1$ K for each $133$ atm. Ice melts under pressure and refreezes when it is released.</li>
+</ul>
+<h3 id="phase-diagram">Phase Diagram</h3>
+<p>In the $p$–$T$ plane the three coexistence curves of a pure substance, vaporization, fusion and sublimation, divide the plane into the regions of solid, liquid and vapour and meet at the <span class="obsidian-red">triple point</span>, the single state at which all three phases coexist.</p>
+<ul>
+<li>The vaporization curve is the graph of $p_s(T)$. It ends at the critical point, where the two phases become identical and the latent heat vanishes; a path round the critical point leads from liquid to vapour without a transition.</li>
+<li>The fusion curve is nearly vertical. Its slope is positive for most substances and negative for those, such as water, bismuth and gallium, that contract on melting.</li>
+<li>Below the triple-point pressure the liquid does not exist and the solid sublimes on heating.</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Substance</th><th>Triple point</th><th>Critical point</th></tr></thead><tbody><tr><td>Water</td><td>$273.16$ K, $612$ Pa</td><td>$647$ K, $22.1$ MPa</td></tr><tr><td>Carbon dioxide</td><td>$216.6$ K, $518$ kPa</td><td>$304$ K, $7.38$ MPa</td></tr></tbody></table></div>
+<p>The triple-point pressure of CO₂ exceeds one atmosphere, so solid CO₂ sublimes in the open, at $195$ K. The triple point of water lies $0.01$ K above the normal melting point, partly because of the difference in pressure and partly because of dissolved air.</p>
+<h2 id="surface-phenomena">Surface Phenomena</h2>
+<h3 id="surface-tension">Surface Tension</h3>
+<p>The molecules at the surface of a liquid have fewer neighbours than those in the interior, so creating surface costs energy. The <span class="obsidian-red">surface tension</span> $\sigma$ is the energy per unit area of surface, and equally the force per unit length that the surface exerts across any line drawn in it, tangent to the surface and perpendicular to the line; for water at $20\,^\circ$C, $\sigma=0.073$ N/m. A liquid free of other forces takes the shape of least area, a sphere.</p>
+<p>Increasing the area isothermally and reversibly by $\mathrm{d}A$ requires the work $$\delta W=\sigma\,\mathrm{d}A,$$ so N/m is the same unit as J/m². Unlike the tension of a rubber membrane, $\sigma$ does not depend on the area: stretching the surface brings more molecules into it without changing their spacing. A film of liquid, such as a soap film, has two surfaces, and the force on a wire of length $l$ bounding it is $2\sigma l$. The surface tension decreases with rising temperature and vanishes at the critical point, where liquid and vapour become identical.</p>
+<p>A surface stretched adiabatically cools, and heat must be absorbed to keep its temperature constant. The entropy per unit area is $-\dfrac{\mathrm{d}\sigma}{\mathrm{d}T}$, so the total energy per unit area is $$u_s=\sigma-T\frac{\mathrm{d}\sigma}{\mathrm{d}T},$$ greater than $\sigma$. For water at $20\,^\circ$C, $\dfrac{\mathrm{d}\sigma}{\mathrm{d}T}=-1.5\times10^{-4}$ N/(m·K) and $u_s=0.117$ J/m².</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Liquid at $20\,^\circ$C</th><th>$\sigma$ (N/m)</th></tr></thead><tbody><tr><td>Water</td><td>$0.0728$</td></tr><tr><td>Mercury</td><td>$0.486$</td></tr><tr><td>Ethanol</td><td>$0.022$</td></tr><tr><td>Soap solution</td><td>about $0.025$</td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>When $N$ drops of radius $r$ merge into one of radius $R=N^{1/3}r$, the surface energy released is $4\pi\sigma\left(Nr^2-R^2\right)$. If it all heats the liquid, the temperature rises by $$\Delta T=\frac{3\sigma}{\rho c}\left(\frac1r-\frac1R\right).$$ For water drops of $1\ \mu$m merging into one of $10\ \mu$m this is $0.047$ K.</p></div></div>
+<h3 id="pressure-under-a-curved-surface">Pressure under a Curved Surface</h3>
+<p>Across a curved surface the tension is balanced by a difference of pressure, higher on the concave side: $$\boxed{\Delta p=\sigma\Big(\frac1{R_1}+\frac1{R_2}\Big)}$$ with $R_1,R_2$ the principal radii of curvature (the <span class="obsidian-red">Young–Laplace equation</span>). For a spherical drop or a bubble in a liquid $\Delta p=\dfrac{2\sigma}{R}$, and for a soap bubble, which has two surfaces, $\dfrac{4\sigma}{R}$. The excess pressure is greater in a smaller bubble, so of two connected bubbles the smaller empties into the larger. A water droplet of radius $1\ \mu$m has an excess pressure of $1.4$ atm.</p>
+<p>The result for a sphere follows from the energy. If a drop of radius $R$ grows by $\mathrm{d}R$, the work of the excess pressure, $\Delta p\cdot4\pi R^2\,\mathrm{d}R$, equals the increase of surface energy, $\sigma\cdot8\pi R\,\mathrm{d}R$. Equivalently, the two halves of the drop are held together by the tension $2\pi R\sigma$ along the equator against the force $\pi R^2\Delta p$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Two soap bubbles of radii $R_1$ and $R_2$ in air at pressure $p_0$ merge isothermally into one of radius $R$. Conservation of the amount of gas, $\sum\left(p_0+\dfrac{4\sigma}{R_i}\right)R_i^3=\left(p_0+\dfrac{4\sigma}{R}\right)R^3$, gives $$p_0\left(R_1^3+R_2^3-R^3\right)=4\sigma\left(R^2-R_1^2-R_2^2\right),$$ from which $\sigma$ can be measured. In vacuum $R^2=R_1^2+R_2^2$: the surface area is conserved.</p></div></div>
+<h3 id="wetting-and-capillarity">Wetting and Capillarity</h3>
+<p>Where a liquid surface meets a solid it does so at a definite <span class="obsidian-red">contact angle</span> $\theta$, fixed by the three surface energies: less than $90^\circ$ if the liquid wets the solid, as water on clean glass, and greater if it does not, as mercury on glass.</p>
+<p>Let the solid surface have the energy $\sigma_{sg}$ per unit area in contact with gas and $\sigma_{sl}$ in contact with the liquid. Moving the line of contact a distance $\mathrm{d}x$ along the solid replaces solid–gas surface by solid–liquid surface and extends the liquid surface by $\mathrm{d}x\cos\theta$. In equilibrium the energy is stationary, which gives Young&#039;s equation $$\sigma_{sg}=\sigma_{sl}+\sigma\cos\theta.$$ The liquid wets the solid when covering it lowers the energy, $\sigma_{sg}&gt;\sigma_{sl}$. If $\sigma_{sg}-\sigma_{sl}&gt;\sigma$ no angle satisfies the equation and the liquid spreads into a film.</p>
+<p>In a narrow tube of radius $r$ the meniscus is a spherical cap of radius $r/\cos\theta$, and the pressure beneath it is lower than atmospheric by $2\sigma\cos\theta/r$; the liquid rises until the column balances the difference, $$h=\frac{2\sigma\cos\theta}{\rho gr},$$ which is Jurin&#039;s law. Water rises $3.0$ cm in a tube of radius $0.5$ mm and $15$ cm in one of $0.1$ mm; mercury is depressed. Surface tension dominates gravity on scales below the capillary length $\sqrt{\sigma/\rho g}$, which is $2.7$ mm for water.</p>
+<ul>
+<li>Between parallel plates a distance $d$ apart the meniscus is cylindrical and $h=\dfrac{2\sigma\cos\theta}{\rho gd}$. If a tube is shorter than $h$ the liquid does not overflow: the meniscus flattens until its curvature balances the shorter column.</li>
+<li>When the liquid rises to the height $h$, the wetting energy released is $2\pi rh\,\sigma\cos\theta$, twice the gravitational potential energy $\frac12\rho g\pi r^2h^2$ gained by the column. The other half is dissipated by viscosity.</li>
+<li>A thin layer of wetting liquid of thickness $d$ between two plates has a pressure below atmospheric by $\dfrac{2\sigma\cos\theta}{d}$, so the plates are pressed together with the force $\dfrac{2\sigma A\cos\theta}{d}$ over the wetted area $A$.</li>
+<li>A large drop on a horizontal surface flattens into a puddle whose thickness $\sqrt{\dfrac{2\sigma(1-\cos\theta)}{\rho g}}$ follows from balancing the hydrostatic force on a vertical section against the surface tensions; it is $3.6$ mm for mercury on glass, where $\theta\approx140^\circ$.</li>
+</ul>
+<h3 id="vapour-pressure-over-a-curved-surface">Vapour Pressure over a Curved Surface</h3>
+<p>The saturated vapour pressure over a curved surface differs from that over a plane one. Consider a capillary dipping into a liquid in a closed vessel containing only its vapour. The vapour at the meniscus, at height $h$, is in equilibrium with it, and its pressure is lower than at the plane surface by the weight of the vapour column. With $h$ from the capillary rise of <a href="#wetting-and-capillarity">Wetting and Capillarity</a> and the vapour distributed as in the <a href="#boltzmann-distribution">Boltzmann Distribution</a>, the pressure over a concave meniscus of radius $r$ is $p_se^{-2\sigma M/\rho RTr}$. Over a convex surface the sign is reversed, which gives the <span class="obsidian-red">Kelvin equation</span> for a drop of radius $r$, $$\ln\frac{p_r}{p_s}=\frac{2\sigma M}{\rho RTr},$$ with $\rho$ the density of the liquid. For water at $20\,^\circ$C, $p_r/p_s$ is $1.11$ for $r=10$ nm and $2.9$ for $r=1$ nm.</p>
+<p>A small drop therefore evaporates in a vapour that is saturated with respect to a plane surface, and a vapour free of dust can be supersaturated several times over without condensing. Condensation begins on nuclei such as dust or ions, which is the principle of the cloud chamber. In the same way a bubble of radius $r$ in a liquid can grow only if $p_s(T)\ge p_0+\dfrac{2\sigma}{r}$, so a clean liquid can be superheated above its boiling point until bubbles form on nuclei, as in the bubble chamber.</p>
+<h2 id="heat-transfer">Heat Transfer</h2>
+<h3 id="thermal-conduction">Thermal Conduction</h3>
+<p>Heat is transferred by conduction, convection and radiation. In conduction, energy passes through matter without bulk motion, down the temperature gradient. Fourier&#039;s law gives the heat flux, the energy crossing unit area per unit time, as $$\mathbf{q}=-k\nabla T,$$ where $k$ is the <span class="obsidian-red">thermal conductivity</span>; the microscopic origin of $k$ in a gas is given in <a href="#transport-phenomena">Transport Phenomena</a>. With conservation of energy it leads to the equation of <a href="../math/equations-of-mathematical-physics.html#heat-equation">Heat Equation</a>. In a steady state without sources, the heat current $\Phi$ through every cross-section is the same.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Geometry</th><th>Heat current $\Phi$</th></tr></thead><tbody><tr><td>Plane layer of area $A$ and thickness $d$</td><td>$\dfrac{kA\,\Delta T}{d}$</td></tr><tr><td>Cylindrical shell of length $l$, radii $r_1&lt;r_2$</td><td>$\dfrac{2\pi kl\,\Delta T}{\ln(r_2/r_1)}$</td></tr><tr><td>Spherical shell of radii $r_1&lt;r_2$</td><td>$\dfrac{4\pi kr_1r_2\,\Delta T}{r_2-r_1}$</td></tr></tbody></table></div>
+<p>The relation $\Delta T=\Phi R_t$ has the form of Ohm&#039;s law, with the temperature difference as the voltage and the heat current as the current. The <span class="obsidian-red">thermal resistance</span> of a plane layer is $R_t=\dfrac{d}{kA}$; layers crossed in succession add as resistors in series and paths side by side as resistors in parallel.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Material</th><th>$k$ in W/(m·K)</th></tr></thead><tbody><tr><td>Copper</td><td>$400$</td></tr><tr><td>Steel</td><td>$50$</td></tr><tr><td>Ice</td><td>$2.2$</td></tr><tr><td>Glass</td><td>$1$</td></tr><tr><td>Water</td><td>$0.6$</td></tr><tr><td>Air</td><td>$0.026$</td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A brick wall $0.20$ m thick with $k=0.8$ W/(m·K) separates $20\,^\circ$C from $0\,^\circ$C. The heat flux is $80$ W/m². Adding $0.05$ m of insulation with $k=0.04$ W/(m·K) raises the resistance per unit area from $0.25$ to $1.5$ m²·K/W and reduces the flux to $13$ W/m²; the temperature drop across the brick is then only $3.3$ K.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Ice on a lake. The water is at $0\,^\circ$C and the air at $-\Delta T$. When the ice has thickness $x$, the heat conducted through it, $\dfrac{k\,\Delta T}{x}$ per unit area, freezes new ice at the bottom: $\rho L\dfrac{\mathrm{d}x}{\mathrm{d}t}=\dfrac{k\,\Delta T}{x}$, so $$x=\sqrt{\frac{2k\,\Delta T\,t}{\rho L}}.$$ The thickness grows as $\sqrt t$. With $\Delta T=10$ K it reaches $11$ cm in one day and $35$ cm in ten days.</p></div></div>
+<h3 id="convection-and-newton-s-law-of-cooling">Convection and Newton&#039;s Law of Cooling</h3>
+<p>In convection heat is carried by the bulk motion of a fluid. Natural convection is driven by buoyancy: fluid heated from below expands and rises; the condition for its onset is given in <a href="../geoscience/geodynamics.html#thermal-convection-and-the-rayleigh-number">Thermal Convection and the Rayleigh Number</a>. Forced convection is driven by a pump, a fan or the wind.</p>
+<p>For a body in a fluid at temperature $T_0$ the rate of heat loss is, for moderate temperature differences, proportional to the difference: <span class="obsidian-red">Newton&#039;s law of cooling</span> $$\frac{\mathrm{d}Q}{\mathrm{d}t}=-hA(T-T_0),$$ with $A$ the surface area and $h$ a coefficient depending on the flow. For a body of heat capacity $C$ and uniform temperature, $$T-T_0=(T_1-T_0)\,e^{-t/\tau},\qquad\tau=\frac{C}{hA}.$$ Equal ratios of the temperature excess take equal times.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A cup of coffee in a room at $20\,^\circ$C cools from $90\,^\circ$C to $70\,^\circ$C in $5$ min. The excess falls from $70$ to $50$ K, so $\tau=\dfrac{300\ \text{s}}{\ln1.4}=892$ s. Cooling from $70\,^\circ$C to $50\,^\circ$C, an excess from $50$ to $30$ K, takes $\tau\ln\dfrac53=455$ s, or $7.6$ min.</p></div></div>
+<h3 id="thermal-radiation">Thermal Radiation</h3>
+<p>Every body emits electromagnetic radiation because of its temperature, and this is the only mode of heat transfer through vacuum. A <span class="obsidian-red">black body</span> absorbs all the radiation falling on it; a small hole in a cavity is a good realization. Its radiation depends on the temperature alone, with the spectrum derived in <a href="quantum-physics.html#blackbody-radiation">Black-Body Radiation</a>, where the Stefan–Boltzmann law $M=\sigma T^4$ for the power emitted per unit area and Wien&#039;s law $\lambda_{\max}T=2.898\times10^{-3}$ m·K are obtained.</p>
+<p>A real surface emits $\varepsilon\sigma T^4$, with emissivity $\varepsilon\le1$, and absorbs the fraction $\alpha$ of the incident radiation. Kirchhoff&#039;s law, $\varepsilon=\alpha$ at each wavelength, follows from the second law: a body inside a cavity at the same temperature must emit as much as it absorbs at every wavelength, or its temperature would change spontaneously (<a href="../geoscience/remote-sensing.html#radiometric-quantities">Radiometric Quantities</a>). A good absorber is a good emitter, and a polished surface is poor at both.</p>
+<p>A convex body of area $A$ and temperature $T$ in surroundings at $T_0$ loses heat at the net rate $$P=\varepsilon\sigma A\left(T^4-T_0^4\right)\approx4\varepsilon\sigma AT_0^3\,(T-T_0),$$ which for small differences has the form of Newton&#039;s law of cooling.</p>
+<ul>
+<li>Equilibrium temperature of a planet: a sphere of radius $r$ and albedo $A_b$ at distance $d$ from a star of radius $R_s$ and surface temperature $T_s$ absorbs $(1-A_b)\,\pi r^2\sigma T_s^4\dfrac{R_s^2}{d^2}$ and, if its temperature is uniform, emits $4\pi r^2\sigma T^4$. Hence $T=T_s\sqrt{\dfrac{R_s}{2d}}\,(1-A_b)^{1/4}$, independent of $r$. For the Earth this is $278$ K with $A_b=0$ and $255$ K with $A_b=0.3$; the observed mean surface temperature of $288$ K is higher because the atmosphere absorbs the outgoing infrared radiation.</li>
+<li>Radiation shields: between two parallel black planes at $T_1$ and $T_2$ the net flux is $\sigma\left(T_1^4-T_2^4\right)$. A thin black sheet placed between them settles at $T^4=\frac12\left(T_1^4+T_2^4\right)$ and halves the flux; $N$ sheets reduce it by the factor $N+1$. Between $300$ K and $77$ K one sheet settles at $253$ K and reduces the flux from $457$ to $229$ W/m².</li>
+<li>Photon gas: radiation in equilibrium in a cavity has the energy density $u=aT^4$ with $a=\dfrac{4\sigma}{c}=7.57\times10^{-16}$ J·m⁻³·K⁻⁴, and by the kinetic argument of <a href="#pressure-and-temperature-of-an-ideal-gas">Pressure and Temperature of an Ideal Gas</a> the pressure $p=\frac13u$. From $T\,\mathrm{d}S=\mathrm{d}(uV)+p\,\mathrm{d}V$ its entropy is $S=\frac43aT^3V$, so in a reversible adiabatic change $VT^3$ and $pV^{4/3}$ are constant.</li>
+<li>Radiation pressure: a beam of intensity $I$ at normal incidence exerts the pressure $I/c$ on an absorbing surface and $2I/c$ on a perfect mirror. For sunlight at the Earth, $I=1361$ W/m² and $I/c=4.5\times10^{-6}$ Pa.</li>
 </ul>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"thermodynamic-processes-todo","level":1,"text":"Thermodynamic Processes (TODO)"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"temperature-and-ideal-gases","level":1,"text":"Temperature and Ideal Gases"},{"id":"thermal-equilibrium-and-temperature","level":2,"text":"Thermal Equilibrium and Temperature"},{"id":"ideal-gas-law","level":2,"text":"Ideal Gas Law"},{"id":"barometric-formula","level":2,"text":"Barometric Formula"},{"id":"thermal-expansion","level":2,"text":"Thermal Expansion"},{"id":"kinetic-theory-of-gases","level":1,"text":"Kinetic Theory of Gases"},{"id":"molecular-picture","level":2,"text":"Molecular Picture"},{"id":"pressure-and-temperature-of-an-ideal-gas","level":2,"text":"Pressure and Temperature of an Ideal Gas"},{"id":"equipartition-and-heat-capacities","level":2,"text":"Equipartition and Heat Capacities"},{"id":"maxwell-speed-distribution","level":2,"text":"Maxwell Speed Distribution"},{"id":"boltzmann-distribution","level":2,"text":"Boltzmann Distribution"},{"id":"molecular-flux-and-effusion","level":2,"text":"Molecular Flux and Effusion"},{"id":"mean-free-path","level":2,"text":"Mean Free Path"},{"id":"transport-phenomena","level":2,"text":"Transport Phenomena"},{"id":"brownian-motion","level":2,"text":"Brownian Motion"},{"id":"first-law-of-thermodynamics","level":1,"text":"First Law of Thermodynamics"},{"id":"work-heat-and-internal-energy","level":2,"text":"Work, Heat and Internal Energy"},{"id":"heat-capacity-and-enthalpy","level":2,"text":"Heat Capacity and Enthalpy"},{"id":"processes-of-an-ideal-gas","level":2,"text":"Processes of an Ideal Gas"},{"id":"adiabatic-process","level":2,"text":"Adiabatic Process"},{"id":"free-expansion-and-throttling","level":2,"text":"Free Expansion and Throttling"},{"id":"second-law-of-thermodynamics","level":1,"text":"Second Law of Thermodynamics"},{"id":"heat-engines-and-refrigerators","level":2,"text":"Heat Engines and Refrigerators"},{"id":"statements-of-the-second-law","level":2,"text":"Statements of the Second Law"},{"id":"carnot-cycle-and-carnot-s-theorem","level":2,"text":"Carnot Cycle and Carnot's Theorem"},{"id":"clausius-equality-and-entropy","level":2,"text":"Clausius Equality and Entropy"},{"id":"principle-of-entropy-increase","level":2,"text":"Principle of Entropy Increase"},{"id":"statistical-meaning-of-entropy","level":2,"text":"Statistical Meaning of Entropy"},{"id":"real-gases","level":1,"text":"Real Gases"},{"id":"van-der-waals-equation","level":2,"text":"Van der Waals Equation"},{"id":"critical-point-and-liquefaction","level":2,"text":"Critical Point and Liquefaction"},{"id":"joule-thomson-effect","level":2,"text":"Joule–Thomson Effect"},{"id":"phase-transitions","level":1,"text":"Phase Transitions"},{"id":"latent-heat","level":2,"text":"Latent Heat"},{"id":"saturated-vapour-and-humidity","level":2,"text":"Saturated Vapour and Humidity"},{"id":"clapeyron-equation","level":2,"text":"Clapeyron Equation"},{"id":"phase-diagram","level":2,"text":"Phase Diagram"},{"id":"surface-phenomena","level":1,"text":"Surface Phenomena"},{"id":"surface-tension","level":2,"text":"Surface Tension"},{"id":"pressure-under-a-curved-surface","level":2,"text":"Pressure under a Curved Surface"},{"id":"wetting-and-capillarity","level":2,"text":"Wetting and Capillarity"},{"id":"vapour-pressure-over-a-curved-surface","level":2,"text":"Vapour Pressure over a Curved Surface"},{"id":"heat-transfer","level":1,"text":"Heat Transfer"},{"id":"thermal-conduction","level":2,"text":"Thermal Conduction"},{"id":"convection-and-newton-s-law-of-cooling","level":2,"text":"Convection and Newton's Law of Cooling"},{"id":"thermal-radiation","level":2,"text":"Thermal Radiation"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -82,9 +313,618 @@
         </section>
 
         <script type="text/plain" id="article-markdown">
-# Thermodynamic Processes (TODO)
+# Temperature and Ideal Gases
 
-- Adiabatic process and isothermal process; any reversible process can be decomposed into a combination of adiabatic and isothermal processes.
+## Thermal Equilibrium and Temperature
+
+A thermodynamic system is a macroscopic body made of a very large number of molecules. Left to itself it reaches an <span style="color: red;">equilibrium state</span>, in which its macroscopic properties no longer change and are fixed by a few state variables: the pressure $p$, the volume $V$, the temperature $T$ and the amount of substance $\nu$. A relation $f(p,V,T)=0$ among them is an <span style="color: red;">equation of state</span>. A quantity that depends only on the state, and not on how the state was reached, is a state function.
+
+Two systems in thermal contact exchange energy until they are in thermal equilibrium with each other. The <span style="color: red;">zeroth law of thermodynamics</span> states that if A and B are each in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. Systems in mutual equilibrium therefore share a common property, the temperature, and C can serve as a thermometer.
+
+The <span style="color: red;">thermodynamic temperature</span> $T$ is measured in kelvin. For any gas the product $pV$ at fixed temperature tends to a limit as $p\to0$ that is the same function of temperature for all gases, so the constant-volume gas thermometer defines a scale independent of the working substance, $T\propto\lim_{p\to0}pV$. The Celsius temperature is $t=T-273.15$; the triple point of water is at $273.16$ K.
+
+| Constant | Value |
+| --- | --- |
+| Boltzmann constant $k_B$ | $1.381\times10^{-23}$ J/K |
+| Avogadro constant $N_A$ | $6.022\times10^{23}$ mol⁻¹ |
+| Gas constant $R=N_Ak_B$ | $8.314$ J/(mol·K) |
+| Standard atmosphere | $1.013\times10^5$ Pa $=760$ mmHg |
+| Molar volume at $0\,^\circ$C and $1$ atm | $22.4$ L/mol |
+| Number density at $0\,^\circ$C and $1$ atm | $2.69\times10^{25}$ m⁻³ |
+
+## Ideal Gas Law
+
+An ideal gas is one whose molecules have negligible size and interact only in collisions. Its equation of state is the <span style="color: red;">ideal gas law</span>
+$$\boxed{pV=\nu RT=Nk_BT},\qquad p=nk_BT,\qquad\rho=\frac{pM}{RT},$$
+where $N$ is the number of molecules, $n=N/V$ the number density and $M$ the molar mass. Real gases obey it when the density is low. The laws of Boyle ($pV$ constant at fixed $T$), Charles ($V/T$ constant at fixed $p$) and Gay-Lussac ($p/T$ constant at fixed $V$) are its special cases for a fixed amount of gas.
+
+In a mixture each component fills the whole volume and contributes the <span style="color: red;">partial pressure</span> it would have alone. Dalton's law states that the total pressure is the sum,
+$$p=\sum_ip_i,\qquad p_iV=\nu_iRT,$$
+so the mixture behaves as a single gas with $\nu=\sum\nu_i$ and mean molar mass $\bar M=\sum\nu_iM_i\big/\sum\nu_i$. For dry air ($78\%$ N₂, $21\%$ O₂, $1\%$ Ar by amount) $\bar M=29.0$ g/mol.
+
+Most problems reduce to counting moles. When gas is redistributed among vessels or leaks from one to another, the total amount is conserved,
+$$\sum_i\frac{p_iV_i}{T_i}=\text{const},$$
+and mechanical equilibrium of pistons or liquid columns supplies the remaining equations.
+
+>[!EXAMPLE]
+>Two equal vessels joined by a thin tube hold gas at $p_0$ and $300$ K. One is heated to $400$ K while the other stays at $300$ K. The pressure is common, and $\dfrac{pV}{300}+\dfrac{pV}{400}=\dfrac{2p_0V}{300}$ gives $p=\dfrac87p_0=1.14\,p_0$. The hot vessel now holds $3/7$ of the gas.
+
+>[!EXAMPLE]
+>A pump of stroke volume $\Delta V$ is connected to a vessel of volume $V$ at pressure $p_0$, and the temperature is kept constant. Compressing atmospheric air into the vessel adds the same amount each stroke, so after $N$ strokes $p_N=p_0\left(1+\dfrac{N\Delta V}{V}\right)$. Evacuating the vessel removes the same fraction each stroke, so
+>$$p_N=p_0\left(\frac{V}{V+\Delta V}\right)^N.$$
+>The first grows linearly and the second decays geometrically; a vacuum pump never reaches zero pressure.
+
+## Barometric Formula
+
+A gas at rest in uniform gravity satisfies the hydrostatic balance $\dfrac{\mathrm{d}p}{\mathrm{d}z}=-\rho g$ of [Hydrostatics](mechanism.html#hydrostatics), with $z$ upward. Unlike that of a liquid, the density of a gas depends on the pressure. For an ideal gas of molar mass $M$ at temperature $T$, $\rho=\dfrac{pM}{RT}$, and the hydrostatic equation becomes $\dfrac{\mathrm{d}p}{\mathrm{d}z}=-\dfrac{Mg}{RT}\,p$. For an isothermal atmosphere this integrates to the <span style="color: red;">barometric formula</span>
+$$\boxed{p=p_0\,e^{-z/H},\qquad H=\frac{RT}{Mg}}$$
+The density and the number density fall off in the same way. The scale height $H$ is $8.4$ km for air at $288$ K. The pressure is halved every $5.8$ km: it is $0.52$ of the sea-level value at $5500$ m and $0.35$ at the summit of Everest. The exponent is $-\dfrac{mgz}{k_BT}$ per molecule, the Boltzmann factor for the potential energy.
+
+- The scale height is the thickness the atmosphere would have if its density were uniform and equal to the value at the ground. The mass of gas above unit area is $p_0/g$ whatever the temperature profile.
+- The real troposphere cools with height, by about $6.5$ K/km, and the pressure falls somewhat faster. For $T=T_0-\Gamma z$ the same equation gives $p=p_0\left(1-\dfrac{\Gamma z}{T_0}\right)^{Mg/R\Gamma}$. With $\Gamma=6.5$ K/km and $T_0=288$ K the exponent is $5.26$, and the pressure at the summit of Everest is $0.31\,p_0$.
+
+## Thermal Expansion
+
+A solid rod of length $l$ lengthens on heating by $\Delta l=\alpha l\,\Delta T$, where $\alpha$ is the <span style="color: red;">coefficient of linear expansion</span>, of order $10^{-5}$ K⁻¹ for metals. The volume coefficient is defined by
+$$\beta=\frac1V\left(\frac{\partial V}{\partial T}\right)_p,$$
+and for an isotropic solid $\beta=3\alpha$, since $V\propto l^3$; an area grows with coefficient $2\alpha$. A hole in a plate expands as if it were filled with the same material. For an ideal gas at constant pressure $\beta=1/T$.
+
+- Thermal stress: a rod prevented from expanding is under the compressive stress $\sigma=E\alpha\,\Delta T$, with $E$ Young's modulus ([Hooke's Law](mechanism.html#hooke-s-law)). For steel, $E=2\times10^{11}$ Pa and $\alpha=1.2\times10^{-5}$ K⁻¹ give $72$ MPa for a rise of $30$ K.
+- Bimetallic strip: two bonded layers with coefficients $\alpha_1<\alpha_2$ bend toward the side of $\alpha_1$ on heating. For equal thicknesses and equal moduli the curvature is $\dfrac1R=\dfrac{3(\alpha_2-\alpha_1)\Delta T}{2h}$, with $h$ the total thickness.
+- Pendulum clock: the period $T_0\propto\sqrt l$ changes by $\dfrac{\Delta T_0}{T_0}=\dfrac12\alpha\,\Delta T$, so a clock with a steel pendulum loses about $0.5$ s per day for each kelvin of warming.
+- Liquid in a vessel: the level shows the apparent expansion $\beta_{\text{app}}=\beta_{\text{liquid}}-\beta_{\text{vessel}}$.
+- Water is anomalous: its density is greatest at $4\,^\circ$C, so $\beta<0$ between $0$ and $4\,^\circ$C. A lake cools from the top and freezes at the surface.
+
+The response of the volume to pressure is measured by the isothermal compressibility $\kappa_T=-\dfrac1V\left(\dfrac{\partial V}{\partial p}\right)_T$. Since $p$, $V$ and $T$ are tied by the equation of state, the three partial derivatives satisfy $\left(\dfrac{\partial p}{\partial T}\right)_V\left(\dfrac{\partial T}{\partial V}\right)_p\left(\dfrac{\partial V}{\partial p}\right)_T=-1$, and therefore
+$$\left(\frac{\partial p}{\partial T}\right)_V=\frac{\beta}{\kappa_T}.$$
+A liquid heated in a rigid closed vessel develops a large pressure: for water at $20\,^\circ$C, $\beta=2.1\times10^{-4}$ K⁻¹ and $\kappa_T=4.6\times10^{-10}$ Pa⁻¹ give $4.5$ atm per kelvin.
+
+# Kinetic Theory of Gases
+
+## Molecular Picture
+
+Matter is made of molecules in perpetual random motion, which attract each other at moderate separations and repel strongly when close. A mole contains $N_A$ molecules. The size of a molecule can be estimated from the volume per molecule in the liquid, where molecules are nearly in contact: for water, $\dfrac{18\ \text{cm}^3}{N_A}=3.0\times10^{-29}$ m³, a cube of side $3.1\times10^{-10}$ m. A monolayer oil film of known volume and area gives the same order. In a gas at $0\,^\circ$C and $1$ atm the mean spacing is $n^{-1/3}=3.3$ nm, about ten diameters, which is why the ideal-gas model works.
+
+The force between two neutral molecules is often modelled by the Lennard-Jones potential
+$$U(r)=4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12}-\left(\frac{\sigma}{r}\right)^6\right],$$
+which vanishes at $r=\sigma$ and has its minimum $-\varepsilon$ at $r_0=2^{1/6}\sigma$. The three states of matter differ in the ratio of the thermal energy $k_BT$ to the depth $\varepsilon$: in a gas $k_BT\gg\varepsilon$ and the molecules move freely; in a liquid the two are comparable, the molecules stay in contact but change neighbours; in a solid $k_BT\ll\varepsilon$ and they vibrate about fixed sites. The ordered arrangement in crystals is described in [Crystals and Amorphous Solids](solid-state-physics.html#crystals-and-amorphous-solids).
+
+## Pressure and Temperature of an Ideal Gas
+
+Pressure is the momentum delivered to a wall per unit area and time by molecular impacts. Take the wall normal to $x$. Molecules of mass $m$ with velocity component $v_x>0$ reach an area $A$ in time $\mathrm{d}t$ if they lie within the distance $v_x\,\mathrm{d}t$, and each transfers $2mv_x$ on elastic reflection. Summing over the half of the molecules moving toward the wall,
+$$p=nm\langle v_x^2\rangle=\frac13nm\langle v^2\rangle=\frac23n\bar\varepsilon,$$
+where $\bar\varepsilon=\frac12m\langle v^2\rangle$ is the mean translational kinetic energy and isotropy gives $\langle v_x^2\rangle=\frac13\langle v^2\rangle$. The assumption of elastic reflection is not essential: in equilibrium the wall returns on average what it receives.
+
+Comparing with $p=nk_BT$ gives the microscopic meaning of temperature,
+$$\boxed{\bar\varepsilon=\frac32k_BT},\qquad v_{\text{rms}}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3k_BT}{m}}=\sqrt{\frac{3RT}{M}}.$$
+Temperature measures the mean kinetic energy of random translational motion and has no meaning for a single molecule. The <span style="color: red;">root-mean-square speed</span> at $300$ K is $517$ m/s for N₂ and $1930$ m/s for H₂.
+
+For particles of any energy–momentum relation the same argument gives
+$$p=\frac13n\langle\mathbf{p}\cdot\mathbf{v}\rangle.$$
+For a nonrelativistic gas $\mathbf{p}\cdot\mathbf{v}=2\varepsilon$ and $p=\frac23u$, with $u$ the kinetic energy density; for an ultra-relativistic gas or for photons $\mathbf{p}\cdot\mathbf{v}=\varepsilon$ and $p=\frac13u$.
+
+## Equipartition and Heat Capacities
+
+The number of <span style="color: red;">degrees of freedom</span> $i$ of a molecule is the number of independent quadratic terms in its energy. The <span style="color: red;">equipartition theorem</span> states that in equilibrium at temperature $T$ each such term has the mean energy $\frac12k_BT$. The internal energy of an ideal gas, which has no interaction energy, is then
+$$\boxed{U=\frac i2\nu RT},\qquad C_V=\frac i2R,\qquad C_p=\frac{i+2}{2}R,\qquad\gamma=\frac{C_p}{C_V}=\frac{i+2}{i},$$
+where $C_V$ and $C_p$ are the molar heat capacities at constant volume and constant pressure. The internal energy of an ideal gas depends on the temperature alone.
+
+| Molecule | Translation | Rotation | $i$ | $C_V$ | $\gamma$ |
+| --- | --- | --- | --- | --- | --- |
+| Monatomic (He, Ar) | $3$ | $0$ | $3$ | $\frac32R$ | $5/3$ |
+| Diatomic (H₂, N₂, O₂) | $3$ | $2$ | $5$ | $\frac52R$ | $7/5$ |
+| Nonlinear polyatomic (H₂O, CH₄) | $3$ | $3$ | $6$ | $3R$ | $4/3$ |
+
+A linear molecule has two rotational degrees of freedom, since rotation about its own axis carries no energy. Each vibrational mode adds two quadratic terms, kinetic and potential, so a diatomic gas with vibration excited has $C_V=\frac72R$. Whether a degree of freedom takes part depends on the temperature: energy levels are discrete, and a motion whose level spacing is much greater than $k_BT$ is frozen out. For H₂, $C_V$ is $\frac32R$ below about $50$ K, $\frac52R$ at room temperature and approaches $\frac72R$ only above a few thousand kelvin. Classical physics cannot explain this; it is one of the two clouds mentioned in [Black-Body Radiation](quantum-physics.html#blackbody-radiation).
+
+- Mixtures: internal energies add, so $C_V=\sum\nu_iC_{V,i}\big/\sum\nu_i$ and $\gamma=\sum\nu_iC_{p,i}\big/\sum\nu_iC_{V,i}$. The ratio $\gamma$ of a mixture is not the average of the component values.
+- Solids: each atom is a three-dimensional oscillator with six quadratic terms, so the molar heat capacity is $3R=24.9$ J/(mol·K), the Dulong–Petit law. For copper this gives $392$ J/(kg·K) against the measured $385$. The law fails at low temperature, and for hard light solids such as diamond already at room temperature.
+
+## Maxwell Speed Distribution
+
+In equilibrium the molecular velocities are distributed isotropically, and the fraction of molecules with speed between $v$ and $v+\mathrm{d}v$ is $f(v)\,\mathrm{d}v$, where
+$$\boxed{f(v)=4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2e^{-mv^2/2k_BT}}$$
+is the <span style="color: red;">Maxwell speed distribution</span>, normalized to $\int_0^\infty f\,\mathrm{d}v=1$. It is the product of the Boltzmann factor $e^{-\varepsilon/k_BT}$ and the volume $4\pi v^2\,\mathrm{d}v$ of a shell in velocity space. Each Cartesian component is distributed as a Gaussian,
+$$g(v_x)=\sqrt{\frac{m}{2\pi k_BT}}\,e^{-mv_x^2/2k_BT},\qquad\langle v_x\rangle=0,\qquad\langle v_x^2\rangle=\frac{k_BT}{m}.$$
+
+| Speed | Definition | Value |
+| --- | --- | --- |
+| Most probable $v_p$ | $f'(v_p)=0$ | $\sqrt{\dfrac{2k_BT}{m}}$ |
+| Mean $\bar v$ | $\int_0^\infty vf\,\mathrm{d}v$ | $\sqrt{\dfrac{8k_BT}{\pi m}}$ |
+| Root mean square $v_{\text{rms}}$ | $\left(\int_0^\infty v^2f\,\mathrm{d}v\right)^{1/2}$ | $\sqrt{\dfrac{3k_BT}{m}}$ |
+
+The three are in the ratio $v_p:\bar v:v_{\text{rms}}=1:1.128:1.225$. Raising the temperature or lowering the mass shifts the peak to higher speed and lowers it, the area staying equal to one. The averages follow from the integrals $I_k=\int_0^\infty x^ke^{-ax^2}\,\mathrm{d}x$:
+$$I_0=\frac12\sqrt{\frac{\pi}{a}},\quad I_1=\frac1{2a},\quad I_2=\frac14\sqrt{\frac{\pi}{a^3}},\quad I_3=\frac1{2a^2},\quad I_4=\frac38\sqrt{\frac{\pi}{a^5}},\quad I_5=\frac1{a^3},$$
+each obtained from the one two places before by $I_{k+2}=-\dfrac{\partial I_k}{\partial a}$.
+
+>[!EXAMPLE]
+>The fraction of molecules whose speed lies within $1\%$ of $v_p$ on either side is $f(v_p)\,\Delta v$ with $\Delta v=0.02\,v_p$. Since $f(v_p)=\dfrac{4}{\sqrt\pi\,e\,v_p}$, the fraction is $\dfrac{4\times0.02}{\sqrt\pi\,e}=1.66\%$, the same for every gas and temperature.
+
+## Boltzmann Distribution
+
+In an external field the density of a gas in equilibrium is not uniform. A molecule at position $\mathbf{r}$ has potential energy $\varepsilon_p(\mathbf{r})$, and the number density follows the <span style="color: red;">Boltzmann distribution</span>
+$$\boxed{n(\mathbf{r})=n_0\,e^{-\varepsilon_p(\mathbf{r})/k_BT}}$$
+while the velocity distribution is Maxwellian with the same $T$ everywhere. More generally, the number of molecules in a state of energy $\varepsilon$ is proportional to $e^{-\varepsilon/k_BT}$; for two levels, $\dfrac{N_2}{N_1}=e^{-(\varepsilon_2-\varepsilon_1)/k_BT}$.
+
+- Uniform gravity: $\varepsilon_p=mgz$ gives $n=n_0e^{-mgz/k_BT}$, the isothermal atmosphere of [Barometric Formula](#barometric-formula), obtained there from hydrostatic balance. The mean height of a molecule is $\langle z\rangle=\dfrac{k_BT}{mg}$.
+- Rotating vessel: in the frame rotating at $\omega$ the centrifugal potential energy is $-\frac12m\omega^2r^2$, so $n(r)=n(0)\,e^{m\omega^2r^2/2k_BT}$. Heavier molecules are concentrated more strongly at the rim, which is the principle of the gas centrifuge.
+
+>[!EXAMPLE]
+>A tall column of ideal gas stands in uniform gravity. Its mean potential energy per mole is $N_Amg\langle z\rangle=RT$, so the total energy per mole is $(C_V+R)T$ and the heat capacity of the column at constant volume of the vessel is $C_V+R=C_p$. Heating the column raises its centre of mass.
+
+>[!EXAMPLE]
+>In a centrifuge with rim speed $\omega r=500$ m/s at $300$ K, the two isotopic forms of UF₆ differ in mass by $3$ u. The ratio of their abundances at the rim relative to the axis differs by the factor $e^{\Delta m\,\omega^2r^2/2k_BT}=e^{0.150}=1.16$.
+
+## Molecular Flux and Effusion
+
+The number of molecules striking unit area of a wall per unit time is
+$$\boxed{\Gamma=\int_0^\infty nv_x\,g(v_x)\,\mathrm{d}v_x=n\sqrt{\frac{k_BT}{2\pi m}}=\frac14n\bar v}=\frac{p}{\sqrt{2\pi mk_BT}}.$$
+<span style="color: red;">Effusion</span> is the escape of gas through a hole that is small compared with the mean free path, so that the molecules leave one by one without disturbing the equilibrium inside. The escape rate is $\Gamma A$ for a hole of area $A$.
+
+- Graham's law: at equal pressure and temperature the effusion rates of two gases are in the ratio $\sqrt{M_2/M_1}$. The escaping gas is enriched in the light component.
+- Leak into vacuum: $\dfrac{\mathrm{d}N}{\mathrm{d}t}=-\dfrac{N}{V}\dfrac{\bar vA}{4}$ gives $p=p_0e^{-t/\tau}$ with $\tau=\dfrac{4V}{A\bar v}$ at constant temperature. For $1$ L of air at $300$ K and a hole of $0.01$ mm², $\tau=850$ s.
+- Faster molecules strike the hole more often, so the mean kinetic energy of the escaping molecules is $2k_BT$ and not $\frac32k_BT$. A thermally insulated vessel cools as it leaks.
+- Thermal transpiration: two vessels at $T_1$ and $T_2$ joined by a small hole reach a steady state when the fluxes balance, $\dfrac{p_1}{\sqrt{T_1}}=\dfrac{p_2}{\sqrt{T_2}}$, and not when the pressures are equal. With a wide opening, where the gas flows as a fluid, the condition is $p_1=p_2$.
+- Evaporation: in equilibrium the flux of vapour molecules condensing on a liquid surface equals the flux leaving it, so the greatest possible rate of evaporation into vacuum is $\Gamma$ evaluated at the saturated vapour pressure, a mass flux $p_s\sqrt{\dfrac{M}{2\pi RT}}$.
+
+## Mean Free Path
+
+Molecules of effective diameter $d$ collide when their centres come within $d$. A molecule moving through stationary targets sweeps a cylinder of cross-section $\pi d^2$; allowing for the motion of the targets replaces its speed by the mean relative speed $\sqrt2\,\bar v$. The collision frequency and the <span style="color: red;">mean free path</span>, the mean distance between successive collisions, are
+$$Z=\sqrt2\,\pi d^2n\bar v,\qquad\boxed{\lambda=\frac{\bar v}{Z}=\frac{1}{\sqrt2\,\pi d^2n}=\frac{k_BT}{\sqrt2\,\pi d^2p}}$$
+At fixed temperature $\lambda\propto1/p$. For air at $0\,^\circ$C and $1$ atm, with $d=3.7\times10^{-10}$ m, $\lambda=6.1\times10^{-8}$ m and $Z=7\times10^9$ s⁻¹: the free path is about twenty times the mean spacing and more than a hundred diameters.
+
+The probability that a molecule travels a distance $x$ without a collision is $e^{-x/\lambda}$, so a beam is attenuated exponentially. When $\lambda$ exceeds the size of the container, as in a good vacuum, molecules collide mainly with the walls and the gas no longer behaves as a continuous fluid.
+
+## Transport Phenomena
+
+A gas that is not uniform relaxes toward equilibrium by molecular transport. Molecules crossing a plane carry the property they acquired at their last collision, about one free path away, and the net flux of that property is proportional to its gradient.
+
+| Phenomenon | Transported quantity | Law | Coefficient |
+| --- | --- | --- | --- |
+| Viscosity | Momentum | Shear stress $\tau=\eta\dfrac{\mathrm{d}u}{\mathrm{d}z}$ | $\eta=\frac13\rho\bar v\lambda$ |
+| Thermal conduction | Energy | $q=-k\dfrac{\mathrm{d}T}{\mathrm{d}z}$ | $k=\frac13\rho\bar v\lambda c_V$ |
+| Diffusion | Molecules | $J=-D\dfrac{\mathrm{d}n}{\mathrm{d}z}$ | $D=\frac13\bar v\lambda$ |
+
+Here $u$ is the flow velocity, $c_V$ the specific heat capacity at constant volume and $D$ the <span style="color: red;">diffusion coefficient</span>. The numerical factor $\frac13$ is only an estimate.
+
+Since $\rho\lambda$ does not depend on the density, the viscosity and thermal conductivity of a gas are independent of pressure and increase with temperature as $\sqrt T$, in contrast with liquids, whose viscosity falls on heating. Maxwell's prediction of this result and its experimental confirmation were an early success of the theory. It fails at low pressure, when $\lambda$ reaches the size of the apparatus: the conductivity then becomes proportional to $p$, which is why a vacuum flask insulates. The diffusion coefficient varies as $1/p$.
+
+## Brownian Motion
+
+A small particle suspended in a fluid moves irregularly because the impacts of the molecules on it do not balance exactly. The particle is itself a large molecule in thermal equilibrium, with mean kinetic energy $\frac32k_BT$. Its displacement is a random walk: for $N$ independent steps of length $l$, $\langle x^2\rangle=Nl^2$, proportional to the time. In terms of the diffusion coefficient,
+$$\langle x^2\rangle=2Dt$$
+for each coordinate, so the distance travelled grows as $\sqrt t$.
+
+>[!THEOREM] Einstein Relation
+>A particle that acquires the drift velocity $\mu F$ under a force $F$, with mobility $\mu$, has the diffusion coefficient
+>$$\boxed{D=\mu k_BT}$$
+>For a sphere of radius $a$ in a fluid of viscosity $\eta$, Stokes' law gives $\mu=\dfrac{1}{6\pi\eta a}$ and $D=\dfrac{k_BT}{6\pi\eta a}$.
+
+>[!PROOF]
+>Let the particles settle under their weight $mg$, corrected for buoyancy. In equilibrium the density follows the [Boltzmann Distribution](#boltzmann-distribution), $n\propto e^{-mgz/k_BT}$, so $\dfrac{\mathrm{d}n}{\mathrm{d}z}=-\dfrac{mg}{k_BT}n$. The downward drift flux $n\mu mg$ must be balanced by the upward diffusion flux $-D\dfrac{\mathrm{d}n}{\mathrm{d}z}=\dfrac{Dmg}{k_BT}n$, which gives $D=\mu k_BT$.
+
+Perrin measured both the sedimentation profile and the displacements of microscopic particles and obtained $k_B$, hence $N_A=R/k_B$; this was the decisive evidence for the reality of molecules.
+
+>[!EXAMPLE]
+>A sphere of radius $0.5\ \mu$m in water at $20\,^\circ$C ($\eta=1.0\times10^{-3}$ Pa·s) has $D=4.3\times10^{-13}$ m²/s. Its root-mean-square displacement along one axis is $0.93\ \mu$m in one second and $7.2\ \mu$m in one minute.
+
+# First Law of Thermodynamics
+
+## Work, Heat and Internal Energy
+
+A <span style="color: red;">quasi-static process</span> is one carried out so slowly that the system passes through a succession of equilibrium states; it is represented by a curve in the $p$–$V$ plane. A process is reversible if the system and its surroundings can both be returned to their initial states; this requires a quasi-static process without friction or other dissipation.
+
+When the volume of a fluid changes quasi-statically by $\mathrm{d}V$, the work done on it by the surroundings is $\delta W=-p\,\mathrm{d}V$. The work done by the gas,
+$$W'=-W=\int_{V_1}^{V_2}p\,\mathrm{d}V,$$
+is the area under the curve in the $p$–$V$ plane and depends on the path. For a cycle it is the enclosed area, positive when the cycle is traversed clockwise. Heat $Q$ is energy transferred because of a temperature difference; it also depends on the path. Work and heat are quantities of transfer, not properties of a state.
+
+The <span style="color: red;">internal energy</span> $U$ is the total kinetic energy of the random motion of the molecules together with the potential energy of their interaction. It is a state function. The <span style="color: red;">first law of thermodynamics</span> is the conservation of energy including heat:
+$$\boxed{\Delta U=Q+W},\qquad\mathrm{d}U=\delta Q-p\,\mathrm{d}V,$$
+with $Q$ the heat absorbed by the system and $W$ the work done on it. A machine that delivers work in a cycle without any input of energy, a perpetual motion machine of the first kind, is impossible. In a free expansion into vacuum no work is done, even though the volume changes, because the process is not quasi-static.
+
+## Heat Capacity and Enthalpy
+
+The <span style="color: red;">heat capacity</span> of a body in a given process is $C=\dfrac{\delta Q}{\mathrm{d}T}$; it depends on the process. Per unit mass it is the specific heat capacity $c$, per mole the molar heat capacity. At constant volume no work is done, and at constant pressure the heat absorbed is the change of the <span style="color: red;">enthalpy</span> $H=U+pV$:
+$$C_V=\left(\frac{\partial U}{\partial T}\right)_V,\qquad C_p=\left(\frac{\partial H}{\partial T}\right)_p.$$
+For an ideal gas $U$ depends on $T$ alone, so $\mathrm{d}U=\nu C_V\,\mathrm{d}T$ in every process, whether or not the volume is constant, and $H=U+\nu RT$ gives <span style="color: red;">Mayer's relation</span>
+$$\boxed{C_p-C_V=R}$$
+The difference is the work done by one mole in expanding against constant pressure through one kelvin. For solids and liquids the two heat capacities are nearly equal.
+
+In calorimetry, bodies exchanging heat in an insulated enclosure satisfy $\sum Q_i=0$, with $Q=mc\,\Delta T$ for a temperature change and $Q=\pm mL$ for a change of phase. Before writing the balance one must determine the final state: whether all of a solid melts or all of a vapour condenses is decided by comparing the heat available with the heat required.
+
+## Processes of an Ideal Gas
+
+For $\nu$ moles of an ideal gas going from state 1 to state 2, with $W'$ the work done by the gas and $Q$ the heat absorbed:
+
+| Process | Equation | $W'$ | $Q$ | Molar heat capacity |
+| --- | --- | --- | --- | --- |
+| Isochoric | $p/T$ constant | $0$ | $\nu C_V\Delta T$ | $C_V$ |
+| Isobaric | $V/T$ constant | $p\,\Delta V=\nu R\,\Delta T$ | $\nu C_p\Delta T$ | $C_p$ |
+| Isothermal | $pV$ constant | $\nu RT\ln\dfrac{V_2}{V_1}$ | $W'$ | $\infty$ |
+| Adiabatic | $pV^\gamma$ constant | $\dfrac{p_1V_1-p_2V_2}{\gamma-1}$ | $0$ | $0$ |
+| Polytropic | $pV^n$ constant | $\dfrac{p_1V_1-p_2V_2}{n-1}$ | $\nu C_n\Delta T$ | $C_n$ |
+
+In every case $\Delta U=\nu C_V\Delta T$. A <span style="color: red;">polytropic process</span> is one of constant molar heat capacity $C_n$. From $\nu C_n\,\mathrm{d}T=\nu C_V\,\mathrm{d}T+p\,\mathrm{d}V$ and the gas law, it satisfies $pV^n=\text{const}$ with
+$$n=\frac{C_n-C_p}{C_n-C_V},\qquad C_n=C_V-\frac{R}{n-1}=C_V\,\frac{n-\gamma}{n-1}.$$
+The values $n=0,1,\gamma,\infty$ give the isobaric, isothermal, adiabatic and isochoric processes. For $1<n<\gamma$ the heat capacity is negative: the gas absorbs heat while its temperature falls, because it does more work than the heat it receives.
+
+For a process given as a curve $p(V)$, the temperature follows from $T=pV/\nu R$ and the heat from $\delta Q=\nu C_V\,\mathrm{d}T+p\,\mathrm{d}V$, which in terms of $p$ and $V$ reads
+$$\delta Q=\frac{C_p}{R}\,p\,\mathrm{d}V+\frac{C_V}{R}\,V\,\mathrm{d}p.$$
+The temperature is stationary where the curve touches an isotherm, and the heat exchange changes sign where it touches an adiabat. These two points are generally different.
+
+>[!EXAMPLE]
+>One mole of monatomic gas expands along the straight line from $(V_0,3p_0)$ to $(3V_0,p_0)$, that is $p=4p_0-\dfrac{p_0}{V_0}V$. The temperature $T=pV/R$ is greatest at $V=2V_0$, where $T_{\max}=\dfrac{4p_0V_0}{R}$. With $\mathrm{d}p=-\dfrac{p_0}{V_0}\mathrm{d}V$,
+>$$\frac{\delta Q}{\mathrm{d}V}=\frac52p-\frac32\frac{p_0}{V_0}V=10p_0-4\frac{p_0}{V_0}V,$$
+>which vanishes at $V=2.5V_0$. The gas absorbs heat from $V_0$ to $2.5V_0$, in total $Q=\Delta U+W'=1.125\,p_0V_0+3.375\,p_0V_0=4.5\,p_0V_0$, and rejects heat afterwards. Between $2V_0$ and $2.5V_0$ it absorbs heat while cooling. In computing the efficiency of a cycle containing such a segment, only the heat absorbed up to $2.5V_0$ counts as input.
+
+## Adiabatic Process
+
+An <span style="color: red;">adiabatic process</span> is one without exchange of heat, $\delta Q=0$. It is realized when the system is thermally insulated or when the process is too fast for heat to flow. For a quasi-static adiabatic process of an ideal gas, $\nu C_V\,\mathrm{d}T=-p\,\mathrm{d}V$; eliminating $\mathrm{d}T$ with $p\,\mathrm{d}V+V\,\mathrm{d}p=\nu R\,\mathrm{d}T$ gives $\dfrac{\mathrm{d}p}{p}+\gamma\dfrac{\mathrm{d}V}{V}=0$, hence
+$$\boxed{pV^\gamma=\text{const}},\qquad TV^{\gamma-1}=\text{const},\qquad T^\gamma p^{1-\gamma}=\text{const}.$$
+The work done by the gas comes entirely from its internal energy, $W'=-\Delta U=\nu C_V(T_1-T_2)=\dfrac{p_1V_1-p_2V_2}{\gamma-1}$: an adiabatic expansion cools the gas and a compression heats it. Through any point of the $p$–$V$ plane the adiabat is steeper than the isotherm by the factor $\gamma$,
+$$\left(\frac{\partial p}{\partial V}\right)_S=\gamma\left(\frac{\partial p}{\partial V}\right)_T=-\gamma\frac pV,$$
+so the adiabatic bulk modulus is $\gamma p$ and the isothermal one $p$. The adiabatic value governs sound ([Travelling Waves](mechanism.html#travelling-waves)).
+
+These relations hold only for quasi-static adiabatic processes. In a sudden expansion against a constant external pressure $p_{\text{ext}}$ the work is $p_{\text{ext}}\Delta V$, and the final state must be found from the first law directly.
+
+>[!EXAMPLE]
+>Rüchardt's method for $\gamma$. A ball of mass $m$ fits a vertical tube of cross-section $A$ on a vessel of volume $V$. At rest the gas pressure is $p=p_0+mg/A$. A displacement $x$ changes the volume by $Ax$ adiabatically and the pressure by $-\gamma pAx/V$, so
+>$$m\ddot x=-\frac{\gamma pA^2}{V}x,\qquad T_0=2\pi\sqrt{\frac{mV}{\gamma pA^2}}.$$
+>For $m=10$ g, $A=1$ cm², $V=5$ L and air, $T_0=1.17$ s.
+
+>[!EXAMPLE]
+>An evacuated insulated vessel is opened to the atmosphere at $T_0$ and closed when the pressures are equal. The gas that enters occupied the volume $V_0$ outside, and the atmosphere does the work $p_0V_0=\nu RT_0$ in pushing it in. Then $\nu C_VT=\nu C_VT_0+\nu RT_0$, so $T=\gamma T_0$: air at $300$ K enters at $420$ K, independently of the size of the vessel.
+
+>[!EXAMPLE]
+>Adiabatic atmosphere. Air that rises and sinks without exchanging heat satisfies $T^\gamma p^{1-\gamma}=\text{const}$, so $\dfrac{\mathrm{d}T}{T}=\dfrac{\gamma-1}{\gamma}\dfrac{\mathrm{d}p}{p}$. With the hydrostatic balance $\mathrm{d}p=-\dfrac{pMg}{RT}\,\mathrm{d}z$ of [Barometric Formula](#barometric-formula),
+>$$\frac{\mathrm{d}T}{\mathrm{d}z}=-\frac{\gamma-1}{\gamma}\frac{Mg}{R}=-\frac{Mg}{C_p}=-9.8\ \text{K/km}.$$
+>The temperature falls linearly, and $p=p_0\left(1-\dfrac{z}{z_0}\right)^{\gamma/(\gamma-1)}$ with $z_0=\dfrac{C_pT_0}{Mg}=29.5$ km for $T_0=288$ K. An atmosphere whose temperature falls faster than this is unstable to convection. The observed mean gradient is $6.5$ K/km, smaller because condensing water vapour releases latent heat. The same argument for a general fluid is in [Advection and the Adiabat](../geoscience/geodynamics.html#advection-and-the-adiabat).
+
+## Free Expansion and Throttling
+
+In Joule's free expansion a gas in an insulated vessel expands into an evacuated one. Then $Q=0$ and $W=0$, so $U$ is unchanged. For an ideal gas the temperature does not change, which is the experimental evidence that its internal energy is independent of volume. The process is irreversible and passes through no equilibrium states, so the adiabatic relation $pV^\gamma=\text{const}$ does not apply.
+
+In a throttling process a gas is forced steadily through a porous plug or a valve from a region of pressure $p_1$ to one of lower pressure $p_2$, with thermal insulation. A portion of gas occupying $V_1$ before and $V_2$ after receives the work $p_1V_1$ from the gas behind and does $p_2V_2$ on the gas ahead, so
+$$U_1+p_1V_1=U_2+p_2V_2:$$
+the enthalpy is conserved. For an ideal gas $H$ depends on $T$ alone and the temperature is unchanged. For a steady flow in general, the energy balance per unit mass is $h+\frac12v^2+gz=\text{const}$ with $h$ the specific enthalpy, when no heat or shaft work is supplied.
+
+# Second Law of Thermodynamics
+
+## Heat Engines and Refrigerators
+
+A heat engine takes a working substance through a cycle in which it absorbs the heat $Q_1$ from hot bodies, rejects $Q_2$ to cold ones and delivers the work $W'=Q_1-Q_2$. Its <span style="color: red;">efficiency</span> is
+$$\eta=\frac{W'}{Q_1}=1-\frac{Q_2}{Q_1}.$$
+$Q_1$ is the sum of the heat over those parts of the cycle where heat is absorbed, not the net heat. Run in reverse, the cycle is a refrigerator: the work $W$ removes $Q_2$ from the cold body and delivers $Q_1=Q_2+W$ to the hot one. Its <span style="color: red;">coefficient of performance</span> is $\varepsilon=\dfrac{Q_2}{W}$; used as a heat pump, the useful quantity is $\dfrac{Q_1}{W}=\varepsilon+1$, which exceeds one.
+
+| Cycle | Processes | Efficiency with an ideal gas |
+| --- | --- | --- |
+| Carnot | Two isotherms, two adiabats | $1-\dfrac{T_2}{T_1}$ |
+| Otto (petrol engine) | Two adiabats, two isochores | $1-r^{1-\gamma}$ |
+| Diesel | Two adiabats, an isobar, an isochore | $1-\dfrac{\rho^\gamma-1}{\gamma\,r^{\gamma-1}(\rho-1)}$ |
+| Brayton (gas turbine) | Two adiabats, two isobars | $1-\left(\dfrac{p_{\min}}{p_{\max}}\right)^{(\gamma-1)/\gamma}$ |
+| Stirling | Two isotherms, two isochores | $1-\dfrac{T_2}{T_1}$ with an ideal regenerator |
+
+Here $r=V_{\max}/V_{\min}$ is the compression ratio and $\rho$ the ratio of the volumes at the end and the beginning of the isobaric heating. For air, $r=8$ gives $56\%$ for the Otto cycle, and $r=18$, $\rho=2$ gives $63\%$ for the Diesel cycle. In the Stirling cycle the heat rejected along one isochore equals the heat absorbed along the other; a regenerator stores it and returns it, so that heat is exchanged with the reservoirs only along the isotherms. Without it the efficiency is
+$$\eta=\frac{R(T_1-T_2)\ln r}{RT_1\ln r+C_V(T_1-T_2)}.$$
+
+>[!EXAMPLE]
+>A monatomic ideal gas goes round the rectangle $(p_0,V_0)\to(2p_0,V_0)\to(2p_0,2V_0)\to(p_0,2V_0)\to(p_0,V_0)$. The work is the area $p_0V_0$. Heat is absorbed on the isochoric heating, $\frac32(2p_0V_0-p_0V_0)=1.5\,p_0V_0$, and on the isobaric expansion, $\frac52(4p_0V_0-2p_0V_0)=5\,p_0V_0$. So $\eta=\dfrac{1}{6.5}=15.4\%$, while a Carnot engine between the extreme temperatures, which are in the ratio $4:1$, would reach $75\%$.
+
+## Statements of the Second Law
+
+Processes in nature have a direction. Heat flows from hot to cold, a gas expands into vacuum, friction turns work into heat, two gases mix; none of these reverses by itself, although the reverse would conserve energy. The <span style="color: red;">second law of thermodynamics</span> expresses this in two equivalent statements.
+
+- Clausius: heat cannot pass from a colder to a hotter body with no other effect.
+- Kelvin: no process is possible whose sole result is the absorption of heat from a single reservoir and its complete conversion into work. An engine that did this, a perpetual motion machine of the second kind, is impossible.
+
+The words "no other effect" and "sole result" matter: a refrigerator moves heat from cold to hot at the cost of work, and an isothermally expanding gas converts heat entirely into work while its volume changes.
+
+The statements are equivalent. If the Kelvin statement were false, the work obtained from a single reservoir at $T_2$ could drive a refrigerator between $T_2$ and a hotter $T_1$; the net effect would be heat passing from $T_2$ to $T_1$ with nothing else changed. If the Clausius statement were false, the heat $Q_2$ rejected by an engine could be returned to the hot reservoir for nothing, leaving an engine that converts $Q_1-Q_2$ from one reservoir entirely into work.
+
+All the irreversible processes above are linked in the same way: if one could be undone without other change, so could each of the others. Reversible processes are an idealization, the limit of no friction and of heat exchange across vanishing temperature differences.
+
+## Carnot Cycle and Carnot's Theorem
+
+The <span style="color: red;">Carnot cycle</span> works between two reservoirs at $T_1>T_2$: isothermal expansion at $T_1$ from $V_1$ to $V_2$, adiabatic expansion to $V_3$ at $T_2$, isothermal compression to $V_4$ and adiabatic compression back to $V_1$. For an ideal gas,
+$$Q_1=\nu RT_1\ln\frac{V_2}{V_1},\qquad Q_2=\nu RT_2\ln\frac{V_3}{V_4},$$
+and the two adiabats give $T_1V_2^{\gamma-1}=T_2V_3^{\gamma-1}$ and $T_1V_1^{\gamma-1}=T_2V_4^{\gamma-1}$, so $\dfrac{V_2}{V_1}=\dfrac{V_3}{V_4}$. Therefore
+$$\frac{Q_2}{Q_1}=\frac{T_2}{T_1},\qquad\boxed{\eta_C=1-\frac{T_2}{T_1}}$$
+Reversed, the cycle is a refrigerator with $\varepsilon=\dfrac{T_2}{T_1-T_2}$. Between $0\,^\circ$C and $20\,^\circ$C this is $13.7$: moving heat across a small temperature difference costs little work.
+
+>[!THEOREM] Carnot's Theorem
+>All reversible engines working between the same two reservoirs have the same efficiency, whatever the working substance, and no engine working between those reservoirs is more efficient.
+
+>[!PROOF]
+>Let an engine A have $\eta_A>\eta_R$, where R is reversible. Run R backwards as a refrigerator and adjust the sizes so that A exactly supplies the work R needs. With the same work $W$, A absorbs $Q_1=W/\eta_A$ from the hot reservoir and R delivers $Q_1'=W/\eta_R>Q_1$ to it. The pair uses no work and carries the heat $Q_1'-Q_1>0$ from the cold reservoir to the hot one, contradicting the Clausius statement. Hence $\eta_A\le\eta_R$. If A is also reversible the argument with the roles exchanged gives $\eta_R\le\eta_A$, so the two are equal.
+
+Since the efficiency of a reversible engine depends only on the two reservoirs, the ratio $Q_2/Q_1$ can be used to define the ratio of their temperatures. This thermodynamic scale is independent of any substance and coincides with the ideal-gas scale by the calculation above. The efficiency of a real engine satisfies $\eta\le1-\dfrac{T_{\min}}{T_{\max}}$, with $T_{\max}$ and $T_{\min}$ the extreme temperatures in its cycle.
+
+## Clausius Equality and Entropy
+
+Count heat absorbed by the system as positive. For a Carnot cycle $\dfrac{Q_1}{T_1}+\dfrac{Q_2}{T_2}=0$.
+
+A reversible process between two states can be replaced by an adiabat, an isotherm and a second adiabat joining the same states, the isotherm being chosen so that the areas under the two paths in the $p$–$V$ plane are equal. The work is then the same, and since $\Delta U$ is the same, so is the heat. Any reversible process can therefore be approximated as closely as desired by a succession of adiabatic and isothermal steps, and any reversible cycle by a mesh of Carnot cycles whose interior segments cancel. Summing the Carnot relation over the mesh gives the Clausius equality
+$$\oint\frac{\delta Q_{\text{rev}}}{T}=0.$$
+The integral of $\delta Q_{\text{rev}}/T$ between two states is therefore independent of the path and defines a state function, the <span style="color: red;">entropy</span> $S$:
+$$\boxed{\mathrm{d}S=\frac{\delta Q_{\text{rev}}}{T}},\qquad S_2-S_1=\int_1^2\frac{\delta Q_{\text{rev}}}{T}.$$
+Its unit is J/K. Combined with the first law, $T\,\mathrm{d}S=\mathrm{d}U+p\,\mathrm{d}V$, which contains only state functions and so holds between neighbouring equilibrium states however the change is made. To find the entropy change in an irreversible process, compute the integral along any reversible path joining the same end states.
+
+| System and change | Entropy change |
+| --- | --- |
+| Ideal gas, $(T_1,V_1)\to(T_2,V_2)$ | $\nu C_V\ln\dfrac{T_2}{T_1}+\nu R\ln\dfrac{V_2}{V_1}$ |
+| Ideal gas, $(T_1,p_1)\to(T_2,p_2)$ | $\nu C_p\ln\dfrac{T_2}{T_1}-\nu R\ln\dfrac{p_2}{p_1}$ |
+| Body of constant heat capacity $mc$ | $mc\ln\dfrac{T_2}{T_1}$ |
+| Change of phase at temperature $T$ | $\dfrac{mL}{T}$ |
+| Reservoir at $T$ receiving heat $Q$ | $\dfrac QT$ |
+
+A reversible adiabatic process is isentropic; for an ideal gas, constant $S$ reproduces $TV^{\gamma-1}=\text{const}$. In the $T$–$S$ plane the heat absorbed in a reversible process is the area under the curve, $Q=\int T\,\mathrm{d}S$; a Carnot cycle is a rectangle, and the efficiency of any cycle can be read from its areas.
+
+## Principle of Entropy Increase
+
+For a cycle containing irreversible parts, Carnot's theorem gives the Clausius inequality $\oint\dfrac{\delta Q}{T}\le0$, where $T$ is the temperature of the reservoir supplying $\delta Q$. Applying it to a cycle made of an arbitrary process from 1 to 2 and a reversible return,
+$$S_2-S_1\ge\int_1^2\frac{\delta Q}{T}.$$
+For a thermally isolated system this is the <span style="color: red;">principle of entropy increase</span>
+$$\boxed{\Delta S\ge0}$$
+with equality only for reversible processes. An isolated system evolves toward the state of greatest entropy, which is equilibrium. The entropy of a part of a system may fall, provided the entropy of the rest rises by at least as much.
+
+- Free expansion of an ideal gas from $V_1$ to $V_2$: $\Delta S=\nu R\ln\dfrac{V_2}{V_1}>0$, although $Q=0$. The relation $\mathrm{d}S=\delta Q/T$ holds only for reversible processes.
+- Heat $Q$ passing from a reservoir at $T_1$ to one at $T_2<T_1$: $\Delta S=Q\left(\dfrac1{T_2}-\dfrac1{T_1}\right)>0$.
+- Mixing of different ideal gases at the same $T$ and $p$, with mole fractions $x_i$: each expands into the whole volume, so $\Delta S=-\nu R\sum_ix_i\ln x_i>0$. For identical gases there is no change.
+- Work $W$ dissipated by friction into a body at $T$: $\Delta S=W/T$.
+
+An irreversible process wastes the capacity to do work. If the total entropy of a system and its surroundings at $T_0$ rises by $\Delta S$, the work obtained is less than in the reversible process between the same states by $T_0\Delta S$. The greatest work is obtained in a reversible process, for which the total entropy is unchanged; this condition alone often determines the final state.
+
+>[!EXAMPLE]
+>Two equal masses of water, $1$ kg each, are at $T_1=373$ K and $T_2=273$ K. Mixed directly, they reach $\frac12(T_1+T_2)=323$ K and
+>$$\Delta S=mc\ln\frac{(T_1+T_2)^2}{4T_1T_2}=102\ \text{J/K}.$$
+>If instead a reversible engine runs between them until they reach a common temperature $T_f$, then $\Delta S=mc\ln\dfrac{T_f^2}{T_1T_2}=0$ gives $T_f=\sqrt{T_1T_2}=319$ K, and the work obtained is $mc\left(T_1+T_2-2\sqrt{T_1T_2}\right)=32.6$ kJ.
+
+## Statistical Meaning of Entropy
+
+A macrostate, specified by a few variables, can be realized by a very large number $\Omega$ of microstates, each a complete specification of the positions and velocities of all the molecules. For an isolated system all accessible microstates are equally probable, so a macrostate is the more probable the more microstates it contains. Boltzmann's relation
+$$\boxed{S=k_B\ln\Omega}$$
+identifies entropy as the measure of this multiplicity. It is additive because the number of microstates of two independent systems is the product $\Omega_1\Omega_2$.
+
+For $N$ molecules of an ideal gas the number of ways of placing them in space is proportional to $V^N$, so doubling the volume gives $\Delta S=Nk_B\ln2=\nu R\ln2$, in agreement with the thermodynamic result. The probability of finding all the molecules again in the original half is $2^{-N}$: about $10^{-30}$ for $N=100$, and inconceivably small for a mole. The second law is therefore statistical. A decrease of entropy is not forbidden but overwhelmingly improbable for a macroscopic system, while for small systems fluctuations are observable, the relative fluctuation of an extensive quantity being of order $1/\sqrt N$. [Brownian Motion](#brownian-motion) is such a fluctuation.
+
+As $T\to0$ a system settles into its ground state and its entropy tends to a constant, taken as zero. This is the third law of thermodynamics; one of its consequences is that absolute zero cannot be reached in a finite number of steps.
+
+# Real Gases
+
+## Van der Waals Equation
+
+The ideal gas law neglects the size of the molecules and their attraction. The <span style="color: red;">van der Waals equation</span> corrects for both. For one mole,
+$$\boxed{\left(p+\frac{a}{V_m^2}\right)(V_m-b)=RT}$$
+and for $\nu$ moles $\left(p+\dfrac{a\nu^2}{V^2}\right)(V-\nu b)=\nu RT$.
+
+- The constant $b$ is the volume excluded by the molecules. Two molecules of diameter $d$ cannot bring their centres closer than $d$, which excludes a sphere of volume $\frac43\pi d^3$ per pair, so $b=\frac23\pi N_Ad^3$, four times the volume of the molecules themselves.
+- The term $a/V_m^2$ is the internal pressure. A molecule near the wall is pulled inward by the others; the pull on each is proportional to the density and so is the number striking the wall, which reduces the pressure by an amount proportional to $n^2$.
+
+The attraction gives the gas a potential energy, and the molar internal energy is
+$$U_m=C_VT-\frac{a}{V_m}.$$
+It depends on the volume. In a free expansion $U$ is constant, so the gas cools:
+$$\Delta T=-\frac{a}{C_V}\left(\frac1{V_{m1}}-\frac1{V_{m2}}\right).$$
+For nitrogen, $a=0.137$ Pa·m⁶/mol² and $b=3.87\times10^{-5}$ m³/mol; one mole expanding freely from $1$ L to $2$ L cools by $3.3$ K. The work done by one mole in an isothermal expansion is
+$$W'=RT\ln\frac{V_{m2}-b}{V_{m1}-b}+a\left(\frac1{V_{m2}}-\frac1{V_{m1}}\right).$$
+
+## Critical Point and Liquefaction
+
+Compressed isothermally, a real gas at low temperature begins to condense at a definite pressure, and the pressure then stays constant while the volume decreases until all is liquid; further compression raises the pressure steeply. The horizontal segment of the isotherm shortens as the temperature rises and vanishes at the <span style="color: red;">critical point</span>. Above the critical temperature $T_c$ no pressure can liquefy the gas, and there is no distinction between liquid and vapour.
+
+On the critical isotherm the critical point is a horizontal point of inflection,
+$$\left(\frac{\partial p}{\partial V_m}\right)_T=0,\qquad\left(\frac{\partial^2p}{\partial V_m^2}\right)_T=0.$$
+Applied to the van der Waals equation these give
+$$\boxed{V_c=3b,\qquad T_c=\frac{8a}{27Rb},\qquad p_c=\frac{a}{27b^2}},\qquad\frac{p_cV_c}{RT_c}=\frac38.$$
+Measured values of the last ratio lie between $0.23$ and $0.31$; the equation is qualitative near the critical point. For CO₂, $T_c=304$ K and $p_c=7.38$ MPa; for nitrogen $T_c=126$ K and for helium $5.2$ K, so these must be cooled before they can be liquefied.
+
+In units of the critical values, $\pi=p/p_c$, $\varphi=V_m/V_c$ and $\tau=T/T_c$, the equation contains no constants of the substance,
+$$\left(\pi+\frac{3}{\varphi^2}\right)(3\varphi-1)=8\tau,$$
+which is the law of corresponding states.
+
+Below $T_c$ a van der Waals isotherm has a loop in place of the horizontal segment. The part where $\left(\dfrac{\partial p}{\partial V}\right)_T>0$ is unstable and is never observed. The true isotherm is the horizontal line that cuts off equal areas above and below the loop, the Maxwell construction, which follows from $\oint\mathrm{d}S=0$ around the reversible isothermal cycle formed by the loop and the line. The remaining parts of the loop are metastable states: a supersaturated vapour, which has not yet condensed, and a superheated liquid, which has not yet boiled.
+
+## Joule–Thomson Effect
+
+In throttling ([Free Expansion and Throttling](#free-expansion-and-throttling)) a real gas changes its temperature, the <span style="color: red;">Joule–Thomson effect</span>. For a van der Waals gas at low density, $pV_m\approx RT+\dfrac{bRT-a}{V_m}$, so the molar enthalpy is
+$$H_m=U_m+pV_m\approx C_pT+\left(b-\frac{2a}{RT}\right)p.$$
+Keeping $H_m$ constant gives the Joule–Thomson coefficient
+$$\mu=\left(\frac{\partial T}{\partial p}\right)_H\approx\frac1{C_p}\left(\frac{2a}{RT}-b\right).$$
+The pressure falls in throttling, so the gas cools when $\mu>0$, that is below the <span style="color: red;">inversion temperature</span> $T_i=\dfrac{2a}{Rb}=\dfrac{27}{4}T_c$, where the attraction dominates, and warms above it, where the repulsion dominates. Measured inversion temperatures are about $620$ K for nitrogen, $200$ K for hydrogen and $40$ K for helium. Nitrogen and oxygen can be liquefied by throttling from room temperature, the cold gas being used to precool the incoming stream; hydrogen and helium must first be cooled below their inversion temperatures.
+
+# Phase Transitions
+
+## Latent Heat
+
+A <span style="color: red;">phase</span> is a physically homogeneous part of a system, separated from other parts by a boundary: solid, liquid and vapour are the common ones. In a first-order transition between two phases at given pressure, the temperature stays constant while heat is absorbed or released and the specific volume changes discontinuously. The heat absorbed per unit mass is the <span style="color: red;">latent heat</span> $L$. Since the transition takes place at constant pressure, $L$ is the change of specific enthalpy,
+$$L=\Delta h=\Delta u+p\,\Delta v,$$
+and the entropy changes by $L/T$ per unit mass. Evaporation, melting and sublimation absorb heat; condensation, freezing and deposition release the same amount. At the triple point $L_{\text{sublimation}}=L_{\text{fusion}}+L_{\text{vaporization}}$.
+
+| Quantity for water | Value |
+| --- | --- |
+| Specific heat capacity of ice | $2.1\times10^3$ J/(kg·K) |
+| Specific heat capacity of liquid water | $4.19\times10^3$ J/(kg·K) |
+| Specific heat capacity of steam at constant pressure | $2.0\times10^3$ J/(kg·K) |
+| Latent heat of fusion at $0\,^\circ$C | $3.34\times10^5$ J/kg |
+| Latent heat of vaporization at $100\,^\circ$C | $2.26\times10^6$ J/kg |
+
+>[!EXAMPLE]
+>At $100\,^\circ$C and $1$ atm the specific volume of water rises from $1.04\times10^{-3}$ to $1.673$ m³/kg on boiling. The work done against the atmosphere is $p\,\Delta v=1.69\times10^5$ J/kg, only $7.5\%$ of the latent heat; the rest increases the internal energy by separating the molecules.
+
+## Saturated Vapour and Humidity
+
+In a closed space above a liquid, evaporation and condensation reach a dynamic equilibrium. The vapour is then saturated, and its pressure, the <span style="color: red;">saturated vapour pressure</span> $p_s(T)$, depends only on the temperature and the substance. It is independent of the volume and of the presence of other gases, and it rises steeply with temperature.
+
+- Compressing a saturated vapour isothermally does not raise its pressure: vapour condenses. Expanding it evaporates more liquid, until none is left and the vapour becomes unsaturated. An unsaturated vapour is treated as an ideal gas.
+- In problems with a gas and a vapour in a cylinder, apply the gas law to the dry gas, and for the vapour assume one state, saturated with liquid present or unsaturated, then check the assumption: an unsaturated vapour must have $p<p_s$, and a saturated one must leave a positive mass of liquid.
+- Boiling is evaporation into bubbles inside the liquid. It occurs when $p_s(T)$ equals the external pressure, so the boiling point rises with pressure.
+
+| $t$ (°C) | $0$ | $10$ | $20$ | $30$ | $40$ | $60$ | $80$ | $100$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $p_s$ of water (kPa) | $0.611$ | $1.228$ | $2.339$ | $4.246$ | $7.384$ | $19.9$ | $47.4$ | $101.3$ |
+
+The absolute humidity of air is the density of the water vapour in it, and the <span style="color: red;">relative humidity</span> is the ratio of the partial pressure of the vapour to the saturated pressure at the same temperature,
+$$B=\frac{p}{p_s(T)}.$$
+The <span style="color: red;">dew point</span> is the temperature at which the vapour becomes saturated when the air is cooled at constant pressure. Since the molar mass of water is less than that of air, humid air is less dense than dry air at the same pressure and temperature.
+
+>[!EXAMPLE]
+>Air at $20\,^\circ$C has a dew point of $10\,^\circ$C. The vapour pressure is $p_s(10\,^\circ\text{C})=1.228$ kPa, so $B=\dfrac{1.228}{2.339}=52.5\%$, and the absolute humidity is $\dfrac{pM}{RT}=9.1$ g/m³.
+
+## Clapeyron Equation
+
+>[!THEOREM] Clapeyron Equation
+>Along the coexistence curve of two phases the pressure and temperature are related by
+>$$\boxed{\frac{\mathrm{d}p}{\mathrm{d}T}=\frac{L}{T(v_2-v_1)}}$$
+>where $L$ is the latent heat of the transition from phase 1 to phase 2 and $v_1$, $v_2$ are the specific volumes.
+
+>[!PROOF]
+>Take unit mass round a Carnot cycle: convert it from phase 1 to phase 2 at $T$ and $p$, absorbing $L$; lower the temperature adiabatically by $\mathrm{d}T$; convert it back at $T-\mathrm{d}T$ and $p-\mathrm{d}p$; and return adiabatically. The cycle is a thin strip in the $p$–$v$ plane of area $(v_2-v_1)\,\mathrm{d}p$, which is the work done. By the efficiency of the [Carnot Cycle and Carnot's Theorem](#carnot-cycle-and-carnot-s-theorem), $\dfrac{(v_2-v_1)\,\mathrm{d}p}{L}=\dfrac{\mathrm{d}T}{T}$.
+
+For evaporation or sublimation far from the critical point, $v_1\ll v_2$ and the vapour is nearly ideal, $v_2=\dfrac{RT}{Mp}$. Then
+$$\frac{\mathrm{d}p}{\mathrm{d}T}=\frac{LMp}{RT^2},\qquad p_s(T)=p_0\exp\left[-\frac{LM}{R}\left(\frac1T-\frac1{T_0}\right)\right]$$
+for constant $L$: the saturated vapour pressure is a Boltzmann factor, with $LM/N_A$ the energy needed to remove one molecule from the liquid.
+
+- For water at $100\,^\circ$C, $\dfrac{\mathrm{d}p}{\mathrm{d}T}=3.56$ kPa/K. Near sea level the boiling point falls by $1$ K for each $300$ m of altitude, and at $0.31$ atm, the pressure on the summit of Everest, water boils at about $70\,^\circ$C.
+- For melting ice, $v_2-v_1=-9.1\times10^{-5}$ m³/kg is negative, so $\dfrac{\mathrm{d}p}{\mathrm{d}T}=-1.34\times10^7$ Pa/K: the melting point falls by $1$ K for each $133$ atm. Ice melts under pressure and refreezes when it is released.
+
+## Phase Diagram
+
+In the $p$–$T$ plane the three coexistence curves of a pure substance, vaporization, fusion and sublimation, divide the plane into the regions of solid, liquid and vapour and meet at the <span style="color: red;">triple point</span>, the single state at which all three phases coexist.
+
+- The vaporization curve is the graph of $p_s(T)$. It ends at the critical point, where the two phases become identical and the latent heat vanishes; a path round the critical point leads from liquid to vapour without a transition.
+- The fusion curve is nearly vertical. Its slope is positive for most substances and negative for those, such as water, bismuth and gallium, that contract on melting.
+- Below the triple-point pressure the liquid does not exist and the solid sublimes on heating.
+
+| Substance | Triple point | Critical point |
+| --- | --- | --- |
+| Water | $273.16$ K, $612$ Pa | $647$ K, $22.1$ MPa |
+| Carbon dioxide | $216.6$ K, $518$ kPa | $304$ K, $7.38$ MPa |
+
+The triple-point pressure of CO₂ exceeds one atmosphere, so solid CO₂ sublimes in the open, at $195$ K. The triple point of water lies $0.01$ K above the normal melting point, partly because of the difference in pressure and partly because of dissolved air.
+
+# Surface Phenomena
+
+## Surface Tension
+
+The molecules at the surface of a liquid have fewer neighbours than those in the interior, so creating surface costs energy. The <span style="color: red;">surface tension</span> $\sigma$ is the energy per unit area of surface, and equally the force per unit length that the surface exerts across any line drawn in it, tangent to the surface and perpendicular to the line; for water at $20\,^\circ$C, $\sigma=0.073$ N/m. A liquid free of other forces takes the shape of least area, a sphere.
+
+Increasing the area isothermally and reversibly by $\mathrm{d}A$ requires the work
+$$\delta W=\sigma\,\mathrm{d}A,$$
+so N/m is the same unit as J/m². Unlike the tension of a rubber membrane, $\sigma$ does not depend on the area: stretching the surface brings more molecules into it without changing their spacing. A film of liquid, such as a soap film, has two surfaces, and the force on a wire of length $l$ bounding it is $2\sigma l$. The surface tension decreases with rising temperature and vanishes at the critical point, where liquid and vapour become identical.
+
+A surface stretched adiabatically cools, and heat must be absorbed to keep its temperature constant. The entropy per unit area is $-\dfrac{\mathrm{d}\sigma}{\mathrm{d}T}$, so the total energy per unit area is
+$$u_s=\sigma-T\frac{\mathrm{d}\sigma}{\mathrm{d}T},$$
+greater than $\sigma$. For water at $20\,^\circ$C, $\dfrac{\mathrm{d}\sigma}{\mathrm{d}T}=-1.5\times10^{-4}$ N/(m·K) and $u_s=0.117$ J/m².
+
+| Liquid at $20\,^\circ$C | $\sigma$ (N/m) |
+| --- | --- |
+| Water | $0.0728$ |
+| Mercury | $0.486$ |
+| Ethanol | $0.022$ |
+| Soap solution | about $0.025$ |
+
+>[!EXAMPLE]
+>When $N$ drops of radius $r$ merge into one of radius $R=N^{1/3}r$, the surface energy released is $4\pi\sigma\left(Nr^2-R^2\right)$. If it all heats the liquid, the temperature rises by
+>$$\Delta T=\frac{3\sigma}{\rho c}\left(\frac1r-\frac1R\right).$$
+>For water drops of $1\ \mu$m merging into one of $10\ \mu$m this is $0.047$ K.
+
+## Pressure under a Curved Surface
+
+Across a curved surface the tension is balanced by a difference of pressure, higher on the concave side:
+$$\boxed{\Delta p=\sigma\Big(\frac1{R_1}+\frac1{R_2}\Big)}$$
+with $R_1,R_2$ the principal radii of curvature (the <span style="color: red;">Young–Laplace equation</span>). For a spherical drop or a bubble in a liquid $\Delta p=\dfrac{2\sigma}{R}$, and for a soap bubble, which has two surfaces, $\dfrac{4\sigma}{R}$. The excess pressure is greater in a smaller bubble, so of two connected bubbles the smaller empties into the larger. A water droplet of radius $1\ \mu$m has an excess pressure of $1.4$ atm.
+
+The result for a sphere follows from the energy. If a drop of radius $R$ grows by $\mathrm{d}R$, the work of the excess pressure, $\Delta p\cdot4\pi R^2\,\mathrm{d}R$, equals the increase of surface energy, $\sigma\cdot8\pi R\,\mathrm{d}R$. Equivalently, the two halves of the drop are held together by the tension $2\pi R\sigma$ along the equator against the force $\pi R^2\Delta p$.
+
+>[!EXAMPLE]
+>Two soap bubbles of radii $R_1$ and $R_2$ in air at pressure $p_0$ merge isothermally into one of radius $R$. Conservation of the amount of gas, $\sum\left(p_0+\dfrac{4\sigma}{R_i}\right)R_i^3=\left(p_0+\dfrac{4\sigma}{R}\right)R^3$, gives
+>$$p_0\left(R_1^3+R_2^3-R^3\right)=4\sigma\left(R^2-R_1^2-R_2^2\right),$$
+>from which $\sigma$ can be measured. In vacuum $R^2=R_1^2+R_2^2$: the surface area is conserved.
+
+## Wetting and Capillarity
+
+Where a liquid surface meets a solid it does so at a definite <span style="color: red;">contact angle</span> $\theta$, fixed by the three surface energies: less than $90^\circ$ if the liquid wets the solid, as water on clean glass, and greater if it does not, as mercury on glass.
+
+Let the solid surface have the energy $\sigma_{sg}$ per unit area in contact with gas and $\sigma_{sl}$ in contact with the liquid. Moving the line of contact a distance $\mathrm{d}x$ along the solid replaces solid–gas surface by solid–liquid surface and extends the liquid surface by $\mathrm{d}x\cos\theta$. In equilibrium the energy is stationary, which gives Young's equation
+$$\sigma_{sg}=\sigma_{sl}+\sigma\cos\theta.$$
+The liquid wets the solid when covering it lowers the energy, $\sigma_{sg}>\sigma_{sl}$. If $\sigma_{sg}-\sigma_{sl}>\sigma$ no angle satisfies the equation and the liquid spreads into a film.
+
+In a narrow tube of radius $r$ the meniscus is a spherical cap of radius $r/\cos\theta$, and the pressure beneath it is lower than atmospheric by $2\sigma\cos\theta/r$; the liquid rises until the column balances the difference,
+$$h=\frac{2\sigma\cos\theta}{\rho gr},$$
+which is Jurin's law. Water rises $3.0$ cm in a tube of radius $0.5$ mm and $15$ cm in one of $0.1$ mm; mercury is depressed. Surface tension dominates gravity on scales below the capillary length $\sqrt{\sigma/\rho g}$, which is $2.7$ mm for water.
+
+- Between parallel plates a distance $d$ apart the meniscus is cylindrical and $h=\dfrac{2\sigma\cos\theta}{\rho gd}$. If a tube is shorter than $h$ the liquid does not overflow: the meniscus flattens until its curvature balances the shorter column.
+- When the liquid rises to the height $h$, the wetting energy released is $2\pi rh\,\sigma\cos\theta$, twice the gravitational potential energy $\frac12\rho g\pi r^2h^2$ gained by the column. The other half is dissipated by viscosity.
+- A thin layer of wetting liquid of thickness $d$ between two plates has a pressure below atmospheric by $\dfrac{2\sigma\cos\theta}{d}$, so the plates are pressed together with the force $\dfrac{2\sigma A\cos\theta}{d}$ over the wetted area $A$.
+- A large drop on a horizontal surface flattens into a puddle whose thickness $\sqrt{\dfrac{2\sigma(1-\cos\theta)}{\rho g}}$ follows from balancing the hydrostatic force on a vertical section against the surface tensions; it is $3.6$ mm for mercury on glass, where $\theta\approx140^\circ$.
+
+## Vapour Pressure over a Curved Surface
+
+The saturated vapour pressure over a curved surface differs from that over a plane one. Consider a capillary dipping into a liquid in a closed vessel containing only its vapour. The vapour at the meniscus, at height $h$, is in equilibrium with it, and its pressure is lower than at the plane surface by the weight of the vapour column. With $h$ from the capillary rise of [Wetting and Capillarity](#wetting-and-capillarity) and the vapour distributed as in the [Boltzmann Distribution](#boltzmann-distribution), the pressure over a concave meniscus of radius $r$ is $p_se^{-2\sigma M/\rho RTr}$. Over a convex surface the sign is reversed, which gives the <span style="color: red;">Kelvin equation</span> for a drop of radius $r$,
+$$\ln\frac{p_r}{p_s}=\frac{2\sigma M}{\rho RTr},$$
+with $\rho$ the density of the liquid. For water at $20\,^\circ$C, $p_r/p_s$ is $1.11$ for $r=10$ nm and $2.9$ for $r=1$ nm.
+
+A small drop therefore evaporates in a vapour that is saturated with respect to a plane surface, and a vapour free of dust can be supersaturated several times over without condensing. Condensation begins on nuclei such as dust or ions, which is the principle of the cloud chamber. In the same way a bubble of radius $r$ in a liquid can grow only if $p_s(T)\ge p_0+\dfrac{2\sigma}{r}$, so a clean liquid can be superheated above its boiling point until bubbles form on nuclei, as in the bubble chamber.
+
+# Heat Transfer
+
+## Thermal Conduction
+
+Heat is transferred by conduction, convection and radiation. In conduction, energy passes through matter without bulk motion, down the temperature gradient. Fourier's law gives the heat flux, the energy crossing unit area per unit time, as
+$$\mathbf{q}=-k\nabla T,$$
+where $k$ is the <span style="color: red;">thermal conductivity</span>; the microscopic origin of $k$ in a gas is given in [Transport Phenomena](#transport-phenomena). With conservation of energy it leads to the equation of [Heat Equation](../math/equations-of-mathematical-physics.html#heat-equation). In a steady state without sources, the heat current $\Phi$ through every cross-section is the same.
+
+| Geometry | Heat current $\Phi$ |
+| --- | --- |
+| Plane layer of area $A$ and thickness $d$ | $\dfrac{kA\,\Delta T}{d}$ |
+| Cylindrical shell of length $l$, radii $r_1<r_2$ | $\dfrac{2\pi kl\,\Delta T}{\ln(r_2/r_1)}$ |
+| Spherical shell of radii $r_1<r_2$ | $\dfrac{4\pi kr_1r_2\,\Delta T}{r_2-r_1}$ |
+
+The relation $\Delta T=\Phi R_t$ has the form of Ohm's law, with the temperature difference as the voltage and the heat current as the current. The <span style="color: red;">thermal resistance</span> of a plane layer is $R_t=\dfrac{d}{kA}$; layers crossed in succession add as resistors in series and paths side by side as resistors in parallel.
+
+| Material | $k$ in W/(m·K) |
+| --- | --- |
+| Copper | $400$ |
+| Steel | $50$ |
+| Ice | $2.2$ |
+| Glass | $1$ |
+| Water | $0.6$ |
+| Air | $0.026$ |
+
+>[!EXAMPLE]
+>A brick wall $0.20$ m thick with $k=0.8$ W/(m·K) separates $20\,^\circ$C from $0\,^\circ$C. The heat flux is $80$ W/m². Adding $0.05$ m of insulation with $k=0.04$ W/(m·K) raises the resistance per unit area from $0.25$ to $1.5$ m²·K/W and reduces the flux to $13$ W/m²; the temperature drop across the brick is then only $3.3$ K.
+
+>[!EXAMPLE]
+>Ice on a lake. The water is at $0\,^\circ$C and the air at $-\Delta T$. When the ice has thickness $x$, the heat conducted through it, $\dfrac{k\,\Delta T}{x}$ per unit area, freezes new ice at the bottom: $\rho L\dfrac{\mathrm{d}x}{\mathrm{d}t}=\dfrac{k\,\Delta T}{x}$, so
+>$$x=\sqrt{\frac{2k\,\Delta T\,t}{\rho L}}.$$
+>The thickness grows as $\sqrt t$. With $\Delta T=10$ K it reaches $11$ cm in one day and $35$ cm in ten days.
+
+## Convection and Newton's Law of Cooling
+
+In convection heat is carried by the bulk motion of a fluid. Natural convection is driven by buoyancy: fluid heated from below expands and rises; the condition for its onset is given in [Thermal Convection and the Rayleigh Number](../geoscience/geodynamics.html#thermal-convection-and-the-rayleigh-number). Forced convection is driven by a pump, a fan or the wind.
+
+For a body in a fluid at temperature $T_0$ the rate of heat loss is, for moderate temperature differences, proportional to the difference: <span style="color: red;">Newton's law of cooling</span>
+$$\frac{\mathrm{d}Q}{\mathrm{d}t}=-hA(T-T_0),$$
+with $A$ the surface area and $h$ a coefficient depending on the flow. For a body of heat capacity $C$ and uniform temperature,
+$$T-T_0=(T_1-T_0)\,e^{-t/\tau},\qquad\tau=\frac{C}{hA}.$$
+Equal ratios of the temperature excess take equal times.
+
+>[!EXAMPLE]
+>A cup of coffee in a room at $20\,^\circ$C cools from $90\,^\circ$C to $70\,^\circ$C in $5$ min. The excess falls from $70$ to $50$ K, so $\tau=\dfrac{300\ \text{s}}{\ln1.4}=892$ s. Cooling from $70\,^\circ$C to $50\,^\circ$C, an excess from $50$ to $30$ K, takes $\tau\ln\dfrac53=455$ s, or $7.6$ min.
+
+## Thermal Radiation
+
+Every body emits electromagnetic radiation because of its temperature, and this is the only mode of heat transfer through vacuum. A <span style="color: red;">black body</span> absorbs all the radiation falling on it; a small hole in a cavity is a good realization. Its radiation depends on the temperature alone, with the spectrum derived in [Black-Body Radiation](quantum-physics.html#blackbody-radiation), where the Stefan–Boltzmann law $M=\sigma T^4$ for the power emitted per unit area and Wien's law $\lambda_{\max}T=2.898\times10^{-3}$ m·K are obtained.
+
+A real surface emits $\varepsilon\sigma T^4$, with emissivity $\varepsilon\le1$, and absorbs the fraction $\alpha$ of the incident radiation. Kirchhoff's law, $\varepsilon=\alpha$ at each wavelength, follows from the second law: a body inside a cavity at the same temperature must emit as much as it absorbs at every wavelength, or its temperature would change spontaneously ([Radiometric Quantities](../geoscience/remote-sensing.html#radiometric-quantities)). A good absorber is a good emitter, and a polished surface is poor at both.
+
+A convex body of area $A$ and temperature $T$ in surroundings at $T_0$ loses heat at the net rate
+$$P=\varepsilon\sigma A\left(T^4-T_0^4\right)\approx4\varepsilon\sigma AT_0^3\,(T-T_0),$$
+which for small differences has the form of Newton's law of cooling.
+
+- Equilibrium temperature of a planet: a sphere of radius $r$ and albedo $A_b$ at distance $d$ from a star of radius $R_s$ and surface temperature $T_s$ absorbs $(1-A_b)\,\pi r^2\sigma T_s^4\dfrac{R_s^2}{d^2}$ and, if its temperature is uniform, emits $4\pi r^2\sigma T^4$. Hence $T=T_s\sqrt{\dfrac{R_s}{2d}}\,(1-A_b)^{1/4}$, independent of $r$. For the Earth this is $278$ K with $A_b=0$ and $255$ K with $A_b=0.3$; the observed mean surface temperature of $288$ K is higher because the atmosphere absorbs the outgoing infrared radiation.
+- Radiation shields: between two parallel black planes at $T_1$ and $T_2$ the net flux is $\sigma\left(T_1^4-T_2^4\right)$. A thin black sheet placed between them settles at $T^4=\frac12\left(T_1^4+T_2^4\right)$ and halves the flux; $N$ sheets reduce it by the factor $N+1$. Between $300$ K and $77$ K one sheet settles at $253$ K and reduces the flux from $457$ to $229$ W/m².
+- Photon gas: radiation in equilibrium in a cavity has the energy density $u=aT^4$ with $a=\dfrac{4\sigma}{c}=7.57\times10^{-16}$ J·m⁻³·K⁻⁴, and by the kinetic argument of [Pressure and Temperature of an Ideal Gas](#pressure-and-temperature-of-an-ideal-gas) the pressure $p=\frac13u$. From $T\,\mathrm{d}S=\mathrm{d}(uV)+p\,\mathrm{d}V$ its entropy is $S=\frac43aT^3V$, so in a reversible adiabatic change $VT^3$ and $pV^{4/3}$ are constant.
+- Radiation pressure: a beam of intensity $I$ at normal incidence exerts the pressure $I/c$ on an absorbing surface and $2I/c$ on a perfect mirror. For sunlight at the Earth, $I=1361$ W/m² and $I/c=4.5\times10^{-6}$ Pa.
         </script>
     </main>
 

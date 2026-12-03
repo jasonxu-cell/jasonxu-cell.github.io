@@ -56,20 +56,20 @@ DESCRIPTIONS = {
         "and electronic engineering."
     ),
     "notes/math.html": (
-        "Mathematics notes by Yang on analysis, algebra, geometry, numerical methods, "
-        "probability, topology, and differential equations."
+        "Mathematics notes by Yang on analysis, algebra, number theory, combinatorics, "
+        "geometry, probability, statistics, numerical methods, and differential equations."
     ),
     "notes/physics.html": (
         "Physics notes by Yang on mechanics, electromagnetism, optics, thermodynamics, "
-        "statistical physics, and quantum physics."
+        "statistical physics, quantum physics, and solid-state physics."
     ),
     "notes/cs.html": (
         "Computer science notes by Yang on algorithms, artificial intelligence, computer "
         "systems, networks, operating systems, and parallel computing."
     ),
     "notes/geoscience.html": (
-        "Geoscience notes by Yang on seismology, geology, astronomy, gravity, geomagnetism, "
-        "and geoelectricity."
+        "Geoscience notes by Yang on seismology, geodynamics, geology, remote sensing, "
+        "astronomy, gravity, geomagnetism, and geoelectricity."
     ),
     "notes/electronic_engineering.html": (
         "Electronic engineering notes by Yang on signals and systems, circuits, "
@@ -108,8 +108,9 @@ DESCRIPTIONS = {
     "notes/cs/Parallel_Computing.html": "Planned study notes on parallel computing by Yang.",
     "notes/cs/operating_system.html": "Planned study notes on operating systems by Yang.",
     "notes/math/functional-analysis.html": "Planned study notes on functional analysis by Yang.",
-    "notes/math/geometry.html": "Planned study notes on geometry by Yang.",
+    "notes/math/classical-geometry.html": "An outline of classical plane, solid, and projective geometry by Yang; still being filled in.",
     "notes/math/topology.html": "Planned study notes on topology by Yang.",
+    "notes/math/differential-geometry.html": "Planned study notes on differential geometry by Yang.",
 }
 
 ZH_CN_PAGES = {
@@ -128,8 +129,9 @@ NOINDEX_PAGES = {
     "notes/cs/Parallel_Computing.html",
     "notes/cs/operating_system.html",
     "notes/math/functional-analysis.html",
-    "notes/math/geometry.html",
+    "notes/math/classical-geometry.html",
     "notes/math/topology.html",
+    "notes/math/differential-geometry.html",
 }
 
 

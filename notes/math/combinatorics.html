@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Combinatorics, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Combinatorics | Yang">
+    <meta property="og:description" content="Study notes by Yang on Combinatorics, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/math/combinatorics.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Combinatorics | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Combinatorics, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Combinatorics | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../math.html" class="article-back-link">&larr; Mathematics</a>
+            <h1>Combinatorics</h1>
+            <p>Note about Combinatorics.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Counting</span>
+                    <span>Graph Theory</span>
+                    <span>Probabilistic Method</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="counting-principles">Counting Principles</h2>
+<p>Throughout, $|A|$ is the number of elements of a finite set $A$ and $[n]=\{1,2,\dots,n\}$.</p>
+<h3 id="sum-product-and-bijection-rules">Sum, Product and Bijection Rules</h3>
+<ul>
+<li><span class="obsidian-red">Sum rule</span>: if $A_1,\dots,A_m$ are pairwise disjoint, then $|A_1\cup\cdots\cup A_m|=|A_1|+\cdots+|A_m|$. A count by cases needs cases that are exhaustive and mutually exclusive.</li>
+<li><span class="obsidian-red">Product rule</span>: if an object is built in $m$ successive steps and step $i$ can be carried out in $a_i$ ways whatever the earlier choices were, there are $a_1a_2\cdots a_m$ objects. In particular $|A_1\times\cdots\times A_m|=|A_1|\cdots|A_m|$.</li>
+<li><span class="obsidian-red">Bijection principle</span>: a bijection $A\to B$ gives $|A|=|B|$, an injection gives $|A|\le|B|$ and a surjection gives $|A|\ge|B|$.</li>
+<li>Division rule: if $f:A\to B$ is $k$-to-one, that is, every element of $B$ has exactly $k$ preimages, then $|A|=k|B|$.</li>
+<li>Complement: for $A\subseteq U$, $|A|=|U|-|U\setminus A|$; this is the natural route for conditions of the form &quot;at least one&quot;.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>An $n$-element set has $2^n$ subsets, since a subset corresponds to a binary string of length $n$.</li>
+<li>There are $n^k$ maps $[k]\to[n]$, and $n(n-1)\cdots(n-k+1)$ of them are injective.</li>
+<li>$n=p_1^{k_1}\cdots p_s^{k_s}$ has $(k_1+1)\cdots(k_s+1)$ positive divisors.</li>
+<li>The number of pairs $(A,B)$ with $A\subseteq B\subseteq[n]$ is $3^n$: each element lies in $A$, in $B\setminus A$, or outside $B$.</li>
+</ul></div></div>
+<h3 id="permutations-and-selections">Permutations and Selections</h3>
+<p>A <span class="obsidian-red">permutation</span> of an $n$-element set is an arrangement of its elements in a row; there are $n!$ of them. An arrangement of $k$ distinct elements chosen from $n$ can be made in $$n^{\underline k}=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}$$ ways. Each $k$-element subset is counted $k!$ times here, so by the division rule there are $\dfrac{n!}{k!\,(n-k)!}=\binom nk$ subsets of size $k$.</p>
+<p>Selecting $k$ elements from $n$ kinds:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Ordered</th><th>Unordered</th></tr></thead><tbody><tr><td>Without repetition</td><td>$n^{\underline k}$</td><td>$\binom nk$</td></tr><tr><td>With repetition</td><td>$n^k$</td><td>$\binom{n+k-1}k$</td></tr></tbody></table></div>
+<p>For the last entry, a multiset $a_1\le a_2\le\cdots\le a_k$ from $[n]$ corresponds to the $k$-subset $\{a_1,a_2+1,\dots,a_k+k-1\}$ of $[n+k-1]$.</p>
+<ul>
+<li>Circular permutations: $n$ distinct objects can be placed around a circle in $(n-1)!$ ways when rotations are identified, and in $\frac{(n-1)!}2$ ways ($n\ge3$) when reflections are identified as well.</li>
+<li>Multiset permutations: the number of words with $k_i$ copies of the letter $i$, $k_1+\cdots+k_m=n$, is $\dfrac{n!}{k_1!\cdots k_m!}$.</li>
+<li>Lattice paths: the number of paths from $(0,0)$ to $(m,n)$ with unit steps to the right and upwards is $\binom{m+n}m$.</li>
+<li>Non-adjacent selections: the number of $k$-subsets of $[n]$ without two consecutive integers is $\binom{n-k+1}k$ (map $a_1&lt;\cdots&lt;a_k$ to $a_i-(i-1)$). If $1$ and $n$ also count as adjacent, the number is $\dfrac n{n-k}\binom{n-k}k$.</li>
+<li>Bundling and insertion: objects that must be adjacent are glued into one block; objects that must be separated are inserted into the gaps between the others. For example, $m$ boys and $n\le m+1$ girls can stand in a row with no two girls adjacent in $m!\binom{m+1}n\,n!$ ways.</li>
+</ul>
+<h2 id="binomial-coefficients">Binomial Coefficients</h2>
+<p>For integers $0\le k\le n$, the <span class="obsidian-red">binomial coefficient</span> $\binom nk=\dfrac{n!}{k!\,(n-k)!}$ is the number of $k$-element subsets of an $n$-element set; $\binom nk=0$ for $k&lt;0$ or $k&gt;n$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Binomial Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\boxed{(x+y)^n=\sum_{k=0}^n\binom nkx^ky^{n-k}}$$</p></div></div>
+<p>More generally, the <span class="obsidian-red">multinomial theorem</span> states $$(x_1+\cdots+x_m)^n=\sum_{k_1+\cdots+k_m=n}\frac{n!}{k_1!\cdots k_m!}\,x_1^{k_1}\cdots x_m^{k_m}.$$</p>
+<h3 id="basic-identities">Basic Identities</h3>
+<ul>
+<li>Symmetry: $\binom nk=\binom n{n-k}$.</li>
+<li>Pascal&#039;s rule: $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$.</li>
+<li>Absorption: $k\binom nk=n\binom{n-1}{k-1}$, and $\binom nk\binom km=\binom nm\binom{n-m}{k-m}$.</li>
+<li>Row sums: $\sum_k\binom nk=2^n$ and $\sum_k(-1)^k\binom nk=0$ for $n\ge1$, so the even and odd columns each sum to $2^{n-1}$.</li>
+<li>Weighted sums: $\sum_kk\binom nk=n2^{n-1}$ and $\sum_kk^2\binom nk=n(n+1)2^{n-2}$ (differentiate $(1+x)^n$, or use absorption).</li>
+<li>Hockey stick: $\displaystyle\sum_{k=m}^n\binom km=\binom{n+1}{m+1}$.</li>
+<li>Partial alternating sum: $\displaystyle\sum_{k=0}^m(-1)^k\binom nk=(-1)^m\binom{n-1}m$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Vandermonde&#039;s Identity</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\sum_{k}\binom mk\binom n{r-k}=\binom{m+n}r.$$ <em>Proof.</em> Compare the coefficients of $x^r$ in $(1+x)^m(1+x)^n=(1+x)^{m+n}$; or count the $r$-element subsets of a set of $m$ red and $n$ blue elements by the number $k$ of red elements. $\square$</p></div></div>
+<p>In particular $\sum_k\binom nk^2=\binom{2n}n$.</p>
+<p>The two proofs illustrate the standard methods: <span class="obsidian-red">double counting</span> (count one set in two ways) and comparison of coefficients in a product of generating functions, <a href="mathematical-analysis.html#generating-functions">Generating Functions</a>.</p>
+<h3 id="extensions">Extensions</h3>
+<p>For real $\alpha$ and integer $k\ge0$ put $\binom\alpha k=\dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$, a polynomial of degree $k$ in $\alpha$.</p>
+<ul>
+<li>Upper negation: $\binom{-n}k=(-1)^k\binom{n+k-1}k$.</li>
+<li>Vandermonde&#039;s identity holds for all real $m,n$, since both sides are polynomials that agree at all non-negative integers.</li>
+<li>$\binom{-1/2}k=\left(-\frac14\right)^k\binom{2k}k$, so $\dfrac1{\sqrt{1-4x}}=\sum_{k\ge0}\binom{2k}kx^k$ and, squaring, $\sum_{k=0}^n\binom{2k}k\binom{2n-2k}{n-k}=4^n$.</li>
+<li>Stars and bars: the number of solutions of $x_1+\cdots+x_m=n$ in non-negative integers is $\binom{n+m-1}{m-1}$.</li>
+</ul>
+<p>Sums over a residue class of $k$, such as $\sum_k\binom n{3k}$, are computed with the filter of <a href="complex-analysis.html#roots-of-unity">Roots of Unity</a>. The power of a prime dividing a binomial coefficient is given by Kummer&#039;s theorem, <a href="number-theory.html#legendre-s-formula">Legendre&#039;s Formula</a>, and its residue by Lucas&#039;s theorem, <a href="number-theory.html#binomial-coefficients-modulo-a-prime">Binomial Coefficients Modulo a Prime</a>.</p>
+<h2 id="inclusion-exclusion">Inclusion–Exclusion</h2>
+<p>The <span class="obsidian-red">inclusion–exclusion principle</span> computes the size of a union from the sizes of intersections. For $I\subseteq[n]$ write $A_I=\bigcap_{i\in I}A_i$ and $S_k=\sum_{|I|=k}|A_I|$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Inclusion–Exclusion Principle</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For finite sets $A_1,\dots,A_n$, $$\boxed{\Big|\bigcup_{i=1}^nA_i\Big|=\sum_{\emptyset\ne I\subseteq[n]}(-1)^{|I|+1}|A_I|=S_1-S_2+S_3-\cdots+(-1)^{n+1}S_n}$$ <em>Proof.</em> An element lying in exactly $m\ge1$ of the sets is counted $\sum_{j=1}^m(-1)^{j+1}\binom mj=1-(1-1)^m=1$ times on the right. $\square$</p></div></div>
+<ul>
+<li>Sieve form: if all $A_i\subseteq U$, the number of elements of $U$ in none of the $A_i$ is $|U|-S_1+S_2-\cdots+(-1)^nS_n$.</li>
+<li>Symmetric case: if $|A_I|=a_k$ depends only on $k=|I|$, with $a_0=|U|$, the number of elements in none of the sets is $\sum_{k=0}^n(-1)^k\binom nka_k$.</li>
+<li>Exactly $m$ sets: the number of elements lying in exactly $m$ of the sets is $\sum_{k=m}^n(-1)^{k-m}\binom kmS_k$.</li>
+<li>Bonferroni inequalities: stopping the alternating sum after $S_k$ gives an upper bound for $\big|\bigcup A_i\big|$ when $k$ is odd and a lower bound when $k$ is even; in particular $S_1-S_2\le\big|\bigcup A_i\big|\le S_1$.</li>
+</ul>
+<h3 id="classical-applications">Classical Applications</h3>
+<p>A <span class="obsidian-red">derangement</span> is a permutation without fixed points. Taking $A_i$ to be the set of permutations fixing $i$, $a_k=(n-k)!$ and the number of derangements of $[n]$ is $$\boxed{D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}}$$ the integer nearest to $n!/e$ for $n\ge1$. The first values are $1,0,1,2,9,44,265$, and $D_n=(n-1)(D_{n-1}+D_{n-2})=nD_{n-1}+(-1)^n$. The number of permutations with exactly $k$ fixed points is $\binom nkD_{n-k}$.</p>
+<ul>
+<li>Surjections: the number of surjections $[n]\to[m]$ is $\sum_{k=0}^m(-1)^k\binom mk(m-k)^n$ ($A_i$: maps missing the value $i$). Hence this sum is $0$ for $n&lt;m$ and $m!$ for $n=m$.</li>
+<li>Euler&#039;s function: with $A_p$ the multiples of $p$ in $[n]$ for the primes $p\mid n$, $\varphi(n)=n\prod_{p\mid n}\big(1-\frac1p\big)$; the Möbius form of this sieve is in <a href="number-theory.html#dirichlet-convolution">Dirichlet Convolution</a>.</li>
+<li>Bounded variables: the number of solutions of $x_1+\cdots+x_m=n$ with $0\le x_i\le c$ is $\sum_{k\ge0}(-1)^k\binom mk\binom{n-k(c+1)+m-1}{m-1}$, where terms with $n-k(c+1)&lt;0$ are omitted ($A_i$: solutions with $x_i\ge c+1$, counted by stars and bars after subtracting $c+1$).</li>
+</ul>
+<p>When the sizes $|A_I|$ are not symmetric, the sum is evaluated by enumerating the subsets $I$ as bit masks, which is feasible for $n$ up to about $20$. For example, the number of integers in $[1,N]$ divisible by none of given pairwise coprime numbers $p_1,\dots,p_k$ is $\sum_I(-1)^{|I|}\big\lfloor N/\prod_{i\in I}p_i\big\rfloor$.</p>
+<div class="code-block" data-code-block="0"><div class="code-toolbar"><span class="code-language">PYTHON</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-python" data-highlighted="local"><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+
+
+<span class="hljs-keyword">def</span> derangements(n):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;D[0..n] by the recurrence D_k = (k - 1)(D_{k-1} + D_{k-2}).&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    D = [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>] + [<span class="hljs-number">0</span>] * (n - <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>):
+        D[k] = (k - <span class="hljs-number">1</span>) * (D[k - <span class="hljs-number">1</span>] + D[k - <span class="hljs-number">2</span>])
+    <span class="hljs-keyword">return</span> D[:n + <span class="hljs-number">1</span>]
+
+
+<span class="hljs-keyword">def</span> count_coprime_to(N, ps):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Integers in [1, N] divisible by none of the pairwise coprime numbers ps.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> mask <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-built_in">len</span>(ps)):
+        prod, bits = <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> i, p <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(ps):
+            <span class="hljs-keyword">if</span> mask &gt;&gt; i &amp; <span class="hljs-number">1</span>:
+                prod *= p
+                bits += <span class="hljs-number">1</span>
+        total += (-<span class="hljs-number">1</span>) ** bits * (N // prod)
+    <span class="hljs-keyword">return</span> total
+
+
+<span class="hljs-keyword">def</span> bounded_solutions(n, m, c):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Solutions of x_1 + ... + x_m = n with 0 &lt;= x_i &lt;= c.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    total, k = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> k &lt;= m <span class="hljs-keyword">and</span> n - k * (c + <span class="hljs-number">1</span>) &gt;= <span class="hljs-number">0</span>:
+        total += (-<span class="hljs-number">1</span>) ** k * comb(m, k) * comb(n - k * (c + <span class="hljs-number">1</span>) + m - <span class="hljs-number">1</span>, m - <span class="hljs-number">1</span>)
+        k += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> total</code></pre></div>
+<h3 id="inversion-formulas">Inversion Formulas</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Binomial Inversion</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For sequences $(f(n))$ and $(g(n))$, $$g(n)=\sum_{k=0}^n\binom nkf(k)\ \text{ for all }n\iff f(n)=\sum_{k=0}^n(-1)^{n-k}\binom nkg(k)\ \text{ for all }n.$$ <em>Proof.</em> Substitute one formula into the other and use $\binom nk\binom kj=\binom nj\binom{n-j}{k-j}$ together with $\sum_i(-1)^i\binom{n-j}i=[n=j]$. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Classifying permutations by their set of non-fixed points gives $n!=\sum_k\binom nkD_k$, and inversion returns $D_n=\sum_k(-1)^{n-k}\binom nkk!$.</p></div></div>
+<p>The set version reads $g(S)=\sum_{T\subseteq S}f(T)\iff f(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|}g(T)$; inclusion–exclusion is the case where $f(T)$ counts the elements lying in $A_i$ exactly for $i\notin T$. The analogue for the divisibility order is Möbius inversion, <a href="number-theory.html#the-m-bius-function">The Möbius Function</a>.</p>
+<h2 id="recurrences-and-special-numbers">Recurrences and Special Numbers</h2>
+<h3 id="setting-up-a-recurrence">Setting Up a Recurrence</h3>
+<p>To count a family of objects of size $n$, classify them by their last (or first) element and express the count through smaller sizes; when one sequence is not enough, introduce several sequences, one for each state at the end of the object. The resulting linear recurrences are solved as in <a href="mathematical-analysis.html#linear-recurrences">Linear Recurrences</a> or with <a href="mathematical-analysis.html#generating-functions">Generating Functions</a>.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>Binary strings of length $n$ without two consecutive ones: $a_n=a_{n-1}+a_{n-2}$ (last digit $0$, or last digits $01$), so $a_n=F_{n+2}$, see <a href="mathematical-analysis.html#fibonacci-and-lucas-numbers">Fibonacci and Lucas Numbers</a>. Likewise a $2\times n$ board has $F_{n+1}$ domino tilings.</li>
+<li>Words of length $n$ over $\{a,b,c\}$ with an even number of $a$: $e_n=2e_{n-1}+(3^{n-1}-e_{n-1})$, so $e_n=\frac{3^n+1}2$.</li>
+<li>Tower of Hanoi: $T_n=2T_{n-1}+1$, so $T_n=2^n-1$.</li>
+<li>Regions: $n$ lines in general position divide the plane into $L_n=L_{n-1}+n=1+n+\binom n2$ regions; $n$ planes in general position divide space into $\binom n0+\binom n1+\binom n2+\binom n3$ regions; $n\ge1$ circles, any two meeting twice and no three concurrent, give $n^2-n+2$ regions.</li>
+<li>Proper colorings of the vertices of an $n$-cycle with $m$ colors: a proper coloring of a path with $n$ vertices either has different end colors or, after gluing the ends, is a proper coloring of an $(n-1)$-cycle, so $a_n+a_{n-1}=m(m-1)^{n-1}$ and $a_n=(m-1)^n+(-1)^n(m-1)$.</li>
+<li>Domino tilings of a $3\times2n$ board: $a_n=4a_{n-1}-a_{n-2}$ with $a_0=1$, $a_1=3$.</li>
+<li>Josephus problem: $n$ people stand in a circle and every second one is removed; from $J(2n)=2J(n)-1$ and $J(2n+1)=2J(n)+1$ the survivor is $J(2^m+l)=2l+1$ for $0\le l&lt;2^m$.</li>
+</ul></div></div>
+<h3 id="catalan-numbers">Catalan Numbers</h3>
+<p>The <span class="obsidian-red">Catalan numbers</span> are $$\boxed{C_n=\frac1{n+1}\binom{2n}n=\binom{2n}n-\binom{2n}{n+1}}$$ with first values $1,1,2,5,14,42,132,429$. They satisfy $C_0=1$, $C_{n+1}=\sum_{k=0}^nC_kC_{n-k}$; the closed form is derived from this recurrence in <a href="mathematical-analysis.html#generating-functions">Generating Functions</a> and directly below.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Ballot Paths</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The number of lattice paths from $(0,0)$ to $(n,n)$ with unit steps to the right and upwards that never go above the diagonal $y=x$ is $C_n$. <em>Proof.</em> A path that goes above the diagonal meets the line $y=x+1$. Reflect the part of the path after its first point on this line in the line; the endpoint $(n,n)$ goes to $(n-1,n+1)$. This is a bijection between the bad paths and all paths from $(0,0)$ to $(n-1,n+1)$, of which there are $\binom{2n}{n+1}$. $\square$</p></div></div>
+<p>This argument is the <span class="obsidian-red">reflection principle</span>. The same reflection gives Bertrand&#039;s ballot theorem: if $A$ receives $a$ votes and $B$ receives $b&lt;a$ votes, the number of counting orders in which $A$ is strictly ahead throughout is $\frac{a-b}{a+b}\binom{a+b}a$.</p>
+<p>Each of the following is counted by $C_n$:</p>
+<ul>
+<li>sequences of $n$ pairs of correctly matched parentheses; sequences of $n$ terms $+1$ and $n$ terms $-1$ with all partial sums non-negative;</li>
+<li>binary trees with $n$ nodes; ways to bracket a product of $n+1$ factors;</li>
+<li>triangulations of a convex $(n+2)$-gon by non-crossing diagonals;</li>
+<li>ways to join $2n$ points on a circle by $n$ non-crossing chords;</li>
+<li>permutations of $[n]$ that can be sorted with one stack.</li>
+</ul>
+<p>A bijection with ballot paths, or the convolution recurrence obtained by splitting at the first return to the diagonal, proves each case.</p>
+<p>Dividing the closed form for $C_{n+1}$ by that for $C_n$ gives $C_{n+1}=\dfrac{2(2n+1)}{n+2}\,C_n$, which computes the sequence in $O(n)$ operations; modulo a prime, the binomial form is evaluated with <a href="number-theory.html#computing-binomial-coefficients">Computing Binomial Coefficients</a>.</p>
+<div class="code-block" data-code-block="1"><div class="code-toolbar"><span class="code-language">PYTHON</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-python" data-highlighted="local"><span class="hljs-keyword">def</span> catalan(n):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;C[0..n] from C_{k+1} = 2(2k + 1) C_k / (k + 2); the division is exact.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    C = [<span class="hljs-number">1</span>]
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        C.append(C[-<span class="hljs-number">1</span>] * <span class="hljs-number">2</span> * (<span class="hljs-number">2</span> * k + <span class="hljs-number">1</span>) // (k + <span class="hljs-number">2</span>))
+    <span class="hljs-keyword">return</span> C</code></pre></div>
+<h3 id="stirling-numbers-and-partitions">Stirling Numbers and Partitions</h3>
+<p>The <span class="obsidian-red">Stirling number of the second kind</span> $S(n,k)$ is the number of partitions of an $n$-element set into $k$ non-empty blocks.</p>
+<ul>
+<li>$S(n,k)=S(n-1,k-1)+k\,S(n-1,k)$ (the element $n$ is a block by itself or joins one of $k$ blocks).</li>
+<li>$S(n,k)=\dfrac1{k!}\sum_{j=0}^k(-1)^j\binom kj(k-j)^n$, since the surjections $[n]\to[k]$ number $k!\,S(n,k)$.</li>
+<li>$x^n=\sum_kS(n,k)\,x^{\underline k}$ (classify the maps $[n]\to[x]$ by their image).</li>
+<li>$S(n,2)=2^{n-1}-1$ and $S(n,n-1)=\binom n2$.</li>
+</ul>
+<p>The Bell number $B_n=\sum_kS(n,k)$ counts all partitions of an $n$-element set: $1,1,2,5,15,52,203$, with $B_{n+1}=\sum_k\binom nkB_k$ (choose the elements outside the block of $n+1$).</p>
+<p>The Stirling number of the first kind $c(n,k)$ is the number of permutations of $[n]$ with exactly $k$ cycles: $c(n,k)=c(n-1,k-1)+(n-1)c(n-1,k)$ and $x(x+1)\cdots(x+n-1)=\sum_kc(n,k)x^k$.</p>
+<p>A <span class="obsidian-red">partition</span> of the integer $n$ is a way of writing $n$ as a sum of positive integers, the order of the parts being irrelevant; $p(n)$ denotes their number, $p(0),\dots,p(8)=1,1,2,3,5,7,11,15,22$. When the order matters one speaks of compositions: $n$ has $\binom{n-1}{k-1}$ compositions into $k$ parts and $2^{n-1}$ in all.</p>
+<ul>
+<li>Generating function: $\sum_{n\ge0}p(n)x^n=\prod_{k\ge1}\dfrac1{1-x^k}$.</li>
+<li>Conjugation: reflecting the Ferrers diagram shows that the number of partitions of $n$ into exactly $k$ parts equals the number of partitions of $n$ with largest part $k$.</li>
+<li>Euler&#039;s pentagonal number theorem gives $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+\cdots$, with the generalized pentagonal numbers $\frac{j(3j\pm1)}2$ and signs $(-1)^{j+1}$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Euler</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The number of partitions of $n$ into distinct parts equals the number of partitions of $n$ into odd parts. <em>Proof.</em> $\displaystyle\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\prod_{k\text{ odd}}\frac1{1-x^k}$. $\square$</p></div></div>
+<p>The numbers of ways to distribute $n$ balls into $m$ boxes, where $p_k(n)$ is the number of partitions of $n$ into exactly $k$ parts:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Balls</th><th>Boxes</th><th>No restriction</th><th>At most one per box</th><th>No box empty</th></tr></thead><tbody><tr><td>Distinct</td><td>Distinct</td><td>$m^n$</td><td>$m^{\underline n}$</td><td>$m!\,S(n,m)$</td></tr><tr><td>Identical</td><td>Distinct</td><td>$\binom{n+m-1}{m-1}$</td><td>$\binom mn$</td><td>$\binom{n-1}{m-1}$</td></tr><tr><td>Distinct</td><td>Identical</td><td>$\sum_{k\le m}S(n,k)$</td><td>$[n\le m]$</td><td>$S(n,m)$</td></tr><tr><td>Identical</td><td>Identical</td><td>$\sum_{k\le m}p_k(n)$</td><td>$[n\le m]$</td><td>$p_m(n)$</td></tr></tbody></table></div>
+<p>The recurrences give all values up to $n$ in $O(n^2)$, and the pentagonal number theorem gives $p(0),\dots,p(n)$ in $O(n\sqrt n)$, since only $O(\sqrt n)$ pentagonal numbers are at most $n$.</p>
+<div class="code-block" data-code-block="2"><div class="code-toolbar"><span class="code-language">PYTHON</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-python" data-highlighted="local"><span class="hljs-keyword">def</span> stirling2(n):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;S[i][k] for 0 &lt;= k &lt;= i &lt;= n.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    S = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>)]
+    S[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, i + <span class="hljs-number">1</span>):
+            S[i][k] = S[i - <span class="hljs-number">1</span>][k - <span class="hljs-number">1</span>] + k * S[i - <span class="hljs-number">1</span>][k]
+    <span class="hljs-keyword">return</span> S
+
+
+<span class="hljs-keyword">def</span> stirling1(n):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;c[i][k]: permutations of [i] with exactly k cycles.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    c = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>)]
+    c[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, i + <span class="hljs-number">1</span>):
+            c[i][k] = c[i - <span class="hljs-number">1</span>][k - <span class="hljs-number">1</span>] + (i - <span class="hljs-number">1</span>) * c[i - <span class="hljs-number">1</span>][k]
+    <span class="hljs-keyword">return</span> c
+
+
+<span class="hljs-keyword">def</span> bell(n):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;B[0..n] from B_{i+1} = sum_k binom(i, k) B_k.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    B = [<span class="hljs-number">1</span>]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        B.append(<span class="hljs-built_in">sum</span>(comb(i, k) * B[k] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>)))
+    <span class="hljs-keyword">return</span> B
+
+
+<span class="hljs-keyword">def</span> partitions(n):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;p[0..n] by Euler&#039;s pentagonal number theorem.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    p = [<span class="hljs-number">1</span>] + [<span class="hljs-number">0</span>] * n
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        j = <span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> j * (<span class="hljs-number">3</span> * j - <span class="hljs-number">1</span>) // <span class="hljs-number">2</span> &lt;= i:
+            sign = <span class="hljs-number">1</span> <span class="hljs-keyword">if</span> j % <span class="hljs-number">2</span> <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span>
+            p[i] += sign * p[i - j * (<span class="hljs-number">3</span> * j - <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>]
+            <span class="hljs-keyword">if</span> j * (<span class="hljs-number">3</span> * j + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span> &lt;= i:
+                p[i] += sign * p[i - j * (<span class="hljs-number">3</span> * j + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>]
+            j += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> p</code></pre></div>
+<h2 id="counting-under-symmetry">Counting under Symmetry</h2>
+<p>When configurations that differ by a symmetry are identified, the objects to be counted are the orbits of a group action, <a href="algebra.html#group-actions">Group Actions</a>. For $g\in G$ let $\operatorname{Fix}(g)=\{x\in X\mid g\cdot x=x\}$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Burnside&#039;s Lemma</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If a finite group $G$ acts on a finite set $X$, the number of orbits is (<span class="obsidian-red">Burnside&#039;s lemma</span>) $$\boxed{|X/G|=\frac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|}$$ <em>Proof.</em> Count the pairs $(g,x)$ with $g\cdot x=x$ in two ways: $\sum_g|\operatorname{Fix}(g)|=\sum_x|\operatorname{Stab}(x)|=\sum_x\frac{|G|}{|\operatorname{Orb}(x)|}$ by the orbit–stabilizer theorem, and each orbit contributes $|G|$ to the last sum. $\square$</p></div></div>
+<p>Colorings. Let $G$ permute $n$ positions and let $X$ be the set of colorings of the positions with $m$ colors. A coloring is fixed by $g$ exactly when it is constant on each cycle of $g$, so $|\operatorname{Fix}(g)|=m^{c(g)}$, where $c(g)$ is the number of cycles of $g$, and the number of inequivalent colorings is $\frac1{|G|}\sum_gm^{c(g)}$ (Pólya).</p>
+<ul>
+<li>A <span class="obsidian-red">necklace</span> is a coloring of the vertices of a regular $n$-gon up to rotation. The rotation by $k$ steps has $\gcd(n,k)$ cycles, so the number of necklaces with $m$ colors is</li>
+</ul>
+<p>$$N(n,m)=\frac1n\sum_{k=1}^nm^{\gcd(n,k)}=\frac1n\sum_{d\mid n}\varphi(d)\,m^{n/d}.$$</p>
+<ul>
+<li>For a prime $p$ this is $m+\frac{m^p-m}p$, which proves Fermat&#039;s little theorem, <a href="number-theory.html#euler-s-theorem-and-fermat-s-little-theorem">Euler&#039;s Theorem and Fermat&#039;s Little Theorem</a>.</li>
+<li>Bracelets (reflections also identified, group $D_n$): the number is $\frac12N(n,m)+\frac12m^{(n+1)/2}$ for odd $n$ and $\frac12N(n,m)+\frac14\big(m^{n/2+1}+m^{n/2}\big)$ for even $n$.</li>
+</ul>
+<p>The divisor form needs only the divisors of $n$ and their totients. For a general permutation group given by its elements, the cycle count of each permutation is found by following the cycles.</p>
+<div class="code-block" data-code-block="3"><div class="code-toolbar"><span class="code-language">PYTHON</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-python" data-highlighted="local"><span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> gcd
+
+
+<span class="hljs-keyword">def</span> necklaces(n, m):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Colorings of an n-cycle with m colors up to rotation.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">if</span> n % d == <span class="hljs-number">0</span>:
+            phi = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, d + <span class="hljs-number">1</span>) <span class="hljs-keyword">if</span> gcd(k, d) == <span class="hljs-number">1</span>)
+            total += phi * m ** (n // d)
+    <span class="hljs-keyword">return</span> total // n
+
+
+<span class="hljs-keyword">def</span> bracelets(n, m):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Colorings of an n-cycle with m colors up to rotation and reflection.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n % <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> (necklaces(n, m) + m ** ((n + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>)) // <span class="hljs-number">2</span>
+    <span class="hljs-keyword">return</span> (<span class="hljs-number">2</span> * necklaces(n, m) + m ** (n // <span class="hljs-number">2</span> + <span class="hljs-number">1</span>) + m ** (n // <span class="hljs-number">2</span>)) // <span class="hljs-number">4</span>
+
+
+<span class="hljs-keyword">def</span> count_orbits(perms, m):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Colorings with m colors up to the group whose elements are the lists perms.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> g <span class="hljs-keyword">in</span> perms:
+        seen, cycles = [<span class="hljs-literal">False</span>] * <span class="hljs-built_in">len</span>(g), <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seen[i]:
+                cycles += <span class="hljs-number">1</span>
+                <span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> seen[i]:
+                    seen[i] = <span class="hljs-literal">True</span>
+                    i = g[i]
+        total += m ** cycles
+    <span class="hljs-keyword">return</span> total // <span class="hljs-built_in">len</span>(perms)</code></pre></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Colorings of the faces of a cube with $m$ colors up to rotation. The $24$ rotations are the identity ($m^6$), $6$ rotations by $\pm90^\circ$ about face axes ($m^3$), $3$ rotations by $180^\circ$ about face axes ($m^4$), $8$ rotations about vertex axes ($m^2$) and $6$ rotations about edge axes ($m^3$), so the number is $$\frac{m^6+3m^4+12m^3+8m^2}{24},$$ which is $10$ for $m=2$.</p></div></div>
+<h2 id="methods-of-proof">Methods of Proof</h2>
+<h3 id="pigeonhole-principle">Pigeonhole Principle</h3>
+<p>The <span class="obsidian-red">pigeonhole principle</span>: if $N$ objects are placed in $n$ boxes, some box contains at least $\lceil N/n\rceil$ objects and some box contains at most $\lfloor N/n\rfloor$. In averaging form, among real numbers with mean $\mu$ one is $\ge\mu$ and one is $\le\mu$; in infinite form, if infinitely many objects are placed in finitely many boxes, some box contains infinitely many. The work lies in choosing the objects and the boxes.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>Among any $5$ points of a unit square two are at distance at most $\frac{\sqrt2}2$ (four subsquares of side $\frac12$).</li>
+<li>In any set of $n+1$ integers two are congruent modulo $n$; further arithmetic applications are in <a href="number-theory.html#combinatorial-number-theory">Combinatorial Number Theory</a>.</li>
+<li>Among any $6$ people there are $3$ who know each other or $3$ who are mutual strangers: one person has $3$ acquaintances or $3$ strangers among the other $5$.</li>
+</ul></div></div>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Erdős–Szekeres</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every sequence of $mn+1$ distinct real numbers contains an increasing subsequence of length $m+1$ or a decreasing subsequence of length $n+1$. <em>Proof.</em> Label each term $a_i$ with the pair $(x_i,y_i)$ of the lengths of the longest increasing and the longest decreasing subsequence ending at $a_i$. For $i&lt;j$ the labels differ, since $x_j&gt;x_i$ if $a_i&lt;a_j$ and $y_j&gt;y_i$ otherwise. If always $x_i\le m$ and $y_i\le n$, there would be at most $mn$ labels. $\square$</p></div></div>
+<h3 id="double-counting">Double Counting</h3>
+<p>Double counting usually takes the form of counting the ones of a $0$–$1$ incidence matrix by rows and by columns, that is, counting pairs or triples (element, set), (point, line), (vertex, edge) in two ways. Combined with an inequality such as Cauchy–Schwarz or convexity of $\binom x2$ it gives bounds.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>Let $A_1,\dots,A_m\subseteq X$ with $|A_i\cap A_j|\le1$ for $i\ne j$, and let $d(x)$ be the number of sets containing $x$. Counting pairs of sets with a common element, $\sum_{x\in X}\binom{d(x)}2=\sum_{i&lt;j}|A_i\cap A_j|\le\binom m2$, while $\sum_xd(x)=\sum_i|A_i|$.</li>
+<li>In a competition with $a$ contestants and $b\ge3$ judges, $b$ odd, each judge rates each contestant pass or fail, and any two judges agree on at most $k$ contestants. Then $\frac ka\ge\frac{b-1}{2b}$: the number of triples (pair of judges, contestant on whom they agree) is at most $k\binom b2$, and a contestant passed by $x$ judges contributes $\binom x2+\binom{b-x}2\ge\frac{(b-1)^2}4$.</li>
+</ul></div></div>
+<h3 id="extremal-principle">Extremal Principle</h3>
+<p>The <span class="obsidian-red">extremal principle</span>: consider an object that maximizes or minimizes a suitable quantity (the longest path, the smallest counterexample, the closest pair, the largest element). Such an object exists in a finite set, and in a non-empty set of positive integers by well-ordering; its extremality supplies the extra information.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Sylvester–Gallai</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $n\ge3$ points of the plane are not all collinear, some line passes through exactly two of them. <em>Proof.</em> Among all pairs consisting of a line $\ell$ through at least two of the points and a point $P$ of the set not on $\ell$, choose one with the least distance from $P$ to $\ell$, and let $H$ be the foot of the perpendicular from $P$ to $\ell$. If $\ell$ contained three of the points, two of them, $A$ and $B$, would lie on the same side of $H$, say with $A$ between $H$ and $B$ or $A=H$. Then the distance from $A$ to the line $PB$ is smaller than $PH$, a contradiction. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Given $n$ red and $n$ blue points in the plane, no three collinear, the points can be joined in red–blue pairs by $n$ pairwise disjoint segments: take the pairing with the least total length; two crossing segments could be replaced by two non-crossing ones of smaller total length by the triangle inequality.</p></div></div>
+<h3 id="invariants-and-monovariants">Invariants and Monovariants</h3>
+<p>An <span class="obsidian-red">invariant</span> is a quantity that no allowed move changes; if it takes different values on two positions, neither can be reached from the other. A <span class="obsidian-red">monovariant</span> is a quantity that changes strictly monotonically at every move; if it can take only finitely many values, or is a non-negative integer that decreases, the process terminates. Typical invariants are parities and residues, sums and products, the number of cells of each color, and the sign of a permutation, <a href="algebra.html#symmetric-groups">Symmetric Groups</a>.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>The numbers $1,\dots,n$ are written on a board, and repeatedly two numbers $a,b$ are replaced by $|a-b|$. The parity of the sum is invariant, so the last number has the parity of $\frac{n(n+1)}2$.</li>
+<li>If instead $a,b$ are replaced by $a+b+ab$, the product of all $(x+1)$ is invariant and the last number is $(n+1)!-1$.</li>
+<li>In the $15$-puzzle every move changes both the sign of the permutation of the $16$ cells and the parity of the row plus column of the empty cell, so their combination is invariant and the position with $14$ and $15$ exchanged cannot be solved.</li>
+<li>Each member of a parliament has at most three enemies. Split the members into two houses arbitrarily and repeatedly move a member with at least two enemies in their own house to the other house. The number of pairs of enemies in the same house decreases, so the process stops, and then everyone has at most one enemy in their own house.</li>
+<li>In an $m\times n$ table of real numbers one may change the signs of all entries of a row or column with negative sum. The sum of all entries increases and only finitely many tables can occur, so eventually all row and column sums are non-negative.</li>
+</ul></div></div>
+<h3 id="coloring-and-weighting-arguments">Coloring and Weighting Arguments</h3>
+<p>For problems on boards, color the cells, or assign them weights, so that every tile covers a fixed combination.</p>
+<ul>
+<li>An $8\times8$ board without two opposite corners cannot be tiled by dominoes: a domino covers one black and one white cell, but $30$ cells of one color and $32$ of the other remain.</li>
+<li>A $10\times10$ board cannot be tiled by $1\times4$ tiles: color the cell $(r,s)$ by $r+s\bmod4$; every tile covers one cell of each color, but the color classes have $25,26,25,24$ cells.</li>
+<li>An $a\times b$ board can be tiled by $1\times n$ tiles if and only if $n\mid a$ or $n\mid b$: give the cell $(r,s)$, $0\le r&lt;a$, $0\le s&lt;b$, the weight $\omega^{r+s}$ with $\omega=e^{2\pi i/n}$, see <a href="complex-analysis.html#roots-of-unity">Roots of Unity</a>. Every tile has total weight $0$, and the board has total weight $\frac{\omega^a-1}{\omega-1}\cdot\frac{\omega^b-1}{\omega-1}$.</li>
+</ul>
+<h3 id="induction-and-constructions">Induction and Constructions</h3>
+<ul>
+<li>Induction on the number of points, vertices, edges or moves, with strong induction and strengthening of the statement where needed. In the inductive step start from an arbitrary object of size $n+1$ and remove something, rather than extend an object of size $n$, which may fail to produce all objects.</li>
+<li>A $2^n\times2^n$ board with one cell removed can be tiled by L-trominoes: split it into four quadrants and place one tromino at the center covering one cell of each quadrant that does not contain the removed cell.</li>
+<li>A problem asking for the largest or smallest value has two halves: a proof of the bound and a construction attaining it. Small cases, greedy procedures and symmetric or cyclic configurations suggest the construction, and the equality case of the bound tells what it must look like.</li>
+</ul>
+<h2 id="graph-theory">Graph Theory</h2>
+<p>Algorithms on graphs are treated in <a href="../cs/data_structure_and_algorithm.html#graph-storage-structures">Graph Storage Structures</a> and the sections after it, which also hold the theory of trees, <a href="../cs/data_structure_and_algorithm.html#free-trees-and-cayley-s-formula">Free Trees and Cayley&#039;s Formula</a>, of matchings and Hall&#039;s theorem, <a href="../cs/data_structure_and_algorithm.html#bipartite-graph">Bipartite Graph</a>, and of Euler circuits, Hamilton cycles and tournaments, <a href="../cs/data_structure_and_algorithm.html#euler-circuit-and-hamilton-path">Euler Circuit and Hamilton Path</a>. This chapter collects the remaining structural theorems.</p>
+<h3 id="basic-notions">Basic Notions</h3>
+<p>A <span class="obsidian-red">graph</span> $G=(V,E)$ consists of a finite set $V$ of vertices and a set $E$ of edges, each edge being an unordered pair of distinct vertices (no loops or multiple edges unless stated). The <span class="obsidian-red">degree</span> $d(v)$ is the number of edges at $v$; $\delta$ and $\Delta$ denote the minimum and maximum degree. $K_n$ is the complete graph, $K_{m,n}$ the complete bipartite graph, $C_n$ the cycle and $P_n$ the path with $n$ vertices, and $\overline G$ the complement of $G$. A walk is a sequence of vertices in which consecutive ones are adjacent; a path is a walk without repeated vertices; $G$ is connected if any two vertices are joined by a path.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Handshake Lemma</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\sum_{v\in V}d(v)=2|E|,$$ so the number of vertices of odd degree is even.</p></div></div>
+<ul>
+<li>A graph with $n\ge2$ vertices has two vertices of equal degree (the degrees $0$ and $n-1$ cannot both occur).</li>
+<li>If $\delta\ge2$, the graph contains a path of length $\delta$ and a cycle of length at least $\delta+1$: all neighbors of an end $v$ of a longest path lie on the path, and the farthest of them closes a cycle with $v$.</li>
+<li>A graph with $n$ vertices and $m$ edges has at least $n-m$ components; it contains a cycle if $m\ge n$, and it is connected if $m&gt;\binom{n-1}2$.</li>
+<li>$G$ or $\overline G$ is connected.</li>
+<li>A graph is <span class="obsidian-red">bipartite</span>, that is, its vertices split into two classes with all edges between the classes, if and only if it has no odd cycle; see the two-coloring by breadth-first search in <a href="../cs/data_structure_and_algorithm.html#colorable">Colorable</a>.</li>
+</ul>
+<h3 id="planar-graphs">Planar Graphs</h3>
+<p>A graph is <span class="obsidian-red">planar</span> if it can be drawn in the plane without crossing edges; such a drawing divides the plane into faces, the unbounded one included.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Euler&#039;s Formula</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A connected plane graph with $V$ vertices, $E$ edges and $F$ faces satisfies $$\boxed{V-E+F=2}$$ <em>Proof.</em> Induct on $E$. A tree, <a href="../cs/data_structure_and_algorithm.html#free-trees-and-cayley-s-formula">Free Trees and Cayley&#039;s Formula</a>, has $E=V-1$ and $F=1$. Otherwise delete an edge of a cycle: it separates two faces, so $E$ and $F$ both decrease by $1$. $\square$</p></div></div>
+<ul>
+<li>A planar graph with $V\ge3$ has $E\le3V-6$, since every face has at least three edges on its boundary and every edge lies on at most two faces, $3F\le2E$. If it has no triangles, $E\le2V-4$.</li>
+<li>Hence $K_5$ ($E=10&gt;9$) and $K_{3,3}$ ($E=9&gt;8$) are not planar. By Kuratowski&#039;s theorem a graph is planar if and only if it contains no subdivision of $K_5$ or $K_{3,3}$.</li>
+<li>A planar graph has a vertex of degree at most $5$.</li>
+<li>Convex polyhedra give planar graphs, so the formula holds for them; there are exactly five regular polyhedra, since $\frac1p+\frac1q&gt;\frac12$ for faces with $p$ sides and vertices of degree $q$.</li>
+</ul>
+<h3 id="graph-coloring">Graph Coloring</h3>
+<p>The <span class="obsidian-red">chromatic number</span> $\chi(G)$ is the least number of colors in a proper coloring, one in which adjacent vertices get different colors. Let $\omega(G)$ be the size of a largest complete subgraph and $\alpha(G)$ the size of a largest independent set.</p>
+<ul>
+<li>$\chi\ge\omega$ and $\chi\ge\dfrac n\alpha$; $\chi\le2$ if and only if $G$ is bipartite.</li>
+<li>Greedy coloring gives $\chi\le\Delta+1$. By Brooks&#039; theorem $\chi\le\Delta$ for a connected graph that is neither complete nor an odd cycle.</li>
+<li>A planar graph has $\chi\le4$ (four color theorem); $\chi\le5$ follows by induction from a vertex of degree at most $5$ and an argument on two-colored chains.</li>
+<li>Edge colorings: the edge chromatic number satisfies $\Delta\le\chi&#039;\le\Delta+1$ (Vizing) and $\chi&#039;=\Delta$ for bipartite graphs (Kőnig). For $K_n$, $\chi&#039;=n-1$ if $n$ is even and $n$ if $n$ is odd, which is the round-robin tournament schedule.</li>
+<li>The number $P(G,m)$ of proper colorings with $m$ colors is a polynomial in $m$ with $P(G,m)=P(G-e,m)-P(G/e,m)$, where $G/e$ is obtained by contracting the edge $e$. For a tree it is $m(m-1)^{n-1}$, and for the cycle it is $(m-1)^n+(-1)^n(m-1)$ as in <a href="#setting-up-a-recurrence">Setting Up a Recurrence</a>.</li>
+</ul>
+<h3 id="tur-n-s-theorem">Turán&#039;s Theorem</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Mantel</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A graph with $n$ vertices and no triangle has at most $\left\lfloor\frac{n^2}4\right\rfloor$ edges, with equality only for $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$. <em>Proof.</em> Adjacent vertices $u,v$ have no common neighbor, so $d(u)+d(v)\le n$. Summing over the $m$ edges and using the Cauchy–Schwarz inequality, $$mn\ge\sum_{uv\in E}\big(d(u)+d(v)\big)=\sum_vd(v)^2\ge\frac{(2m)^2}n,$$ hence $m\le\frac{n^2}4$. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Turán</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A graph with $n$ vertices containing no $K_{r+1}$ has at most $$\Big(1-\frac1r\Big)\frac{n^2}2$$ edges (<span class="obsidian-red">Turán&#039;s theorem</span>). The maximum is attained exactly by the Turán graph $T(n,r)$, the complete $r$-partite graph whose classes have sizes differing by at most $1$.</p></div></div>
+<ul>
+<li>Equivalently, a graph with $n$ vertices and $m$ edges has $\omega\ge\dfrac{n^2}{n^2-2m}$, and, applied to the complement, $\alpha\ge\dfrac{n^2}{2m+n}$.</li>
+<li>A graph with $n$ vertices and no $4$-cycle has at most $\frac n4\big(1+\sqrt{4n-3}\big)$ edges: two vertices have at most one common neighbor, so $\sum_v\binom{d(v)}2\le\binom n2$, an instance of <a href="#double-counting">Double Counting</a>.</li>
+<li>A graph with $n$ vertices and $m$ edges contains at least $\dfrac{m(4m-n^2)}{3n}$ triangles.</li>
+</ul>
+<h3 id="ramsey-theory">Ramsey Theory</h3>
+<p>The <span class="obsidian-red">Ramsey number</span> $R(s,t)$ is the least $N$ such that every coloring of the edges of $K_N$ in red and blue contains a red $K_s$ or a blue $K_t$. Clearly $R(s,t)=R(t,s)$ and $R(s,2)=s$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Ramsey</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$R(s,t)$ exists for all $s,t\ge2$, and $$R(s,t)\le R(s-1,t)+R(s,t-1),\qquad R(s,t)\le\binom{s+t-2}{s-1}.$$ <em>Proof.</em> Let $N=R(s-1,t)+R(s,t-1)$ and fix a vertex $v$ of $K_N$. Among the $N-1$ edges at $v$ at least $R(s-1,t)$ are red or at least $R(s,t-1)$ are blue. In the first case the red neighbors contain a blue $K_t$, or a red $K_{s-1}$ which forms a red $K_s$ with $v$; the second case is symmetric. The second bound follows by induction from Pascal&#039;s rule. $\square$</p></div></div>
+<ul>
+<li>If $R(s-1,t)$ and $R(s,t-1)$ are both even, the first inequality is strict.</li>
+<li>Known values: $R(3,3)=6$, $R(3,4)=9$, $R(3,5)=14$, $R(4,4)=18$. The lower bound $R(3,3)&gt;5$ comes from coloring the sides of a pentagon red and its diagonals blue.</li>
+<li>Several colors: $R(3,3,3)=17$, and in general $R(\underbrace{3,\dots,3}_k)\le\lfloor e\,k!\rfloor+1$.</li>
+<li>Goodman: every red–blue coloring of the edges of $K_n$ has at least $\binom n3-\left\lfloor\frac n2\left\lfloor\left(\frac{n-1}2\right)^2\right\rfloor\right\rfloor$ monochromatic triangles (count the pairs of differently colored edges at a common vertex). For $n=6$ this gives two.</li>
+<li>Schur&#039;s and van der Waerden&#039;s theorems on colorings of integers are in <a href="number-theory.html#combinatorial-number-theory">Combinatorial Number Theory</a>.</li>
+</ul>
+<h2 id="extremal-set-theory">Extremal Set Theory</h2>
+<p>A family $\mathcal F$ of subsets of $[n]$ is studied under a condition on containments or intersections, and one asks for the maximum of $|\mathcal F|$.</p>
+<h3 id="antichains-and-chains">Antichains and Chains</h3>
+<p>A family is an <span class="obsidian-red">antichain</span> if no member contains another, and a chain if any two members are comparable.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Sperner</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>An antichain $\mathcal F$ of subsets of $[n]$ satisfies the LYM inequality $$\sum_{A\in\mathcal F}\binom n{|A|}^{-1}\le1,\qquad\text{hence}\qquad\boxed{|\mathcal F|\le\binom n{\lfloor n/2\rfloor}}$$ <em>Proof.</em> There are $n!$ maximal chains $\emptyset\subset\{x_1\}\subset\{x_1,x_2\}\subset\cdots\subset[n]$, and a set $A$ lies in $|A|!\,(n-|A|)!$ of them. A chain contains at most one member of $\mathcal F$, so $\sum_{A\in\mathcal F}|A|!\,(n-|A|)!\le n!$. The second bound follows since $\binom n{|A|}\le\binom n{\lfloor n/2\rfloor}$. $\square$</p></div></div>
+<p>Equality holds for the family of all sets of size $\lfloor n/2\rfloor$.</p>
+<p>In a finite partially ordered set, chains and antichains are defined in the same way.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Dilworth and Mirsky</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In a finite partially ordered set, the maximum size of an antichain equals the minimum number of chains covering the set (Dilworth), and the maximum size of a chain equals the minimum number of antichains covering the set (Mirsky).</p></div></div>
+<p>For Mirsky&#039;s theorem, assign to each element the length of the longest chain ending at it; elements with the same value form an antichain. Consequently a partially ordered set with $mn+1$ elements has a chain of length $m+1$ or an antichain of size $n+1$; ordering the terms of a sequence by position and value gives the Erdős–Szekeres theorem of <a href="#pigeonhole-principle">Pigeonhole Principle</a>.</p>
+<h3 id="intersecting-families">Intersecting Families</h3>
+<p>A family is <span class="obsidian-red">intersecting</span> if any two of its members have a common element.</p>
+<ul>
+<li>An intersecting family of subsets of $[n]$ has at most $2^{n-1}$ members, since it contains at most one of $A$ and $[n]\setminus A$; all sets containing a fixed element attain the bound.</li>
+<li>The same bound holds for a family in which no two members have union $[n]$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Erdős–Ko–Rado</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $n\ge2k$, an intersecting family $\mathcal F$ of $k$-element subsets of $[n]$ satisfies $$\boxed{|\mathcal F|\le\binom{n-1}{k-1}}$$ <em>Proof (Katona).</em> Arrange $[n]$ around a circle; there are $(n-1)!$ cyclic arrangements, and each $k$-set forms an arc of consecutive elements in $k!\,(n-k)!$ of them. In a fixed arrangement at most $k$ arcs of length $k$ belong to $\mathcal F$: if the arc $A$ does, the other arcs meeting $A$ form $k-1$ pairs of disjoint arcs, one pair for each gap between consecutive elements of $A$, and at most one arc of each pair lies in $\mathcal F$. Double counting gives $|\mathcal F|\,k!\,(n-k)!\le k\,(n-1)!$. $\square$</p></div></div>
+<h3 id="linear-algebra-bounds-and-designs">Linear Algebra Bounds and Designs</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Oddtown</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $A_1,\dots,A_m\subseteq[n]$ have odd sizes and all pairwise intersections have even sizes, then $m\le n$. <em>Proof.</em> Let $\mathbf{v}_i\in\mathbb F_2^n$ be the incidence vector of $A_i$. Then $\mathbf{v}_i\cdot\mathbf{v}_j=|A_i\cap A_j|\bmod2$ is $1$ for $i=j$ and $0$ otherwise. Taking the product of a relation $\sum c_i\mathbf{v}_i=\mathbf{0}$ with $\mathbf{v}_j$ gives $c_j=0$, so the $m$ vectors are linearly independent in a space of dimension $n$. $\square$</p></div></div>
+<p>In the same way, over $\mathbb R$, Fisher&#039;s inequality holds: if $A_1,\dots,A_m$ are distinct subsets of $[n]$ and $|A_i\cap A_j|=\lambda\ge1$ for all $i\ne j$, then $m\le n$.</p>
+<p>A block design with parameters $(v,k,\lambda)$ is a family of $b$ blocks, $k$-element subsets of a $v$-element set, such that every pair of points lies in exactly $\lambda$ blocks. Every point then lies in the same number $r$ of blocks, and double counting gives $$bk=vr,\qquad r(k-1)=\lambda(v-1).$$</p>
+<ul>
+<li>A Steiner triple system ($k=3$, $\lambda=1$) has $b=\frac{v(v-1)}6$ blocks and exists if and only if $v\equiv1$ or $3\pmod6$.</li>
+<li>A finite projective plane of order $q$ has $q^2+q+1$ points and as many lines, $q+1$ points on each line and $q+1$ lines through each point; it exists when $q$ is a prime power. The case $q=2$ is the Fano plane, the Steiner triple system with $v=7$.</li>
+</ul>
+<h2 id="probabilistic-method">Probabilistic Method</h2>
+<p>The <span class="obsidian-red">probabilistic method</span> proves that an object with a given property exists by showing that a random object has the property with positive probability. Its simplest form is averaging: a random variable takes a value $\ge E[X]$ and a value $\le E[X]$. Expectations are computed by writing $X$ as a sum of indicator variables and using linearity, <a href="probability-theory.html#mathematical-expectation-and-variance">Mathematical Expectation and Variance</a>, which needs no independence.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>A random permutation of $[n]$ has on average $\sum_{i=1}^nP(\sigma(i)=i)=1$ fixed point and $1+\frac12+\cdots+\frac1n$ cycles.</li>
+<li>Every graph with $m$ edges has a bipartite subgraph with at least $\frac m2$ edges: put each vertex in one of two classes at random; each edge joins the classes with probability $\frac12$.</li>
+<li>Some tournament on $n$ vertices has at least $\dfrac{n!}{2^{n-1}}$ directed Hamilton paths (Szele): orient the edges at random; each of the $n!$ orderings is a directed path with probability $2^{-(n-1)}$. Compare Rédei&#039;s theorem in <a href="../cs/data_structure_and_algorithm.html#euler-circuit-and-hamilton-path">Euler Circuit and Hamilton Path</a>.</li>
+</ul></div></div>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Erdős</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\binom nk2^{1-\binom k2}&lt;1$, then $R(k,k)&gt;n$. In particular $R(k,k)&gt;2^{k/2}$ for $k\ge3$. <em>Proof.</em> Color each edge of $K_n$ red or blue independently with probability $\frac12$. A given set of $k$ vertices is monochromatic with probability $2^{1-\binom k2}$, so by the union bound of <a href="probability-theory.html#probability-space-and-conditional-probability">Probability Space and Conditional Probability</a> some coloring has no monochromatic $K_k$. For $n=\lfloor2^{k/2}\rfloor$, $\binom nk2^{1-\binom k2}&lt;\frac{n^k}{k!}2^{1+k/2-k^2/2}\le\frac{2^{1+k/2}}{k!}&lt;1$. $\square$</p></div></div>
+<p>Together with <a href="#ramsey-theory">Ramsey Theory</a> this gives $2^{k/2}&lt;R(k,k)\le\binom{2k-2}{k-1}&lt;4^k$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Caro–Wei</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every graph has an independent set of size at least $$\sum_{v\in V}\frac1{d(v)+1}.$$ <em>Proof.</em> Order the vertices at random and take the set $I$ of vertices that precede all their neighbors. $I$ is independent, and $P(v\in I)=\frac1{d(v)+1}$. $\square$</p></div></div>
+<p>By convexity the sum is at least $\frac{n^2}{2m+n}$, which is the bound of <a href="#tur-n-s-theorem">Turán&#039;s Theorem</a>.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Erdős</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every set $A$ of $n$ non-zero integers has a subset of more than $\frac n3$ elements containing no solution of $x+y=z$. <em>Proof.</em> Choose a prime $p=3k+2$ larger than $2\max|a|$. The set $S=\{k+1,\dots,2k+1\}$ contains no solution of $x+y\equiv z\pmod p$, and $|S|&gt;\frac{p-1}3$. For $t$ uniform in $\{1,\dots,p-1\}$ each $ta\bmod p$ is uniform on the non-zero residues, so the expected number of $a\in A$ with $ta\bmod p\in S$ exceeds $\frac n3$; for a suitable $t$ these $a$ form the subset. $\square$</p></div></div>
+<p>Refinements:</p>
+<ul>
+<li>Alteration: choose a random object, then delete or repair the few defects that the expectation allows.</li>
+<li>Lovász local lemma: if each of the events $E_1,\dots,E_m$ has probability at most $p$ and is independent of all but at most $d$ of the others, and $ep(d+1)\le1$, then with positive probability none of them occurs.</li>
+</ul>
+<h2 id="combinatorial-geometry">Combinatorial Geometry</h2>
+<h3 id="convexity">Convexity</h3>
+<p>The <span class="obsidian-red">convex hull</span> of a finite point set is the smallest convex set containing it, a convex polygon whose vertices belong to the set. A set of points is in <span class="obsidian-red">general position</span> if no three are collinear. Arguments often start from a vertex or a side of the hull, an instance of <a href="#extremal-principle">Extremal Principle</a>.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Helly</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $n\ge3$ convex sets in the plane are such that any three of them have a common point, then all of them have a common point. In $\mathbb R^d$ the same holds with $d+1$ in place of three.</p></div></div>
+<p>Helly&#039;s theorem follows by induction from Radon&#039;s theorem: any four points of the plane can be split into two parts whose convex hulls intersect.</p>
+<ul>
+<li>If any three of $n$ points lie in some disc of radius $r$, all $n$ points lie in a disc of radius $r$ (apply Helly to the discs of radius $r$ centered at the points).</li>
+<li>Jung&#039;s theorem: a finite set of points with all mutual distances at most $1$ lies in a disc of radius $\frac1{\sqrt3}$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Erdős–Szekeres</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For every $n\ge3$ there is a least $N(n)$ such that any $N(n)$ points in general position contain the vertices of a convex $n$-gon, and $$2^{n-2}+1\le N(n)\le\binom{2n-4}{n-2}+1.$$</p></div></div>
+<p>Here $N(4)=5$, $N(5)=9$ and $N(6)=17$. For $N(4)=5$: if the convex hull of five points is a triangle $ABC$ with $D,E$ inside, the line $DE$ leaves two of the vertices, say $B$ and $C$, on the same side, and $B,C,D,E$ form a convex quadrilateral.</p>
+<h3 id="counting-and-extremal-configurations">Counting and Extremal Configurations</h3>
+<ul>
+<li>A convex $n$-gon has $\frac{n(n-3)}2$ diagonals. If no three diagonals are concurrent, they meet in $\binom n4$ interior points and divide the polygon into $\binom n4+\binom{n-1}2$ regions; the chords joining $n$ points on a circle divide the disc into $1+\binom n2+\binom n4$ regions. Both counts follow from Euler&#039;s formula in <a href="#planar-graphs">Planar Graphs</a>.</li>
+<li>A convex polygon has at most three acute angles.</li>
+<li>Among $n\ge3$ points in general position three form an angle of at most $\frac{180^\circ}n$: the smallest angle of the convex hull is at most $\frac{(n-2)180^\circ}n$, and the other points divide it into $n-2$ angles.</li>
+<li>By the Sylvester–Gallai theorem of <a href="#extremal-principle">Extremal Principle</a>, $n$ points that are not all collinear determine at least $n$ lines.</li>
+<li>Among $n$ points in the plane the largest distance occurs at most $n$ times, and for $n\ge3$ the smallest distance occurs at most $3n-6$ times, since segments of minimal length do not cross and form a planar graph.</li>
+<li>Among any five lattice points two have a lattice point as midpoint, by the pigeonhole principle on the parities of the coordinates; in $\mathbb Z^d$ one needs $2^d+1$ points. Pick&#039;s theorem and Minkowski&#039;s theorem are in <a href="number-theory.html#lattice-points">Lattice Points</a>.</li>
+</ul>
+<h2 id="combinatorial-games">Combinatorial Games</h2>
+<h3 id="winning-and-losing-positions">Winning and Losing Positions</h3>
+<p>In an <span class="obsidian-red">impartial game</span> two players move alternately, both have the same moves available in every position, the game ends after finitely many moves and there is no draw; under normal play the player who cannot move loses. Every position is of exactly one of two kinds, determined backwards from the terminal positions:</p>
+<ul>
+<li>a <span class="obsidian-red">P-position</span> (the previous player wins): every move leads to an N-position; terminal positions are P-positions;</li>
+<li>an N-position (the next player wins): some move leads to a P-position.</li>
+</ul>
+<p>To prove that a set $\mathcal P$ is the set of P-positions, check that every move from $\mathcal P$ leaves $\mathcal P$, and that from every position outside $\mathcal P$ some move leads into $\mathcal P$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ul>
+<li>Subtraction game: from a pile of $n$ stones a player removes $1,2,\dots,k$ stones. The P-positions are $n\equiv0\pmod{k+1}$: answer a move of $x$ stones with $k+1-x$.</li>
+<li>Fibonacci Nim: the first player removes any number of stones but not all, and afterwards a player removes at most twice as many as the opponent just did. The first player loses exactly when $n$ is a Fibonacci number; the winning strategy removes the smallest term of the Zeckendorf representation, <a href="number-theory.html#fibonacci-numbers">Fibonacci Numbers</a>.</li>
+<li>Wythoff&#039;s game: from two piles a player removes any number of stones from one pile, or the same number from both. The P-positions are $\big(\lfloor k\varphi\rfloor,\lfloor k\varphi^2\rfloor\big)$, $k\ge0$, with $\varphi=\frac{1+\sqrt5}2$; the two sequences differ by $k$ and partition the positive integers by Beatty&#039;s theorem, <a href="number-theory.html#the-floor-function">The Floor Function</a>.</li>
+</ul></div></div>
+<h3 id="nim-and-the-sprague-grundy-theorem">Nim and the Sprague–Grundy Theorem</h3>
+<p>In Nim there are several piles, and a move removes any positive number of stones from one pile. The <span class="obsidian-red">Nim-sum</span> $a\oplus b$ is addition in base $2$ without carrying.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Bouton</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A Nim position $(a_1,\dots,a_k)$ is a P-position if and only if $a_1\oplus a_2\oplus\cdots\oplus a_k=0$. <em>Proof.</em> A move changes one $a_i$, hence changes the Nim-sum, so from Nim-sum $0$ every move leads to a non-zero Nim-sum. If $s=a_1\oplus\cdots\oplus a_k\ne0$, some $a_i$ has a $1$ at the leading binary digit of $s$; then $a_i\oplus s&lt;a_i$, and replacing $a_i$ by $a_i\oplus s$ gives Nim-sum $0$. $\square$</p></div></div>
+<p>The <span class="obsidian-red">Grundy value</span> of a position $x$ is defined recursively by $$g(x)=\operatorname{mex}\{g(y)\mid y\text{ is reachable from }x\text{ in one move}\},$$ where $\operatorname{mex}$ is the least non-negative integer not in the set; $x$ is a P-position if and only if $g(x)=0$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Sprague–Grundy</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In the sum of games, where a move consists of a move in one component, $g(x_1+\cdots+x_k)=g(x_1)\oplus\cdots\oplus g(x_k)$. Thus every impartial game is equivalent to a Nim pile of size $g(x)$.</p></div></div>
+<p>A Nim pile of $n$ stones has $g=n$, and the subtraction game above has $g(n)=n\bmod(k+1)$. Under misère play (the last player to move loses) Nim is played as in normal play until a move would leave only piles of size $1$; then one leaves an odd number of such piles.</p>
+<p>For a game whose positions are too irregular for a closed form, the Grundy values are computed by the definition, with memoization over the positions. For a subtraction game with an arbitrary set $S$ of allowed moves, $g(n)=\operatorname{mex}\{g(n-s)\mid s\in S,\ s\le n\}$, and a sum of such piles is decided by the Nim-sum of the values.</p>
+<div class="code-block" data-code-block="4"><div class="code-toolbar"><span class="code-language">PYTHON</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-python" data-highlighted="local"><span class="hljs-keyword">def</span> mex(values):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Least non-negative integer not in values.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    s = <span class="hljs-built_in">set</span>(values)
+    m = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> m <span class="hljs-keyword">in</span> s:
+        m += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> m
+
+
+<span class="hljs-keyword">def</span> grundy_table(n, moves):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;g[0..n] for the subtraction game in which a move removes s stones, s in moves.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    g = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        g[i] = mex(g[i - s] <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> moves <span class="hljs-keyword">if</span> s &lt;= i)
+    <span class="hljs-keyword">return</span> g
+
+
+<span class="hljs-keyword">def</span> nim_winning_move(piles):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;A move (index, new size) to a position of Nim-sum 0, or None from a P-position.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    s = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> piles:
+        s ^= a
+    <span class="hljs-keyword">if</span> s == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">for</span> i, a <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(piles):
+        <span class="hljs-keyword">if</span> a ^ s &lt; a:
+            <span class="hljs-keyword">return</span> i, a ^ s
+
+
+<span class="hljs-keyword">def</span> first_player_wins(piles, moves):
+    <span class="hljs-string">&quot;&quot;</span><span class="hljs-string">&quot;Sum of subtraction games: the first player wins iff the Nim-sum of the Grundy values is nonzero.&quot;</span><span class="hljs-string">&quot;&quot;</span>
+    g = grundy_table(max(piles, default=<span class="hljs-number">0</span>), moves)
+    s = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> piles:
+        s ^= g[a]
+    <span class="hljs-keyword">return</span> s != <span class="hljs-number">0</span></code></pre></div>
+<p>Some games reduce to Nim by an observation instead of a computation.</p>
+<ul>
+<li>Staircase Nim: stones lie on steps $1,2,\dots$, and a move pushes any positive number of stones from step $i$ to step $i-1$, step $0$ being the ground. Only the odd steps matter: the position is a P-position if and only if the Nim-sum of the piles on the odd steps is $0$, because a move from an even step can be answered by pushing the same stones one step further.</li>
+<li>Splitting games: if a move replaces one pile by several independent piles, its options are sums of games, so $g$ is the $\operatorname{mex}$ of Nim-sums of earlier values. In the game where a pile is split into two unequal piles (Grundy&#039;s game), $g(n)=\operatorname{mex}\{g(a)\oplus g(n-a)\mid 1\le a&lt;n-a\}$.</li>
+</ul>
+<h3 id="strategy-arguments">Strategy Arguments</h3>
+<ul>
+<li>Symmetry and pairing: pair the moves so that every move of the opponent can be answered by its partner. Two players alternately place equal coins on a round table without overlap; the first player wins by taking the center and then answering every move with the symmetric one.</li>
+<li><span class="obsidian-red">Strategy stealing</span>: if an extra move can never hurt, the second player cannot have a winning strategy, since the first player could make an arbitrary move and then follow that strategy. This shows that the first player wins Chomp and Hex, and does not lose tic-tac-toe type games, without exhibiting a strategy.</li>
+<li>Invariants and monovariants of <a href="#invariants-and-monovariants">Invariants and Monovariants</a> decide who makes the last move when the number of moves does not depend on the play; breaking an $m\times n$ chocolate bar into unit squares always takes $mn-1$ breaks.</li>
+</ul>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"counting-principles","level":1,"text":"Counting Principles"},{"id":"sum-product-and-bijection-rules","level":2,"text":"Sum, Product and Bijection Rules"},{"id":"permutations-and-selections","level":2,"text":"Permutations and Selections"},{"id":"binomial-coefficients","level":1,"text":"Binomial Coefficients"},{"id":"basic-identities","level":2,"text":"Basic Identities"},{"id":"extensions","level":2,"text":"Extensions"},{"id":"inclusion-exclusion","level":1,"text":"Inclusion–Exclusion"},{"id":"classical-applications","level":2,"text":"Classical Applications"},{"id":"inversion-formulas","level":2,"text":"Inversion Formulas"},{"id":"recurrences-and-special-numbers","level":1,"text":"Recurrences and Special Numbers"},{"id":"setting-up-a-recurrence","level":2,"text":"Setting Up a Recurrence"},{"id":"catalan-numbers","level":2,"text":"Catalan Numbers"},{"id":"stirling-numbers-and-partitions","level":2,"text":"Stirling Numbers and Partitions"},{"id":"counting-under-symmetry","level":1,"text":"Counting under Symmetry"},{"id":"methods-of-proof","level":1,"text":"Methods of Proof"},{"id":"pigeonhole-principle","level":2,"text":"Pigeonhole Principle"},{"id":"double-counting","level":2,"text":"Double Counting"},{"id":"extremal-principle","level":2,"text":"Extremal Principle"},{"id":"invariants-and-monovariants","level":2,"text":"Invariants and Monovariants"},{"id":"coloring-and-weighting-arguments","level":2,"text":"Coloring and Weighting Arguments"},{"id":"induction-and-constructions","level":2,"text":"Induction and Constructions"},{"id":"graph-theory","level":1,"text":"Graph Theory"},{"id":"basic-notions","level":2,"text":"Basic Notions"},{"id":"planar-graphs","level":2,"text":"Planar Graphs"},{"id":"graph-coloring","level":2,"text":"Graph Coloring"},{"id":"tur-n-s-theorem","level":2,"text":"Turán's Theorem"},{"id":"ramsey-theory","level":2,"text":"Ramsey Theory"},{"id":"extremal-set-theory","level":1,"text":"Extremal Set Theory"},{"id":"antichains-and-chains","level":2,"text":"Antichains and Chains"},{"id":"intersecting-families","level":2,"text":"Intersecting Families"},{"id":"linear-algebra-bounds-and-designs","level":2,"text":"Linear Algebra Bounds and Designs"},{"id":"probabilistic-method","level":1,"text":"Probabilistic Method"},{"id":"combinatorial-geometry","level":1,"text":"Combinatorial Geometry"},{"id":"convexity","level":2,"text":"Convexity"},{"id":"counting-and-extremal-configurations","level":2,"text":"Counting and Extremal Configurations"},{"id":"combinatorial-games","level":1,"text":"Combinatorial Games"},{"id":"winning-and-losing-positions","level":2,"text":"Winning and Losing Positions"},{"id":"nim-and-the-sprague-grundy-theorem","level":2,"text":"Nim and the Sprague–Grundy Theorem"},{"id":"strategy-arguments","level":2,"text":"Strategy Arguments"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# Counting Principles
+
+Throughout, $|A|$ is the number of elements of a finite set $A$ and $[n]=\{1,2,\dots,n\}$.
+
+## Sum, Product and Bijection Rules
+
+- <span style="color: red;">Sum rule</span>: if $A_1,\dots,A_m$ are pairwise disjoint, then $|A_1\cup\cdots\cup A_m|=|A_1|+\cdots+|A_m|$. A count by cases needs cases that are exhaustive and mutually exclusive.
+- <span style="color: red;">Product rule</span>: if an object is built in $m$ successive steps and step $i$ can be carried out in $a_i$ ways whatever the earlier choices were, there are $a_1a_2\cdots a_m$ objects. In particular $|A_1\times\cdots\times A_m|=|A_1|\cdots|A_m|$.
+- <span style="color: red;">Bijection principle</span>: a bijection $A\to B$ gives $|A|=|B|$, an injection gives $|A|\le|B|$ and a surjection gives $|A|\ge|B|$.
+- Division rule: if $f:A\to B$ is $k$-to-one, that is, every element of $B$ has exactly $k$ preimages, then $|A|=k|B|$.
+- Complement: for $A\subseteq U$, $|A|=|U|-|U\setminus A|$; this is the natural route for conditions of the form "at least one".
+
+> [!EXAMPLE]
+> - An $n$-element set has $2^n$ subsets, since a subset corresponds to a binary string of length $n$.
+> - There are $n^k$ maps $[k]\to[n]$, and $n(n-1)\cdots(n-k+1)$ of them are injective.
+> - $n=p_1^{k_1}\cdots p_s^{k_s}$ has $(k_1+1)\cdots(k_s+1)$ positive divisors.
+> - The number of pairs $(A,B)$ with $A\subseteq B\subseteq[n]$ is $3^n$: each element lies in $A$, in $B\setminus A$, or outside $B$.
+
+## Permutations and Selections
+
+A <span style="color: red;">permutation</span> of an $n$-element set is an arrangement of its elements in a row; there are $n!$ of them. An arrangement of $k$ distinct elements chosen from $n$ can be made in
+$$n^{\underline k}=n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}$$
+ways. Each $k$-element subset is counted $k!$ times here, so by the division rule there are $\dfrac{n!}{k!\,(n-k)!}=\binom nk$ subsets of size $k$.
+
+Selecting $k$ elements from $n$ kinds:
+
+| | Ordered | Unordered |
+|---|---|---|
+| Without repetition | $n^{\underline k}$ | $\binom nk$ |
+| With repetition | $n^k$ | $\binom{n+k-1}k$ |
+
+For the last entry, a multiset $a_1\le a_2\le\cdots\le a_k$ from $[n]$ corresponds to the $k$-subset $\{a_1,a_2+1,\dots,a_k+k-1\}$ of $[n+k-1]$.
+
+- Circular permutations: $n$ distinct objects can be placed around a circle in $(n-1)!$ ways when rotations are identified, and in $\frac{(n-1)!}2$ ways ($n\ge3$) when reflections are identified as well.
+- Multiset permutations: the number of words with $k_i$ copies of the letter $i$, $k_1+\cdots+k_m=n$, is $\dfrac{n!}{k_1!\cdots k_m!}$.
+- Lattice paths: the number of paths from $(0,0)$ to $(m,n)$ with unit steps to the right and upwards is $\binom{m+n}m$.
+- Non-adjacent selections: the number of $k$-subsets of $[n]$ without two consecutive integers is $\binom{n-k+1}k$ (map $a_1<\cdots<a_k$ to $a_i-(i-1)$). If $1$ and $n$ also count as adjacent, the number is $\dfrac n{n-k}\binom{n-k}k$.
+- Bundling and insertion: objects that must be adjacent are glued into one block; objects that must be separated are inserted into the gaps between the others. For example, $m$ boys and $n\le m+1$ girls can stand in a row with no two girls adjacent in $m!\binom{m+1}n\,n!$ ways.
+
+# Binomial Coefficients
+
+For integers $0\le k\le n$, the <span style="color: red;">binomial coefficient</span> $\binom nk=\dfrac{n!}{k!\,(n-k)!}$ is the number of $k$-element subsets of an $n$-element set; $\binom nk=0$ for $k<0$ or $k>n$.
+
+> [!THEOREM] Binomial Theorem
+> $$\boxed{(x+y)^n=\sum_{k=0}^n\binom nkx^ky^{n-k}}$$
+
+More generally, the <span style="color: red;">multinomial theorem</span> states
+$$(x_1+\cdots+x_m)^n=\sum_{k_1+\cdots+k_m=n}\frac{n!}{k_1!\cdots k_m!}\,x_1^{k_1}\cdots x_m^{k_m}.$$
+
+## Basic Identities
+
+- Symmetry: $\binom nk=\binom n{n-k}$.
+- Pascal's rule: $\binom nk=\binom{n-1}{k-1}+\binom{n-1}k$.
+- Absorption: $k\binom nk=n\binom{n-1}{k-1}$, and $\binom nk\binom km=\binom nm\binom{n-m}{k-m}$.
+- Row sums: $\sum_k\binom nk=2^n$ and $\sum_k(-1)^k\binom nk=0$ for $n\ge1$, so the even and odd columns each sum to $2^{n-1}$.
+- Weighted sums: $\sum_kk\binom nk=n2^{n-1}$ and $\sum_kk^2\binom nk=n(n+1)2^{n-2}$ (differentiate $(1+x)^n$, or use absorption).
+- Hockey stick: $\displaystyle\sum_{k=m}^n\binom km=\binom{n+1}{m+1}$.
+- Partial alternating sum: $\displaystyle\sum_{k=0}^m(-1)^k\binom nk=(-1)^m\binom{n-1}m$.
+
+> [!THEOREM] Vandermonde's Identity
+> $$\sum_{k}\binom mk\binom n{r-k}=\binom{m+n}r.$$
+> *Proof.* Compare the coefficients of $x^r$ in $(1+x)^m(1+x)^n=(1+x)^{m+n}$; or count the $r$-element subsets of a set of $m$ red and $n$ blue elements by the number $k$ of red elements. $\square$
+
+In particular $\sum_k\binom nk^2=\binom{2n}n$.
+
+The two proofs illustrate the standard methods: <span style="color: red;">double counting</span> (count one set in two ways) and comparison of coefficients in a product of generating functions, [Generating Functions](mathematical-analysis.html#generating-functions).
+
+## Extensions
+
+For real $\alpha$ and integer $k\ge0$ put $\binom\alpha k=\dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}$, a polynomial of degree $k$ in $\alpha$.
+
+- Upper negation: $\binom{-n}k=(-1)^k\binom{n+k-1}k$.
+- Vandermonde's identity holds for all real $m,n$, since both sides are polynomials that agree at all non-negative integers.
+- $\binom{-1/2}k=\left(-\frac14\right)^k\binom{2k}k$, so $\dfrac1{\sqrt{1-4x}}=\sum_{k\ge0}\binom{2k}kx^k$ and, squaring, $\sum_{k=0}^n\binom{2k}k\binom{2n-2k}{n-k}=4^n$.
+- Stars and bars: the number of solutions of $x_1+\cdots+x_m=n$ in non-negative integers is $\binom{n+m-1}{m-1}$.
+
+Sums over a residue class of $k$, such as $\sum_k\binom n{3k}$, are computed with the filter of [Roots of Unity](complex-analysis.html#roots-of-unity). The power of a prime dividing a binomial coefficient is given by Kummer's theorem, [Legendre's Formula](number-theory.html#legendre-s-formula), and its residue by Lucas's theorem, [Binomial Coefficients Modulo a Prime](number-theory.html#binomial-coefficients-modulo-a-prime).
+
+# Inclusion–Exclusion
+
+The <span style="color: red;">inclusion–exclusion principle</span> computes the size of a union from the sizes of intersections. For $I\subseteq[n]$ write $A_I=\bigcap_{i\in I}A_i$ and $S_k=\sum_{|I|=k}|A_I|$.
+
+> [!THEOREM] Inclusion–Exclusion Principle
+> For finite sets $A_1,\dots,A_n$,
+> $$\boxed{\Big|\bigcup_{i=1}^nA_i\Big|=\sum_{\emptyset\ne I\subseteq[n]}(-1)^{|I|+1}|A_I|=S_1-S_2+S_3-\cdots+(-1)^{n+1}S_n}$$
+> *Proof.* An element lying in exactly $m\ge1$ of the sets is counted $\sum_{j=1}^m(-1)^{j+1}\binom mj=1-(1-1)^m=1$ times on the right. $\square$
+
+- Sieve form: if all $A_i\subseteq U$, the number of elements of $U$ in none of the $A_i$ is $|U|-S_1+S_2-\cdots+(-1)^nS_n$.
+- Symmetric case: if $|A_I|=a_k$ depends only on $k=|I|$, with $a_0=|U|$, the number of elements in none of the sets is $\sum_{k=0}^n(-1)^k\binom nka_k$.
+- Exactly $m$ sets: the number of elements lying in exactly $m$ of the sets is $\sum_{k=m}^n(-1)^{k-m}\binom kmS_k$.
+- Bonferroni inequalities: stopping the alternating sum after $S_k$ gives an upper bound for $\big|\bigcup A_i\big|$ when $k$ is odd and a lower bound when $k$ is even; in particular $S_1-S_2\le\big|\bigcup A_i\big|\le S_1$.
+
+## Classical Applications
+
+A <span style="color: red;">derangement</span> is a permutation without fixed points. Taking $A_i$ to be the set of permutations fixing $i$, $a_k=(n-k)!$ and the number of derangements of $[n]$ is
+$$\boxed{D_n=n!\sum_{k=0}^n\frac{(-1)^k}{k!}}$$
+the integer nearest to $n!/e$ for $n\ge1$. The first values are $1,0,1,2,9,44,265$, and $D_n=(n-1)(D_{n-1}+D_{n-2})=nD_{n-1}+(-1)^n$. The number of permutations with exactly $k$ fixed points is $\binom nkD_{n-k}$.
+
+- Surjections: the number of surjections $[n]\to[m]$ is $\sum_{k=0}^m(-1)^k\binom mk(m-k)^n$ ($A_i$: maps missing the value $i$). Hence this sum is $0$ for $n<m$ and $m!$ for $n=m$.
+- Euler's function: with $A_p$ the multiples of $p$ in $[n]$ for the primes $p\mid n$, $\varphi(n)=n\prod_{p\mid n}\big(1-\frac1p\big)$; the Möbius form of this sieve is in [Dirichlet Convolution](number-theory.html#dirichlet-convolution).
+- Bounded variables: the number of solutions of $x_1+\cdots+x_m=n$ with $0\le x_i\le c$ is $\sum_{k\ge0}(-1)^k\binom mk\binom{n-k(c+1)+m-1}{m-1}$, where terms with $n-k(c+1)<0$ are omitted ($A_i$: solutions with $x_i\ge c+1$, counted by stars and bars after subtracting $c+1$).
+
+When the sizes $|A_I|$ are not symmetric, the sum is evaluated by enumerating the subsets $I$ as bit masks, which is feasible for $n$ up to about $20$. For example, the number of integers in $[1,N]$ divisible by none of given pairwise coprime numbers $p_1,\dots,p_k$ is $\sum_I(-1)^{|I|}\big\lfloor N/\prod_{i\in I}p_i\big\rfloor$.
+
+```python
+from math import comb
+
+
+def derangements(n):
+    """D[0..n] by the recurrence D_k = (k - 1)(D_{k-1} + D_{k-2})."""
+    D = [1, 0] + [0] * (n - 1)
+    for k in range(2, n + 1):
+        D[k] = (k - 1) * (D[k - 1] + D[k - 2])
+    return D[:n + 1]
+
+
+def count_coprime_to(N, ps):
+    """Integers in [1, N] divisible by none of the pairwise coprime numbers ps."""
+    total = 0
+    for mask in range(1 << len(ps)):
+        prod, bits = 1, 0
+        for i, p in enumerate(ps):
+            if mask >> i & 1:
+                prod *= p
+                bits += 1
+        total += (-1) ** bits * (N // prod)
+    return total
+
+
+def bounded_solutions(n, m, c):
+    """Solutions of x_1 + ... + x_m = n with 0 <= x_i <= c."""
+    total, k = 0, 0
+    while k <= m and n - k * (c + 1) >= 0:
+        total += (-1) ** k * comb(m, k) * comb(n - k * (c + 1) + m - 1, m - 1)
+        k += 1
+    return total
+```
+
+## Inversion Formulas
+
+> [!THEOREM] Binomial Inversion
+> For sequences $(f(n))$ and $(g(n))$,
+> $$g(n)=\sum_{k=0}^n\binom nkf(k)\ \text{ for all }n\iff f(n)=\sum_{k=0}^n(-1)^{n-k}\binom nkg(k)\ \text{ for all }n.$$
+> *Proof.* Substitute one formula into the other and use $\binom nk\binom kj=\binom nj\binom{n-j}{k-j}$ together with $\sum_i(-1)^i\binom{n-j}i=[n=j]$. $\square$
+
+> [!EXAMPLE]
+> Classifying permutations by their set of non-fixed points gives $n!=\sum_k\binom nkD_k$, and inversion returns $D_n=\sum_k(-1)^{n-k}\binom nkk!$.
+
+The set version reads $g(S)=\sum_{T\subseteq S}f(T)\iff f(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|}g(T)$; inclusion–exclusion is the case where $f(T)$ counts the elements lying in $A_i$ exactly for $i\notin T$. The analogue for the divisibility order is Möbius inversion, [The Möbius Function](number-theory.html#the-m-bius-function).
+
+# Recurrences and Special Numbers
+
+## Setting Up a Recurrence
+
+To count a family of objects of size $n$, classify them by their last (or first) element and express the count through smaller sizes; when one sequence is not enough, introduce several sequences, one for each state at the end of the object. The resulting linear recurrences are solved as in [Linear Recurrences](mathematical-analysis.html#linear-recurrences) or with [Generating Functions](mathematical-analysis.html#generating-functions).
+
+> [!EXAMPLE]
+> - Binary strings of length $n$ without two consecutive ones: $a_n=a_{n-1}+a_{n-2}$ (last digit $0$, or last digits $01$), so $a_n=F_{n+2}$, see [Fibonacci and Lucas Numbers](mathematical-analysis.html#fibonacci-and-lucas-numbers). Likewise a $2\times n$ board has $F_{n+1}$ domino tilings.
+> - Words of length $n$ over $\{a,b,c\}$ with an even number of $a$: $e_n=2e_{n-1}+(3^{n-1}-e_{n-1})$, so $e_n=\frac{3^n+1}2$.
+> - Tower of Hanoi: $T_n=2T_{n-1}+1$, so $T_n=2^n-1$.
+> - Regions: $n$ lines in general position divide the plane into $L_n=L_{n-1}+n=1+n+\binom n2$ regions; $n$ planes in general position divide space into $\binom n0+\binom n1+\binom n2+\binom n3$ regions; $n\ge1$ circles, any two meeting twice and no three concurrent, give $n^2-n+2$ regions.
+> - Proper colorings of the vertices of an $n$-cycle with $m$ colors: a proper coloring of a path with $n$ vertices either has different end colors or, after gluing the ends, is a proper coloring of an $(n-1)$-cycle, so $a_n+a_{n-1}=m(m-1)^{n-1}$ and $a_n=(m-1)^n+(-1)^n(m-1)$.
+> - Domino tilings of a $3\times2n$ board: $a_n=4a_{n-1}-a_{n-2}$ with $a_0=1$, $a_1=3$.
+> - Josephus problem: $n$ people stand in a circle and every second one is removed; from $J(2n)=2J(n)-1$ and $J(2n+1)=2J(n)+1$ the survivor is $J(2^m+l)=2l+1$ for $0\le l<2^m$.
+
+## Catalan Numbers
+
+The <span style="color: red;">Catalan numbers</span> are
+$$\boxed{C_n=\frac1{n+1}\binom{2n}n=\binom{2n}n-\binom{2n}{n+1}}$$
+with first values $1,1,2,5,14,42,132,429$. They satisfy $C_0=1$, $C_{n+1}=\sum_{k=0}^nC_kC_{n-k}$; the closed form is derived from this recurrence in [Generating Functions](mathematical-analysis.html#generating-functions) and directly below.
+
+> [!THEOREM] Ballot Paths
+> The number of lattice paths from $(0,0)$ to $(n,n)$ with unit steps to the right and upwards that never go above the diagonal $y=x$ is $C_n$.
+> *Proof.* A path that goes above the diagonal meets the line $y=x+1$. Reflect the part of the path after its first point on this line in the line; the endpoint $(n,n)$ goes to $(n-1,n+1)$. This is a bijection between the bad paths and all paths from $(0,0)$ to $(n-1,n+1)$, of which there are $\binom{2n}{n+1}$. $\square$
+
+This argument is the <span style="color: red;">reflection principle</span>. The same reflection gives Bertrand's ballot theorem: if $A$ receives $a$ votes and $B$ receives $b<a$ votes, the number of counting orders in which $A$ is strictly ahead throughout is $\frac{a-b}{a+b}\binom{a+b}a$.
+
+Each of the following is counted by $C_n$:
+- sequences of $n$ pairs of correctly matched parentheses; sequences of $n$ terms $+1$ and $n$ terms $-1$ with all partial sums non-negative;
+- binary trees with $n$ nodes; ways to bracket a product of $n+1$ factors;
+- triangulations of a convex $(n+2)$-gon by non-crossing diagonals;
+- ways to join $2n$ points on a circle by $n$ non-crossing chords;
+- permutations of $[n]$ that can be sorted with one stack.
+
+A bijection with ballot paths, or the convolution recurrence obtained by splitting at the first return to the diagonal, proves each case.
+
+Dividing the closed form for $C_{n+1}$ by that for $C_n$ gives $C_{n+1}=\dfrac{2(2n+1)}{n+2}\,C_n$, which computes the sequence in $O(n)$ operations; modulo a prime, the binomial form is evaluated with [Computing Binomial Coefficients](number-theory.html#computing-binomial-coefficients).
+
+```python
+def catalan(n):
+    """C[0..n] from C_{k+1} = 2(2k + 1) C_k / (k + 2); the division is exact."""
+    C = [1]
+    for k in range(n):
+        C.append(C[-1] * 2 * (2 * k + 1) // (k + 2))
+    return C
+```
+
+## Stirling Numbers and Partitions
+
+The <span style="color: red;">Stirling number of the second kind</span> $S(n,k)$ is the number of partitions of an $n$-element set into $k$ non-empty blocks.
+- $S(n,k)=S(n-1,k-1)+k\,S(n-1,k)$ (the element $n$ is a block by itself or joins one of $k$ blocks).
+- $S(n,k)=\dfrac1{k!}\sum_{j=0}^k(-1)^j\binom kj(k-j)^n$, since the surjections $[n]\to[k]$ number $k!\,S(n,k)$.
+- $x^n=\sum_kS(n,k)\,x^{\underline k}$ (classify the maps $[n]\to[x]$ by their image).
+- $S(n,2)=2^{n-1}-1$ and $S(n,n-1)=\binom n2$.
+
+The Bell number $B_n=\sum_kS(n,k)$ counts all partitions of an $n$-element set: $1,1,2,5,15,52,203$, with $B_{n+1}=\sum_k\binom nkB_k$ (choose the elements outside the block of $n+1$).
+
+The Stirling number of the first kind $c(n,k)$ is the number of permutations of $[n]$ with exactly $k$ cycles: $c(n,k)=c(n-1,k-1)+(n-1)c(n-1,k)$ and $x(x+1)\cdots(x+n-1)=\sum_kc(n,k)x^k$.
+
+A <span style="color: red;">partition</span> of the integer $n$ is a way of writing $n$ as a sum of positive integers, the order of the parts being irrelevant; $p(n)$ denotes their number, $p(0),\dots,p(8)=1,1,2,3,5,7,11,15,22$. When the order matters one speaks of compositions: $n$ has $\binom{n-1}{k-1}$ compositions into $k$ parts and $2^{n-1}$ in all.
+- Generating function: $\sum_{n\ge0}p(n)x^n=\prod_{k\ge1}\dfrac1{1-x^k}$.
+- Conjugation: reflecting the Ferrers diagram shows that the number of partitions of $n$ into exactly $k$ parts equals the number of partitions of $n$ with largest part $k$.
+- Euler's pentagonal number theorem gives $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+\cdots$, with the generalized pentagonal numbers $\frac{j(3j\pm1)}2$ and signs $(-1)^{j+1}$.
+
+> [!THEOREM] Euler
+> The number of partitions of $n$ into distinct parts equals the number of partitions of $n$ into odd parts.
+> *Proof.* $\displaystyle\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\prod_{k\text{ odd}}\frac1{1-x^k}$. $\square$
+
+The numbers of ways to distribute $n$ balls into $m$ boxes, where $p_k(n)$ is the number of partitions of $n$ into exactly $k$ parts:
+
+| Balls | Boxes | No restriction | At most one per box | No box empty |
+|---|---|---|---|---|
+| Distinct | Distinct | $m^n$ | $m^{\underline n}$ | $m!\,S(n,m)$ |
+| Identical | Distinct | $\binom{n+m-1}{m-1}$ | $\binom mn$ | $\binom{n-1}{m-1}$ |
+| Distinct | Identical | $\sum_{k\le m}S(n,k)$ | $[n\le m]$ | $S(n,m)$ |
+| Identical | Identical | $\sum_{k\le m}p_k(n)$ | $[n\le m]$ | $p_m(n)$ |
+
+The recurrences give all values up to $n$ in $O(n^2)$, and the pentagonal number theorem gives $p(0),\dots,p(n)$ in $O(n\sqrt n)$, since only $O(\sqrt n)$ pentagonal numbers are at most $n$.
+
+```python
+def stirling2(n):
+    """S[i][k] for 0 <= k <= i <= n."""
+    S = [[0] * (n + 1) for _ in range(n + 1)]
+    S[0][0] = 1
+    for i in range(1, n + 1):
+        for k in range(1, i + 1):
+            S[i][k] = S[i - 1][k - 1] + k * S[i - 1][k]
+    return S
+
+
+def stirling1(n):
+    """c[i][k]: permutations of [i] with exactly k cycles."""
+    c = [[0] * (n + 1) for _ in range(n + 1)]
+    c[0][0] = 1
+    for i in range(1, n + 1):
+        for k in range(1, i + 1):
+            c[i][k] = c[i - 1][k - 1] + (i - 1) * c[i - 1][k]
+    return c
+
+
+def bell(n):
+    """B[0..n] from B_{i+1} = sum_k binom(i, k) B_k."""
+    B = [1]
+    for i in range(n):
+        B.append(sum(comb(i, k) * B[k] for k in range(i + 1)))
+    return B
+
+
+def partitions(n):
+    """p[0..n] by Euler's pentagonal number theorem."""
+    p = [1] + [0] * n
+    for i in range(1, n + 1):
+        j = 1
+        while j * (3 * j - 1) // 2 <= i:
+            sign = 1 if j % 2 else -1
+            p[i] += sign * p[i - j * (3 * j - 1) // 2]
+            if j * (3 * j + 1) // 2 <= i:
+                p[i] += sign * p[i - j * (3 * j + 1) // 2]
+            j += 1
+    return p
+```
+
+# Counting under Symmetry
+
+When configurations that differ by a symmetry are identified, the objects to be counted are the orbits of a group action, [Group Actions](algebra.html#group-actions). For $g\in G$ let $\operatorname{Fix}(g)=\{x\in X\mid g\cdot x=x\}$.
+
+> [!THEOREM] Burnside's Lemma
+> If a finite group $G$ acts on a finite set $X$, the number of orbits is (<span style="color: red;">Burnside's lemma</span>)
+> $$\boxed{|X/G|=\frac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|}$$
+> *Proof.* Count the pairs $(g,x)$ with $g\cdot x=x$ in two ways: $\sum_g|\operatorname{Fix}(g)|=\sum_x|\operatorname{Stab}(x)|=\sum_x\frac{|G|}{|\operatorname{Orb}(x)|}$ by the orbit–stabilizer theorem, and each orbit contributes $|G|$ to the last sum. $\square$
+
+Colorings. Let $G$ permute $n$ positions and let $X$ be the set of colorings of the positions with $m$ colors. A coloring is fixed by $g$ exactly when it is constant on each cycle of $g$, so $|\operatorname{Fix}(g)|=m^{c(g)}$, where $c(g)$ is the number of cycles of $g$, and the number of inequivalent colorings is $\frac1{|G|}\sum_gm^{c(g)}$ (Pólya).
+
+- A <span style="color: red;">necklace</span> is a coloring of the vertices of a regular $n$-gon up to rotation. The rotation by $k$ steps has $\gcd(n,k)$ cycles, so the number of necklaces with $m$ colors is
+$$N(n,m)=\frac1n\sum_{k=1}^nm^{\gcd(n,k)}=\frac1n\sum_{d\mid n}\varphi(d)\,m^{n/d}.$$
+- For a prime $p$ this is $m+\frac{m^p-m}p$, which proves Fermat's little theorem, [Euler's Theorem and Fermat's Little Theorem](number-theory.html#euler-s-theorem-and-fermat-s-little-theorem).
+- Bracelets (reflections also identified, group $D_n$): the number is $\frac12N(n,m)+\frac12m^{(n+1)/2}$ for odd $n$ and $\frac12N(n,m)+\frac14\big(m^{n/2+1}+m^{n/2}\big)$ for even $n$.
+
+The divisor form needs only the divisors of $n$ and their totients. For a general permutation group given by its elements, the cycle count of each permutation is found by following the cycles.
+
+```python
+from math import gcd
+
+
+def necklaces(n, m):
+    """Colorings of an n-cycle with m colors up to rotation."""
+    total = 0
+    for d in range(1, n + 1):
+        if n % d == 0:
+            phi = sum(1 for k in range(1, d + 1) if gcd(k, d) == 1)
+            total += phi * m ** (n // d)
+    return total // n
+
+
+def bracelets(n, m):
+    """Colorings of an n-cycle with m colors up to rotation and reflection."""
+    if n % 2:
+        return (necklaces(n, m) + m ** ((n + 1) // 2)) // 2
+    return (2 * necklaces(n, m) + m ** (n // 2 + 1) + m ** (n // 2)) // 4
+
+
+def count_orbits(perms, m):
+    """Colorings with m colors up to the group whose elements are the lists perms."""
+    total = 0
+    for g in perms:
+        seen, cycles = [False] * len(g), 0
+        for i in range(len(g)):
+            if not seen[i]:
+                cycles += 1
+                while not seen[i]:
+                    seen[i] = True
+                    i = g[i]
+        total += m ** cycles
+    return total // len(perms)
+```
+
+> [!EXAMPLE]
+> Colorings of the faces of a cube with $m$ colors up to rotation. The $24$ rotations are the identity ($m^6$), $6$ rotations by $\pm90^\circ$ about face axes ($m^3$), $3$ rotations by $180^\circ$ about face axes ($m^4$), $8$ rotations about vertex axes ($m^2$) and $6$ rotations about edge axes ($m^3$), so the number is
+> $$\frac{m^6+3m^4+12m^3+8m^2}{24},$$
+> which is $10$ for $m=2$.
+
+# Methods of Proof
+
+## Pigeonhole Principle
+
+The <span style="color: red;">pigeonhole principle</span>: if $N$ objects are placed in $n$ boxes, some box contains at least $\lceil N/n\rceil$ objects and some box contains at most $\lfloor N/n\rfloor$. In averaging form, among real numbers with mean $\mu$ one is $\ge\mu$ and one is $\le\mu$; in infinite form, if infinitely many objects are placed in finitely many boxes, some box contains infinitely many. The work lies in choosing the objects and the boxes.
+
+> [!EXAMPLE]
+> - Among any $5$ points of a unit square two are at distance at most $\frac{\sqrt2}2$ (four subsquares of side $\frac12$).
+> - In any set of $n+1$ integers two are congruent modulo $n$; further arithmetic applications are in [Combinatorial Number Theory](number-theory.html#combinatorial-number-theory).
+> - Among any $6$ people there are $3$ who know each other or $3$ who are mutual strangers: one person has $3$ acquaintances or $3$ strangers among the other $5$.
+
+> [!THEOREM] Erdős–Szekeres
+> Every sequence of $mn+1$ distinct real numbers contains an increasing subsequence of length $m+1$ or a decreasing subsequence of length $n+1$.
+> *Proof.* Label each term $a_i$ with the pair $(x_i,y_i)$ of the lengths of the longest increasing and the longest decreasing subsequence ending at $a_i$. For $i<j$ the labels differ, since $x_j>x_i$ if $a_i<a_j$ and $y_j>y_i$ otherwise. If always $x_i\le m$ and $y_i\le n$, there would be at most $mn$ labels. $\square$
+
+## Double Counting
+
+Double counting usually takes the form of counting the ones of a $0$–$1$ incidence matrix by rows and by columns, that is, counting pairs or triples (element, set), (point, line), (vertex, edge) in two ways. Combined with an inequality such as Cauchy–Schwarz or convexity of $\binom x2$ it gives bounds.
+
+> [!EXAMPLE]
+> - Let $A_1,\dots,A_m\subseteq X$ with $|A_i\cap A_j|\le1$ for $i\ne j$, and let $d(x)$ be the number of sets containing $x$. Counting pairs of sets with a common element, $\sum_{x\in X}\binom{d(x)}2=\sum_{i<j}|A_i\cap A_j|\le\binom m2$, while $\sum_xd(x)=\sum_i|A_i|$.
+> - In a competition with $a$ contestants and $b\ge3$ judges, $b$ odd, each judge rates each contestant pass or fail, and any two judges agree on at most $k$ contestants. Then $\frac ka\ge\frac{b-1}{2b}$: the number of triples (pair of judges, contestant on whom they agree) is at most $k\binom b2$, and a contestant passed by $x$ judges contributes $\binom x2+\binom{b-x}2\ge\frac{(b-1)^2}4$.
+
+## Extremal Principle
+
+The <span style="color: red;">extremal principle</span>: consider an object that maximizes or minimizes a suitable quantity (the longest path, the smallest counterexample, the closest pair, the largest element). Such an object exists in a finite set, and in a non-empty set of positive integers by well-ordering; its extremality supplies the extra information.
+
+> [!THEOREM] Sylvester–Gallai
+> If $n\ge3$ points of the plane are not all collinear, some line passes through exactly two of them.
+> *Proof.* Among all pairs consisting of a line $\ell$ through at least two of the points and a point $P$ of the set not on $\ell$, choose one with the least distance from $P$ to $\ell$, and let $H$ be the foot of the perpendicular from $P$ to $\ell$. If $\ell$ contained three of the points, two of them, $A$ and $B$, would lie on the same side of $H$, say with $A$ between $H$ and $B$ or $A=H$. Then the distance from $A$ to the line $PB$ is smaller than $PH$, a contradiction. $\square$
+
+> [!EXAMPLE]
+> Given $n$ red and $n$ blue points in the plane, no three collinear, the points can be joined in red–blue pairs by $n$ pairwise disjoint segments: take the pairing with the least total length; two crossing segments could be replaced by two non-crossing ones of smaller total length by the triangle inequality.
+
+## Invariants and Monovariants
+
+An <span style="color: red;">invariant</span> is a quantity that no allowed move changes; if it takes different values on two positions, neither can be reached from the other. A <span style="color: red;">monovariant</span> is a quantity that changes strictly monotonically at every move; if it can take only finitely many values, or is a non-negative integer that decreases, the process terminates. Typical invariants are parities and residues, sums and products, the number of cells of each color, and the sign of a permutation, [Symmetric Groups](algebra.html#symmetric-groups).
+
+> [!EXAMPLE]
+> - The numbers $1,\dots,n$ are written on a board, and repeatedly two numbers $a,b$ are replaced by $|a-b|$. The parity of the sum is invariant, so the last number has the parity of $\frac{n(n+1)}2$.
+> - If instead $a,b$ are replaced by $a+b+ab$, the product of all $(x+1)$ is invariant and the last number is $(n+1)!-1$.
+> - In the $15$-puzzle every move changes both the sign of the permutation of the $16$ cells and the parity of the row plus column of the empty cell, so their combination is invariant and the position with $14$ and $15$ exchanged cannot be solved.
+> - Each member of a parliament has at most three enemies. Split the members into two houses arbitrarily and repeatedly move a member with at least two enemies in their own house to the other house. The number of pairs of enemies in the same house decreases, so the process stops, and then everyone has at most one enemy in their own house.
+> - In an $m\times n$ table of real numbers one may change the signs of all entries of a row or column with negative sum. The sum of all entries increases and only finitely many tables can occur, so eventually all row and column sums are non-negative.
+
+## Coloring and Weighting Arguments
+
+For problems on boards, color the cells, or assign them weights, so that every tile covers a fixed combination.
+- An $8\times8$ board without two opposite corners cannot be tiled by dominoes: a domino covers one black and one white cell, but $30$ cells of one color and $32$ of the other remain.
+- A $10\times10$ board cannot be tiled by $1\times4$ tiles: color the cell $(r,s)$ by $r+s\bmod4$; every tile covers one cell of each color, but the color classes have $25,26,25,24$ cells.
+- An $a\times b$ board can be tiled by $1\times n$ tiles if and only if $n\mid a$ or $n\mid b$: give the cell $(r,s)$, $0\le r<a$, $0\le s<b$, the weight $\omega^{r+s}$ with $\omega=e^{2\pi i/n}$, see [Roots of Unity](complex-analysis.html#roots-of-unity). Every tile has total weight $0$, and the board has total weight $\frac{\omega^a-1}{\omega-1}\cdot\frac{\omega^b-1}{\omega-1}$.
+
+## Induction and Constructions
+
+- Induction on the number of points, vertices, edges or moves, with strong induction and strengthening of the statement where needed. In the inductive step start from an arbitrary object of size $n+1$ and remove something, rather than extend an object of size $n$, which may fail to produce all objects.
+- A $2^n\times2^n$ board with one cell removed can be tiled by L-trominoes: split it into four quadrants and place one tromino at the center covering one cell of each quadrant that does not contain the removed cell.
+- A problem asking for the largest or smallest value has two halves: a proof of the bound and a construction attaining it. Small cases, greedy procedures and symmetric or cyclic configurations suggest the construction, and the equality case of the bound tells what it must look like.
+
+# Graph Theory
+
+Algorithms on graphs are treated in [Graph Storage Structures](../cs/data_structure_and_algorithm.html#graph-storage-structures) and the sections after it, which also hold the theory of trees, [Free Trees and Cayley's Formula](../cs/data_structure_and_algorithm.html#free-trees-and-cayley-s-formula), of matchings and Hall's theorem, [Bipartite Graph](../cs/data_structure_and_algorithm.html#bipartite-graph), and of Euler circuits, Hamilton cycles and tournaments, [Euler Circuit and Hamilton Path](../cs/data_structure_and_algorithm.html#euler-circuit-and-hamilton-path). This chapter collects the remaining structural theorems.
+
+## Basic Notions
+
+A <span style="color: red;">graph</span> $G=(V,E)$ consists of a finite set $V$ of vertices and a set $E$ of edges, each edge being an unordered pair of distinct vertices (no loops or multiple edges unless stated). The <span style="color: red;">degree</span> $d(v)$ is the number of edges at $v$; $\delta$ and $\Delta$ denote the minimum and maximum degree. $K_n$ is the complete graph, $K_{m,n}$ the complete bipartite graph, $C_n$ the cycle and $P_n$ the path with $n$ vertices, and $\overline G$ the complement of $G$. A walk is a sequence of vertices in which consecutive ones are adjacent; a path is a walk without repeated vertices; $G$ is connected if any two vertices are joined by a path.
+
+> [!THEOREM] Handshake Lemma
+> $$\sum_{v\in V}d(v)=2|E|,$$
+> so the number of vertices of odd degree is even.
+
+- A graph with $n\ge2$ vertices has two vertices of equal degree (the degrees $0$ and $n-1$ cannot both occur).
+- If $\delta\ge2$, the graph contains a path of length $\delta$ and a cycle of length at least $\delta+1$: all neighbors of an end $v$ of a longest path lie on the path, and the farthest of them closes a cycle with $v$.
+- A graph with $n$ vertices and $m$ edges has at least $n-m$ components; it contains a cycle if $m\ge n$, and it is connected if $m>\binom{n-1}2$.
+- $G$ or $\overline G$ is connected.
+- A graph is <span style="color: red;">bipartite</span>, that is, its vertices split into two classes with all edges between the classes, if and only if it has no odd cycle; see the two-coloring by breadth-first search in [Colorable](../cs/data_structure_and_algorithm.html#colorable).
+
+## Planar Graphs
+
+A graph is <span style="color: red;">planar</span> if it can be drawn in the plane without crossing edges; such a drawing divides the plane into faces, the unbounded one included.
+
+> [!THEOREM] Euler's Formula
+> A connected plane graph with $V$ vertices, $E$ edges and $F$ faces satisfies
+> $$\boxed{V-E+F=2}$$
+> *Proof.* Induct on $E$. A tree, [Free Trees and Cayley's Formula](../cs/data_structure_and_algorithm.html#free-trees-and-cayley-s-formula), has $E=V-1$ and $F=1$. Otherwise delete an edge of a cycle: it separates two faces, so $E$ and $F$ both decrease by $1$. $\square$
+
+- A planar graph with $V\ge3$ has $E\le3V-6$, since every face has at least three edges on its boundary and every edge lies on at most two faces, $3F\le2E$. If it has no triangles, $E\le2V-4$.
+- Hence $K_5$ ($E=10>9$) and $K_{3,3}$ ($E=9>8$) are not planar. By Kuratowski's theorem a graph is planar if and only if it contains no subdivision of $K_5$ or $K_{3,3}$.
+- A planar graph has a vertex of degree at most $5$.
+- Convex polyhedra give planar graphs, so the formula holds for them; there are exactly five regular polyhedra, since $\frac1p+\frac1q>\frac12$ for faces with $p$ sides and vertices of degree $q$.
+
+## Graph Coloring
+
+The <span style="color: red;">chromatic number</span> $\chi(G)$ is the least number of colors in a proper coloring, one in which adjacent vertices get different colors. Let $\omega(G)$ be the size of a largest complete subgraph and $\alpha(G)$ the size of a largest independent set.
+- $\chi\ge\omega$ and $\chi\ge\dfrac n\alpha$; $\chi\le2$ if and only if $G$ is bipartite.
+- Greedy coloring gives $\chi\le\Delta+1$. By Brooks' theorem $\chi\le\Delta$ for a connected graph that is neither complete nor an odd cycle.
+- A planar graph has $\chi\le4$ (four color theorem); $\chi\le5$ follows by induction from a vertex of degree at most $5$ and an argument on two-colored chains.
+- Edge colorings: the edge chromatic number satisfies $\Delta\le\chi'\le\Delta+1$ (Vizing) and $\chi'=\Delta$ for bipartite graphs (Kőnig). For $K_n$, $\chi'=n-1$ if $n$ is even and $n$ if $n$ is odd, which is the round-robin tournament schedule.
+- The number $P(G,m)$ of proper colorings with $m$ colors is a polynomial in $m$ with $P(G,m)=P(G-e,m)-P(G/e,m)$, where $G/e$ is obtained by contracting the edge $e$. For a tree it is $m(m-1)^{n-1}$, and for the cycle it is $(m-1)^n+(-1)^n(m-1)$ as in [Setting Up a Recurrence](#setting-up-a-recurrence).
+
+## Turán's Theorem
+
+> [!THEOREM] Mantel
+> A graph with $n$ vertices and no triangle has at most $\left\lfloor\frac{n^2}4\right\rfloor$ edges, with equality only for $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+> *Proof.* Adjacent vertices $u,v$ have no common neighbor, so $d(u)+d(v)\le n$. Summing over the $m$ edges and using the Cauchy–Schwarz inequality,
+> $$mn\ge\sum_{uv\in E}\big(d(u)+d(v)\big)=\sum_vd(v)^2\ge\frac{(2m)^2}n,$$
+> hence $m\le\frac{n^2}4$. $\square$
+
+> [!THEOREM] Turán
+> A graph with $n$ vertices containing no $K_{r+1}$ has at most
+> $$\Big(1-\frac1r\Big)\frac{n^2}2$$
+> edges (<span style="color: red;">Turán's theorem</span>). The maximum is attained exactly by the Turán graph $T(n,r)$, the complete $r$-partite graph whose classes have sizes differing by at most $1$.
+
+- Equivalently, a graph with $n$ vertices and $m$ edges has $\omega\ge\dfrac{n^2}{n^2-2m}$, and, applied to the complement, $\alpha\ge\dfrac{n^2}{2m+n}$.
+- A graph with $n$ vertices and no $4$-cycle has at most $\frac n4\big(1+\sqrt{4n-3}\big)$ edges: two vertices have at most one common neighbor, so $\sum_v\binom{d(v)}2\le\binom n2$, an instance of [Double Counting](#double-counting).
+- A graph with $n$ vertices and $m$ edges contains at least $\dfrac{m(4m-n^2)}{3n}$ triangles.
+
+## Ramsey Theory
+
+The <span style="color: red;">Ramsey number</span> $R(s,t)$ is the least $N$ such that every coloring of the edges of $K_N$ in red and blue contains a red $K_s$ or a blue $K_t$. Clearly $R(s,t)=R(t,s)$ and $R(s,2)=s$.
+
+> [!THEOREM] Ramsey
+> $R(s,t)$ exists for all $s,t\ge2$, and
+> $$R(s,t)\le R(s-1,t)+R(s,t-1),\qquad R(s,t)\le\binom{s+t-2}{s-1}.$$
+> *Proof.* Let $N=R(s-1,t)+R(s,t-1)$ and fix a vertex $v$ of $K_N$. Among the $N-1$ edges at $v$ at least $R(s-1,t)$ are red or at least $R(s,t-1)$ are blue. In the first case the red neighbors contain a blue $K_t$, or a red $K_{s-1}$ which forms a red $K_s$ with $v$; the second case is symmetric. The second bound follows by induction from Pascal's rule. $\square$
+
+- If $R(s-1,t)$ and $R(s,t-1)$ are both even, the first inequality is strict.
+- Known values: $R(3,3)=6$, $R(3,4)=9$, $R(3,5)=14$, $R(4,4)=18$. The lower bound $R(3,3)>5$ comes from coloring the sides of a pentagon red and its diagonals blue.
+- Several colors: $R(3,3,3)=17$, and in general $R(\underbrace{3,\dots,3}_k)\le\lfloor e\,k!\rfloor+1$.
+- Goodman: every red–blue coloring of the edges of $K_n$ has at least $\binom n3-\left\lfloor\frac n2\left\lfloor\left(\frac{n-1}2\right)^2\right\rfloor\right\rfloor$ monochromatic triangles (count the pairs of differently colored edges at a common vertex). For $n=6$ this gives two.
+- Schur's and van der Waerden's theorems on colorings of integers are in [Combinatorial Number Theory](number-theory.html#combinatorial-number-theory).
+
+# Extremal Set Theory
+
+A family $\mathcal F$ of subsets of $[n]$ is studied under a condition on containments or intersections, and one asks for the maximum of $|\mathcal F|$.
+
+## Antichains and Chains
+
+A family is an <span style="color: red;">antichain</span> if no member contains another, and a chain if any two members are comparable.
+
+> [!THEOREM] Sperner
+> An antichain $\mathcal F$ of subsets of $[n]$ satisfies the LYM inequality
+> $$\sum_{A\in\mathcal F}\binom n{|A|}^{-1}\le1,\qquad\text{hence}\qquad\boxed{|\mathcal F|\le\binom n{\lfloor n/2\rfloor}}$$
+> *Proof.* There are $n!$ maximal chains $\emptyset\subset\{x_1\}\subset\{x_1,x_2\}\subset\cdots\subset[n]$, and a set $A$ lies in $|A|!\,(n-|A|)!$ of them. A chain contains at most one member of $\mathcal F$, so $\sum_{A\in\mathcal F}|A|!\,(n-|A|)!\le n!$. The second bound follows since $\binom n{|A|}\le\binom n{\lfloor n/2\rfloor}$. $\square$
+
+Equality holds for the family of all sets of size $\lfloor n/2\rfloor$.
+
+In a finite partially ordered set, chains and antichains are defined in the same way.
+
+> [!THEOREM] Dilworth and Mirsky
+> In a finite partially ordered set, the maximum size of an antichain equals the minimum number of chains covering the set (Dilworth), and the maximum size of a chain equals the minimum number of antichains covering the set (Mirsky).
+
+For Mirsky's theorem, assign to each element the length of the longest chain ending at it; elements with the same value form an antichain. Consequently a partially ordered set with $mn+1$ elements has a chain of length $m+1$ or an antichain of size $n+1$; ordering the terms of a sequence by position and value gives the Erdős–Szekeres theorem of [Pigeonhole Principle](#pigeonhole-principle).
+
+## Intersecting Families
+
+A family is <span style="color: red;">intersecting</span> if any two of its members have a common element.
+- An intersecting family of subsets of $[n]$ has at most $2^{n-1}$ members, since it contains at most one of $A$ and $[n]\setminus A$; all sets containing a fixed element attain the bound.
+- The same bound holds for a family in which no two members have union $[n]$.
+
+> [!THEOREM] Erdős–Ko–Rado
+> If $n\ge2k$, an intersecting family $\mathcal F$ of $k$-element subsets of $[n]$ satisfies
+> $$\boxed{|\mathcal F|\le\binom{n-1}{k-1}}$$
+> *Proof (Katona).* Arrange $[n]$ around a circle; there are $(n-1)!$ cyclic arrangements, and each $k$-set forms an arc of consecutive elements in $k!\,(n-k)!$ of them. In a fixed arrangement at most $k$ arcs of length $k$ belong to $\mathcal F$: if the arc $A$ does, the other arcs meeting $A$ form $k-1$ pairs of disjoint arcs, one pair for each gap between consecutive elements of $A$, and at most one arc of each pair lies in $\mathcal F$. Double counting gives $|\mathcal F|\,k!\,(n-k)!\le k\,(n-1)!$. $\square$
+
+## Linear Algebra Bounds and Designs
+
+> [!THEOREM] Oddtown
+> If $A_1,\dots,A_m\subseteq[n]$ have odd sizes and all pairwise intersections have even sizes, then $m\le n$.
+> *Proof.* Let $\mathbf{v}_i\in\mathbb F_2^n$ be the incidence vector of $A_i$. Then $\mathbf{v}_i\cdot\mathbf{v}_j=|A_i\cap A_j|\bmod2$ is $1$ for $i=j$ and $0$ otherwise. Taking the product of a relation $\sum c_i\mathbf{v}_i=\mathbf{0}$ with $\mathbf{v}_j$ gives $c_j=0$, so the $m$ vectors are linearly independent in a space of dimension $n$. $\square$
+
+In the same way, over $\mathbb R$, Fisher's inequality holds: if $A_1,\dots,A_m$ are distinct subsets of $[n]$ and $|A_i\cap A_j|=\lambda\ge1$ for all $i\ne j$, then $m\le n$.
+
+A block design with parameters $(v,k,\lambda)$ is a family of $b$ blocks, $k$-element subsets of a $v$-element set, such that every pair of points lies in exactly $\lambda$ blocks. Every point then lies in the same number $r$ of blocks, and double counting gives
+$$bk=vr,\qquad r(k-1)=\lambda(v-1).$$
+- A Steiner triple system ($k=3$, $\lambda=1$) has $b=\frac{v(v-1)}6$ blocks and exists if and only if $v\equiv1$ or $3\pmod6$.
+- A finite projective plane of order $q$ has $q^2+q+1$ points and as many lines, $q+1$ points on each line and $q+1$ lines through each point; it exists when $q$ is a prime power. The case $q=2$ is the Fano plane, the Steiner triple system with $v=7$.
+
+# Probabilistic Method
+
+The <span style="color: red;">probabilistic method</span> proves that an object with a given property exists by showing that a random object has the property with positive probability. Its simplest form is averaging: a random variable takes a value $\ge E[X]$ and a value $\le E[X]$. Expectations are computed by writing $X$ as a sum of indicator variables and using linearity, [Mathematical Expectation and Variance](probability-theory.html#mathematical-expectation-and-variance), which needs no independence.
+
+> [!EXAMPLE]
+> - A random permutation of $[n]$ has on average $\sum_{i=1}^nP(\sigma(i)=i)=1$ fixed point and $1+\frac12+\cdots+\frac1n$ cycles.
+> - Every graph with $m$ edges has a bipartite subgraph with at least $\frac m2$ edges: put each vertex in one of two classes at random; each edge joins the classes with probability $\frac12$.
+> - Some tournament on $n$ vertices has at least $\dfrac{n!}{2^{n-1}}$ directed Hamilton paths (Szele): orient the edges at random; each of the $n!$ orderings is a directed path with probability $2^{-(n-1)}$. Compare Rédei's theorem in [Euler Circuit and Hamilton Path](../cs/data_structure_and_algorithm.html#euler-circuit-and-hamilton-path).
+
+> [!THEOREM] Erdős
+> If $\binom nk2^{1-\binom k2}<1$, then $R(k,k)>n$. In particular $R(k,k)>2^{k/2}$ for $k\ge3$.
+> *Proof.* Color each edge of $K_n$ red or blue independently with probability $\frac12$. A given set of $k$ vertices is monochromatic with probability $2^{1-\binom k2}$, so by the union bound of [Probability Space and Conditional Probability](probability-theory.html#probability-space-and-conditional-probability) some coloring has no monochromatic $K_k$. For $n=\lfloor2^{k/2}\rfloor$, $\binom nk2^{1-\binom k2}<\frac{n^k}{k!}2^{1+k/2-k^2/2}\le\frac{2^{1+k/2}}{k!}<1$. $\square$
+
+Together with [Ramsey Theory](#ramsey-theory) this gives $2^{k/2}<R(k,k)\le\binom{2k-2}{k-1}<4^k$.
+
+> [!THEOREM] Caro–Wei
+> Every graph has an independent set of size at least
+> $$\sum_{v\in V}\frac1{d(v)+1}.$$
+> *Proof.* Order the vertices at random and take the set $I$ of vertices that precede all their neighbors. $I$ is independent, and $P(v\in I)=\frac1{d(v)+1}$. $\square$
+
+By convexity the sum is at least $\frac{n^2}{2m+n}$, which is the bound of [Turán's Theorem](#tur-n-s-theorem).
+
+> [!THEOREM] Erdős
+> Every set $A$ of $n$ non-zero integers has a subset of more than $\frac n3$ elements containing no solution of $x+y=z$.
+> *Proof.* Choose a prime $p=3k+2$ larger than $2\max|a|$. The set $S=\{k+1,\dots,2k+1\}$ contains no solution of $x+y\equiv z\pmod p$, and $|S|>\frac{p-1}3$. For $t$ uniform in $\{1,\dots,p-1\}$ each $ta\bmod p$ is uniform on the non-zero residues, so the expected number of $a\in A$ with $ta\bmod p\in S$ exceeds $\frac n3$; for a suitable $t$ these $a$ form the subset. $\square$
+
+Refinements:
+- Alteration: choose a random object, then delete or repair the few defects that the expectation allows.
+- Lovász local lemma: if each of the events $E_1,\dots,E_m$ has probability at most $p$ and is independent of all but at most $d$ of the others, and $ep(d+1)\le1$, then with positive probability none of them occurs.
+
+# Combinatorial Geometry
+
+## Convexity
+
+The <span style="color: red;">convex hull</span> of a finite point set is the smallest convex set containing it, a convex polygon whose vertices belong to the set. A set of points is in <span style="color: red;">general position</span> if no three are collinear. Arguments often start from a vertex or a side of the hull, an instance of [Extremal Principle](#extremal-principle).
+
+> [!THEOREM] Helly
+> If $n\ge3$ convex sets in the plane are such that any three of them have a common point, then all of them have a common point. In $\mathbb R^d$ the same holds with $d+1$ in place of three.
+
+Helly's theorem follows by induction from Radon's theorem: any four points of the plane can be split into two parts whose convex hulls intersect.
+
+- If any three of $n$ points lie in some disc of radius $r$, all $n$ points lie in a disc of radius $r$ (apply Helly to the discs of radius $r$ centered at the points).
+- Jung's theorem: a finite set of points with all mutual distances at most $1$ lies in a disc of radius $\frac1{\sqrt3}$.
+
+> [!THEOREM] Erdős–Szekeres
+> For every $n\ge3$ there is a least $N(n)$ such that any $N(n)$ points in general position contain the vertices of a convex $n$-gon, and
+> $$2^{n-2}+1\le N(n)\le\binom{2n-4}{n-2}+1.$$
+
+Here $N(4)=5$, $N(5)=9$ and $N(6)=17$. For $N(4)=5$: if the convex hull of five points is a triangle $ABC$ with $D,E$ inside, the line $DE$ leaves two of the vertices, say $B$ and $C$, on the same side, and $B,C,D,E$ form a convex quadrilateral.
+
+## Counting and Extremal Configurations
+
+- A convex $n$-gon has $\frac{n(n-3)}2$ diagonals. If no three diagonals are concurrent, they meet in $\binom n4$ interior points and divide the polygon into $\binom n4+\binom{n-1}2$ regions; the chords joining $n$ points on a circle divide the disc into $1+\binom n2+\binom n4$ regions. Both counts follow from Euler's formula in [Planar Graphs](#planar-graphs).
+- A convex polygon has at most three acute angles.
+- Among $n\ge3$ points in general position three form an angle of at most $\frac{180^\circ}n$: the smallest angle of the convex hull is at most $\frac{(n-2)180^\circ}n$, and the other points divide it into $n-2$ angles.
+- By the Sylvester–Gallai theorem of [Extremal Principle](#extremal-principle), $n$ points that are not all collinear determine at least $n$ lines.
+- Among $n$ points in the plane the largest distance occurs at most $n$ times, and for $n\ge3$ the smallest distance occurs at most $3n-6$ times, since segments of minimal length do not cross and form a planar graph.
+- Among any five lattice points two have a lattice point as midpoint, by the pigeonhole principle on the parities of the coordinates; in $\mathbb Z^d$ one needs $2^d+1$ points. Pick's theorem and Minkowski's theorem are in [Lattice Points](number-theory.html#lattice-points).
+
+# Combinatorial Games
+
+## Winning and Losing Positions
+
+In an <span style="color: red;">impartial game</span> two players move alternately, both have the same moves available in every position, the game ends after finitely many moves and there is no draw; under normal play the player who cannot move loses. Every position is of exactly one of two kinds, determined backwards from the terminal positions:
+- a <span style="color: red;">P-position</span> (the previous player wins): every move leads to an N-position; terminal positions are P-positions;
+- an N-position (the next player wins): some move leads to a P-position.
+
+To prove that a set $\mathcal P$ is the set of P-positions, check that every move from $\mathcal P$ leaves $\mathcal P$, and that from every position outside $\mathcal P$ some move leads into $\mathcal P$.
+
+> [!EXAMPLE]
+> - Subtraction game: from a pile of $n$ stones a player removes $1,2,\dots,k$ stones. The P-positions are $n\equiv0\pmod{k+1}$: answer a move of $x$ stones with $k+1-x$.
+> - Fibonacci Nim: the first player removes any number of stones but not all, and afterwards a player removes at most twice as many as the opponent just did. The first player loses exactly when $n$ is a Fibonacci number; the winning strategy removes the smallest term of the Zeckendorf representation, [Fibonacci Numbers](number-theory.html#fibonacci-numbers).
+> - Wythoff's game: from two piles a player removes any number of stones from one pile, or the same number from both. The P-positions are $\big(\lfloor k\varphi\rfloor,\lfloor k\varphi^2\rfloor\big)$, $k\ge0$, with $\varphi=\frac{1+\sqrt5}2$; the two sequences differ by $k$ and partition the positive integers by Beatty's theorem, [The Floor Function](number-theory.html#the-floor-function).
+
+## Nim and the Sprague–Grundy Theorem
+
+In Nim there are several piles, and a move removes any positive number of stones from one pile. The <span style="color: red;">Nim-sum</span> $a\oplus b$ is addition in base $2$ without carrying.
+
+> [!THEOREM] Bouton
+> A Nim position $(a_1,\dots,a_k)$ is a P-position if and only if $a_1\oplus a_2\oplus\cdots\oplus a_k=0$.
+> *Proof.* A move changes one $a_i$, hence changes the Nim-sum, so from Nim-sum $0$ every move leads to a non-zero Nim-sum. If $s=a_1\oplus\cdots\oplus a_k\ne0$, some $a_i$ has a $1$ at the leading binary digit of $s$; then $a_i\oplus s<a_i$, and replacing $a_i$ by $a_i\oplus s$ gives Nim-sum $0$. $\square$
+
+The <span style="color: red;">Grundy value</span> of a position $x$ is defined recursively by
+$$g(x)=\operatorname{mex}\{g(y)\mid y\text{ is reachable from }x\text{ in one move}\},$$
+where $\operatorname{mex}$ is the least non-negative integer not in the set; $x$ is a P-position if and only if $g(x)=0$.
+
+> [!THEOREM] Sprague–Grundy
+> In the sum of games, where a move consists of a move in one component, $g(x_1+\cdots+x_k)=g(x_1)\oplus\cdots\oplus g(x_k)$. Thus every impartial game is equivalent to a Nim pile of size $g(x)$.
+
+A Nim pile of $n$ stones has $g=n$, and the subtraction game above has $g(n)=n\bmod(k+1)$. Under misère play (the last player to move loses) Nim is played as in normal play until a move would leave only piles of size $1$; then one leaves an odd number of such piles.
+
+For a game whose positions are too irregular for a closed form, the Grundy values are computed by the definition, with memoization over the positions. For a subtraction game with an arbitrary set $S$ of allowed moves, $g(n)=\operatorname{mex}\{g(n-s)\mid s\in S,\ s\le n\}$, and a sum of such piles is decided by the Nim-sum of the values.
+
+```python
+def mex(values):
+    """Least non-negative integer not in values."""
+    s = set(values)
+    m = 0
+    while m in s:
+        m += 1
+    return m
+
+
+def grundy_table(n, moves):
+    """g[0..n] for the subtraction game in which a move removes s stones, s in moves."""
+    g = [0] * (n + 1)
+    for i in range(1, n + 1):
+        g[i] = mex(g[i - s] for s in moves if s <= i)
+    return g
+
+
+def nim_winning_move(piles):
+    """A move (index, new size) to a position of Nim-sum 0, or None from a P-position."""
+    s = 0
+    for a in piles:
+        s ^= a
+    if s == 0:
+        return None
+    for i, a in enumerate(piles):
+        if a ^ s < a:
+            return i, a ^ s
+
+
+def first_player_wins(piles, moves):
+    """Sum of subtraction games: the first player wins iff the Nim-sum of the Grundy values is nonzero."""
+    g = grundy_table(max(piles, default=0), moves)
+    s = 0
+    for a in piles:
+        s ^= g[a]
+    return s != 0
+```
+
+Some games reduce to Nim by an observation instead of a computation.
+- Staircase Nim: stones lie on steps $1,2,\dots$, and a move pushes any positive number of stones from step $i$ to step $i-1$, step $0$ being the ground. Only the odd steps matter: the position is a P-position if and only if the Nim-sum of the piles on the odd steps is $0$, because a move from an even step can be answered by pushing the same stones one step further.
+- Splitting games: if a move replaces one pile by several independent piles, its options are sums of games, so $g$ is the $\operatorname{mex}$ of Nim-sums of earlier values. In the game where a pile is split into two unequal piles (Grundy's game), $g(n)=\operatorname{mex}\{g(a)\oplus g(n-a)\mid 1\le a<n-a\}$.
+
+## Strategy Arguments
+
+- Symmetry and pairing: pair the moves so that every move of the opponent can be answered by its partner. Two players alternately place equal coins on a round table without overlap; the first player wins by taking the center and then answering every move with the symmetric one.
+- <span style="color: red;">Strategy stealing</span>: if an extra move can never hurt, the second player cannot have a winning strategy, since the first player could make an arbitrary move and then follow that strategy. This shows that the first player wins Chomp and Hex, and does not lose tic-tac-toe type games, without exhibiting a strategy.
+- Invariants and monovariants of [Invariants and Monovariants](#invariants-and-monovariants) decide who makes the last move when the number of moves does not depend on the play; breaking an $m\times n$ chocolate bar into unit squares always takes $mn-1$ breaks.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

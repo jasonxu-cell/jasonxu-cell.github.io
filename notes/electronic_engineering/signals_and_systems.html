@@ -52,7 +52,7 @@
                     <span>Systems</span>
                     <span>Transforms</span>
                 </div>
-                <time datetime="2026-03-04">Mar 4, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -328,6 +328,119 @@
 <p>If $H(s)=\frac{1}{s}$, then $h(t)=u(t)$ and the system is an integrator. If $H(z)=\frac{1}{z}$, then $h[n]=\delta[n-1]$ and the system is a delay. As a result, they can be implemented with simple elements. We will only discuss continuous-time systems; the discrete-time case is similar.</p>
 <p>For a large system, we can decompose $H$ into sums or products, corresponding to parallel or cascade connections. Each smaller system can then be constructed by a direct form, as introduced in <a href="#blockdiagram-realizations">Block-Diagram Realizations</a>.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\begin{align*}H(s)&amp;=\frac{5s+7}{s^3+5s^2+5s+4}=\frac{5s+7}{s^2+s+1}\frac{1}{s+4}=\frac{s+2}{s^2+s+1}-\frac{1}{s+4}\\&amp;=\frac{5s^{-1}+7s^{-2}}{1+s^{-1}+s^{-2}}\frac{s^{-1}}{1+4s^{-1}}=\frac{s^{-1}+2s^{-2}}{1+s^{-1}+s^{-2}}-\frac{s^{-1}}{1+4s^{-1}}. \end{align*}$$ <img src="../attachments/Screenshot%202026-06-17%20at%2012.42.37-optimized.webp" alt="Screenshot 2026-06-17 at 12.42.37" loading="lazy" decoding="async" style="width: min(100%, 401px);"> <img src="../attachments/Screenshot%202026-06-17%20at%2012.43.04-optimized.webp" alt="Screenshot 2026-06-17 at 12.43.04" loading="lazy" decoding="async" style="width: min(100%, 401px);"></p></div></div>
+<h2 id="correlation-detection-and-image-registration">Correlation Detection and Image Registration</h2>
+<p>The cross-correlation of <a href="#crosscorrelation-and-autocorrelation">Cross-Correlation and Autocorrelation</a> measures the similarity of two signals as a function of the shift between them. This chapter collects its uses: finding a known waveform in noise, measuring delays, and aligning images.</p>
+<h3 id="matched-filter">Matched Filter</h3>
+<p>Let a known real waveform $g$ of energy $E_g=\sum_ng[n]^2$ arrive with unknown amplitude $A$ and delay $n_0$ in white noise of variance $\sigma^2$: $$x[n]=A\,g[n-n_0]+w[n].$$ Correlating the record with the waveform gives $$R_{xg}[m]=\sum_nx[n+m]\,g[n]=A\,R_{gg}[m-n_0]+\sum_nw[n+m]\,g[n].$$ The first term is the autocorrelation of $g$ centred on the delay, with peak value $AE_g$ at $m=n_0$; the second is noise of variance $\sigma^2E_g$. By the expression in <a href="#convolution-and-the-unit-impulse-response">Convolution and the Unit Impulse Response</a>, this correlation is the output of the LTI system with impulse response $h[n]=g[-n]$, the <span class="obsidian-red">matched filter</span>.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Among all linear filters, the matched filter maximizes the ratio of the squared peak signal to the noise variance at the output, and the maximum is $$\boxed{\mathrm{SNR_{out}}=\frac{A^2E_g}{\sigma^2}}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For a filter $h$, the output at the delay is $A\sum_kh[k]g[-k]$ and the noise variance is $\sigma^2\sum_kh[k]^2$. By the Cauchy–Schwarz inequality, $\big(\sum_kh[k]g[-k]\big)^2\le\sum_kh[k]^2\sum_kg[k]^2$, with equality if and only if $h[k]\propto g[-k]$. $\square$</p></div></div>
+<p>The output ratio depends on the energy of the waveform and not on its shape. A waveform of $N$ samples and amplitude comparable to the noise is detected with a ratio of order $N$, although it is invisible in the record. The noise must be white; for coloured noise the record and the template are first filtered to whiten it.</p>
+<p>Practical points:</p>
+<ul>
+<li>Lag convention. For sequences of length $N$, <code>xcorr</code> returns lags $-(N-1),\dots,N-1$, so the zero lag is at index $N$ and the index of the peak must be converted to a lag before it is read as a delay.</li>
+<li>Normalization. The correlation coefficient</li>
+</ul>
+<p>$$\mathrm{CC}[m]=\frac{\sum_n(x[n+m]-\bar x_m)(g[n]-\bar g)}{\sqrt{\sum_n(x[n+m]-\bar x_m)^2\sum_n(g[n]-\bar g)^2}}\in[-1,1],$$ with $\bar x_m$ the mean of the record over the window, is insensitive to the amplitude of the record, and a fixed threshold can be applied to it. Without the mean removal and the normalization, the correlation is largest wherever the record itself is large.</p>
+<ul>
+<li>Threshold. Where no signal is present, the output is noise. A detection is declared when the output exceeds a multiple, commonly $8$ to $9$, of its median absolute deviation.</li>
+<li>Template matching. In seismology the template is the waveform of a known event, and the detector finds repeating events and tremor far below the noise level, summing the correlations over stations and components. It finds only events that resemble the template, at nearly the same location.</li>
+<li>Relative delays. The lags of the correlation peaks at different stations give the differences in arrival time, and the earliest arrival identifies the station nearest the source if the velocity is uniform.</li>
+</ul>
+<h3 id="chirp-and-pulse-compression">Chirp and Pulse Compression</h3>
+<p>A <span class="obsidian-red">chirp</span> is a sinusoid whose frequency changes with time. The linear chirp of duration $T$ sweeping from $f_0$ to $f_1$ is $$s(t)=\cos\Big[2\pi\Big(f_0t+\frac{\kappa}{2}t^2\Big)\Big],\quad 0\le t\le T,\qquad \kappa=\frac{f_1-f_0}{T},$$ with instantaneous frequency $f_0+\kappa t$ and bandwidth $B=|f_1-f_0|$. The sampling rate must exceed twice the highest frequency in the sweep, by <a href="#sampling-theorem">Sampling Theorem</a>.</p>
+<p>The autocorrelation of a chirp is a narrow pulse of width about $1/B$, whatever the duration $T$, since the width of an autocorrelation is set by the bandwidth of the signal. Correlating an echo with the transmitted chirp therefore compresses a long pulse into a short one: $$\text{compression ratio}=\frac{T}{1/B}=TB.$$ The product $TB$ is also the gain in signal-to-noise ratio. A radar or sonar can thus transmit a long pulse of modest peak power, which carries large energy, and still obtain the range resolution $\dfrac{c}{2B}$ of a short pulse. Two echoes separated by more than $1/B$ are resolved even though the chirps themselves overlap in the record.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A chirp from $10$ Hz to $0.5$ Hz lasting $3$ s has $B=9.5$ Hz and $TB=28.5$: the compressed pulse is about $0.1$ s wide. Sampled at $100$ Hz it has $300$ samples and energy $E_g\approx150$, so an echo of amplitude $A$ in noise of standard deviation $\sigma$ gives an output ratio of $150A^2/\sigma^2$. Detection at a ratio of $25$ is possible down to $A/\sigma\approx0.4$, an echo well below the noise.</p></div></div>
+<p>The compressed pulse of a linear chirp has side lobes $13$ dB below the peak, which can hide a weak echo next to a strong one. Tapering the template lowers them at the cost of a wider main lobe.</p>
+<h3 id="correlation-in-two-dimensions">Correlation in Two Dimensions</h3>
+<p>For images $f$ and a smaller template $t$, the cross-correlation is $$c[u,v]=\sum_{x,y}f[x+u,\ y+v]\,t[x,y],$$ and the position of its maximum locates the template in the image. Computed directly it costs $O(N^2M^2)$ operations for an $N\times N$ image and an $M\times M$ template. Since correlation is convolution with the reversed template, the <a href="#dft-discrete-fourier-transform">DFT — Discrete Fourier Transform</a> gives $$c=\mathcal F^{-1}\big\{F\cdot T^*\big\},$$ at a cost of $O(N^2\log N)$, with both arrays zero-padded to a common size to avoid wrap-around.</p>
+<p>The raw correlation is dominated by brightness: a bright region of the image correlates strongly with any positive template. Subtracting the mean of the template, and of the image, removes this bias, and dividing by the local standard deviations gives the normalized cross-correlation, the two-dimensional form of the coefficient above. Without the mean removal the peak is generally in the wrong place.</p>
+<h3 id="image-registration">Image Registration</h3>
+<p>Two images of the same scene taken at different times or from slightly different positions must be aligned before they can be compared. <span class="obsidian-red">Image registration</span> (co-registration) estimates the mapping between their pixel coordinates.</p>
+<p>For a pure translation, the offset is the position of the correlation peak relative to zero lag. Persistent bright point scatterers visible in both images provide a check. The peak of the sampled correlation is located only to the nearest pixel; a sub-pixel estimate is obtained by fitting a parabola through the peak value $c_0$ and its two neighbours $c_{-1}$, $c_{+1}$ in each direction, $$\delta=\frac{c_{-1}-c_{+1}}{2\,(c_{-1}-2c_0+c_{+1})},\qquad|\delta|\le\frac12,$$ or by interpolating the correlation surface onto a finer grid by zero-padding its spectrum. Radar interferometry requires alignment to about $0.1$ pixel, since larger errors destroy the coherence of the phase.</p>
+<p>The offset is in general not constant over the image. For two radar images acquired from slightly different orbits it varies with range, because the difference in viewing geometry stretches one image relative to the other, and with azimuth, because the orbits are not parallel and the pulse timing differs. The procedure is:</p>
+<ol>
+<li>Divide the image into a grid of windows, and in each one estimate the range and azimuth offsets by sub-pixel correlation within a search region.</li>
+<li>Discard windows with low correlation or outlying offsets.</li>
+<li>Fit a smooth mapping to the remaining offsets by the least squares of <a href="../math/numerical_analysis.html#fitting">Fitting</a>. The affine model</li>
+</ol>
+<p>$$r&#039;=c_0r+c_1a+c_2,\qquad a&#039;=d_0r+d_1a+d_2$$ has six parameters and accounts for translation, scaling, rotation and shear.</p>
+<ol>
+<li>Resample one image onto the grid of the other with the fitted mapping.</li>
+</ol>
+<p>The window size is a compromise. A large window averages over more pixels, which gives a sharper and more reliable peak, but it also averages over the variation of the offset and smooths real differences such as ground displacement. A small window follows the variation but gives noisy estimates and fails over water and vegetation, where the correlation is low. The search region must be large enough to contain the true offset.</p>
+<p>The residual offsets after removal of the fitted mapping are themselves a measurement: where the ground has moved by a significant fraction of a pixel, as in a large earthquake or on a glacier, they give the displacement directly. This is pixel-offset tracking, which is less precise than interferometric phase but works where the phase is incoherent, and measures the along-track component that the phase cannot.</p>
+<h2 id="image-processing">Image Processing</h2>
+<p>A digital image is a two-dimensional discrete signal $f[x,y]$, and a colour image is three of them. The operations of this chapter are of three kinds: point operations, which change each pixel by a rule depending only on its own value; neighbourhood operations, which are two-dimensional LTI filters; and operations on several images.</p>
+<h3 id="images-as-arrays">Images as Arrays</h3>
+<p>A grey-scale image stored with $b$ bits per pixel takes the integer values $0,\dots,L-1$, with $L=2^b$: $256$ levels for the usual $8$ bits, and $4096$ to $65536$ for the $12$ to $16$ bits of raw sensor data. A colour image has three channels, red, green and blue (RGB).</p>
+<p>Integer arithmetic on images saturates and rounds: in $8$ bits, $200+100=255$ and $100-200=0$. Images are therefore converted to floating point before any computation, usually scaled to $[0,1]$, and converted back, with clipping, only for display or storage. Forgetting the conversion is the most common source of wrong results.</p>
+<p>The <span class="obsidian-red">histogram</span> $h[k]$ of an image is the number of pixels with value $k$. Divided by the number of pixels $N$ it is an estimate $p[k]=h[k]/N$ of the probability distribution of the pixel values. An image whose histogram is crowded into a small part of the range has low contrast.</p>
+<h3 id="point-operations">Point Operations</h3>
+<p>A point operation replaces each value $r$ by $s=T(r)$, with $T$ usually increasing. Since it acts on values and not on positions, it changes the histogram and nothing else.</p>
+<ul>
+<li>Linear stretch: $s=ar+b$. The gain $a$ changes the contrast and the offset $b$ the brightness; values outside the range are clipped.</li>
+<li>Gamma: $s=r^{1/\gamma}$ for $r\in[0,1]$. With $\gamma&gt;1$ the dark values are expanded and the bright ones compressed.</li>
+<li><span class="obsidian-red">Histogram equalization</span>: the transformation is the cumulative distribution of the image itself,</li>
+</ul>
+<p>$$\boxed{s=T(r)=(L-1)\sum_{k=0}^{r}p[k]}$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $r$ is a continuous random variable with distribution function $F$, then $s=F(r)$ is uniformly distributed on $[0,1]$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $0\le u\le1$, $P(s\le u)=P\big(r\le F^{-1}(u)\big)=F\big(F^{-1}(u)\big)=u$. $\square$</p></div></div>
+<p>Equalization thus spreads the values so that every level is used about equally, expanding the contrast in the ranges of value where most pixels lie. For a discrete image the result is only approximately flat, since pixels with the same value cannot be separated. The method has no parameters, which is also its weakness: a large uniform region dominates the cumulative distribution. In a night-time image of the Earth against black space, the background occupies most of the pixels, and equalization pushes everything else toward white. A linear rescaling afterwards, or equalization within local windows (adaptive equalization), or excluding the background from the histogram, corrects this.</p>
+<h3 id="spatial-filtering">Spatial Filtering</h3>
+<p>A neighbourhood operation replaces each pixel by a weighted sum of its neighbours, $$g[x,y]=\sum_{i,j}k[i,j]\,f[x-i,\ y-j]=(f*k)[x,y],$$ the two-dimensional form of <a href="#convolution-and-the-unit-impulse-response">Convolution and the Unit Impulse Response</a>. The array $k$ is the kernel, the impulse response of the filter, and its Fourier transform is the frequency response. Correlation, <a href="#correlation-in-two-dimensions">Correlation in Two Dimensions</a>, differs from convolution by a reversal of the kernel, which has no effect for symmetric kernels. At the edges of the image the missing neighbours are supplied by zero padding, replication or reflection, or the output is restricted to the pixels where the kernel fits entirely.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Kernel</th><th>Sum of weights</th><th>Effect</th></tr></thead><tbody><tr><td>$\dfrac19\begin{pmatrix}1&amp;1&amp;1\\1&amp;1&amp;1\\1&amp;1&amp;1\end{pmatrix}$</td><td>$1$</td><td>Low-pass: local mean, smooths and blurs</td></tr><tr><td>$\begin{pmatrix}-1&amp;0&amp;1\\-2&amp;0&amp;2\\-1&amp;0&amp;1\end{pmatrix}$</td><td>$0$</td><td>Sobel: derivative in $x$, smoothed in $y$</td></tr><tr><td>$\begin{pmatrix}0&amp;1&amp;0\\1&amp;-4&amp;1\\0&amp;1&amp;0\end{pmatrix}$</td><td>$0$</td><td>Discrete Laplacian $\nabla^2f$</td></tr><tr><td>$\begin{pmatrix}-1&amp;-1&amp;-1\\-1&amp;8&amp;-1\\-1&amp;-1&amp;-1\end{pmatrix}$</td><td>$0$</td><td>Negative Laplacian including the diagonals</td></tr></tbody></table></div>
+<p>A kernel whose weights sum to $1$ preserves the mean brightness. One whose weights sum to $0$ gives zero in uniform regions and responds only where the image changes: it is a high-pass filter. The last kernel is $9$ times the difference between a pixel and the mean of its $3\times3$ neighbourhood, so its output is the detail that a local average removes.</p>
+<p><span class="obsidian-red">Edges</span> are the places where the brightness changes abruptly. The gradient magnitude $\sqrt{g_x^2+g_y^2}$, from two derivative kernels, is large on edges and gives their orientation; the Laplacian changes sign across an edge and needs no choice of direction. Differentiation amplifies noise, the second derivative more than the first, so edge detectors smooth before differentiating.</p>
+<p>Adding the high-pass output back to the image sharpens it, $$g=f+\alpha\,(f*k_{\text{hp}}),$$ which is unsharp masking: the edges are steepened and overshoot slightly on each side, which the eye reads as sharpness. The parameter $\alpha$ sets the strength, and noise is amplified along with the detail.</p>
+<h3 id="stacking">Stacking</h3>
+<p>Averaging $N$ registered images of the same scene with independent noise of standard deviation $\sigma$ leaves the scene unchanged and reduces the noise to $$\sigma_{\text{stack}}=\frac{\sigma}{\sqrt N},$$ so the signal-to-noise ratio grows as $\sqrt N$. This is <span class="obsidian-red">stacking</span>, the basic method of astronomical imaging and of seismic data processing. Sixteen frames halve the noise twice; each further halving costs four times as many.</p>
+<p>Subtracting the stack from a single frame leaves an estimate of the noise of that frame, whose histogram shows its distribution; its variance is $\sigma^2(1-1/N)$, slightly less than $\sigma^2$ because the frame is part of the stack. The conditions matter: the frames must be aligned, as in <a href="#image-registration">Image Registration</a>, and the noise must be independent between frames with zero mean. Anything common to all frames, such as a fixed pattern of the detector, is not reduced. The median of the frames may replace the mean to reject outliers such as cosmic-ray hits.</p>
+<h3 id="colour">Colour</h3>
+<p>Colour spaces are different coordinates for the same three numbers. RGB describes how a colour is produced; HSV describes how it is perceived.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Coordinate</th><th>Meaning</th><th>Range</th></tr></thead><tbody><tr><td>Hue $h$</td><td>Position on the colour circle: red, yellow, green, cyan, blue, magenta</td><td>$0^\circ$–$360^\circ$</td></tr><tr><td>Saturation $s$</td><td>Purity: $0$ is grey, $1$ a pure colour</td><td>$0$–$1$</td></tr><tr><td>Value $v$</td><td>Brightness of the strongest channel, $\max(R,G,B)$</td><td>$0$–$1$</td></tr></tbody></table></div>
+<p>Black is $v=0$ and white is $s=0,\ v=1$. Instructions such as lighten, darken or desaturate are simple in HSV and awkward in RGB.</p>
+<p>A camera sensor does not record display-ready colours. Its photosites lie under a mosaic of colour filters, the Bayer pattern, from which the three channels are interpolated, and the responses of the filters differ from the primaries of a display. The simplest processing chain has two steps. First a linear <span class="obsidian-red">colour correction matrix</span> maps the sensor values to the standard primaries, $$\begin{pmatrix}r_c\\g_c\\b_c\end{pmatrix}=C\begin{pmatrix}r_{\text{raw}}\\g_{\text{raw}}\\b_{\text{raw}}\end{pmatrix},\qquad C\in\mathbb R^{3\times3},$$ with $C$ found by least squares from an image of a chart of known colours, as described in <a href="../math/numerical_analysis.html#fitting">Fitting</a>. Then the linear values are gamma-encoded for storage and display, $$r=r_c^{1/\gamma},\qquad\gamma\approx2.2.$$ The encoding assigns more of the available levels to dark tones, to which vision is more sensitive, and the display applies the inverse. A mid-grey of linear reflectance $0.18$ is stored as $0.18^{1/2.2}=0.46$, near the middle of the range. The order of operations matters: colour correction, averaging, filtering and any other arithmetic that represents the mixing of light must be done on linear values, before the gamma encoding. A raw image displayed without the encoding looks dark and too contrasty.</p>
+<h3 id="shaded-relief">Shaded Relief</h3>
+<p>A grid of elevations $z(x,y)$ shown with a colour map alone conveys heights but little of the shape of the surface. Shaded relief adds an artificial illumination: slopes facing a light source are brightened and those facing away are darkened. With the light at azimuth $\alpha$, measured clockwise from north, the unit vector pointing horizontally toward it is $\hat{\mathbf s}=(\sin\alpha,\ \cos\alpha)$, and the intensity is taken from the slope in that direction, $$I=N\big(-\hat{\mathbf s}\cdot\nabla z\big),$$ where the gradient is computed by central differences and $N$ maps the slopes into $[-1,1]$. The simplest $N$ is linear, a division by a reference gradient with clipping. A saturating function such as $\dfrac2\pi\arctan(g/g_0)$ or $\tanh(g/g_0)$ keeps detail in both gentle and steep terrain, where the linear map either leaves the plains flat or clips the mountains. The reference gradient $g_0$ sets the strength of the shading, and adding a constant to $I$ makes the whole image brighter or darker.</p>
+<p>The intensity then modifies the colour of each pixel in HSV, leaving the hue, which encodes the elevation, unchanged. In the convention of the Generic Mapping Tools,</p>
+<ul>
+<li>$I=0$ leaves the colour unchanged;</li>
+<li>$I&gt;0$ moves $(s,v)$ linearly toward $(s_{\max},v_{\max})=(0.1,\ 1)$, toward white;</li>
+<li>$I&lt;0$ moves $(s,v)$ linearly toward $(s_{\min},v_{\min})=(1,\ 0.3)$, toward a dark saturated colour.</li>
+</ul>
+<p>The end points stop short of pure white and black, so that fully lit and fully shaded slopes keep some colour. The light is conventionally placed in the northwest: with light from below, the eye tends to see valleys as ridges. A single direction hides features parallel to it, so linear structures such as faults are examined with several azimuths.</p>
+<h2 id="seismic-signal-processing">Seismic Signal Processing</h2>
+<p>A seismogram is the ground motion filtered by the instrument and by every processing step applied afterwards. The tools of the earlier chapters apply directly; this chapter collects what they imply for measuring arrival times and first-motion polarities.</p>
+<h3 id="instrument-response">Instrument Response</h3>
+<p>A seismometer is an LTI system in the sense of <a href="#lti-linear-timeinvariant-systems">LTI (Linear Time-Invariant) Systems</a>. An inertial sensor consists of a mass on a spring with a damper; with natural angular frequency $\omega_0$ and damping ratio $h$, the motion $z$ of the mass relative to the frame obeys $$\ddot z+2h\omega_0\dot z+\omega_0^2z=-\ddot u,$$ where $u$ is the ground displacement. A coil moving in a magnetic field gives a voltage proportional to $\dot z$, so the transfer function from ground velocity to output is $$\boxed{H(s)=\frac{G\,s^2}{s^2+2h\omega_0s+\omega_0^2}}$$ with $G$ the generator constant in V s m$^{-1}$. This is a second-order high-pass filter: flat above the corner frequency $f_0=\omega_0/2\pi$, falling as $f^2$ below it. The <span class="obsidian-red">instrument response</span> of the whole channel is this function multiplied by the gains and filters of the digitizer, and it is distributed as a list of poles and zeros with a normalization constant.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Geophone</th><th>Broadband seismometer</th></tr></thead><tbody><tr><td>Principle</td><td>Passive mass, spring and coil</td><td>Force-feedback: the mass is held fixed and the restoring force is measured</td></tr><tr><td>Corner period</td><td>$0.1$–$1$ s ($f_0$ of $1$–$10$ Hz)</td><td>$30$–$360$ s</td></tr><tr><td>Flat velocity band</td><td>Above $f_0$</td><td>From the corner period up to tens of hertz</td></tr><tr><td>Typical use</td><td>Local microearthquakes, dense arrays</td><td>Regional and teleseismic waves, moment tensors</td></tr></tbody></table></div>
+<p>The phase of the response matters as much as its amplitude. For a geophone with $f_0=4.5$ Hz and $h=0.7$:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Frequency</th><th>$1$ Hz</th><th>$2$ Hz</th><th>$4.5$ Hz</th><th>$10$ Hz</th><th>$20$ Hz</th></tr></thead><tbody><tr><td>$\lvert H\rvert/G$</td><td>$0.05$</td><td>$0.20$</td><td>$0.71$</td><td>$0.98$</td><td>$1.00$</td></tr><tr><td>Phase advance</td><td>$162^\circ$</td><td>$142^\circ$</td><td>$90^\circ$</td><td>$38^\circ$</td><td>$18^\circ$</td></tr></tbody></table></div>
+<p>Below the corner frequency the output is strongly attenuated and its phase is advanced by up to $180^\circ$. A signal with energy near or below $f_0$ therefore has a waveform different from the ground velocity, and two instrument types record the same arrival with different shapes.</p>
+<p>Removing the response (deconvolution) divides the spectrum by $H$, as with the inverse systems of <a href="#inverse-systems">Inverse Systems</a>: $$\hat V(\omega)=\frac{Y(\omega)}{H(j\omega)}.$$ Where $|H|$ is small the division amplifies noise without bound, so the result is always band-limited, either by a pre-filter that tapers the spectrum to zero outside the usable band, or by a water level, which replaces $|H|$ by $\max(|H|,\gamma\max|H|)$.</p>
+<p>Polarity conventions are a separate matter from the response. By convention a positive vertical output means upward ground motion, but the wiring and orientation of a sensor can reverse the sign, and the reversal is not always recorded in the metadata. Polarity should be verified from data, for example with the first motions of large teleseismic earthquakes, whose polarity is predictable and nearly the same across a small array. Stations of one sensor type deployed in one way tend to be reversed together.</p>
+<h3 id="causal-and-zerophase-filtering">Causal and Zero-Phase Filtering</h3>
+<p>A filter is causal if $h(t)=0$ for $t&lt;0$. Its output before the onset of the signal is exactly zero, but the waveform after the onset is delayed and distorted, by an amount described by the <span class="obsidian-red">group delay</span> $$\tau_g(\omega)=-\frac{\mathrm{d}}{\mathrm{d}\omega}\arg H(j\omega).$$ Among causal filters with a given amplitude response, the minimum-phase one of <a href="#allpass-and-minimumphase-system">All-Pass and Minimum-Phase System</a> has the smallest group delay and concentrates its energy at the front.</p>
+<p>A <span class="obsidian-red">zero-phase filter</span> is obtained by filtering forward in time and then backward. The effective response is $$H_{\text{zp}}(\omega)=|H(j\omega)|^2,$$ which is real and nonnegative, so no frequency is delayed and peaks stay in place. Its impulse response is the autocorrelation of $h$, which is even in $t$. It is therefore acausal.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A filter with real frequency response, other than a pure gain, is not causal. Applied to a signal that vanishes before $t_0$, it generally produces nonzero output before $t_0$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $H(\omega)$ is real, then $h(-t)=h(t)^*$, because the Fourier transform of $h(-t)^*$ is $H(\omega)^*=H(\omega)$. If $h$ also vanished for $t&lt;0$, it would vanish for $t&gt;0$ as well, leaving only a multiple of $\delta(t)$. Otherwise $h(t)\ne0$ for some $t&lt;0$, and $y(t)=\int h(t-\tau)x(\tau)\,\mathrm{d}\tau$ picks up contributions from $\tau&gt;t$. $\square$</p></div></div>
+<p>The consequence for first motions is direct. An impulsive arrival is one-sided: nothing before the onset, then a first swing whose sign is the polarity. A zero-phase band-pass filter spreads part of the energy to times before the onset, as a precursory oscillation whose first visible swing may have either sign.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Take the one-sided pulse $x(t)=\dfrac t\tau e^{1-t/\tau}$ for $t\ge0$ with $\tau=0.02$ s, which is positive throughout and peaks at $t=0.02$ s. Apply a fourth-order Butterworth band-pass filter.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Passband</th><th>Causal: output before $t=0$</th><th>Causal: first swing</th><th>Zero-phase: largest precursor relative to peak</th><th>Zero-phase: first swing above $2\%$ of peak</th></tr></thead><tbody><tr><td>$1$–$20$ Hz</td><td>$0$</td><td>Positive</td><td>$0.22$</td><td>Negative, at $t=-0.38$ s</td></tr><tr><td>$4$–$20$ Hz</td><td>$0$</td><td>Positive</td><td>$0.60$</td><td>Negative, at $t=-0.32$ s</td></tr><tr><td>$1$–$10$ Hz</td><td>$0$</td><td>Positive</td><td>$0.46$</td><td>Positive, at $t=-0.77$ s</td></tr></tbody></table></div>
+<p>The causal filter keeps the onset time and the polarity, and delays the peak from $0.020$ s to $0.043$ s in the first case. The zero-phase filter keeps the peak near its place and creates a precursor that starts hundreds of milliseconds early; reading the first swing would give the wrong polarity in two of the three cases.</p></div></div>
+<p>Rules that follow:</p>
+<ul>
+<li>For onset times and first-motion polarities, use the unfiltered record where the noise allows, and otherwise a causal, preferably minimum-phase, filter. Zero-phase filters are appropriate for measurements made on peaks or on whole waveforms, such as cross-correlation delays and amplitudes.</li>
+<li>A high-pass corner inside the signal band differentiates the pulse and adds side lobes, even when the filter is causal. The low corner should lie well below the dominant frequency of the arrival.</li>
+<li>Narrow passbands ring. A polarity that changes when the passband is changed is not a reliable observation; requiring agreement between two different causal passbands is a simple consistency check.</li>
+<li>Decimation applies an anti-alias filter. Digitizers often use linear-phase FIR filters for this, which are acausal and leave a small precursor before sharp onsets in the recorded data themselves.</li>
+</ul>
+<h3 id="arrival-picking-and-signaltonoise-ratio">Arrival Picking and Signal-to-Noise Ratio</h3>
+<p>The <span class="obsidian-red">signal-to-noise ratio</span> of an arrival compares a window after the onset with one before it, $$\mathrm{SNR}=\frac{A_{\text{signal}}}{A_{\text{noise}}}\qquad\text{or}\qquad \mathrm{SNR_{dB}}=20\lg\frac{A_{\text{signal}}}{A_{\text{noise}}},$$ with $A$ a root-mean-square or peak amplitude. A first-motion polarity is meaningful only if the first swing exceeds the noise amplitude by a clear margin; a pick on a weak, emergent arrival has an undetermined polarity even when its time is usable. Stacking $N$ records with independent noise improves the amplitude ratio by $\sqrt N$.</p>
+<p>The classical detector is the ratio of a short-term average to a long-term average of a characteristic function such as $x^2$ or the envelope: $$\frac{\mathrm{STA}}{\mathrm{LTA}}(t)=\frac{\frac{1}{N_s}\sum_{i=0}^{N_s-1}x_{t-i}^2}{\frac{1}{N_l}\sum_{i=0}^{N_l-1}x_{t-i}^2},\qquad N_s\ll N_l.$$ A detection is declared when the ratio exceeds a threshold. It responds after the onset, so it is a detector and gives only a rough time.</p>
+<p>An onset is refined by treating the record as two stationary segments with different statistics and locating the change point. With the Akaike information criterion, $$\mathrm{AIC}(k)=k\ln\operatorname{var}(x_{1:k})+(N-k-1)\ln\operatorname{var}(x_{k+1:N}),$$ the onset is the sample $k$ minimizing $\mathrm{AIC}$ within a window around the trigger.</p>
+<p>Relative arrival times between two similar waveforms are measured with the cross-correlation of <a href="#crosscorrelation-and-autocorrelation">Cross-Correlation and Autocorrelation</a>: the lag maximizing the correlation gives the delay, to a fraction of a sample after interpolation of the peak, and the peak value measures waveform similarity. Events with highly similar waveforms at common stations are nearly co-located, and their precise differential times are the input of relative location methods. A cross-correlation delay carries the sign of the correlation as well: a strongly negative peak between neighbouring events at one station indicates opposite polarity, which is a check on picked polarities.</p>
+<p>Convolutional neural networks trained on labelled waveforms now pick phases and classify polarities. Their output inherits the conventions of the training data, including the sensor type, the sampling rate, the filtering, and the definition of an &quot;up&quot; motion. Applied to different instruments or preprocessing, they should be validated on a manually checked subset before their polarities are used.</p>
 <h2 id="transform-tables">Transform Tables</h2>
 <h3 id="fourier-transform-pairs">Fourier Transform Pairs</h3>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>$x(t)$</th><th>$\mathcal{F}[x(t)]$</th></tr></thead><tbody><tr><td>$1$</td><td>$2\pi\,\delta(\omega)$</td></tr><tr><td>$\sin\omega_0 t$</td><td>$\dfrac{\pi}{j}\big[\delta(\omega-\omega_0) - \delta(\omega+\omega_0)\big]$</td></tr><tr><td>$\cos\omega_0 t$</td><td>$\pi\big[\delta(\omega-\omega_0) + \delta(\omega+\omega_0)\big]$</td></tr><tr><td>$\delta(t)$</td><td>$1$</td></tr><tr><td>$\delta&#039;(t)$</td><td>$j\omega$</td></tr><tr><td>$u(t)$</td><td>$\pi\,\delta(\omega) + \dfrac{1}{j\omega}$</td></tr><tr><td>$\dfrac{1}{t}$</td><td>$-j\pi\operatorname{sgn}\omega$</td></tr><tr><td>$u(t+t_0) - u(t-t_0)$</td><td>$\dfrac{2\sin\omega t_0}{\omega}$</td></tr><tr><td>$\dfrac{\sin\omega_0 t}{\pi t}$</td><td>$u(\omega+\omega_0) - u(\omega-\omega_0)$</td></tr><tr><td>$e^{-(t/\tau)^2}$</td><td>$\sqrt{\pi}\tau e^{-(\omega\tau/2)^2}$</td></tr></tbody></table></div>
@@ -337,7 +450,7 @@
 <h3 id="ztransform">Z-Transform</h3>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>$x[n]$</th><th>$\mathcal{Z}\{x[n]\}$</th><th>ROC</th></tr></thead><tbody><tr><td>$a^{n}u[n]$</td><td>$\dfrac{1}{1-az^{-1}}$</td><td>$\lvert z\rvert&gt;\lvert a\rvert$</td></tr><tr><td>$-a^{n}u[-n-1]$</td><td>$\dfrac{1}{1-az^{-1}}$</td><td>$\lvert z\rvert&lt;\lvert a\rvert$</td></tr><tr><td>$n\,a^{n}u[n]$</td><td>$\dfrac{az^{-1}}{(1-az^{-1})^{2}}$</td><td>$\lvert z\rvert&gt;\lvert a\rvert$</td></tr><tr><td>$\dfrac{(-1)^{n+1}a^{n}}{n}u[n-1]$</td><td>$\ln(1+az^{-1})$</td><td>$\lvert z\rvert&gt;\lvert a\rvert$</td></tr></tbody></table></div>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"classification-of-signals","level":1,"text":"Classification of Signals"},{"id":"operations-on-signals","level":1,"text":"Operations on Signals"},{"id":"elementary-signals-and-their-properties","level":1,"text":"Elementary Signals and Their Properties"},{"id":"sifting-property","level":2,"text":"Sifting Property"},{"id":"periodicity","level":2,"text":"Periodicity"},{"id":"even-odd-signals","level":2,"text":"Even / Odd Signals"},{"id":"real-imaginary-decomposition-of-a-complex-signal","level":2,"text":"Real / Imaginary Decomposition of a Complex Signal"},{"id":"norms-energy-and-power-signals","level":2,"text":"Norms, Energy and Power Signals"},{"id":"inner-product-and-correlation","level":1,"text":"Inner Product and Correlation"},{"id":"leastsquares-approximation","level":2,"text":"Least-Squares Approximation"},{"id":"crosscorrelation-and-autocorrelation","level":2,"text":"Cross-Correlation and Autocorrelation"},{"id":"basic-system-interconnections","level":1,"text":"Basic System Interconnections"},{"id":"system-properties","level":1,"text":"System Properties"},{"id":"lti-linear-timeinvariant-systems","level":1,"text":"LTI (Linear Time-Invariant) Systems"},{"id":"convolution-and-the-unit-impulse-response","level":2,"text":"Convolution and the Unit Impulse Response"},{"id":"timeshift-property-of-convolution","level":2,"text":"Time-Shift Property of Convolution"},{"id":"periodic-convolution-circledast","level":2,"text":"Periodic Convolution $\\circledast$"},{"id":"properties-of-lti-systems-via-the-impulse-response","level":2,"text":"Properties of LTI Systems via the Impulse Response"},{"id":"stability","level":2,"text":"Stability"},{"id":"systems-described-by-differential-difference-equations","level":1,"text":"Systems Described by Differential / Difference Equations"},{"id":"impulse-response","level":2,"text":"Impulse Response"},{"id":"free-forced-and-transient-steadystate-response","level":2,"text":"Free / Forced and Transient / Steady-State Response"},{"id":"blockdiagram-realizations","level":2,"text":"Block-Diagram Realizations"},{"id":"eigenfunctions-of-lti-systems","level":1,"text":"Eigenfunctions of LTI Systems"},{"id":"fourier-series","level":1,"text":"Fourier Series"},{"id":"cfs-continuous-fourier-series","level":2,"text":"CFS — Continuous Fourier Series"},{"id":"dfs-discrete-fourier-series","level":2,"text":"DFS — Discrete Fourier Series"},{"id":"fourier-transform","level":1,"text":"Fourier Transform"},{"id":"cft-continuous-fourier-transform","level":2,"text":"CFT — Continuous Fourier Transform"},{"id":"dtft-discretetime-fourier-transform","level":2,"text":"DTFT — Discrete-Time Fourier Transform"},{"id":"dft-discrete-fourier-transform","level":2,"text":"DFT — Discrete Fourier Transform"},{"id":"symmetry-properties","level":2,"text":"Symmetry Properties"},{"id":"timeshift-properties","level":2,"text":"Time-Shift Properties"},{"id":"filtering-with-lti-systems","level":1,"text":"Filtering with LTI Systems"},{"id":"sampling-theorem","level":1,"text":"Sampling Theorem"},{"id":"laplace-transform-and-ztransform","level":1,"text":"Laplace Transform and Z-Transform"},{"id":"relationship-to-the-fourier-transform-and-inverse-transforms","level":2,"text":"Relationship to the Fourier Transform (and Inverse Transforms)"},{"id":"inverse-systems","level":2,"text":"Inverse Systems"},{"id":"roc-of-h-s","level":2,"text":"ROC of $H(s)$"},{"id":"initialvalue-theorem","level":2,"text":"Initial-Value Theorem"},{"id":"finalvalue-theorem","level":2,"text":"Final-Value Theorem"},{"id":"parseval-s-relation","level":1,"text":"Parseval's Relation"},{"id":"hilbert-transform","level":1,"text":"Hilbert Transform"},{"id":"complex-frequency-domain-analysis-of-systems-described-by-differential-difference-equations","level":1,"text":"Complex Frequency Domain Analysis of Systems Described by Differential/Difference Equations"},{"id":"solving-a-differential-equation","level":2,"text":"Solving a Differential Equation"},{"id":"solving-a-difference-equation","level":2,"text":"Solving a Difference Equation"},{"id":"allpass-and-minimumphase-system","level":2,"text":"All-Pass and Minimum-Phase System"},{"id":"allpass-system","level":3,"text":"All-Pass System"},{"id":"minimumphase-system","level":3,"text":"Minimum-Phase System"},{"id":"blockdiagram-realizations-of-system-functions","level":2,"text":"Block-Diagram Realizations of System Functions"},{"id":"transform-tables","level":1,"text":"Transform Tables"},{"id":"fourier-transform-pairs","level":2,"text":"Fourier Transform Pairs"},{"id":"laplace-transform","level":2,"text":"Laplace Transform"},{"id":"ztransform","level":2,"text":"Z-Transform"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"classification-of-signals","level":1,"text":"Classification of Signals"},{"id":"operations-on-signals","level":1,"text":"Operations on Signals"},{"id":"elementary-signals-and-their-properties","level":1,"text":"Elementary Signals and Their Properties"},{"id":"sifting-property","level":2,"text":"Sifting Property"},{"id":"periodicity","level":2,"text":"Periodicity"},{"id":"even-odd-signals","level":2,"text":"Even / Odd Signals"},{"id":"real-imaginary-decomposition-of-a-complex-signal","level":2,"text":"Real / Imaginary Decomposition of a Complex Signal"},{"id":"norms-energy-and-power-signals","level":2,"text":"Norms, Energy and Power Signals"},{"id":"inner-product-and-correlation","level":1,"text":"Inner Product and Correlation"},{"id":"leastsquares-approximation","level":2,"text":"Least-Squares Approximation"},{"id":"crosscorrelation-and-autocorrelation","level":2,"text":"Cross-Correlation and Autocorrelation"},{"id":"basic-system-interconnections","level":1,"text":"Basic System Interconnections"},{"id":"system-properties","level":1,"text":"System Properties"},{"id":"lti-linear-timeinvariant-systems","level":1,"text":"LTI (Linear Time-Invariant) Systems"},{"id":"convolution-and-the-unit-impulse-response","level":2,"text":"Convolution and the Unit Impulse Response"},{"id":"timeshift-property-of-convolution","level":2,"text":"Time-Shift Property of Convolution"},{"id":"periodic-convolution-circledast","level":2,"text":"Periodic Convolution $\\circledast$"},{"id":"properties-of-lti-systems-via-the-impulse-response","level":2,"text":"Properties of LTI Systems via the Impulse Response"},{"id":"stability","level":2,"text":"Stability"},{"id":"systems-described-by-differential-difference-equations","level":1,"text":"Systems Described by Differential / Difference Equations"},{"id":"impulse-response","level":2,"text":"Impulse Response"},{"id":"free-forced-and-transient-steadystate-response","level":2,"text":"Free / Forced and Transient / Steady-State Response"},{"id":"blockdiagram-realizations","level":2,"text":"Block-Diagram Realizations"},{"id":"eigenfunctions-of-lti-systems","level":1,"text":"Eigenfunctions of LTI Systems"},{"id":"fourier-series","level":1,"text":"Fourier Series"},{"id":"cfs-continuous-fourier-series","level":2,"text":"CFS — Continuous Fourier Series"},{"id":"dfs-discrete-fourier-series","level":2,"text":"DFS — Discrete Fourier Series"},{"id":"fourier-transform","level":1,"text":"Fourier Transform"},{"id":"cft-continuous-fourier-transform","level":2,"text":"CFT — Continuous Fourier Transform"},{"id":"dtft-discretetime-fourier-transform","level":2,"text":"DTFT — Discrete-Time Fourier Transform"},{"id":"dft-discrete-fourier-transform","level":2,"text":"DFT — Discrete Fourier Transform"},{"id":"symmetry-properties","level":2,"text":"Symmetry Properties"},{"id":"timeshift-properties","level":2,"text":"Time-Shift Properties"},{"id":"filtering-with-lti-systems","level":1,"text":"Filtering with LTI Systems"},{"id":"sampling-theorem","level":1,"text":"Sampling Theorem"},{"id":"laplace-transform-and-ztransform","level":1,"text":"Laplace Transform and Z-Transform"},{"id":"relationship-to-the-fourier-transform-and-inverse-transforms","level":2,"text":"Relationship to the Fourier Transform (and Inverse Transforms)"},{"id":"inverse-systems","level":2,"text":"Inverse Systems"},{"id":"roc-of-h-s","level":2,"text":"ROC of $H(s)$"},{"id":"initialvalue-theorem","level":2,"text":"Initial-Value Theorem"},{"id":"finalvalue-theorem","level":2,"text":"Final-Value Theorem"},{"id":"parseval-s-relation","level":1,"text":"Parseval's Relation"},{"id":"hilbert-transform","level":1,"text":"Hilbert Transform"},{"id":"complex-frequency-domain-analysis-of-systems-described-by-differential-difference-equations","level":1,"text":"Complex Frequency Domain Analysis of Systems Described by Differential/Difference Equations"},{"id":"solving-a-differential-equation","level":2,"text":"Solving a Differential Equation"},{"id":"solving-a-difference-equation","level":2,"text":"Solving a Difference Equation"},{"id":"allpass-and-minimumphase-system","level":2,"text":"All-Pass and Minimum-Phase System"},{"id":"allpass-system","level":3,"text":"All-Pass System"},{"id":"minimumphase-system","level":3,"text":"Minimum-Phase System"},{"id":"blockdiagram-realizations-of-system-functions","level":2,"text":"Block-Diagram Realizations of System Functions"},{"id":"correlation-detection-and-image-registration","level":1,"text":"Correlation Detection and Image Registration"},{"id":"matched-filter","level":2,"text":"Matched Filter"},{"id":"chirp-and-pulse-compression","level":2,"text":"Chirp and Pulse Compression"},{"id":"correlation-in-two-dimensions","level":2,"text":"Correlation in Two Dimensions"},{"id":"image-registration","level":2,"text":"Image Registration"},{"id":"image-processing","level":1,"text":"Image Processing"},{"id":"images-as-arrays","level":2,"text":"Images as Arrays"},{"id":"point-operations","level":2,"text":"Point Operations"},{"id":"spatial-filtering","level":2,"text":"Spatial Filtering"},{"id":"stacking","level":2,"text":"Stacking"},{"id":"colour","level":2,"text":"Colour"},{"id":"shaded-relief","level":2,"text":"Shaded Relief"},{"id":"seismic-signal-processing","level":1,"text":"Seismic Signal Processing"},{"id":"instrument-response","level":2,"text":"Instrument Response"},{"id":"causal-and-zerophase-filtering","level":2,"text":"Causal and Zero-Phase Filtering"},{"id":"arrival-picking-and-signaltonoise-ratio","level":2,"text":"Arrival Picking and Signal-to-Noise Ratio"},{"id":"transform-tables","level":1,"text":"Transform Tables"},{"id":"fourier-transform-pairs","level":2,"text":"Fourier Transform Pairs"},{"id":"laplace-transform","level":2,"text":"Laplace Transform"},{"id":"ztransform","level":2,"text":"Z-Transform"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -1065,7 +1178,262 @@ For a large system, we can decompose $H$ into sums or products, corresponding to
 >![Screenshot 2026-06-17 at 12.42.37](../attachments/Screenshot%202026-06-17%20at%2012.42.37-optimized.webp){width=401}
 >![Screenshot 2026-06-17 at 12.43.04](../attachments/Screenshot%202026-06-17%20at%2012.43.04-optimized.webp){width=401}
 
+# Correlation Detection and Image Registration
 
+The cross-correlation of [Cross-Correlation and Autocorrelation](#crosscorrelation-and-autocorrelation) measures the similarity of two signals as a function of the shift between them. This chapter collects its uses: finding a known waveform in noise, measuring delays, and aligning images.
+
+## Matched Filter
+
+Let a known real waveform $g$ of energy $E_g=\sum_ng[n]^2$ arrive with unknown amplitude $A$ and delay $n_0$ in white noise of variance $\sigma^2$:
+$$x[n]=A\,g[n-n_0]+w[n].$$
+Correlating the record with the waveform gives
+$$R_{xg}[m]=\sum_nx[n+m]\,g[n]=A\,R_{gg}[m-n_0]+\sum_nw[n+m]\,g[n].$$
+The first term is the autocorrelation of $g$ centred on the delay, with peak value $AE_g$ at $m=n_0$; the second is noise of variance $\sigma^2E_g$. By the expression in [Convolution and the Unit Impulse Response](#convolution-and-the-unit-impulse-response), this correlation is the output of the LTI system with impulse response $h[n]=g[-n]$, the <span style="color: red;">matched filter</span>.
+
+>[!THEOREM]
+>Among all linear filters, the matched filter maximizes the ratio of the squared peak signal to the noise variance at the output, and the maximum is
+>$$\boxed{\mathrm{SNR_{out}}=\frac{A^2E_g}{\sigma^2}}$$
+
+>[!PROOF]
+>For a filter $h$, the output at the delay is $A\sum_kh[k]g[-k]$ and the noise variance is $\sigma^2\sum_kh[k]^2$. By the Cauchy–Schwarz inequality, $\big(\sum_kh[k]g[-k]\big)^2\le\sum_kh[k]^2\sum_kg[k]^2$, with equality if and only if $h[k]\propto g[-k]$. $\square$
+
+The output ratio depends on the energy of the waveform and not on its shape. A waveform of $N$ samples and amplitude comparable to the noise is detected with a ratio of order $N$, although it is invisible in the record. The noise must be white; for coloured noise the record and the template are first filtered to whiten it.
+
+Practical points:
+
+- Lag convention. For sequences of length $N$, `xcorr` returns lags $-(N-1),\dots,N-1$, so the zero lag is at index $N$ and the index of the peak must be converted to a lag before it is read as a delay.
+- Normalization. The correlation coefficient
+  $$\mathrm{CC}[m]=\frac{\sum_n(x[n+m]-\bar x_m)(g[n]-\bar g)}{\sqrt{\sum_n(x[n+m]-\bar x_m)^2\sum_n(g[n]-\bar g)^2}}\in[-1,1],$$
+  with $\bar x_m$ the mean of the record over the window, is insensitive to the amplitude of the record, and a fixed threshold can be applied to it. Without the mean removal and the normalization, the correlation is largest wherever the record itself is large.
+- Threshold. Where no signal is present, the output is noise. A detection is declared when the output exceeds a multiple, commonly $8$ to $9$, of its median absolute deviation.
+- Template matching. In seismology the template is the waveform of a known event, and the detector finds repeating events and tremor far below the noise level, summing the correlations over stations and components. It finds only events that resemble the template, at nearly the same location.
+- Relative delays. The lags of the correlation peaks at different stations give the differences in arrival time, and the earliest arrival identifies the station nearest the source if the velocity is uniform.
+
+## Chirp and Pulse Compression
+
+A <span style="color: red;">chirp</span> is a sinusoid whose frequency changes with time. The linear chirp of duration $T$ sweeping from $f_0$ to $f_1$ is
+$$s(t)=\cos\Big[2\pi\Big(f_0t+\frac{\kappa}{2}t^2\Big)\Big],\quad 0\le t\le T,\qquad \kappa=\frac{f_1-f_0}{T},$$
+with instantaneous frequency $f_0+\kappa t$ and bandwidth $B=|f_1-f_0|$. The sampling rate must exceed twice the highest frequency in the sweep, by [Sampling Theorem](#sampling-theorem).
+
+The autocorrelation of a chirp is a narrow pulse of width about $1/B$, whatever the duration $T$, since the width of an autocorrelation is set by the bandwidth of the signal. Correlating an echo with the transmitted chirp therefore compresses a long pulse into a short one:
+$$\text{compression ratio}=\frac{T}{1/B}=TB.$$
+The product $TB$ is also the gain in signal-to-noise ratio. A radar or sonar can thus transmit a long pulse of modest peak power, which carries large energy, and still obtain the range resolution $\dfrac{c}{2B}$ of a short pulse. Two echoes separated by more than $1/B$ are resolved even though the chirps themselves overlap in the record.
+
+>[!EXAMPLE]
+>A chirp from $10$ Hz to $0.5$ Hz lasting $3$ s has $B=9.5$ Hz and $TB=28.5$: the compressed pulse is about $0.1$ s wide. Sampled at $100$ Hz it has $300$ samples and energy $E_g\approx150$, so an echo of amplitude $A$ in noise of standard deviation $\sigma$ gives an output ratio of $150A^2/\sigma^2$. Detection at a ratio of $25$ is possible down to $A/\sigma\approx0.4$, an echo well below the noise.
+
+The compressed pulse of a linear chirp has side lobes $13$ dB below the peak, which can hide a weak echo next to a strong one. Tapering the template lowers them at the cost of a wider main lobe.
+
+## Correlation in Two Dimensions
+
+For images $f$ and a smaller template $t$, the cross-correlation is
+$$c[u,v]=\sum_{x,y}f[x+u,\ y+v]\,t[x,y],$$
+and the position of its maximum locates the template in the image. Computed directly it costs $O(N^2M^2)$ operations for an $N\times N$ image and an $M\times M$ template. Since correlation is convolution with the reversed template, the [DFT — Discrete Fourier Transform](#dft-discrete-fourier-transform) gives
+$$c=\mathcal F^{-1}\big\{F\cdot T^*\big\},$$
+at a cost of $O(N^2\log N)$, with both arrays zero-padded to a common size to avoid wrap-around.
+
+The raw correlation is dominated by brightness: a bright region of the image correlates strongly with any positive template. Subtracting the mean of the template, and of the image, removes this bias, and dividing by the local standard deviations gives the normalized cross-correlation, the two-dimensional form of the coefficient above. Without the mean removal the peak is generally in the wrong place.
+
+## Image Registration
+
+Two images of the same scene taken at different times or from slightly different positions must be aligned before they can be compared. <span style="color: red;">Image registration</span> (co-registration) estimates the mapping between their pixel coordinates.
+
+For a pure translation, the offset is the position of the correlation peak relative to zero lag. Persistent bright point scatterers visible in both images provide a check. The peak of the sampled correlation is located only to the nearest pixel; a sub-pixel estimate is obtained by fitting a parabola through the peak value $c_0$ and its two neighbours $c_{-1}$, $c_{+1}$ in each direction,
+$$\delta=\frac{c_{-1}-c_{+1}}{2\,(c_{-1}-2c_0+c_{+1})},\qquad|\delta|\le\frac12,$$
+or by interpolating the correlation surface onto a finer grid by zero-padding its spectrum. Radar interferometry requires alignment to about $0.1$ pixel, since larger errors destroy the coherence of the phase.
+
+The offset is in general not constant over the image. For two radar images acquired from slightly different orbits it varies with range, because the difference in viewing geometry stretches one image relative to the other, and with azimuth, because the orbits are not parallel and the pulse timing differs. The procedure is:
+
+1. Divide the image into a grid of windows, and in each one estimate the range and azimuth offsets by sub-pixel correlation within a search region.
+2. Discard windows with low correlation or outlying offsets.
+3. Fit a smooth mapping to the remaining offsets by the least squares of [Fitting](../math/numerical_analysis.html#fitting). The affine model
+   $$r'=c_0r+c_1a+c_2,\qquad a'=d_0r+d_1a+d_2$$
+   has six parameters and accounts for translation, scaling, rotation and shear.
+4. Resample one image onto the grid of the other with the fitted mapping.
+
+The window size is a compromise. A large window averages over more pixels, which gives a sharper and more reliable peak, but it also averages over the variation of the offset and smooths real differences such as ground displacement. A small window follows the variation but gives noisy estimates and fails over water and vegetation, where the correlation is low. The search region must be large enough to contain the true offset.
+
+The residual offsets after removal of the fitted mapping are themselves a measurement: where the ground has moved by a significant fraction of a pixel, as in a large earthquake or on a glacier, they give the displacement directly. This is pixel-offset tracking, which is less precise than interferometric phase but works where the phase is incoherent, and measures the along-track component that the phase cannot.
+
+# Image Processing
+
+A digital image is a two-dimensional discrete signal $f[x,y]$, and a colour image is three of them. The operations of this chapter are of three kinds: point operations, which change each pixel by a rule depending only on its own value; neighbourhood operations, which are two-dimensional LTI filters; and operations on several images.
+
+## Images as Arrays
+
+A grey-scale image stored with $b$ bits per pixel takes the integer values $0,\dots,L-1$, with $L=2^b$: $256$ levels for the usual $8$ bits, and $4096$ to $65536$ for the $12$ to $16$ bits of raw sensor data. A colour image has three channels, red, green and blue (RGB).
+
+Integer arithmetic on images saturates and rounds: in $8$ bits, $200+100=255$ and $100-200=0$. Images are therefore converted to floating point before any computation, usually scaled to $[0,1]$, and converted back, with clipping, only for display or storage. Forgetting the conversion is the most common source of wrong results.
+
+The <span style="color: red;">histogram</span> $h[k]$ of an image is the number of pixels with value $k$. Divided by the number of pixels $N$ it is an estimate $p[k]=h[k]/N$ of the probability distribution of the pixel values. An image whose histogram is crowded into a small part of the range has low contrast.
+
+## Point Operations
+
+A point operation replaces each value $r$ by $s=T(r)$, with $T$ usually increasing. Since it acts on values and not on positions, it changes the histogram and nothing else.
+
+- Linear stretch: $s=ar+b$. The gain $a$ changes the contrast and the offset $b$ the brightness; values outside the range are clipped.
+- Gamma: $s=r^{1/\gamma}$ for $r\in[0,1]$. With $\gamma>1$ the dark values are expanded and the bright ones compressed.
+- <span style="color: red;">Histogram equalization</span>: the transformation is the cumulative distribution of the image itself,
+  $$\boxed{s=T(r)=(L-1)\sum_{k=0}^{r}p[k]}$$
+
+>[!THEOREM]
+>If $r$ is a continuous random variable with distribution function $F$, then $s=F(r)$ is uniformly distributed on $[0,1]$.
+
+>[!PROOF]
+>For $0\le u\le1$, $P(s\le u)=P\big(r\le F^{-1}(u)\big)=F\big(F^{-1}(u)\big)=u$. $\square$
+
+Equalization thus spreads the values so that every level is used about equally, expanding the contrast in the ranges of value where most pixels lie. For a discrete image the result is only approximately flat, since pixels with the same value cannot be separated. The method has no parameters, which is also its weakness: a large uniform region dominates the cumulative distribution. In a night-time image of the Earth against black space, the background occupies most of the pixels, and equalization pushes everything else toward white. A linear rescaling afterwards, or equalization within local windows (adaptive equalization), or excluding the background from the histogram, corrects this.
+
+## Spatial Filtering
+
+A neighbourhood operation replaces each pixel by a weighted sum of its neighbours,
+$$g[x,y]=\sum_{i,j}k[i,j]\,f[x-i,\ y-j]=(f*k)[x,y],$$
+the two-dimensional form of [Convolution and the Unit Impulse Response](#convolution-and-the-unit-impulse-response). The array $k$ is the kernel, the impulse response of the filter, and its Fourier transform is the frequency response. Correlation, [Correlation in Two Dimensions](#correlation-in-two-dimensions), differs from convolution by a reversal of the kernel, which has no effect for symmetric kernels. At the edges of the image the missing neighbours are supplied by zero padding, replication or reflection, or the output is restricted to the pixels where the kernel fits entirely.
+
+| Kernel | Sum of weights | Effect |
+| --- | --- | --- |
+| $\dfrac19\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}$ | $1$ | Low-pass: local mean, smooths and blurs |
+| $\begin{pmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{pmatrix}$ | $0$ | Sobel: derivative in $x$, smoothed in $y$ |
+| $\begin{pmatrix}0&1&0\\1&-4&1\\0&1&0\end{pmatrix}$ | $0$ | Discrete Laplacian $\nabla^2f$ |
+| $\begin{pmatrix}-1&-1&-1\\-1&8&-1\\-1&-1&-1\end{pmatrix}$ | $0$ | Negative Laplacian including the diagonals |
+
+A kernel whose weights sum to $1$ preserves the mean brightness. One whose weights sum to $0$ gives zero in uniform regions and responds only where the image changes: it is a high-pass filter. The last kernel is $9$ times the difference between a pixel and the mean of its $3\times3$ neighbourhood, so its output is the detail that a local average removes.
+
+<span style="color: red;">Edges</span> are the places where the brightness changes abruptly. The gradient magnitude $\sqrt{g_x^2+g_y^2}$, from two derivative kernels, is large on edges and gives their orientation; the Laplacian changes sign across an edge and needs no choice of direction. Differentiation amplifies noise, the second derivative more than the first, so edge detectors smooth before differentiating.
+
+Adding the high-pass output back to the image sharpens it,
+$$g=f+\alpha\,(f*k_{\text{hp}}),$$
+which is unsharp masking: the edges are steepened and overshoot slightly on each side, which the eye reads as sharpness. The parameter $\alpha$ sets the strength, and noise is amplified along with the detail.
+
+## Stacking
+
+Averaging $N$ registered images of the same scene with independent noise of standard deviation $\sigma$ leaves the scene unchanged and reduces the noise to
+$$\sigma_{\text{stack}}=\frac{\sigma}{\sqrt N},$$
+so the signal-to-noise ratio grows as $\sqrt N$. This is <span style="color: red;">stacking</span>, the basic method of astronomical imaging and of seismic data processing. Sixteen frames halve the noise twice; each further halving costs four times as many.
+
+Subtracting the stack from a single frame leaves an estimate of the noise of that frame, whose histogram shows its distribution; its variance is $\sigma^2(1-1/N)$, slightly less than $\sigma^2$ because the frame is part of the stack. The conditions matter: the frames must be aligned, as in [Image Registration](#image-registration), and the noise must be independent between frames with zero mean. Anything common to all frames, such as a fixed pattern of the detector, is not reduced. The median of the frames may replace the mean to reject outliers such as cosmic-ray hits.
+
+## Colour
+
+Colour spaces are different coordinates for the same three numbers. RGB describes how a colour is produced; HSV describes how it is perceived.
+
+| Coordinate | Meaning | Range |
+| --- | --- | --- |
+| Hue $h$ | Position on the colour circle: red, yellow, green, cyan, blue, magenta | $0^\circ$–$360^\circ$ |
+| Saturation $s$ | Purity: $0$ is grey, $1$ a pure colour | $0$–$1$ |
+| Value $v$ | Brightness of the strongest channel, $\max(R,G,B)$ | $0$–$1$ |
+
+Black is $v=0$ and white is $s=0,\ v=1$. Instructions such as lighten, darken or desaturate are simple in HSV and awkward in RGB.
+
+A camera sensor does not record display-ready colours. Its photosites lie under a mosaic of colour filters, the Bayer pattern, from which the three channels are interpolated, and the responses of the filters differ from the primaries of a display. The simplest processing chain has two steps. First a linear <span style="color: red;">colour correction matrix</span> maps the sensor values to the standard primaries,
+$$\begin{pmatrix}r_c\\g_c\\b_c\end{pmatrix}=C\begin{pmatrix}r_{\text{raw}}\\g_{\text{raw}}\\b_{\text{raw}}\end{pmatrix},\qquad C\in\mathbb R^{3\times3},$$
+with $C$ found by least squares from an image of a chart of known colours, as described in [Fitting](../math/numerical_analysis.html#fitting). Then the linear values are gamma-encoded for storage and display,
+$$r=r_c^{1/\gamma},\qquad\gamma\approx2.2.$$
+The encoding assigns more of the available levels to dark tones, to which vision is more sensitive, and the display applies the inverse. A mid-grey of linear reflectance $0.18$ is stored as $0.18^{1/2.2}=0.46$, near the middle of the range. The order of operations matters: colour correction, averaging, filtering and any other arithmetic that represents the mixing of light must be done on linear values, before the gamma encoding. A raw image displayed without the encoding looks dark and too contrasty.
+
+## Shaded Relief
+
+A grid of elevations $z(x,y)$ shown with a colour map alone conveys heights but little of the shape of the surface. Shaded relief adds an artificial illumination: slopes facing a light source are brightened and those facing away are darkened. With the light at azimuth $\alpha$, measured clockwise from north, the unit vector pointing horizontally toward it is $\hat{\mathbf s}=(\sin\alpha,\ \cos\alpha)$, and the intensity is taken from the slope in that direction,
+$$I=N\big(-\hat{\mathbf s}\cdot\nabla z\big),$$
+where the gradient is computed by central differences and $N$ maps the slopes into $[-1,1]$. The simplest $N$ is linear, a division by a reference gradient with clipping. A saturating function such as $\dfrac2\pi\arctan(g/g_0)$ or $\tanh(g/g_0)$ keeps detail in both gentle and steep terrain, where the linear map either leaves the plains flat or clips the mountains. The reference gradient $g_0$ sets the strength of the shading, and adding a constant to $I$ makes the whole image brighter or darker.
+
+The intensity then modifies the colour of each pixel in HSV, leaving the hue, which encodes the elevation, unchanged. In the convention of the Generic Mapping Tools,
+
+- $I=0$ leaves the colour unchanged;
+- $I>0$ moves $(s,v)$ linearly toward $(s_{\max},v_{\max})=(0.1,\ 1)$, toward white;
+- $I<0$ moves $(s,v)$ linearly toward $(s_{\min},v_{\min})=(1,\ 0.3)$, toward a dark saturated colour.
+
+The end points stop short of pure white and black, so that fully lit and fully shaded slopes keep some colour. The light is conventionally placed in the northwest: with light from below, the eye tends to see valleys as ridges. A single direction hides features parallel to it, so linear structures such as faults are examined with several azimuths.
+
+
+
+# Seismic Signal Processing
+
+A seismogram is the ground motion filtered by the instrument and by every processing step applied afterwards. The tools of the earlier chapters apply directly; this chapter collects what they imply for measuring arrival times and first-motion polarities.
+
+## Instrument Response
+
+A seismometer is an LTI system in the sense of [LTI (Linear Time-Invariant) Systems](#lti-linear-timeinvariant-systems). An inertial sensor consists of a mass on a spring with a damper; with natural angular frequency $\omega_0$ and damping ratio $h$, the motion $z$ of the mass relative to the frame obeys
+$$\ddot z+2h\omega_0\dot z+\omega_0^2z=-\ddot u,$$
+where $u$ is the ground displacement. A coil moving in a magnetic field gives a voltage proportional to $\dot z$, so the transfer function from ground velocity to output is
+$$\boxed{H(s)=\frac{G\,s^2}{s^2+2h\omega_0s+\omega_0^2}}$$
+with $G$ the generator constant in V s m$^{-1}$. This is a second-order high-pass filter: flat above the corner frequency $f_0=\omega_0/2\pi$, falling as $f^2$ below it. The <span style="color: red;">instrument response</span> of the whole channel is this function multiplied by the gains and filters of the digitizer, and it is distributed as a list of poles and zeros with a normalization constant.
+
+| | Geophone | Broadband seismometer |
+| --- | --- | --- |
+| Principle | Passive mass, spring and coil | Force-feedback: the mass is held fixed and the restoring force is measured |
+| Corner period | $0.1$–$1$ s ($f_0$ of $1$–$10$ Hz) | $30$–$360$ s |
+| Flat velocity band | Above $f_0$ | From the corner period up to tens of hertz |
+| Typical use | Local microearthquakes, dense arrays | Regional and teleseismic waves, moment tensors |
+
+The phase of the response matters as much as its amplitude. For a geophone with $f_0=4.5$ Hz and $h=0.7$:
+
+| Frequency | $1$ Hz | $2$ Hz | $4.5$ Hz | $10$ Hz | $20$ Hz |
+| --- | --- | --- | --- | --- | --- |
+| $\lvert H\rvert/G$ | $0.05$ | $0.20$ | $0.71$ | $0.98$ | $1.00$ |
+| Phase advance | $162^\circ$ | $142^\circ$ | $90^\circ$ | $38^\circ$ | $18^\circ$ |
+
+Below the corner frequency the output is strongly attenuated and its phase is advanced by up to $180^\circ$. A signal with energy near or below $f_0$ therefore has a waveform different from the ground velocity, and two instrument types record the same arrival with different shapes.
+
+Removing the response (deconvolution) divides the spectrum by $H$, as with the inverse systems of [Inverse Systems](#inverse-systems):
+$$\hat V(\omega)=\frac{Y(\omega)}{H(j\omega)}.$$
+Where $|H|$ is small the division amplifies noise without bound, so the result is always band-limited, either by a pre-filter that tapers the spectrum to zero outside the usable band, or by a water level, which replaces $|H|$ by $\max(|H|,\gamma\max|H|)$.
+
+Polarity conventions are a separate matter from the response. By convention a positive vertical output means upward ground motion, but the wiring and orientation of a sensor can reverse the sign, and the reversal is not always recorded in the metadata. Polarity should be verified from data, for example with the first motions of large teleseismic earthquakes, whose polarity is predictable and nearly the same across a small array. Stations of one sensor type deployed in one way tend to be reversed together.
+
+## Causal and Zero-Phase Filtering
+
+A filter is causal if $h(t)=0$ for $t<0$. Its output before the onset of the signal is exactly zero, but the waveform after the onset is delayed and distorted, by an amount described by the <span style="color: red;">group delay</span>
+$$\tau_g(\omega)=-\frac{\mathrm{d}}{\mathrm{d}\omega}\arg H(j\omega).$$
+Among causal filters with a given amplitude response, the minimum-phase one of [All-Pass and Minimum-Phase System](#allpass-and-minimumphase-system) has the smallest group delay and concentrates its energy at the front.
+
+A <span style="color: red;">zero-phase filter</span> is obtained by filtering forward in time and then backward. The effective response is
+$$H_{\text{zp}}(\omega)=|H(j\omega)|^2,$$
+which is real and nonnegative, so no frequency is delayed and peaks stay in place. Its impulse response is the autocorrelation of $h$, which is even in $t$. It is therefore acausal.
+
+>[!THEOREM]
+>A filter with real frequency response, other than a pure gain, is not causal. Applied to a signal that vanishes before $t_0$, it generally produces nonzero output before $t_0$.
+
+>[!PROOF]
+>If $H(\omega)$ is real, then $h(-t)=h(t)^*$, because the Fourier transform of $h(-t)^*$ is $H(\omega)^*=H(\omega)$. If $h$ also vanished for $t<0$, it would vanish for $t>0$ as well, leaving only a multiple of $\delta(t)$. Otherwise $h(t)\ne0$ for some $t<0$, and $y(t)=\int h(t-\tau)x(\tau)\,\mathrm{d}\tau$ picks up contributions from $\tau>t$. $\square$
+
+The consequence for first motions is direct. An impulsive arrival is one-sided: nothing before the onset, then a first swing whose sign is the polarity. A zero-phase band-pass filter spreads part of the energy to times before the onset, as a precursory oscillation whose first visible swing may have either sign.
+
+>[!EXAMPLE]
+>Take the one-sided pulse $x(t)=\dfrac t\tau e^{1-t/\tau}$ for $t\ge0$ with $\tau=0.02$ s, which is positive throughout and peaks at $t=0.02$ s. Apply a fourth-order Butterworth band-pass filter.
+>
+>| Passband | Causal: output before $t=0$ | Causal: first swing | Zero-phase: largest precursor relative to peak | Zero-phase: first swing above $2\%$ of peak |
+>| --- | --- | --- | --- | --- |
+>| $1$–$20$ Hz | $0$ | Positive | $0.22$ | Negative, at $t=-0.38$ s |
+>| $4$–$20$ Hz | $0$ | Positive | $0.60$ | Negative, at $t=-0.32$ s |
+>| $1$–$10$ Hz | $0$ | Positive | $0.46$ | Positive, at $t=-0.77$ s |
+>
+>The causal filter keeps the onset time and the polarity, and delays the peak from $0.020$ s to $0.043$ s in the first case. The zero-phase filter keeps the peak near its place and creates a precursor that starts hundreds of milliseconds early; reading the first swing would give the wrong polarity in two of the three cases.
+
+Rules that follow:
+
+- For onset times and first-motion polarities, use the unfiltered record where the noise allows, and otherwise a causal, preferably minimum-phase, filter. Zero-phase filters are appropriate for measurements made on peaks or on whole waveforms, such as cross-correlation delays and amplitudes.
+- A high-pass corner inside the signal band differentiates the pulse and adds side lobes, even when the filter is causal. The low corner should lie well below the dominant frequency of the arrival.
+- Narrow passbands ring. A polarity that changes when the passband is changed is not a reliable observation; requiring agreement between two different causal passbands is a simple consistency check.
+- Decimation applies an anti-alias filter. Digitizers often use linear-phase FIR filters for this, which are acausal and leave a small precursor before sharp onsets in the recorded data themselves.
+
+## Arrival Picking and Signal-to-Noise Ratio
+
+The <span style="color: red;">signal-to-noise ratio</span> of an arrival compares a window after the onset with one before it,
+$$\mathrm{SNR}=\frac{A_{\text{signal}}}{A_{\text{noise}}}\qquad\text{or}\qquad \mathrm{SNR_{dB}}=20\lg\frac{A_{\text{signal}}}{A_{\text{noise}}},$$
+with $A$ a root-mean-square or peak amplitude. A first-motion polarity is meaningful only if the first swing exceeds the noise amplitude by a clear margin; a pick on a weak, emergent arrival has an undetermined polarity even when its time is usable. Stacking $N$ records with independent noise improves the amplitude ratio by $\sqrt N$.
+
+The classical detector is the ratio of a short-term average to a long-term average of a characteristic function such as $x^2$ or the envelope:
+$$\frac{\mathrm{STA}}{\mathrm{LTA}}(t)=\frac{\frac{1}{N_s}\sum_{i=0}^{N_s-1}x_{t-i}^2}{\frac{1}{N_l}\sum_{i=0}^{N_l-1}x_{t-i}^2},\qquad N_s\ll N_l.$$
+A detection is declared when the ratio exceeds a threshold. It responds after the onset, so it is a detector and gives only a rough time.
+
+An onset is refined by treating the record as two stationary segments with different statistics and locating the change point. With the Akaike information criterion,
+$$\mathrm{AIC}(k)=k\ln\operatorname{var}(x_{1:k})+(N-k-1)\ln\operatorname{var}(x_{k+1:N}),$$
+the onset is the sample $k$ minimizing $\mathrm{AIC}$ within a window around the trigger.
+
+Relative arrival times between two similar waveforms are measured with the cross-correlation of [Cross-Correlation and Autocorrelation](#crosscorrelation-and-autocorrelation): the lag maximizing the correlation gives the delay, to a fraction of a sample after interpolation of the peak, and the peak value measures waveform similarity. Events with highly similar waveforms at common stations are nearly co-located, and their precise differential times are the input of relative location methods. A cross-correlation delay carries the sign of the correlation as well: a strongly negative peak between neighbouring events at one station indicates opposite polarity, which is a check on picked polarities.
+
+Convolutional neural networks trained on labelled waveforms now pick phases and classify polarities. Their output inherits the conventions of the training data, including the sensor type, the sampling rate, the filtering, and the definition of an "up" motion. Applied to different instruments or preprocessing, they should be validated on a manually checked subset before their polarities are used.
 
 # Transform Tables
 

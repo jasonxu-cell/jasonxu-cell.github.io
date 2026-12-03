@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Geodynamics, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Geodynamics | Yang">
+    <meta property="og:description" content="Study notes by Yang on Geodynamics, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/geoscience/geodynamics.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Geodynamics | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Geodynamics, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Geodynamics | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../geoscience.html" class="article-back-link">&larr; Geoscience</a>
+            <h1>Geodynamics</h1>
+            <p>Note about Geodynamics.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Lithosphere</span>
+                    <span>Rheology</span>
+                    <span>Mantle Convection</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>Why do the plates move, and what resists their motion?</li>
+<li>How does the Earth lose its heat, and what temperature does the interior have?</li>
+<li>Why does the same rock break in an earthquake and flow over geological time?</li>
+<li>How much load can the lithosphere carry, and what does its bending tell about its strength?</li>
+<li>How does a source at depth, such as a magma chamber or a compacting reservoir, deform the surface, and what can be recovered about it?</li>
+<li>How is the viscosity of the mantle measured?</li>
+<li>Why does the mantle convect, and what sets the plate velocities and the surface heat flow?</li>
+</ul>
+<p>Geodynamics treats the solid Earth as a continuum that is elastic on the time scale of seismic waves and viscous on the time scale of mantle flow. The same few equations, conservation of mass, momentum and energy with a constitutive law, are applied with different approximations at each scale.</p>
+<h2 id="stress-and-strain-in-the-lithosphere">Stress and Strain in the Lithosphere</h2>
+<h3 id="lithostatic-stress">Lithostatic Stress</h3>
+<p>The stress tensor and its principal values are defined in <a href="../physics/mechanism.html#cauchy-s-stress-formula">Cauchy&#039;s Stress Formula</a> and <a href="../physics/mechanism.html#principal-stress">Principal Stress</a>. In geodynamics compressive stress is usually taken positive. The weight of the overlying rock gives the vertical normal stress $$\sigma_{zz}(z)=\int_0^z\rho(z&#039;)g\,\mathrm{d}z&#039;.$$ If the rock cannot support shear stress over the time scale considered, the state is hydrostatic, $\sigma_{xx}=\sigma_{yy}=\sigma_{zz}=p$. This is the <span class="obsidian-red">lithostatic pressure</span>. For crustal density $2800$ kg/m³ it increases by $27$ MPa per kilometre, and for mantle density $3300$ kg/m³ by $32$ MPa per kilometre.</p>
+<p>The departure from this state is what drives deformation. It is described by the deviatoric stress $$\tau_{ij}=\sigma_{ij}-p\,\delta_{ij},\qquad p=\frac13\sigma_{kk},$$ which is typically one to three orders of magnitude smaller than the pressure: tens to hundreds of MPa in the lithosphere, and of order $1$ MPa in the convecting mantle.</p>
+<h3 id="isostasy-as-a-force-balance">Isostasy as a Force Balance</h3>
+<p>Isostasy, treated in <a href="The_Gravity_and_The_Tide_of_Earth.html#airy-isostasy">Airy Isostasy</a> and <a href="The_Gravity_and_The_Tide_of_Earth.html#pratt-isostasy">Pratt Isostasy</a>, is the statement that below a compensation depth $z_c$ the pressure is the same under every column: $$\int_0^{z_c}\rho(z)\,\mathrm{d}z=\text{const}.$$ It is the vertical force balance of columns floating on a fluid, and it holds when the load is wide compared with the thickness of the strong layer and old compared with the relaxation time of the mantle. Both conditions are made quantitative later in this note.</p>
+<p>Isostatic columns of different structure are in vertical balance but not in horizontal balance. The horizontal force per unit length exerted by a column is the depth integral of its pressure, and two columns with the same mass but different vertical distributions of mass have different integrals. The difference is a force that drives flow from the column whose mass is higher up toward the other. Elevated regions therefore tend to spread: this is the origin of ridge push, computed in <a href="geology.html#ridge-push">Ridge Push</a>, and of the extensional stress in high plateaus.</p>
+<h3 id="forces-acting-on-plates">Forces Acting on Plates</h3>
+<p>The plates move at constant velocity, so the forces on each plate sum to zero. The main terms, as force per unit length of plate boundary, are</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Force</th><th>Origin</th><th>Magnitude (N/m)</th></tr></thead><tbody><tr><td>Slab pull</td><td>Negative buoyancy of the cold subducting slab (<a href="geology.html#slab-pull">Slab Pull</a>)</td><td>$\sim3\times10^{13}$</td></tr><tr><td>Ridge push</td><td>Horizontal pressure gradient of cooling, subsiding lithosphere</td><td>$\sim3\times10^{12}$</td></tr><tr><td>Slab resistance</td><td>Viscous drag and bending of the slab in the mantle</td><td>Comparable to slab pull</td></tr><tr><td>Basal drag</td><td>Shear between the plate and the asthenosphere</td><td>Small for oceanic plates</td></tr><tr><td>Transform resistance</td><td>Friction on transform faults</td><td>Small</td></tr></tbody></table></div>
+<p>For a slab $100$ km thick and $700$ km long with a mean density excess of $64$ kg/m³ (thermal contraction for a mean temperature deficit of $650$ K), the pull is $64\times9.8\times10^5\times7\times10^5\approx4\times10^{13}$ N/m. Ridge push for $80$ Myr old lithosphere is $g\rho_m\alpha_v(T_m-T_0)\kappa t\approx3\times10^{12}$ N/m. Most of the slab pull is balanced locally by the resistance of the mantle, so the net force transmitted to the plate is of the same order as ridge push. The observation that plate speed correlates with the length of attached trench, and not with plate area, shows that slab pull drives the plates and that basal drag is weak.</p>
+<h2 id="heat-transfer-in-the-earth">Heat Transfer in the Earth</h2>
+<h3 id="heat-flow-and-its-sources">Heat Flow and Its Sources</h3>
+<p>Fourier&#039;s law relates the conductive heat flux to the temperature gradient, $$\mathbf q=-k\nabla T.$$ The <span class="obsidian-red">surface heat flow</span> is measured from the temperature gradient in boreholes or in seafloor sediments, multiplied by the measured conductivity of the rock. The global mean is about $90$ mW/m², higher in the oceans (about $100$) than on the continents (about $65$), and the total is about $47$ TW.</p>
+<p>Two sources supply it.</p>
+<ul>
+<li>Radiogenic heat from the decay of $^{238}\text{U}$, $^{235}\text{U}$, $^{232}\text{Th}$ and $^{40}\text{K}$. These elements are concentrated in the continental crust, where the production is of order $1\ \mu$W/m³; the mantle produces far less per unit volume but dominates by its mass.</li>
+<li>Secular cooling: the heat left from accretion and core formation, including heat from the core.</li>
+</ul>
+<p>The ratio of radiogenic production to total heat loss, the Urey ratio, is thought to be between $0.3$ and $0.5$. The Earth is therefore cooling, at a rate of order $100$ K per billion years.</p>
+<h3 id="conduction-with-heat-production">Conduction with Heat Production</h3>
+<p>Conservation of energy for a solid at rest with heat production $H$ per unit mass gives $$\rho c\frac{\partial T}{\partial t}=\nabla\cdot(k\nabla T)+\rho H,$$ the heat equation of <a href="../math/equations-of-mathematical-physics.html#heat-equation">Heat Equation</a> with a source. With constant $k$ this is $\dfrac{\partial T}{\partial t}=\kappa\nabla^2T+\dfrac{H}{c}$, where $\kappa=\dfrac{k}{\rho c}\approx10^{-6}$ m²/s is the thermal diffusivity. A thermal disturbance spreads over a distance $l$ in a time $$t\sim\frac{l^2}{\kappa}.$$ For $l=100$ km this is about $300$ Myr, and for the thickness of the mantle about $270$ Gyr, many times the age of the Earth. Conduction can cool the lithosphere, but it cannot cool the interior. Heat must be carried by moving material.</p>
+<p>In steady state and one dimension, $k\dfrac{\mathrm{d}^2T}{\mathrm{d}z^2}=-\rho H$. Continental heat production decreases with depth, and the standard model is $H(z)=H_0e^{-z/h_r}$ with $h_r\approx10$ km. With surface temperature $T_0$ and a heat flux $q_m$ entering from the mantle, integrating twice gives the <span class="obsidian-red">geotherm</span> $$\boxed{T(z)=T_0+\frac{q_mz}{k}+\frac{\rho H_0h_r^2}{k}\left(1-e^{-z/h_r}\right)},\qquad q_0=q_m+\rho H_0h_r.$$ The surface heat flow is the mantle (reduced) heat flow plus the production integrated over the crust, which explains the observed linear relation between surface heat flow and surface heat production within a geological province.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With $k=3$ W/(m·K), $q_m=30$ mW/m², $\rho H_0=2.5\ \mu$W/m³, $h_r=10$ km and $T_0=10$ °C: $q_0=55$ mW/m² and $T=441$ °C at the base of a $35$ km crust. Extrapolating the surface gradient linearly would give $652$ °C. Concentrating the heat sources near the surface makes the deep crust much colder than the surface gradient suggests.</p></div></div>
+<h3 id="cooling-of-the-oceanic-lithosphere">Cooling of the Oceanic Lithosphere</h3>
+<p>Oceanic lithosphere has almost no heat production. It is created hot at the ridge and cools by conduction to the sea floor as it moves away. The half-space cooling solution, derived in <a href="geology.html#ridge-push">Ridge Push</a>, is $$\frac{T(z,t)-T_0}{T_m-T_0}=\operatorname{erf}\left(\frac{z}{2\sqrt{\kappa t}}\right),$$ and its consequences for isotherm depth, heat flow and seafloor depth are listed in <a href="geology.html#thermal-structure-of-the-oceanic-lithosphere">Thermal Structure of the Oceanic Lithosphere</a>. Two derivations complete that discussion.</p>
+<p>The thickness of the <span class="obsidian-red">thermal boundary layer</span>, defined as the depth where the temperature has reached $90\%$ of its final value, is $$\delta_T=2\operatorname{erf}^{-1}(0.9)\sqrt{\kappa t}=2.32\sqrt{\kappa t},$$ about $117$ km at $80$ Myr. This is the thermal definition of the lithosphere.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For half-space cooling with isostatic compensation under water of density $\rho_w$, the seafloor depth is $$d(t)=d_0+\frac{2\rho_m\alpha_v(T_m-T_0)}{\rho_m-\rho_w}\sqrt{\frac{\kappa t}{\pi}}.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Cooling by $T_m-T$ increases the density by $\rho_m\alpha_v(T_m-T)$. Compare a column of age $t$ with the column at the ridge, down to a compensation depth in the hot mantle. Relative to the ridge, the older column has an extra layer of water of thickness $w=d-d_0$ in place of mantle, a mass deficit $(\rho_m-\rho_w)w$, and an excess from thermal contraction. Isostasy requires $$(\rho_m-\rho_w)w=\int_0^\infty\rho_m\alpha_v(T_m-T)\,\mathrm{d}z=\rho_m\alpha_v(T_m-T_0)\int_0^\infty\operatorname{erfc}\left(\frac{z}{2\sqrt{\kappa t}}\right)\mathrm{d}z,$$ and $\int_0^\infty\operatorname{erfc}(s)\,\mathrm{d}s=\dfrac{1}{\sqrt\pi}$ gives the integral $2\sqrt{\kappa t/\pi}$. $\square$</p></div></div>
+<p>With $\alpha_v=3\times10^{-5}$ K⁻¹, $T_m-T_0=1300$ K, $\rho_m=3300$ and $\rho_w=1030$ kg/m³, the coefficient is $360$ m per $\sqrt{\text{Myr}}$, in agreement with the observed $350$.</p>
+<h3 id="advection-and-the-adiabat">Advection and the Adiabat</h3>
+<p>In moving material the time derivative becomes the material derivative, $$\frac{\partial T}{\partial t}+\mathbf v\cdot\nabla T=\kappa\nabla^2T+\frac{H}{c}.$$ The ratio of advection to conduction over a length $l$ and velocity $v$ is the Péclet number $$\text{Pe}=\frac{vl}{\kappa}.$$ For plate velocities of $5$ cm/yr and the depth of the mantle, $\text{Pe}\approx5\times10^3$: heat is carried by the flow, and conduction matters only in thin boundary layers.</p>
+<p>Material moving vertically without exchanging heat changes its temperature because it is compressed. From the thermodynamic identity $\left(\dfrac{\partial T}{\partial p}\right)_S=\dfrac{\alpha_vT}{\rho c_p}$ and $\mathrm{d}p=\rho g\,\mathrm{d}z$, the <span class="obsidian-red">adiabatic gradient</span> is $$\boxed{\left(\frac{\mathrm{d}T}{\mathrm{d}z}\right)_S=\frac{\alpha_vgT}{c_p}}$$ With $\alpha_v=3\times10^{-5}$ K⁻¹, $T=1600$ K and $c_p=1200$ J/(kg·K) it is $0.4$ K/km in the upper mantle, far smaller than the $10$ to $30$ K/km of the lithosphere. A vigorously convecting interior is well mixed and lies close to an adiabat. The Earth&#039;s temperature profile therefore consists of a conductive lid with a steep gradient, an adiabatic interior, and a second boundary layer above the core. The temperature the adiabat would have if continued to the surface, about $1300$ to $1400$ °C, is the potential temperature of the mantle.</p>
+<p>Where the adiabat crosses the solidus of mantle rock, melting begins. Rising mantle beneath a ridge cools along the adiabat more slowly than the solidus temperature falls with decreasing pressure, so it melts by decompression without any heat being added. This is how oceanic crust is produced (<a href="geology.html#formation-of-oceanic-crust">Formation of Oceanic Crust</a>).</p>
+<h2 id="rheology">Rheology</h2>
+<p>Rheology is the relation between stress and deformation. Three idealized behaviours cover the Earth: elastic, brittle and viscous. Which one applies depends on temperature, pressure, strain rate and time scale.</p>
+<h3 id="elastic-and-viscous-deformation">Elastic and Viscous Deformation</h3>
+<p>For small strain an elastic solid obeys Hooke&#039;s law, <a href="../physics/mechanism.html#hooke-s-law">Hooke&#039;s Law</a>: the strain is proportional to the stress and is recovered when the stress is removed. In a viscous fluid it is the strain rate that is proportional to the deviatoric stress, $$\tau_{ij}=2\eta\dot\varepsilon_{ij},\qquad \dot\varepsilon_{ij}=\frac12\left(\frac{\partial v_i}{\partial x_j}+\frac{\partial v_j}{\partial x_i}\right),$$ for an incompressible fluid with <span class="obsidian-red">viscosity</span> $\eta$. Deformation is permanent and continues as long as the stress acts.</p>
+<p>Real rock does both. A Maxwell material puts an elastic element and a viscous element in series, so that their strain rates add: $$\dot\varepsilon=\frac{\dot\tau}{2G}+\frac{\tau}{2\eta}.$$ If a strain is imposed suddenly and held, $\dot\varepsilon=0$ and the stress relaxes as $\tau=\tau_0e^{-t/t_M}$ with the <span class="obsidian-red">Maxwell time</span> $$t_M=\frac{\eta}{G}.$$ For $t\ll t_M$ the material is elastic, and for $t\gg t_M$ it is viscous. With $G=7\times10^{10}$ Pa and $\eta=10^{21}$ Pa·s, $t_M\approx450$ years. The mantle is an elastic solid for seismic waves and tides and a fluid for postglacial rebound and convection. The cold lithosphere has a viscosity many orders of magnitude larger, hence a Maxwell time longer than geological time, and it remains elastic.</p>
+<h3 id="brittle-strength">Brittle Strength</h3>
+<p>At low temperature and pressure, rock fails by fracture and by sliding on existing faults. The strength is given by the Coulomb criterion of <a href="seismology.html#coulomb-failure-and-pore-pressure">Coulomb Failure and Pore Pressure</a>: sliding occurs when the ratio of the effective principal stresses reaches $q=\left(\sqrt{1+\mu^2}+\mu\right)^2$. The vertical effective stress is fixed by the overburden, $\sigma_v&#039;=\rho gz-p_f$, so the differential stress the crust can support follows from which principal stress is vertical:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Regime</th><th>Vertical stress</th><th>Differential stress at failure</th><th>With $\mu=0.6$</th></tr></thead><tbody><tr><td>Reverse (compression)</td><td>$\sigma_3$</td><td>$(q-1)\sigma_v&#039;$</td><td>$2.12\,\sigma_v&#039;$</td></tr><tr><td>Strike-slip, $\sigma_2$ midway</td><td>$\sigma_2$</td><td>$\dfrac{2(q-1)}{q+1}\sigma_v&#039;$</td><td>$1.03\,\sigma_v&#039;$</td></tr><tr><td>Normal (extension)</td><td>$\sigma_1$</td><td>$\dfrac{q-1}{q}\sigma_v&#039;$</td><td>$0.68\,\sigma_v&#039;$</td></tr></tbody></table></div>
+<p>Brittle strength increases linearly with depth, is nearly independent of rock type, temperature and strain rate, and is about three times greater in compression than in extension. With hydrostatic pore pressure at $10$ km depth in mantle rock, $\sigma_v&#039;=222$ MPa, giving $470$, $230$ and $150$ MPa in the three regimes. Pore pressure approaching lithostatic removes the strength altogether.</p>
+<h3 id="ductile-creep">Ductile Creep</h3>
+<p>At high temperature, crystals deform continuously by the motion of defects. The steady-state strain rate under a differential stress $\sigma$ follows a thermally activated <span class="obsidian-red">creep law</span> $$\boxed{\dot\varepsilon=A\,\sigma^n\,d^{-m}\exp\left(-\frac{E^*+pV^*}{RT}\right)}$$ with grain size $d$, activation energy $E^*$ and activation volume $V^*$. Two mechanisms dominate.</p>
+<ul>
+<li>Diffusion creep: atoms diffuse through or around the grains. $n=1$, so the viscosity is independent of stress, and $m=2$ to $3$, so it depends strongly on grain size. It dominates at low stress and small grain size.</li>
+<li>Dislocation creep: dislocations glide and climb through the crystals. $n\approx3$ to $5$ and $m=0$. It dominates at high stress and produces a preferred orientation of the crystals, which is the cause of seismic anisotropy.</li>
+</ul>
+<p>The effective viscosity $\eta=\dfrac{\sigma}{2\dot\varepsilon}\propto\sigma^{1-n}\exp\left(\dfrac{E^*+pV^*}{RT}\right)$ depends exponentially on temperature. For $E^*=375$ kJ/mol at $1600$ K it changes by a factor $e$ for every $RT^2/E^*=57$ K, about a factor of six per $100$ K. Water dissolved in the minerals lowers the viscosity by one to two orders of magnitude, and so does a small amount of melt. The increase of pressure with depth raises it, which is why the lower mantle is more viscous than the upper mantle despite being hotter.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For dry olivine in dislocation creep, with $A=1.1\times10^5$ MPa$^{-n}$ s⁻¹, $n=3.5$ and $E^*=530$ kJ/mol, the stress needed to deform at a geological strain rate $\dot\varepsilon=10^{-15}$ s⁻¹ is $2150$ MPa at $600$ °C, $250$ MPa at $700$ °C, $44$ MPa at $800$ °C and $3$ MPa at $1000$ °C. A change of $400$ K reduces the strength by almost three orders of magnitude.</p></div></div>
+<h3 id="strength-envelope">Strength Envelope</h3>
+<p>At each depth the rock deforms by whichever mechanism needs the lower stress. Plotting the brittle strength, which increases with depth, together with the creep strength, which decreases with depth as the temperature rises, gives the <span class="obsidian-red">yield strength envelope</span>. The two curves meet at the brittle–ductile transition, where the lithosphere is strongest.</p>
+<p>In the example above, the strike-slip brittle strength of $23$ MPa per kilometre reaches $250$ MPa at $11$ km, and the creep strength of olivine falls to that value at $700$ °C. In oceanic lithosphere the transition therefore lies near the $600$ to $700$ °C isotherm, whose depth grows as $\sqrt t$ with the age of the plate. This is the base of the seismogenic zone discussed in <a href="geology.html#thermal-structure-of-the-oceanic-lithosphere">Thermal Structure of the Oceanic Lithosphere</a>; in terms of friction it is the change from velocity-weakening to velocity-strengthening behaviour described in <a href="seismology.html#rateandstate-friction">Rate-and-State Friction</a>. Earthquakes below this depth, as observed on some oceanic transform faults, require either that the lithosphere is colder than the conductive model predicts, for example because of deep circulation of seawater, or that the deformation is localized and fast enough to remain brittle.</p>
+<p>Continental lithosphere has two layers of different composition. Quartz-rich crust becomes ductile at about $300$ to $350$ °C, far colder than olivine, so the lower crust may be weak while the uppermost mantle beneath it is strong. Whether the continental strength resides mainly in the upper crust or also in the mantle depends on the geotherm and on the water content, and is not settled in general.</p>
+<p>The integral of the envelope over depth is the total force per unit length the lithosphere can transmit. It can be compared directly with the plate driving forces of <a href="#forces-acting-on-plates">Forces Acting on Plates</a>: a plate deforms internally only where this integrated strength is less than the applied force, which happens in young, hot or wet lithosphere.</p>
+<h2 id="lithospheric-flexure">Lithospheric Flexure</h2>
+<h3 id="the-flexure-equation">The Flexure Equation</h3>
+<p>On time scales long compared with the Maxwell time of the asthenosphere but short compared with its own, the lithosphere behaves as a thin elastic plate floating on a fluid. Let $w(x)$ be the downward deflection of a plate of thickness $T_e$ under a vertical load $q(x)$ per unit area, with no variation in the $y$ direction.</p>
+<p>Bending stretches the fibres on one side of the plate and shortens them on the other. At a distance $\zeta$ from the mid-plane the strain is $\varepsilon_{xx}=-\zeta\dfrac{\mathrm{d}^2w}{\mathrm{d}x^2}$, and with $\varepsilon_{yy}=0$ and $\sigma_{zz}=0$ Hooke&#039;s law gives $\sigma_{xx}=\dfrac{E}{1-\nu^2}\varepsilon_{xx}$. The bending moment is $$M=\int_{-T_e/2}^{T_e/2}\sigma_{xx}\zeta\,\mathrm{d}\zeta=-D\frac{\mathrm{d}^2w}{\mathrm{d}x^2},\qquad \boxed{D=\frac{ET_e^3}{12(1-\nu^2)}}$$ where $D$ is the <span class="obsidian-red">flexural rigidity</span>. Balance of moments and of vertical forces on an element of the plate, including a horizontal force $P$ per unit length, gives $$D\frac{\mathrm{d}^4w}{\mathrm{d}x^4}+P\frac{\mathrm{d}^2w}{\mathrm{d}x^2}=q(x).$$ The mantle beneath pushes back. Where the plate is deflected by $w$, mantle of density $\rho_m$ is displaced and replaced above the plate by an infill of density $\rho_i$ (water, sediment or crust), so the net restoring pressure is $(\rho_m-\rho_i)gw$: $$\boxed{D\frac{\mathrm{d}^4w}{\mathrm{d}x^4}+P\frac{\mathrm{d}^2w}{\mathrm{d}x^2}+(\rho_m-\rho_i)gw=q_a(x)}$$ with $q_a$ the applied load. The thickness $T_e$ that fits the observed deflection is the <span class="obsidian-red">effective elastic thickness</span>. It is not the thickness of the lithosphere but a measure of its integrated strength: the plate yields at its top and creeps at its base, and only the core of the strength envelope stays elastic.</p>
+<h3 id="line-load-and-the-flexural-parameter">Line Load and the Flexural Parameter</h3>
+<p>For a line load $V_0$ per unit length at $x=0$ and $P=0$, the equation for $x\ne0$ is homogeneous, and trying $w\propto e^{sx}$ gives $s^4=-\dfrac{(\rho_m-\rho_i)g}{D}$. Writing $$\alpha=\left[\frac{4D}{(\rho_m-\rho_i)g}\right]^{1/4},$$ the four roots are $s=\dfrac{\pm1\pm i}{\alpha}$. The length $\alpha$ is the <span class="obsidian-red">flexural parameter</span>. Keeping the solutions that decay for $x&gt;0$ and imposing symmetry, $w&#039;(0)=0$, and the load condition, that the shear force on each side carries half the load, $D\,w&#039;&#039;&#039;(0^+)=\dfrac{V_0}{2}$: $$w(x)=w_0e^{-x/\alpha}\left(\cos\frac x\alpha+\sin\frac x\alpha\right),\qquad w_0=\frac{V_0\alpha^3}{8D},\qquad x\ge0.$$ The deflection is a depression under the load, flanked by a low bulge.</p>
+<ul>
+<li>The deflection vanishes at $x_0=\dfrac{3\pi}{4}\alpha$.</li>
+<li>The top of the forebulge is at $x_b=\pi\alpha$, where $w_b=-e^{-\pi}w_0=-0.043\,w_0$.</li>
+</ul>
+<p>If the plate is broken at the load, as at a subduction zone, the condition is zero bending moment at $x=0$ instead of zero slope, and $$w(x)=w_0e^{-x/\alpha}\cos\frac x\alpha,\qquad x_0=\frac\pi2\alpha,\qquad x_b=\frac{3\pi}{4}\alpha,\qquad w_b=-0.067\,w_0.$$ The positions of the zero crossing and of the bulge depend only on $\alpha$, so the shape of an outer rise seaward of a trench, or of the moat and arch around a seamount chain, gives $\alpha$ and hence $T_e$ without knowledge of the load.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With $E=70$ GPa, $\nu=0.25$ and $T_e=30$ km, $D=1.7\times10^{23}$ N·m. For a load on oceanic lithosphere with water infill, $\rho_m-\rho_i=2270$ kg/m³, $\alpha=74$ km. The forebulge of a broken plate lies $175$ km from the load.</p></div></div>
+<p>Measured in this way, $T_e$ of oceanic lithosphere increases with the age of the plate at the time of loading, and corresponds roughly to the depth of the $450$ to $600$ °C isotherm. This agrees with the strength envelope: the elastic core is bounded below by the onset of creep.</p>
+<h3 id="degree-of-compensation">Degree of Compensation</h3>
+<p>Consider a periodic load of topography $h(x)=h_0\cos kx$ with crustal density $\rho_c$, so that $q_a=\rho_cgh_0\cos kx$, and let the deflection be filled with the same material, $\rho_i=\rho_c$. Substituting $w=w_0\cos kx$ into the flexure equation, $$w_0=\frac{\rho_ch_0}{\rho_m-\rho_c}\cdot\frac{1}{1+\dfrac{Dk^4}{(\rho_m-\rho_c)g}}.$$ The first factor is the Airy root of <a href="The_Gravity_and_The_Tide_of_Earth.html#airy-isostasy">Airy Isostasy</a>. The second is the <span class="obsidian-red">degree of compensation</span> $$\boxed{C(k)=\frac{(\rho_m-\rho_c)g}{(\rho_m-\rho_c)g+Dk^4}}$$ For long wavelengths $C\to1$: the plate offers no resistance and the load is fully compensated. For short wavelengths $C\to0$: the plate carries the load by its rigidity and there is no root. The transition, $C=\frac12$, is at $$\lambda_{1/2}=2\pi\left[\frac{D}{(\rho_m-\rho_c)g}\right]^{1/4},$$ which is $480$ km for the plate of the example with $\rho_m-\rho_c=500$ kg/m³. Mountain belts wider than this are isostatically compensated; individual volcanoes are not. This is the width condition for the isostasy of <a href="#isostasy-as-a-force-balance">Isostasy as a Force Balance</a>.</p>
+<p>This is what the gravity field measures. An uncompensated load gives a free-air anomaly proportional to the topography, and a compensated one gives almost none at long wavelength. The ratio of gravity to topography as a function of wavelength, the admittance, is therefore fitted for $T_e$, which is the usual way of mapping the strength of the lithosphere.</p>
+<h2 id="surface-deformation-from-buried-sources">Surface Deformation from Buried Sources</h2>
+<p>Magma chambers, dikes, faults and fluid reservoirs change volume or slip at depth, and the surface moves by millimetres to metres in response. On these time scales the crust is elastic, and the standard model is a homogeneous elastic half-space with a stress-free surface, governed by the static form of <a href="../physics/mechanism.html#lam-navier-equations">Lamé–Navier Equations</a>. Since the equations are linear, the displacement is linear in the strength of the source, and sources superpose.</p>
+<h3 id="mogi-source">Mogi Source</h3>
+<p>The simplest source is a small spherical cavity of radius $a$ at depth $d\gg a$ whose pressure changes by $\Delta P$, represented by a point centre of dilatation. At horizontal distance $r$ from the point above it, the surface displacement is $$\boxed{u_z=\frac{(1-\nu)\Delta V}{\pi}\,\frac{d}{(r^2+d^2)^{3/2}},\qquad u_r=\frac{(1-\nu)\Delta V}{\pi}\,\frac{r}{(r^2+d^2)^{3/2}}}$$ with $\nu$ Poisson&#039;s ratio and $\Delta V=\dfrac{\pi a^3\Delta P}{\mu}$ the volume change of the cavity. This is the <span class="obsidian-red">Mogi source</span>. The surface displacement vector points directly away from the source for inflation, and toward it for deflation, with magnitude proportional to the inverse square of the distance $R=\sqrt{r^2+d^2}$.</p>
+<ul>
+<li>The maximum vertical displacement is $u_z(0)=\dfrac{(1-\nu)\Delta V}{\pi d^2}$.</li>
+<li>The vertical displacement falls to half its maximum at $r=d\sqrt{2^{2/3}-1}=0.77d$, so the width of the pattern gives the depth.</li>
+<li>The horizontal displacement vanishes above the source and is largest at $r=d/\sqrt2$, where it is $0.38$ of the maximum uplift.</li>
+<li>The volume of the surface uplift is $\displaystyle\int_0^\infty u_z\,2\pi r\,\mathrm{d}r=2(1-\nu)\Delta V$, which is $1.5\,\Delta V$ for $\nu=0.25$: the surface volume change exceeds that of the source.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A reservoir at $d=2$ km losing $\Delta V=10^6$ m³, with $\nu=0.25$, produces a maximum subsidence of $\dfrac{0.75\times10^6}{\pi(2000)^2}=60$ mm, a bowl of half-width $1.5$ km, and horizontal motions of up to $23$ mm toward the centre at a distance of $1.4$ km.</p></div></div>
+<p>Only $\Delta V$ can be determined, not $a$ and $\Delta P$ separately. The source depth and strength trade off, since the peak amplitude depends on $\Delta V/d^2$; the depth is constrained by the shape of the pattern, and with vertical data alone or a single radar look direction the constraint is weak. The model assumes a source small compared with its depth, a flat surface and uniform elastic properties. Finite spherical, ellipsoidal and sill-like sources give different ratios of horizontal to vertical displacement, which is how the shape of a source is diagnosed.</p>
+<h3 id="okada-dislocation">Okada Dislocation</h3>
+<p>Faults, dikes and sills are surfaces across which the displacement is discontinuous. The <span class="obsidian-red">Okada model</span> gives, in closed form, the displacement and strain anywhere in an elastic half-space due to a rectangular dislocation with uniform displacement discontinuity. The source is described by its position and depth, length and width, strike and dip, and the three components of the discontinuity:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Component</th><th>Motion</th><th>Represents</th></tr></thead><tbody><tr><td>Strike-slip</td><td>Parallel to the strike</td><td>Transform and strike-slip faults</td></tr><tr><td>Dip-slip</td><td>Along the dip direction</td><td>Normal and thrust faults</td></tr><tr><td>Tensile</td><td>Perpendicular to the plane (opening or closing)</td><td>Dikes, sills, compacting reservoirs</td></tr></tbody></table></div>
+<p>A horizontal rectangle with tensile opening is a sill. It is the natural model for a layered reservoir that compacts as fluid is withdrawn, where a point source cannot reproduce the flat-bottomed, non-circular subsidence bowl. The volume change is the opening times the area.</p>
+<h3 id="inversion-of-geodetic-data">Inversion of Geodetic Data</h3>
+<p>The observations are displacements at GNSS stations or line-of-sight displacements from <a href="remote-sensing.html#radar-interferometry">Radar Interferometry</a>; for InSAR the predicted displacement vector at each pixel is projected onto the line of sight before comparison with the data.</p>
+<p>The problem is linear in the source strengths and nonlinear in the geometry, which leads to two kinds of inversion.</p>
+<ul>
+<li>Distributed sources with fixed geometry. A fault or sill is divided into $M$ rectangular patches, and the datum $i$ due to unit slip or opening on patch $j$ is $G_{ij}$, computed with the Okada formulas. Then $\mathbf d=G\mathbf m$. Deep and small patches are poorly resolved, so the inversion is regularized by penalizing the roughness of the slip distribution, with a discrete Laplacian between neighbouring patches as the operator $L$ of <a href="../math/numerical_analysis.html#roughness-penalty-and-the-smoothest-model">Roughness Penalty and the Smoothest Model</a>. Constraints of sign, such as closing only, require a non-negative least-squares solver. Weak smoothing fits the data closely with an oscillating, physically implausible distribution; strong smoothing gives a broad distribution and systematic residuals.</li>
+<li>Few sources with unknown geometry. For one or several Mogi sources the unknowns are the positions, depths and volume changes. The misfit has several minima, and the parameters trade off, so the problem is treated by the methods of <a href="../math/numerical_analysis.html#nonlinear-inversion">Nonlinear Inversion</a>, by global search with <a href="../math/numerical_analysis.html#heuristic-algorithm">Heuristic Algorithm</a>, or by sampling the posterior distribution with <a href="../math/mathematical-statistics.html#metropolis-hastings-algorithm">Metropolis–Hastings Algorithm</a>. The last gives the marginal distribution of each parameter and the joint distributions that display the trade-offs, such as that between depth and volume change.</li>
+</ul>
+<p>Adding sources always improves the fit. Whether a further source is justified is decided by comparing the reduction of the misfit with the noise level, by the normalized $\chi^2$ of <a href="../math/numerical_analysis.html#weighted-least-squares">Weighted Least Squares</a>, and by whether the added parameters are constrained or merely trade off against the existing ones. InSAR noise is spatially correlated by the atmosphere, so the pixels are not independent, and treating them as such gives uncertainties that are far too small; the data are usually downsampled and weighted with a full covariance matrix.</p>
+<h2 id="viscous-flow-in-the-mantle">Viscous Flow in the Mantle</h2>
+<h3 id="stokes-flow">Stokes Flow</h3>
+<p>For mantle flow the Navier–Stokes equation of <a href="../physics/mechanism.html#navierstokes-equation">Navier-Stokes Equation</a> simplifies drastically. The ratio of the inertial to the viscous term is the Reynolds number $\text{Re}=\dfrac{\rho vl}{\eta}$, which for $v=5$ cm/yr, $l=1000$ km and $\eta=10^{21}$ Pa·s is of order $10^{-20}$. Inertia is negligible, and the momentum equation reduces to an instantaneous balance of pressure gradient, viscous stress and buoyancy: $$\boxed{0=-\nabla p+\eta\nabla^2\mathbf v+\rho\mathbf g},\qquad \nabla\cdot\mathbf v=0.$$ This is <span class="obsidian-red">Stokes flow</span>. It contains no time derivative: the velocity field at any instant is determined by the distribution of density at that instant, and the flow has no memory. Time enters only through the energy equation, which moves the density anomalies. The second relation is incompressibility; the small change of density with temperature is retained only in the buoyancy term (the Boussinesq approximation).</p>
+<h3 id="channel-flow-and-the-asthenosphere">Channel Flow and the Asthenosphere</h3>
+<p>Consider flow in the $x$ direction in a layer $0\le z\le h$ with velocity $u(z)$, driven by a moving upper boundary with speed $u_0$ and by a horizontal pressure gradient. The Stokes equation becomes $\eta\dfrac{\mathrm{d}^2u}{\mathrm{d}z^2}=\dfrac{\mathrm{d}p}{\mathrm{d}x}$, and with $u(0)=u_0$ at the top and $u(h)=0$ at the bottom, $$u(z)=u_0\left(1-\frac zh\right)-\frac{1}{2\eta}\frac{\mathrm{d}p}{\mathrm{d}x}z(h-z).$$ The first term is Couette flow, a linear shear driven by the boundary, and the second is Poiseuille flow, a parabolic profile driven by the pressure gradient. The shear stress on the plate is $$\tau=\eta\left.\frac{\mathrm{d}u}{\mathrm{d}z}\right|_{z=0}=-\frac{\eta u_0}{h}-\frac h2\frac{\mathrm{d}p}{\mathrm{d}x}.$$ With $\mathrm{d}p/\mathrm{d}x=0$, a plate moving at $5$ cm/yr over an asthenosphere $200$ km thick with $\eta=10^{19}$ Pa·s feels a drag of only $0.08$ MPa. A low-viscosity <span class="obsidian-red">asthenosphere</span> decouples the plates from the deeper mantle, which is why basal drag is a minor term in the force balance. The flux carried by the plate must return at depth; if it returns within the asthenosphere, the net flux through the channel is zero, which requires a pressure gradient and reverses the flow in the lower part of the channel.</p>
+<h3 id="postglacial-rebound">Postglacial Rebound</h3>
+<p>The viscosity of the mantle is measured by watching it flow. During the last glaciation, ice sheets up to $3$ km thick depressed the surface of Scandinavia and Canada. They melted about $10{,}000$ years ago, and the surface has been rising since, at rates that reach about $1$ cm/yr today.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A sinusoidal deformation $w=w_0\cos kx$ of the surface of a viscous half-space of density $\rho$ and viscosity $\eta$ decays as $w_0(t)=w_0(0)e^{-t/\tau_r}$ with $$\boxed{\tau_r=\frac{2\eta k}{\rho g}=\frac{4\pi\eta}{\rho g\lambda}}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Take $z$ positive downward, with the fluid in $z&gt;0$, and write the velocity with a stream function, $u=-\partial\psi/\partial z$, $v_z=\partial\psi/\partial x$, so that incompressibility holds. Eliminating the pressure from the Stokes equation gives the biharmonic equation $\nabla^4\psi=0$. The solutions periodic in $x$ and bounded as $z\to\infty$ are $$\psi=\sin kx\,(A+Bkz)e^{-kz}.$$ Because the displacement is small, the conditions are applied at $z=0$. The surface is free of shear traction: $\tau_{xz}=\eta\left(\dfrac{\partial u}{\partial z}+\dfrac{\partial v_z}{\partial x}\right)=0$ at $z=0$, which gives $B=A$. Then $u=0$ at $z=0$ and $$v_z(0)=Ak\cos kx.$$ The surface itself, at $z=w$, is free of normal traction. The total pressure is the lithostatic part $\rho gz$ plus the perturbation $p$, so to first order in $w$ the condition transferred to $z=0$ is $$-\left(\rho gw+p\right)+2\eta\frac{\partial v_z}{\partial z}=0\quad\text{at }z=0:$$ under a depression, $w&gt;0$, fluid is missing and the perturbation pressure is negative. With $B=A$, $\dfrac{\partial v_z}{\partial z}=0$ at $z=0$, and the $x$ component of the Stokes equation, $\dfrac{\partial p}{\partial x}=\eta\nabla^2u$, gives $p=2\eta Ak^2\cos kx$ at $z=0$. Hence $2\eta Ak^2=-\rho gw_0$. The surface moves with the fluid, $\dfrac{\partial w}{\partial t}=v_z(0)$, so $$\frac{\mathrm{d}w_0}{\mathrm{d}t}=Ak=-\frac{\rho g}{2\eta k}w_0:$$ the fluid flows upward into the depression. $\square$</p></div></div>
+<p>Long wavelengths relax fastest, because they drive flow to greater depth where it meets less resistance per unit of surface displacement. The relaxation time of Fennoscandia, obtained from dated raised shorelines, is about $4400$ years for a load about $3000$ km wide, which gives $$\eta=\frac{\rho g\lambda\tau_r}{4\pi}\approx10^{21}\text{ Pa·s}.$$ This is the reference value of mantle viscosity. The relaxation time is the time condition for the isostasy of <a href="#isostasy-as-a-force-balance">Isostasy as a Force Balance</a>: loads older than a few $\tau_r$ are compensated. Loads of different size sample different depths: fitting them together requires a lithosphere of finite thickness, a lower-viscosity asthenosphere, and a lower mantle one to two orders of magnitude more viscous than the upper mantle. The uplift is still in progress, and it contributes to present-day changes of sea level and of the gravity field (<a href="The_Gravity_and_The_Tide_of_Earth.html#crustal-isostatic-rebound">Crustal Isostatic Rebound</a>).</p>
+<h3 id="stokes-sinking-and-rising">Stokes Sinking and Rising</h3>
+<p>A rigid sphere of radius $a$ and density contrast $\Delta\rho$ in a fluid of viscosity $\eta$ experiences the drag $6\pi\eta aU$ at speed $U$. Balancing it against the buoyancy $\frac43\pi a^3\Delta\rho g$ gives the Stokes velocity $$U=\frac{2\Delta\rho ga^2}{9\eta}.$$ For a fluid sphere of much lower viscosity than its surroundings the factor $\frac29$ becomes $\frac13$. A hot blob of radius $100$ km with $\Delta\rho=30$ kg/m³ in a mantle of $10^{21}$ Pa·s rises at $2$ to $3$ cm/yr. The velocity scales as $a^2$, so large bodies cross the mantle within its age and small ones are carried passively by the flow. The same balance sets the speed of sinking slab fragments, of rising plume heads, and of crystals settling in a magma chamber.</p>
+<h2 id="mantle-convection">Mantle Convection</h2>
+<h3 id="thermal-convection-and-the-rayleigh-number">Thermal Convection and the Rayleigh Number</h3>
+<p>A layer of fluid of thickness $d$ is heated from below, with the bottom hotter than the top by $\Delta T$ in excess of the adiabatic difference. Hot fluid at the bottom is lighter by $\rho\alpha_v\Delta T$ and tends to rise. Two processes oppose this: viscosity resists the motion, and conduction removes the temperature difference of a rising parcel before it has moved far.</p>
+<p>A parcel of size $d$ with density deficit $\rho\alpha_v\Delta T$ rises at the Stokes speed $U\sim\dfrac{\rho\alpha_v\Delta Tgd^2}{\eta}$, taking the time $d/U$ to cross the layer. It loses its excess temperature by conduction in the time $d^2/\kappa$. Convection occurs if the parcel rises faster than it cools. The ratio of the two times is the <span class="obsidian-red">Rayleigh number</span> $$\boxed{\text{Ra}=\frac{\rho g\alpha_v\Delta Td^3}{\kappa\eta}}$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A layer with stress-free, isothermal boundaries is unstable to convection when $\text{Ra}$ exceeds $$\text{Ra}_c=\frac{27\pi^4}{4}\approx657.5,$$ and the first unstable mode has horizontal wavenumber $kd=\dfrac{\pi}{\sqrt2}$, i.e. cells of width $\sqrt2\,d$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Linearize the Boussinesq equations about the conductive state $T_c(z)$ with gradient $-\Delta T/d$. In two dimensions, with stream function $\psi$ and temperature perturbation $\theta$, the Stokes and energy equations give $$\eta\nabla^4\psi=-\rho g\alpha_v\frac{\partial\theta}{\partial x},\qquad \frac{\partial\theta}{\partial t}-\frac{\Delta T}{d}\frac{\partial\psi}{\partial x}=\kappa\nabla^2\theta.$$ The boundary conditions $\theta=0$, $v_z=0$ and zero shear stress at $z=0,d$ are satisfied by $\psi\propto\sin\dfrac{\pi z}{d}\sin kx\,e^{st}$ and $\theta\propto\sin\dfrac{\pi z}{d}\cos kx\,e^{st}$. Substituting, with $K^2=k^2+\dfrac{\pi^2}{d^2}$, the growth rate is $$s=\frac{\rho g\alpha_v\Delta T}{\eta d}\frac{k^2}{K^4}-\kappa K^2.$$ Marginal stability, $s=0$, gives $\text{Ra}=\dfrac{(K^2d^2)^3}{k^2d^2}=\dfrac{(\pi^2+x)^3}{x}$ with $x=k^2d^2$. Its minimum over $x$ is at $x=\dfrac{\pi^2}{2}$, where $\text{Ra}=\dfrac{27\pi^4}{4}$. $\square$</p></div></div>
+<p>For other boundary conditions the critical value is of the same order, for example $1708$ between rigid boundaries. For the whole mantle, with $\rho=4000$ kg/m³, $\alpha_v=2\times10^{-5}$ K⁻¹, $\Delta T=3000$ K, $d=2900$ km, $\kappa=10^{-6}$ m²/s and $\eta=10^{21}$ Pa·s, $$\text{Ra}\approx6\times10^7,$$ five orders of magnitude above critical. The mantle convects vigorously. The uncertainty of this number is dominated by the viscosity, but no plausible value brings it near the critical one.</p>
+<h3 id="boundary-layer-theory">Boundary Layer Theory</h3>
+<p>At high Rayleigh number the interior of a convecting layer is nearly isothermal (adiabatic), and the whole temperature difference is taken up in thin thermal boundary layers at the top and bottom. Heat crosses these by conduction. The structure can be estimated by a simple argument.</p>
+<p>A boundary layer grows by conduction, $\delta\sim\sqrt{\kappa t}$, until it becomes unstable and detaches. It is unstable when its own Rayleigh number, built with its thickness $\delta$ and half the total temperature difference, reaches the critical value: $$\frac{\rho g\alpha_v(\Delta T/2)\delta^3}{\kappa\eta}\sim\text{Ra}_c\quad\Longrightarrow\quad \frac\delta d\sim\left(\frac{2\text{Ra}_c}{\text{Ra}}\right)^{1/3}.$$ The heat flux through the layer is $q=\dfrac{k(\Delta T/2)}{\delta}$. Compared with the flux $k\Delta T/d$ that conduction alone would carry, the ratio is the <span class="obsidian-red">Nusselt number</span> $$\boxed{\text{Nu}=\frac{qd}{k\Delta T}\sim\frac12\left(\frac{\text{Ra}}{2\text{Ra}_c}\right)^{1/3}\propto\text{Ra}^{1/3}}$$ The exponent $\frac13$ means that the heat flux $q\propto\Delta T^{4/3}\eta^{-1/3}$ does not depend on the depth of the layer: it is decided locally in the boundary layer. The velocity follows from the time $\delta^2/\kappa$ a boundary layer takes to form while moving across a cell of width $d$, $u\sim\dfrac{\kappa d}{\delta^2}\propto\dfrac\kappa d\text{Ra}^{2/3}$.</p>
+<p>For $\text{Ra}=6\times10^7$ these estimates give $\delta\approx80$ km, $\text{Nu}\approx18$ and velocities of order $1$ cm/yr. Such arguments fix the exponents and not the numerical factors, but the agreement in order of magnitude is the point: the cold upper boundary layer is the oceanic lithosphere, its thickness is that of old oceanic plates, and the velocities are of the order of plate velocities. The plates are not carried by convection in the mantle beneath them. They are the top boundary layer of the convection, and subduction is its downwelling.</p>
+<h3 id="thermal-evolution-and-selfregulation">Thermal Evolution and Self-Regulation</h3>
+<p>The scaling of heat flux with viscosity and the exponential dependence of viscosity on temperature, from <a href="#ductile-creep">Ductile Creep</a>, together regulate the temperature of the mantle. If the interior heats up, its viscosity falls, the Rayleigh number rises, convection becomes more vigorous and removes more heat. If it cools, the opposite happens. The energy balance of the mantle of mass $M$ and surface area $S$, $$Mc\frac{\mathrm{d}T}{\mathrm{d}t}=MH(t)-Sq(T),\qquad q\propto\eta(T)^{-1/3}\,T^{4/3},$$ therefore keeps the heat loss close to the heat production, with a lag: the mantle temperature adjusts so that convection carries what radioactivity supplies. A change of $100$ K changes the viscosity by a factor of about six and the heat flux by about $80\%$.</p>
+<p>The simple model has a known difficulty. Run backward in time with the observed present heat loss and a Urey ratio below one half, it predicts an impossibly hot mantle only one to two billion years ago. Proposed resolutions weaken the dependence of heat flow on mantle temperature: the plates themselves, and not the interior viscosity, may limit the rate of convection, because the strong lithosphere must be bent to subduct.</p>
+<h3 id="plates-slabs-and-plumes">Plates, Slabs and Plumes</h3>
+<p>Mantle convection differs from convection in a uniform fluid in ways that all follow from the rheology.</p>
+<ul>
+<li>The top boundary layer is rigid. Because viscosity depends so strongly on temperature, the cold boundary layer is too stiff to deform, and in most planets it forms a single immobile shell, a stagnant lid, with convection confined beneath it. On Earth the lid is broken into plates because the lithosphere fails along narrow weak zones, by the brittle and frictional mechanisms of <a href="#brittle-strength">Brittle Strength</a>. Plate tectonics requires faults that remain weak, for which water is thought to be essential.</li>
+<li>Downwellings are sheets. The plates subduct as slabs, which are followed by seismic tomography into the lower mantle; some are deflected at the phase transition near $660$ km before sinking further (<a href="geology.html#morphology-and-fate-of-subducted-slabs">Morphology and Fate of Subducted Slabs</a>).</li>
+<li>Upwellings are of two kinds. Beneath ridges the mantle rises passively to fill the gap between separating plates and melts by decompression. Independent of the plates, hot material from the lower thermal boundary layer rises as narrow cylindrical <span class="obsidian-red">mantle plumes</span>, with a large head followed by a thin tail. Plume heads are associated with flood basalts and plume tails with hotspot tracks such as the Hawaiian chain, which record the motion of the plate over a nearly fixed source (<a href="geology.html#absolute-plate-motions">Absolute Plate Motions</a>).</li>
+<li>Heating is mostly internal. Most of the heat comes from radioactivity and secular cooling within the mantle and not from the core, so the upper boundary layer carries far more heat than the lower one. Downwellings are strong and upwellings weak, and most of the mantle rises slowly and diffusely to replace what the slabs carry down.</li>
+</ul>
+<p>Density differences also arise from composition and from phase transitions. The transition near $660$ km has a negative pressure–temperature slope and impedes flow across it without preventing it; the large low-velocity provinces at the base of the mantle (<a href="geology.html#large-low-shear-velocity-provinces-llsvp">Large Low Shear Velocity Provinces (LLSVP)</a>) may be chemically distinct piles that are swept together by the flow and from whose edges plumes rise.</p>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"stress-and-strain-in-the-lithosphere","level":1,"text":"Stress and Strain in the Lithosphere"},{"id":"lithostatic-stress","level":2,"text":"Lithostatic Stress"},{"id":"isostasy-as-a-force-balance","level":2,"text":"Isostasy as a Force Balance"},{"id":"forces-acting-on-plates","level":2,"text":"Forces Acting on Plates"},{"id":"heat-transfer-in-the-earth","level":1,"text":"Heat Transfer in the Earth"},{"id":"heat-flow-and-its-sources","level":2,"text":"Heat Flow and Its Sources"},{"id":"conduction-with-heat-production","level":2,"text":"Conduction with Heat Production"},{"id":"cooling-of-the-oceanic-lithosphere","level":2,"text":"Cooling of the Oceanic Lithosphere"},{"id":"advection-and-the-adiabat","level":2,"text":"Advection and the Adiabat"},{"id":"rheology","level":1,"text":"Rheology"},{"id":"elastic-and-viscous-deformation","level":2,"text":"Elastic and Viscous Deformation"},{"id":"brittle-strength","level":2,"text":"Brittle Strength"},{"id":"ductile-creep","level":2,"text":"Ductile Creep"},{"id":"strength-envelope","level":2,"text":"Strength Envelope"},{"id":"lithospheric-flexure","level":1,"text":"Lithospheric Flexure"},{"id":"the-flexure-equation","level":2,"text":"The Flexure Equation"},{"id":"line-load-and-the-flexural-parameter","level":2,"text":"Line Load and the Flexural Parameter"},{"id":"degree-of-compensation","level":2,"text":"Degree of Compensation"},{"id":"surface-deformation-from-buried-sources","level":1,"text":"Surface Deformation from Buried Sources"},{"id":"mogi-source","level":2,"text":"Mogi Source"},{"id":"okada-dislocation","level":2,"text":"Okada Dislocation"},{"id":"inversion-of-geodetic-data","level":2,"text":"Inversion of Geodetic Data"},{"id":"viscous-flow-in-the-mantle","level":1,"text":"Viscous Flow in the Mantle"},{"id":"stokes-flow","level":2,"text":"Stokes Flow"},{"id":"channel-flow-and-the-asthenosphere","level":2,"text":"Channel Flow and the Asthenosphere"},{"id":"postglacial-rebound","level":2,"text":"Postglacial Rebound"},{"id":"stokes-sinking-and-rising","level":2,"text":"Stokes Sinking and Rising"},{"id":"mantle-convection","level":1,"text":"Mantle Convection"},{"id":"thermal-convection-and-the-rayleigh-number","level":2,"text":"Thermal Convection and the Rayleigh Number"},{"id":"boundary-layer-theory","level":2,"text":"Boundary Layer Theory"},{"id":"thermal-evolution-and-selfregulation","level":2,"text":"Thermal Evolution and Self-Regulation"},{"id":"plates-slabs-and-plumes","level":2,"text":"Plates, Slabs and Plumes"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- Why do the plates move, and what resists their motion?
+- How does the Earth lose its heat, and what temperature does the interior have?
+- Why does the same rock break in an earthquake and flow over geological time?
+- How much load can the lithosphere carry, and what does its bending tell about its strength?
+- How does a source at depth, such as a magma chamber or a compacting reservoir, deform the surface, and what can be recovered about it?
+- How is the viscosity of the mantle measured?
+- Why does the mantle convect, and what sets the plate velocities and the surface heat flow?
+
+Geodynamics treats the solid Earth as a continuum that is elastic on the time scale of seismic waves and viscous on the time scale of mantle flow. The same few equations, conservation of mass, momentum and energy with a constitutive law, are applied with different approximations at each scale.
+
+# Stress and Strain in the Lithosphere
+
+## Lithostatic Stress
+
+The stress tensor and its principal values are defined in [Cauchy's Stress Formula](../physics/mechanism.html#cauchy-s-stress-formula) and [Principal Stress](../physics/mechanism.html#principal-stress). In geodynamics compressive stress is usually taken positive. The weight of the overlying rock gives the vertical normal stress
+$$\sigma_{zz}(z)=\int_0^z\rho(z')g\,\mathrm{d}z'.$$
+If the rock cannot support shear stress over the time scale considered, the state is hydrostatic, $\sigma_{xx}=\sigma_{yy}=\sigma_{zz}=p$. This is the <span style="color: red;">lithostatic pressure</span>. For crustal density $2800$ kg/m³ it increases by $27$ MPa per kilometre, and for mantle density $3300$ kg/m³ by $32$ MPa per kilometre.
+
+The departure from this state is what drives deformation. It is described by the deviatoric stress
+$$\tau_{ij}=\sigma_{ij}-p\,\delta_{ij},\qquad p=\frac13\sigma_{kk},$$
+which is typically one to three orders of magnitude smaller than the pressure: tens to hundreds of MPa in the lithosphere, and of order $1$ MPa in the convecting mantle.
+
+## Isostasy as a Force Balance
+
+Isostasy, treated in [Airy Isostasy](The_Gravity_and_The_Tide_of_Earth.html#airy-isostasy) and [Pratt Isostasy](The_Gravity_and_The_Tide_of_Earth.html#pratt-isostasy), is the statement that below a compensation depth $z_c$ the pressure is the same under every column:
+$$\int_0^{z_c}\rho(z)\,\mathrm{d}z=\text{const}.$$
+It is the vertical force balance of columns floating on a fluid, and it holds when the load is wide compared with the thickness of the strong layer and old compared with the relaxation time of the mantle. Both conditions are made quantitative later in this note.
+
+Isostatic columns of different structure are in vertical balance but not in horizontal balance. The horizontal force per unit length exerted by a column is the depth integral of its pressure, and two columns with the same mass but different vertical distributions of mass have different integrals. The difference is a force that drives flow from the column whose mass is higher up toward the other. Elevated regions therefore tend to spread: this is the origin of ridge push, computed in [Ridge Push](geology.html#ridge-push), and of the extensional stress in high plateaus.
+
+## Forces Acting on Plates
+
+The plates move at constant velocity, so the forces on each plate sum to zero. The main terms, as force per unit length of plate boundary, are
+
+| Force | Origin | Magnitude (N/m) |
+| --- | --- | --- |
+| Slab pull | Negative buoyancy of the cold subducting slab ([Slab Pull](geology.html#slab-pull)) | $\sim3\times10^{13}$ |
+| Ridge push | Horizontal pressure gradient of cooling, subsiding lithosphere | $\sim3\times10^{12}$ |
+| Slab resistance | Viscous drag and bending of the slab in the mantle | Comparable to slab pull |
+| Basal drag | Shear between the plate and the asthenosphere | Small for oceanic plates |
+| Transform resistance | Friction on transform faults | Small |
+
+For a slab $100$ km thick and $700$ km long with a mean density excess of $64$ kg/m³ (thermal contraction for a mean temperature deficit of $650$ K), the pull is $64\times9.8\times10^5\times7\times10^5\approx4\times10^{13}$ N/m. Ridge push for $80$ Myr old lithosphere is $g\rho_m\alpha_v(T_m-T_0)\kappa t\approx3\times10^{12}$ N/m. Most of the slab pull is balanced locally by the resistance of the mantle, so the net force transmitted to the plate is of the same order as ridge push. The observation that plate speed correlates with the length of attached trench, and not with plate area, shows that slab pull drives the plates and that basal drag is weak.
+
+# Heat Transfer in the Earth
+
+## Heat Flow and Its Sources
+
+Fourier's law relates the conductive heat flux to the temperature gradient,
+$$\mathbf q=-k\nabla T.$$
+The <span style="color: red;">surface heat flow</span> is measured from the temperature gradient in boreholes or in seafloor sediments, multiplied by the measured conductivity of the rock. The global mean is about $90$ mW/m², higher in the oceans (about $100$) than on the continents (about $65$), and the total is about $47$ TW.
+
+Two sources supply it.
+
+- Radiogenic heat from the decay of $^{238}\text{U}$, $^{235}\text{U}$, $^{232}\text{Th}$ and $^{40}\text{K}$. These elements are concentrated in the continental crust, where the production is of order $1\ \mu$W/m³; the mantle produces far less per unit volume but dominates by its mass.
+- Secular cooling: the heat left from accretion and core formation, including heat from the core.
+
+The ratio of radiogenic production to total heat loss, the Urey ratio, is thought to be between $0.3$ and $0.5$. The Earth is therefore cooling, at a rate of order $100$ K per billion years.
+
+## Conduction with Heat Production
+
+Conservation of energy for a solid at rest with heat production $H$ per unit mass gives
+$$\rho c\frac{\partial T}{\partial t}=\nabla\cdot(k\nabla T)+\rho H,$$
+the heat equation of [Heat Equation](../math/equations-of-mathematical-physics.html#heat-equation) with a source. With constant $k$ this is $\dfrac{\partial T}{\partial t}=\kappa\nabla^2T+\dfrac{H}{c}$, where $\kappa=\dfrac{k}{\rho c}\approx10^{-6}$ m²/s is the thermal diffusivity. A thermal disturbance spreads over a distance $l$ in a time
+$$t\sim\frac{l^2}{\kappa}.$$
+For $l=100$ km this is about $300$ Myr, and for the thickness of the mantle about $270$ Gyr, many times the age of the Earth. Conduction can cool the lithosphere, but it cannot cool the interior. Heat must be carried by moving material.
+
+In steady state and one dimension, $k\dfrac{\mathrm{d}^2T}{\mathrm{d}z^2}=-\rho H$. Continental heat production decreases with depth, and the standard model is $H(z)=H_0e^{-z/h_r}$ with $h_r\approx10$ km. With surface temperature $T_0$ and a heat flux $q_m$ entering from the mantle, integrating twice gives the <span style="color: red;">geotherm</span>
+$$\boxed{T(z)=T_0+\frac{q_mz}{k}+\frac{\rho H_0h_r^2}{k}\left(1-e^{-z/h_r}\right)},\qquad q_0=q_m+\rho H_0h_r.$$
+The surface heat flow is the mantle (reduced) heat flow plus the production integrated over the crust, which explains the observed linear relation between surface heat flow and surface heat production within a geological province.
+
+>[!EXAMPLE]
+>With $k=3$ W/(m·K), $q_m=30$ mW/m², $\rho H_0=2.5\ \mu$W/m³, $h_r=10$ km and $T_0=10$ °C: $q_0=55$ mW/m² and $T=441$ °C at the base of a $35$ km crust. Extrapolating the surface gradient linearly would give $652$ °C. Concentrating the heat sources near the surface makes the deep crust much colder than the surface gradient suggests.
+
+## Cooling of the Oceanic Lithosphere
+
+Oceanic lithosphere has almost no heat production. It is created hot at the ridge and cools by conduction to the sea floor as it moves away. The half-space cooling solution, derived in [Ridge Push](geology.html#ridge-push), is
+$$\frac{T(z,t)-T_0}{T_m-T_0}=\operatorname{erf}\left(\frac{z}{2\sqrt{\kappa t}}\right),$$
+and its consequences for isotherm depth, heat flow and seafloor depth are listed in [Thermal Structure of the Oceanic Lithosphere](geology.html#thermal-structure-of-the-oceanic-lithosphere). Two derivations complete that discussion.
+
+The thickness of the <span style="color: red;">thermal boundary layer</span>, defined as the depth where the temperature has reached $90\%$ of its final value, is
+$$\delta_T=2\operatorname{erf}^{-1}(0.9)\sqrt{\kappa t}=2.32\sqrt{\kappa t},$$
+about $117$ km at $80$ Myr. This is the thermal definition of the lithosphere.
+
+>[!THEOREM]
+>For half-space cooling with isostatic compensation under water of density $\rho_w$, the seafloor depth is
+>$$d(t)=d_0+\frac{2\rho_m\alpha_v(T_m-T_0)}{\rho_m-\rho_w}\sqrt{\frac{\kappa t}{\pi}}.$$
+
+>[!PROOF]
+>Cooling by $T_m-T$ increases the density by $\rho_m\alpha_v(T_m-T)$. Compare a column of age $t$ with the column at the ridge, down to a compensation depth in the hot mantle. Relative to the ridge, the older column has an extra layer of water of thickness $w=d-d_0$ in place of mantle, a mass deficit $(\rho_m-\rho_w)w$, and an excess from thermal contraction. Isostasy requires
+>$$(\rho_m-\rho_w)w=\int_0^\infty\rho_m\alpha_v(T_m-T)\,\mathrm{d}z=\rho_m\alpha_v(T_m-T_0)\int_0^\infty\operatorname{erfc}\left(\frac{z}{2\sqrt{\kappa t}}\right)\mathrm{d}z,$$
+>and $\int_0^\infty\operatorname{erfc}(s)\,\mathrm{d}s=\dfrac{1}{\sqrt\pi}$ gives the integral $2\sqrt{\kappa t/\pi}$. $\square$
+
+With $\alpha_v=3\times10^{-5}$ K⁻¹, $T_m-T_0=1300$ K, $\rho_m=3300$ and $\rho_w=1030$ kg/m³, the coefficient is $360$ m per $\sqrt{\text{Myr}}$, in agreement with the observed $350$.
+
+## Advection and the Adiabat
+
+In moving material the time derivative becomes the material derivative,
+$$\frac{\partial T}{\partial t}+\mathbf v\cdot\nabla T=\kappa\nabla^2T+\frac{H}{c}.$$
+The ratio of advection to conduction over a length $l$ and velocity $v$ is the Péclet number
+$$\text{Pe}=\frac{vl}{\kappa}.$$
+For plate velocities of $5$ cm/yr and the depth of the mantle, $\text{Pe}\approx5\times10^3$: heat is carried by the flow, and conduction matters only in thin boundary layers.
+
+Material moving vertically without exchanging heat changes its temperature because it is compressed. From the thermodynamic identity $\left(\dfrac{\partial T}{\partial p}\right)_S=\dfrac{\alpha_vT}{\rho c_p}$ and $\mathrm{d}p=\rho g\,\mathrm{d}z$, the <span style="color: red;">adiabatic gradient</span> is
+$$\boxed{\left(\frac{\mathrm{d}T}{\mathrm{d}z}\right)_S=\frac{\alpha_vgT}{c_p}}$$
+With $\alpha_v=3\times10^{-5}$ K⁻¹, $T=1600$ K and $c_p=1200$ J/(kg·K) it is $0.4$ K/km in the upper mantle, far smaller than the $10$ to $30$ K/km of the lithosphere. A vigorously convecting interior is well mixed and lies close to an adiabat. The Earth's temperature profile therefore consists of a conductive lid with a steep gradient, an adiabatic interior, and a second boundary layer above the core. The temperature the adiabat would have if continued to the surface, about $1300$ to $1400$ °C, is the potential temperature of the mantle.
+
+Where the adiabat crosses the solidus of mantle rock, melting begins. Rising mantle beneath a ridge cools along the adiabat more slowly than the solidus temperature falls with decreasing pressure, so it melts by decompression without any heat being added. This is how oceanic crust is produced ([Formation of Oceanic Crust](geology.html#formation-of-oceanic-crust)).
+
+# Rheology
+
+Rheology is the relation between stress and deformation. Three idealized behaviours cover the Earth: elastic, brittle and viscous. Which one applies depends on temperature, pressure, strain rate and time scale.
+
+## Elastic and Viscous Deformation
+
+For small strain an elastic solid obeys Hooke's law, [Hooke's Law](../physics/mechanism.html#hooke-s-law): the strain is proportional to the stress and is recovered when the stress is removed. In a viscous fluid it is the strain rate that is proportional to the deviatoric stress,
+$$\tau_{ij}=2\eta\dot\varepsilon_{ij},\qquad \dot\varepsilon_{ij}=\frac12\left(\frac{\partial v_i}{\partial x_j}+\frac{\partial v_j}{\partial x_i}\right),$$
+for an incompressible fluid with <span style="color: red;">viscosity</span> $\eta$. Deformation is permanent and continues as long as the stress acts.
+
+Real rock does both. A Maxwell material puts an elastic element and a viscous element in series, so that their strain rates add:
+$$\dot\varepsilon=\frac{\dot\tau}{2G}+\frac{\tau}{2\eta}.$$
+If a strain is imposed suddenly and held, $\dot\varepsilon=0$ and the stress relaxes as $\tau=\tau_0e^{-t/t_M}$ with the <span style="color: red;">Maxwell time</span>
+$$t_M=\frac{\eta}{G}.$$
+For $t\ll t_M$ the material is elastic, and for $t\gg t_M$ it is viscous. With $G=7\times10^{10}$ Pa and $\eta=10^{21}$ Pa·s, $t_M\approx450$ years. The mantle is an elastic solid for seismic waves and tides and a fluid for postglacial rebound and convection. The cold lithosphere has a viscosity many orders of magnitude larger, hence a Maxwell time longer than geological time, and it remains elastic.
+
+## Brittle Strength
+
+At low temperature and pressure, rock fails by fracture and by sliding on existing faults. The strength is given by the Coulomb criterion of [Coulomb Failure and Pore Pressure](seismology.html#coulomb-failure-and-pore-pressure): sliding occurs when the ratio of the effective principal stresses reaches $q=\left(\sqrt{1+\mu^2}+\mu\right)^2$. The vertical effective stress is fixed by the overburden, $\sigma_v'=\rho gz-p_f$, so the differential stress the crust can support follows from which principal stress is vertical:
+
+| Regime | Vertical stress | Differential stress at failure | With $\mu=0.6$ |
+| --- | --- | --- | --- |
+| Reverse (compression) | $\sigma_3$ | $(q-1)\sigma_v'$ | $2.12\,\sigma_v'$ |
+| Strike-slip, $\sigma_2$ midway | $\sigma_2$ | $\dfrac{2(q-1)}{q+1}\sigma_v'$ | $1.03\,\sigma_v'$ |
+| Normal (extension) | $\sigma_1$ | $\dfrac{q-1}{q}\sigma_v'$ | $0.68\,\sigma_v'$ |
+
+Brittle strength increases linearly with depth, is nearly independent of rock type, temperature and strain rate, and is about three times greater in compression than in extension. With hydrostatic pore pressure at $10$ km depth in mantle rock, $\sigma_v'=222$ MPa, giving $470$, $230$ and $150$ MPa in the three regimes. Pore pressure approaching lithostatic removes the strength altogether.
+
+## Ductile Creep
+
+At high temperature, crystals deform continuously by the motion of defects. The steady-state strain rate under a differential stress $\sigma$ follows a thermally activated <span style="color: red;">creep law</span>
+$$\boxed{\dot\varepsilon=A\,\sigma^n\,d^{-m}\exp\left(-\frac{E^*+pV^*}{RT}\right)}$$
+with grain size $d$, activation energy $E^*$ and activation volume $V^*$. Two mechanisms dominate.
+
+- Diffusion creep: atoms diffuse through or around the grains. $n=1$, so the viscosity is independent of stress, and $m=2$ to $3$, so it depends strongly on grain size. It dominates at low stress and small grain size.
+- Dislocation creep: dislocations glide and climb through the crystals. $n\approx3$ to $5$ and $m=0$. It dominates at high stress and produces a preferred orientation of the crystals, which is the cause of seismic anisotropy.
+
+The effective viscosity $\eta=\dfrac{\sigma}{2\dot\varepsilon}\propto\sigma^{1-n}\exp\left(\dfrac{E^*+pV^*}{RT}\right)$ depends exponentially on temperature. For $E^*=375$ kJ/mol at $1600$ K it changes by a factor $e$ for every $RT^2/E^*=57$ K, about a factor of six per $100$ K. Water dissolved in the minerals lowers the viscosity by one to two orders of magnitude, and so does a small amount of melt. The increase of pressure with depth raises it, which is why the lower mantle is more viscous than the upper mantle despite being hotter.
+
+>[!EXAMPLE]
+>For dry olivine in dislocation creep, with $A=1.1\times10^5$ MPa$^{-n}$ s⁻¹, $n=3.5$ and $E^*=530$ kJ/mol, the stress needed to deform at a geological strain rate $\dot\varepsilon=10^{-15}$ s⁻¹ is $2150$ MPa at $600$ °C, $250$ MPa at $700$ °C, $44$ MPa at $800$ °C and $3$ MPa at $1000$ °C. A change of $400$ K reduces the strength by almost three orders of magnitude.
+
+## Strength Envelope
+
+At each depth the rock deforms by whichever mechanism needs the lower stress. Plotting the brittle strength, which increases with depth, together with the creep strength, which decreases with depth as the temperature rises, gives the <span style="color: red;">yield strength envelope</span>. The two curves meet at the brittle–ductile transition, where the lithosphere is strongest.
+
+In the example above, the strike-slip brittle strength of $23$ MPa per kilometre reaches $250$ MPa at $11$ km, and the creep strength of olivine falls to that value at $700$ °C. In oceanic lithosphere the transition therefore lies near the $600$ to $700$ °C isotherm, whose depth grows as $\sqrt t$ with the age of the plate. This is the base of the seismogenic zone discussed in [Thermal Structure of the Oceanic Lithosphere](geology.html#thermal-structure-of-the-oceanic-lithosphere); in terms of friction it is the change from velocity-weakening to velocity-strengthening behaviour described in [Rate-and-State Friction](seismology.html#rateandstate-friction). Earthquakes below this depth, as observed on some oceanic transform faults, require either that the lithosphere is colder than the conductive model predicts, for example because of deep circulation of seawater, or that the deformation is localized and fast enough to remain brittle.
+
+Continental lithosphere has two layers of different composition. Quartz-rich crust becomes ductile at about $300$ to $350$ °C, far colder than olivine, so the lower crust may be weak while the uppermost mantle beneath it is strong. Whether the continental strength resides mainly in the upper crust or also in the mantle depends on the geotherm and on the water content, and is not settled in general.
+
+The integral of the envelope over depth is the total force per unit length the lithosphere can transmit. It can be compared directly with the plate driving forces of [Forces Acting on Plates](#forces-acting-on-plates): a plate deforms internally only where this integrated strength is less than the applied force, which happens in young, hot or wet lithosphere.
+
+# Lithospheric Flexure
+
+## The Flexure Equation
+
+On time scales long compared with the Maxwell time of the asthenosphere but short compared with its own, the lithosphere behaves as a thin elastic plate floating on a fluid. Let $w(x)$ be the downward deflection of a plate of thickness $T_e$ under a vertical load $q(x)$ per unit area, with no variation in the $y$ direction.
+
+Bending stretches the fibres on one side of the plate and shortens them on the other. At a distance $\zeta$ from the mid-plane the strain is $\varepsilon_{xx}=-\zeta\dfrac{\mathrm{d}^2w}{\mathrm{d}x^2}$, and with $\varepsilon_{yy}=0$ and $\sigma_{zz}=0$ Hooke's law gives $\sigma_{xx}=\dfrac{E}{1-\nu^2}\varepsilon_{xx}$. The bending moment is
+$$M=\int_{-T_e/2}^{T_e/2}\sigma_{xx}\zeta\,\mathrm{d}\zeta=-D\frac{\mathrm{d}^2w}{\mathrm{d}x^2},\qquad \boxed{D=\frac{ET_e^3}{12(1-\nu^2)}}$$
+where $D$ is the <span style="color: red;">flexural rigidity</span>. Balance of moments and of vertical forces on an element of the plate, including a horizontal force $P$ per unit length, gives
+$$D\frac{\mathrm{d}^4w}{\mathrm{d}x^4}+P\frac{\mathrm{d}^2w}{\mathrm{d}x^2}=q(x).$$
+The mantle beneath pushes back. Where the plate is deflected by $w$, mantle of density $\rho_m$ is displaced and replaced above the plate by an infill of density $\rho_i$ (water, sediment or crust), so the net restoring pressure is $(\rho_m-\rho_i)gw$:
+$$\boxed{D\frac{\mathrm{d}^4w}{\mathrm{d}x^4}+P\frac{\mathrm{d}^2w}{\mathrm{d}x^2}+(\rho_m-\rho_i)gw=q_a(x)}$$
+with $q_a$ the applied load. The thickness $T_e$ that fits the observed deflection is the <span style="color: red;">effective elastic thickness</span>. It is not the thickness of the lithosphere but a measure of its integrated strength: the plate yields at its top and creeps at its base, and only the core of the strength envelope stays elastic.
+
+## Line Load and the Flexural Parameter
+
+For a line load $V_0$ per unit length at $x=0$ and $P=0$, the equation for $x\ne0$ is homogeneous, and trying $w\propto e^{sx}$ gives $s^4=-\dfrac{(\rho_m-\rho_i)g}{D}$. Writing
+$$\alpha=\left[\frac{4D}{(\rho_m-\rho_i)g}\right]^{1/4},$$
+the four roots are $s=\dfrac{\pm1\pm i}{\alpha}$. The length $\alpha$ is the <span style="color: red;">flexural parameter</span>. Keeping the solutions that decay for $x>0$ and imposing symmetry, $w'(0)=0$, and the load condition, that the shear force on each side carries half the load, $D\,w'''(0^+)=\dfrac{V_0}{2}$:
+$$w(x)=w_0e^{-x/\alpha}\left(\cos\frac x\alpha+\sin\frac x\alpha\right),\qquad w_0=\frac{V_0\alpha^3}{8D},\qquad x\ge0.$$
+The deflection is a depression under the load, flanked by a low bulge.
+
+- The deflection vanishes at $x_0=\dfrac{3\pi}{4}\alpha$.
+- The top of the forebulge is at $x_b=\pi\alpha$, where $w_b=-e^{-\pi}w_0=-0.043\,w_0$.
+
+If the plate is broken at the load, as at a subduction zone, the condition is zero bending moment at $x=0$ instead of zero slope, and
+$$w(x)=w_0e^{-x/\alpha}\cos\frac x\alpha,\qquad x_0=\frac\pi2\alpha,\qquad x_b=\frac{3\pi}{4}\alpha,\qquad w_b=-0.067\,w_0.$$
+The positions of the zero crossing and of the bulge depend only on $\alpha$, so the shape of an outer rise seaward of a trench, or of the moat and arch around a seamount chain, gives $\alpha$ and hence $T_e$ without knowledge of the load.
+
+>[!EXAMPLE]
+>With $E=70$ GPa, $\nu=0.25$ and $T_e=30$ km, $D=1.7\times10^{23}$ N·m. For a load on oceanic lithosphere with water infill, $\rho_m-\rho_i=2270$ kg/m³, $\alpha=74$ km. The forebulge of a broken plate lies $175$ km from the load.
+
+Measured in this way, $T_e$ of oceanic lithosphere increases with the age of the plate at the time of loading, and corresponds roughly to the depth of the $450$ to $600$ °C isotherm. This agrees with the strength envelope: the elastic core is bounded below by the onset of creep.
+
+## Degree of Compensation
+
+Consider a periodic load of topography $h(x)=h_0\cos kx$ with crustal density $\rho_c$, so that $q_a=\rho_cgh_0\cos kx$, and let the deflection be filled with the same material, $\rho_i=\rho_c$. Substituting $w=w_0\cos kx$ into the flexure equation,
+$$w_0=\frac{\rho_ch_0}{\rho_m-\rho_c}\cdot\frac{1}{1+\dfrac{Dk^4}{(\rho_m-\rho_c)g}}.$$
+The first factor is the Airy root of [Airy Isostasy](The_Gravity_and_The_Tide_of_Earth.html#airy-isostasy). The second is the <span style="color: red;">degree of compensation</span>
+$$\boxed{C(k)=\frac{(\rho_m-\rho_c)g}{(\rho_m-\rho_c)g+Dk^4}}$$
+For long wavelengths $C\to1$: the plate offers no resistance and the load is fully compensated. For short wavelengths $C\to0$: the plate carries the load by its rigidity and there is no root. The transition, $C=\frac12$, is at
+$$\lambda_{1/2}=2\pi\left[\frac{D}{(\rho_m-\rho_c)g}\right]^{1/4},$$
+which is $480$ km for the plate of the example with $\rho_m-\rho_c=500$ kg/m³. Mountain belts wider than this are isostatically compensated; individual volcanoes are not. This is the width condition for the isostasy of [Isostasy as a Force Balance](#isostasy-as-a-force-balance).
+
+This is what the gravity field measures. An uncompensated load gives a free-air anomaly proportional to the topography, and a compensated one gives almost none at long wavelength. The ratio of gravity to topography as a function of wavelength, the admittance, is therefore fitted for $T_e$, which is the usual way of mapping the strength of the lithosphere.
+
+# Surface Deformation from Buried Sources
+
+Magma chambers, dikes, faults and fluid reservoirs change volume or slip at depth, and the surface moves by millimetres to metres in response. On these time scales the crust is elastic, and the standard model is a homogeneous elastic half-space with a stress-free surface, governed by the static form of [Lamé–Navier Equations](../physics/mechanism.html#lam-navier-equations). Since the equations are linear, the displacement is linear in the strength of the source, and sources superpose.
+
+## Mogi Source
+
+The simplest source is a small spherical cavity of radius $a$ at depth $d\gg a$ whose pressure changes by $\Delta P$, represented by a point centre of dilatation. At horizontal distance $r$ from the point above it, the surface displacement is
+$$\boxed{u_z=\frac{(1-\nu)\Delta V}{\pi}\,\frac{d}{(r^2+d^2)^{3/2}},\qquad u_r=\frac{(1-\nu)\Delta V}{\pi}\,\frac{r}{(r^2+d^2)^{3/2}}}$$
+with $\nu$ Poisson's ratio and $\Delta V=\dfrac{\pi a^3\Delta P}{\mu}$ the volume change of the cavity. This is the <span style="color: red;">Mogi source</span>. The surface displacement vector points directly away from the source for inflation, and toward it for deflation, with magnitude proportional to the inverse square of the distance $R=\sqrt{r^2+d^2}$.
+
+- The maximum vertical displacement is $u_z(0)=\dfrac{(1-\nu)\Delta V}{\pi d^2}$.
+- The vertical displacement falls to half its maximum at $r=d\sqrt{2^{2/3}-1}=0.77d$, so the width of the pattern gives the depth.
+- The horizontal displacement vanishes above the source and is largest at $r=d/\sqrt2$, where it is $0.38$ of the maximum uplift.
+- The volume of the surface uplift is $\displaystyle\int_0^\infty u_z\,2\pi r\,\mathrm{d}r=2(1-\nu)\Delta V$, which is $1.5\,\Delta V$ for $\nu=0.25$: the surface volume change exceeds that of the source.
+
+>[!EXAMPLE]
+>A reservoir at $d=2$ km losing $\Delta V=10^6$ m³, with $\nu=0.25$, produces a maximum subsidence of $\dfrac{0.75\times10^6}{\pi(2000)^2}=60$ mm, a bowl of half-width $1.5$ km, and horizontal motions of up to $23$ mm toward the centre at a distance of $1.4$ km.
+
+Only $\Delta V$ can be determined, not $a$ and $\Delta P$ separately. The source depth and strength trade off, since the peak amplitude depends on $\Delta V/d^2$; the depth is constrained by the shape of the pattern, and with vertical data alone or a single radar look direction the constraint is weak. The model assumes a source small compared with its depth, a flat surface and uniform elastic properties. Finite spherical, ellipsoidal and sill-like sources give different ratios of horizontal to vertical displacement, which is how the shape of a source is diagnosed.
+
+## Okada Dislocation
+
+Faults, dikes and sills are surfaces across which the displacement is discontinuous. The <span style="color: red;">Okada model</span> gives, in closed form, the displacement and strain anywhere in an elastic half-space due to a rectangular dislocation with uniform displacement discontinuity. The source is described by its position and depth, length and width, strike and dip, and the three components of the discontinuity:
+
+| Component | Motion | Represents |
+| --- | --- | --- |
+| Strike-slip | Parallel to the strike | Transform and strike-slip faults |
+| Dip-slip | Along the dip direction | Normal and thrust faults |
+| Tensile | Perpendicular to the plane (opening or closing) | Dikes, sills, compacting reservoirs |
+
+A horizontal rectangle with tensile opening is a sill. It is the natural model for a layered reservoir that compacts as fluid is withdrawn, where a point source cannot reproduce the flat-bottomed, non-circular subsidence bowl. The volume change is the opening times the area.
+
+## Inversion of Geodetic Data
+
+The observations are displacements at GNSS stations or line-of-sight displacements from [Radar Interferometry](remote-sensing.html#radar-interferometry); for InSAR the predicted displacement vector at each pixel is projected onto the line of sight before comparison with the data.
+
+The problem is linear in the source strengths and nonlinear in the geometry, which leads to two kinds of inversion.
+
+- Distributed sources with fixed geometry. A fault or sill is divided into $M$ rectangular patches, and the datum $i$ due to unit slip or opening on patch $j$ is $G_{ij}$, computed with the Okada formulas. Then $\mathbf d=G\mathbf m$. Deep and small patches are poorly resolved, so the inversion is regularized by penalizing the roughness of the slip distribution, with a discrete Laplacian between neighbouring patches as the operator $L$ of [Roughness Penalty and the Smoothest Model](../math/numerical_analysis.html#roughness-penalty-and-the-smoothest-model). Constraints of sign, such as closing only, require a non-negative least-squares solver. Weak smoothing fits the data closely with an oscillating, physically implausible distribution; strong smoothing gives a broad distribution and systematic residuals.
+- Few sources with unknown geometry. For one or several Mogi sources the unknowns are the positions, depths and volume changes. The misfit has several minima, and the parameters trade off, so the problem is treated by the methods of [Nonlinear Inversion](../math/numerical_analysis.html#nonlinear-inversion), by global search with [Heuristic Algorithm](../math/numerical_analysis.html#heuristic-algorithm), or by sampling the posterior distribution with [Metropolis–Hastings Algorithm](../math/mathematical-statistics.html#metropolis-hastings-algorithm). The last gives the marginal distribution of each parameter and the joint distributions that display the trade-offs, such as that between depth and volume change.
+
+Adding sources always improves the fit. Whether a further source is justified is decided by comparing the reduction of the misfit with the noise level, by the normalized $\chi^2$ of [Weighted Least Squares](../math/numerical_analysis.html#weighted-least-squares), and by whether the added parameters are constrained or merely trade off against the existing ones. InSAR noise is spatially correlated by the atmosphere, so the pixels are not independent, and treating them as such gives uncertainties that are far too small; the data are usually downsampled and weighted with a full covariance matrix.
+
+# Viscous Flow in the Mantle
+
+## Stokes Flow
+
+For mantle flow the Navier–Stokes equation of [Navier-Stokes Equation](../physics/mechanism.html#navierstokes-equation) simplifies drastically. The ratio of the inertial to the viscous term is the Reynolds number $\text{Re}=\dfrac{\rho vl}{\eta}$, which for $v=5$ cm/yr, $l=1000$ km and $\eta=10^{21}$ Pa·s is of order $10^{-20}$. Inertia is negligible, and the momentum equation reduces to an instantaneous balance of pressure gradient, viscous stress and buoyancy:
+$$\boxed{0=-\nabla p+\eta\nabla^2\mathbf v+\rho\mathbf g},\qquad \nabla\cdot\mathbf v=0.$$
+This is <span style="color: red;">Stokes flow</span>. It contains no time derivative: the velocity field at any instant is determined by the distribution of density at that instant, and the flow has no memory. Time enters only through the energy equation, which moves the density anomalies. The second relation is incompressibility; the small change of density with temperature is retained only in the buoyancy term (the Boussinesq approximation).
+
+## Channel Flow and the Asthenosphere
+
+Consider flow in the $x$ direction in a layer $0\le z\le h$ with velocity $u(z)$, driven by a moving upper boundary with speed $u_0$ and by a horizontal pressure gradient. The Stokes equation becomes $\eta\dfrac{\mathrm{d}^2u}{\mathrm{d}z^2}=\dfrac{\mathrm{d}p}{\mathrm{d}x}$, and with $u(0)=u_0$ at the top and $u(h)=0$ at the bottom,
+$$u(z)=u_0\left(1-\frac zh\right)-\frac{1}{2\eta}\frac{\mathrm{d}p}{\mathrm{d}x}z(h-z).$$
+The first term is Couette flow, a linear shear driven by the boundary, and the second is Poiseuille flow, a parabolic profile driven by the pressure gradient. The shear stress on the plate is
+$$\tau=\eta\left.\frac{\mathrm{d}u}{\mathrm{d}z}\right|_{z=0}=-\frac{\eta u_0}{h}-\frac h2\frac{\mathrm{d}p}{\mathrm{d}x}.$$
+With $\mathrm{d}p/\mathrm{d}x=0$, a plate moving at $5$ cm/yr over an asthenosphere $200$ km thick with $\eta=10^{19}$ Pa·s feels a drag of only $0.08$ MPa. A low-viscosity <span style="color: red;">asthenosphere</span> decouples the plates from the deeper mantle, which is why basal drag is a minor term in the force balance. The flux carried by the plate must return at depth; if it returns within the asthenosphere, the net flux through the channel is zero, which requires a pressure gradient and reverses the flow in the lower part of the channel.
+
+## Postglacial Rebound
+
+The viscosity of the mantle is measured by watching it flow. During the last glaciation, ice sheets up to $3$ km thick depressed the surface of Scandinavia and Canada. They melted about $10{,}000$ years ago, and the surface has been rising since, at rates that reach about $1$ cm/yr today.
+
+>[!THEOREM]
+>A sinusoidal deformation $w=w_0\cos kx$ of the surface of a viscous half-space of density $\rho$ and viscosity $\eta$ decays as $w_0(t)=w_0(0)e^{-t/\tau_r}$ with
+>$$\boxed{\tau_r=\frac{2\eta k}{\rho g}=\frac{4\pi\eta}{\rho g\lambda}}$$
+
+>[!PROOF]
+>Take $z$ positive downward, with the fluid in $z>0$, and write the velocity with a stream function, $u=-\partial\psi/\partial z$, $v_z=\partial\psi/\partial x$, so that incompressibility holds. Eliminating the pressure from the Stokes equation gives the biharmonic equation $\nabla^4\psi=0$. The solutions periodic in $x$ and bounded as $z\to\infty$ are
+>$$\psi=\sin kx\,(A+Bkz)e^{-kz}.$$
+>Because the displacement is small, the conditions are applied at $z=0$. The surface is free of shear traction: $\tau_{xz}=\eta\left(\dfrac{\partial u}{\partial z}+\dfrac{\partial v_z}{\partial x}\right)=0$ at $z=0$, which gives $B=A$. Then $u=0$ at $z=0$ and
+>$$v_z(0)=Ak\cos kx.$$
+>The surface itself, at $z=w$, is free of normal traction. The total pressure is the lithostatic part $\rho gz$ plus the perturbation $p$, so to first order in $w$ the condition transferred to $z=0$ is
+>$$-\left(\rho gw+p\right)+2\eta\frac{\partial v_z}{\partial z}=0\quad\text{at }z=0:$$
+>under a depression, $w>0$, fluid is missing and the perturbation pressure is negative. With $B=A$, $\dfrac{\partial v_z}{\partial z}=0$ at $z=0$, and the $x$ component of the Stokes equation, $\dfrac{\partial p}{\partial x}=\eta\nabla^2u$, gives $p=2\eta Ak^2\cos kx$ at $z=0$. Hence $2\eta Ak^2=-\rho gw_0$. The surface moves with the fluid, $\dfrac{\partial w}{\partial t}=v_z(0)$, so
+>$$\frac{\mathrm{d}w_0}{\mathrm{d}t}=Ak=-\frac{\rho g}{2\eta k}w_0:$$
+>the fluid flows upward into the depression. $\square$
+
+Long wavelengths relax fastest, because they drive flow to greater depth where it meets less resistance per unit of surface displacement. The relaxation time of Fennoscandia, obtained from dated raised shorelines, is about $4400$ years for a load about $3000$ km wide, which gives
+$$\eta=\frac{\rho g\lambda\tau_r}{4\pi}\approx10^{21}\text{ Pa·s}.$$
+This is the reference value of mantle viscosity. The relaxation time is the time condition for the isostasy of [Isostasy as a Force Balance](#isostasy-as-a-force-balance): loads older than a few $\tau_r$ are compensated. Loads of different size sample different depths: fitting them together requires a lithosphere of finite thickness, a lower-viscosity asthenosphere, and a lower mantle one to two orders of magnitude more viscous than the upper mantle. The uplift is still in progress, and it contributes to present-day changes of sea level and of the gravity field ([Crustal Isostatic Rebound](The_Gravity_and_The_Tide_of_Earth.html#crustal-isostatic-rebound)).
+
+## Stokes Sinking and Rising
+
+A rigid sphere of radius $a$ and density contrast $\Delta\rho$ in a fluid of viscosity $\eta$ experiences the drag $6\pi\eta aU$ at speed $U$. Balancing it against the buoyancy $\frac43\pi a^3\Delta\rho g$ gives the Stokes velocity
+$$U=\frac{2\Delta\rho ga^2}{9\eta}.$$
+For a fluid sphere of much lower viscosity than its surroundings the factor $\frac29$ becomes $\frac13$. A hot blob of radius $100$ km with $\Delta\rho=30$ kg/m³ in a mantle of $10^{21}$ Pa·s rises at $2$ to $3$ cm/yr. The velocity scales as $a^2$, so large bodies cross the mantle within its age and small ones are carried passively by the flow. The same balance sets the speed of sinking slab fragments, of rising plume heads, and of crystals settling in a magma chamber.
+
+# Mantle Convection
+
+## Thermal Convection and the Rayleigh Number
+
+A layer of fluid of thickness $d$ is heated from below, with the bottom hotter than the top by $\Delta T$ in excess of the adiabatic difference. Hot fluid at the bottom is lighter by $\rho\alpha_v\Delta T$ and tends to rise. Two processes oppose this: viscosity resists the motion, and conduction removes the temperature difference of a rising parcel before it has moved far.
+
+A parcel of size $d$ with density deficit $\rho\alpha_v\Delta T$ rises at the Stokes speed $U\sim\dfrac{\rho\alpha_v\Delta Tgd^2}{\eta}$, taking the time $d/U$ to cross the layer. It loses its excess temperature by conduction in the time $d^2/\kappa$. Convection occurs if the parcel rises faster than it cools. The ratio of the two times is the <span style="color: red;">Rayleigh number</span>
+$$\boxed{\text{Ra}=\frac{\rho g\alpha_v\Delta Td^3}{\kappa\eta}}$$
+
+>[!THEOREM]
+>A layer with stress-free, isothermal boundaries is unstable to convection when $\text{Ra}$ exceeds
+>$$\text{Ra}_c=\frac{27\pi^4}{4}\approx657.5,$$
+>and the first unstable mode has horizontal wavenumber $kd=\dfrac{\pi}{\sqrt2}$, i.e. cells of width $\sqrt2\,d$.
+
+>[!PROOF]
+>Linearize the Boussinesq equations about the conductive state $T_c(z)$ with gradient $-\Delta T/d$. In two dimensions, with stream function $\psi$ and temperature perturbation $\theta$, the Stokes and energy equations give
+>$$\eta\nabla^4\psi=-\rho g\alpha_v\frac{\partial\theta}{\partial x},\qquad \frac{\partial\theta}{\partial t}-\frac{\Delta T}{d}\frac{\partial\psi}{\partial x}=\kappa\nabla^2\theta.$$
+>The boundary conditions $\theta=0$, $v_z=0$ and zero shear stress at $z=0,d$ are satisfied by $\psi\propto\sin\dfrac{\pi z}{d}\sin kx\,e^{st}$ and $\theta\propto\sin\dfrac{\pi z}{d}\cos kx\,e^{st}$. Substituting, with $K^2=k^2+\dfrac{\pi^2}{d^2}$, the growth rate is
+>$$s=\frac{\rho g\alpha_v\Delta T}{\eta d}\frac{k^2}{K^4}-\kappa K^2.$$
+>Marginal stability, $s=0$, gives $\text{Ra}=\dfrac{(K^2d^2)^3}{k^2d^2}=\dfrac{(\pi^2+x)^3}{x}$ with $x=k^2d^2$. Its minimum over $x$ is at $x=\dfrac{\pi^2}{2}$, where $\text{Ra}=\dfrac{27\pi^4}{4}$. $\square$
+
+For other boundary conditions the critical value is of the same order, for example $1708$ between rigid boundaries. For the whole mantle, with $\rho=4000$ kg/m³, $\alpha_v=2\times10^{-5}$ K⁻¹, $\Delta T=3000$ K, $d=2900$ km, $\kappa=10^{-6}$ m²/s and $\eta=10^{21}$ Pa·s,
+$$\text{Ra}\approx6\times10^7,$$
+five orders of magnitude above critical. The mantle convects vigorously. The uncertainty of this number is dominated by the viscosity, but no plausible value brings it near the critical one.
+
+## Boundary Layer Theory
+
+At high Rayleigh number the interior of a convecting layer is nearly isothermal (adiabatic), and the whole temperature difference is taken up in thin thermal boundary layers at the top and bottom. Heat crosses these by conduction. The structure can be estimated by a simple argument.
+
+A boundary layer grows by conduction, $\delta\sim\sqrt{\kappa t}$, until it becomes unstable and detaches. It is unstable when its own Rayleigh number, built with its thickness $\delta$ and half the total temperature difference, reaches the critical value:
+$$\frac{\rho g\alpha_v(\Delta T/2)\delta^3}{\kappa\eta}\sim\text{Ra}_c\quad\Longrightarrow\quad \frac\delta d\sim\left(\frac{2\text{Ra}_c}{\text{Ra}}\right)^{1/3}.$$
+The heat flux through the layer is $q=\dfrac{k(\Delta T/2)}{\delta}$. Compared with the flux $k\Delta T/d$ that conduction alone would carry, the ratio is the <span style="color: red;">Nusselt number</span>
+$$\boxed{\text{Nu}=\frac{qd}{k\Delta T}\sim\frac12\left(\frac{\text{Ra}}{2\text{Ra}_c}\right)^{1/3}\propto\text{Ra}^{1/3}}$$
+The exponent $\frac13$ means that the heat flux $q\propto\Delta T^{4/3}\eta^{-1/3}$ does not depend on the depth of the layer: it is decided locally in the boundary layer. The velocity follows from the time $\delta^2/\kappa$ a boundary layer takes to form while moving across a cell of width $d$, $u\sim\dfrac{\kappa d}{\delta^2}\propto\dfrac\kappa d\text{Ra}^{2/3}$.
+
+For $\text{Ra}=6\times10^7$ these estimates give $\delta\approx80$ km, $\text{Nu}\approx18$ and velocities of order $1$ cm/yr. Such arguments fix the exponents and not the numerical factors, but the agreement in order of magnitude is the point: the cold upper boundary layer is the oceanic lithosphere, its thickness is that of old oceanic plates, and the velocities are of the order of plate velocities. The plates are not carried by convection in the mantle beneath them. They are the top boundary layer of the convection, and subduction is its downwelling.
+
+## Thermal Evolution and Self-Regulation
+
+The scaling of heat flux with viscosity and the exponential dependence of viscosity on temperature, from [Ductile Creep](#ductile-creep), together regulate the temperature of the mantle. If the interior heats up, its viscosity falls, the Rayleigh number rises, convection becomes more vigorous and removes more heat. If it cools, the opposite happens. The energy balance of the mantle of mass $M$ and surface area $S$,
+$$Mc\frac{\mathrm{d}T}{\mathrm{d}t}=MH(t)-Sq(T),\qquad q\propto\eta(T)^{-1/3}\,T^{4/3},$$
+therefore keeps the heat loss close to the heat production, with a lag: the mantle temperature adjusts so that convection carries what radioactivity supplies. A change of $100$ K changes the viscosity by a factor of about six and the heat flux by about $80\%$.
+
+The simple model has a known difficulty. Run backward in time with the observed present heat loss and a Urey ratio below one half, it predicts an impossibly hot mantle only one to two billion years ago. Proposed resolutions weaken the dependence of heat flow on mantle temperature: the plates themselves, and not the interior viscosity, may limit the rate of convection, because the strong lithosphere must be bent to subduct.
+
+## Plates, Slabs and Plumes
+
+Mantle convection differs from convection in a uniform fluid in ways that all follow from the rheology.
+
+- The top boundary layer is rigid. Because viscosity depends so strongly on temperature, the cold boundary layer is too stiff to deform, and in most planets it forms a single immobile shell, a stagnant lid, with convection confined beneath it. On Earth the lid is broken into plates because the lithosphere fails along narrow weak zones, by the brittle and frictional mechanisms of [Brittle Strength](#brittle-strength). Plate tectonics requires faults that remain weak, for which water is thought to be essential.
+- Downwellings are sheets. The plates subduct as slabs, which are followed by seismic tomography into the lower mantle; some are deflected at the phase transition near $660$ km before sinking further ([Morphology and Fate of Subducted Slabs](geology.html#morphology-and-fate-of-subducted-slabs)).
+- Upwellings are of two kinds. Beneath ridges the mantle rises passively to fill the gap between separating plates and melts by decompression. Independent of the plates, hot material from the lower thermal boundary layer rises as narrow cylindrical <span style="color: red;">mantle plumes</span>, with a large head followed by a thin tail. Plume heads are associated with flood basalts and plume tails with hotspot tracks such as the Hawaiian chain, which record the motion of the plate over a nearly fixed source ([Absolute Plate Motions](geology.html#absolute-plate-motions)).
+- Heating is mostly internal. Most of the heat comes from radioactivity and secular cooling within the mantle and not from the core, so the upper boundary layer carries far more heat than the lower one. Downwellings are strong and upwellings weak, and most of the mantle rises slowly and diffusely to replace what the slabs carry down.
+
+Density differences also arise from composition and from phase transitions. The transition near $660$ km has a negative pressure–temperature slope and impedes flow across it without preventing it; the large low-velocity provinces at the base of the mantle ([Large Low Shear Velocity Provinces (LLSVP)](geology.html#large-low-shear-velocity-provinces-llsvp)) may be chemically distinct piles that are swept together by the flow and from whose edges plumes rise.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

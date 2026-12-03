@@ -51,7 +51,7 @@
                     <span>Limits</span>
                     <span>Calculus</span>
                 </div>
-                <time datetime="2026-08-12">Aug 12, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -76,11 +76,116 @@
 <li>If $A_1,A_2,\dots \in \mathcal{F}$ pairwise non-intersecting, i.e.</li>
 </ol>
 <p>$$A_i\cap A_j,i\ne j$$ Then we have $$\mu (\bigcup _{n=1}^\infty A_n)=\sum_{n=1}^\infty \mu(A_n)$$</p>
+<h2 id="functional-equations">Functional Equations</h2>
+<p>A <span class="obsidian-red">functional equation</span> asks for all functions satisfying a given identity on a given domain. A solution consists of two parts: deriving the candidates, and checking that they satisfy the equation.</p>
+<h3 id="cauchy-s-equation">Cauchy&#039;s Equation</h3>
+<p><span class="obsidian-red">Cauchy&#039;s functional equation</span> is $f(x+y)=f(x)+f(y)$ for $f:\mathbb R\to\mathbb R$; its solutions are called additive.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>An additive function satisfies $f(qx)=qf(x)$ for all $q\in\mathbb Q$, so $f(q)=cq$ on $\mathbb Q$ with $c=f(1)$. If in addition $f$ is continuous at one point, or monotone, or bounded above (or below) on some interval, then $$\boxed{f(x)=cx\ \text{ for all }x\in\mathbb R}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$f(0)=0$ and $f(-x)=-f(x)$. By induction $f(nx)=nf(x)$, and $f(x)=f\big(n\cdot\frac xn\big)=nf\big(\frac xn\big)$, so $f(qx)=qf(x)$ for rational $q$. Each of the three conditions implies that $f$ is bounded above or below on some interval $[a,b]$; say above. Then $g(x)=f(x)-cx$ is additive, vanishes on $\mathbb Q$, hence $g(x+q)=g(x)$ for $q\in\mathbb Q$, and $g$ is bounded above on $[a,b]$. Every real number differs from a point of $[a,b]$ by a rational, so $g$ is bounded above on $\mathbb R$. If $g(x_0)\ne0$, then $g(nx_0)=ng(x_0)$ is unbounded above for $n\in\mathbb Z$ of suitable sign. So $g=0$. $\square$</p></div></div>
+<p>Without a regularity condition there are other solutions (constructed from a basis of $\mathbb R$ over $\mathbb Q$); their graphs are dense in the plane.</p>
+<p>The classical equations and their continuous solutions:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Equation</th><th>Continuous solutions</th><th>Reduction</th></tr></thead><tbody><tr><td>$f(x+y)=f(x)+f(y)$</td><td>$cx$</td><td></td></tr><tr><td>$f(x+y)=f(x)f(y)$</td><td>$0$, $e^{cx}$</td><td>$f=f(x/2)^2\ge0$; take $\ln f$</td></tr><tr><td>$f(xy)=f(x)+f(y)$, $x,y&gt;0$</td><td>$c\ln x$</td><td>$g(t)=f(e^t)$</td></tr><tr><td>$f(xy)=f(x)f(y)$, $x,y&gt;0$</td><td>$0$, $x^c$</td><td>$g(t)=\ln f(e^t)$</td></tr><tr><td>$f\big(\frac{x+y}2\big)=\frac{f(x)+f(y)}2$ (Jensen)</td><td>$ax+b$</td><td>$g=f-f(0)$ is additive</td></tr><tr><td>$f(x+y)+f(x-y)=2f(x)f(y)$ (d&#039;Alembert)</td><td>$0$, $\cos cx$, $\cosh cx$</td><td></td></tr><tr><td>$f(x+y)+f(x-y)=2f(x)+2f(y)$</td><td>$cx^2$</td><td></td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Find all monotone $f:\mathbb R\to\mathbb R$ with $f(x+f(y))=f(x)+y$. Putting $x=0$ gives $f(f(y))=y+f(0)$, so $f$ is bijective. Putting $y=0$ gives $f(x+f(0))=f(x)$, so $f(0)=0$ by injectivity and $f(f(y))=y$. Replacing $y$ by $f(y)$ gives $f(x+y)=f(x)+f(y)$. Hence $f(x)=cx$ with $c^2=1$: $f(x)=x$ or $f(x)=-x$, and both satisfy the equation.</p></div></div>
 <h2 id="derivative-todo">Derivative (TODO)</h2>
+<h2 id="inequalities">Inequalities</h2>
+<p>Throughout, $a_i,b_i,x_i$ are real numbers, positive when roots or quotients appear. For three variables, $\sum_{\text{cyc}}$ runs over the $3$ cyclic shifts of $(a,b,c)$ and $\sum_{\text{sym}}$ over all $6$ permutations.</p>
+<h3 id="means">Means</h3>
+<p>For positive $a_1,\dots,a_n$ and real $r\ne0$, the <span class="obsidian-red">power mean</span> is $$M_r=\Big(\frac{a_1^r+\cdots+a_n^r}n\Big)^{1/r},\qquad M_0=\lim_{r\to0}M_r=\sqrt[n]{a_1\cdots a_n}.$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Power Mean Inequality</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$M_r\le M_s$ for $r&lt;s$, with equality iff $a_1=\cdots=a_n$. In particular, for $r=-1,0,1,2$, $$\boxed{\frac n{\frac1{a_1}+\cdots+\frac1{a_n}}\le\sqrt[n]{a_1\cdots a_n}\le\frac{a_1+\cdots+a_n}n\le\sqrt{\frac{a_1^2+\cdots+a_n^2}n}}$$</p></div></div>
+<p>The middle inequality is the <span class="obsidian-red">AM–GM inequality</span>.</p>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>AM–GM. Let $A=\frac1n\sum a_i$. From $e^{x-1}\ge x$, $$\prod_{i=1}^n\frac{a_i}A\le\prod_{i=1}^ne^{a_i/A-1}=e^{\sum a_i/A-n}=1,$$ with equality iff every $a_i/A=1$. Applying AM–GM to $1/a_i$ gives the harmonic–geometric inequality; the general case follows from Jensen&#039;s inequality below.</p></div></div>
+<ul>
+<li>Weighted AM–GM: for weights $w_i\ge0$ with $\sum w_i=1$, $\;\sum w_ia_i\ge\prod a_i^{w_i}$.</li>
+<li>Bernoulli: for $x&gt;-1$, $(1+x)^r\ge1+rx$ if $r\ge1$ or $r\le0$, and $(1+x)^r\le1+rx$ if $0\le r\le1$.</li>
+</ul>
+<h3 id="cauchy-schwarz-h-lder-and-minkowski">Cauchy–Schwarz, Hölder and Minkowski</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Cauchy–Schwarz</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\boxed{(a_1^2+\cdots+a_n^2)(b_1^2+\cdots+b_n^2)\ge(a_1b_1+\cdots+a_nb_n)^2}$$ with equality iff $(a_i)$ and $(b_i)$ are proportional. <em>Proof.</em> By Lagrange&#039;s identity, $$\Big(\sum_ia_i^2\Big)\Big(\sum_ib_i^2\Big)-\Big(\sum_ia_ib_i\Big)^2=\sum_{i&lt;j}(a_ib_j-a_jb_i)^2\ge0.$$</p></div></div>
+<p>The <span class="obsidian-red">Cauchy–Schwarz inequality</span> is most often applied in Engel form (Titu&#039;s lemma): for $b_i&gt;0$, $$\frac{a_1^2}{b_1}+\cdots+\frac{a_n^2}{b_n}\ge\frac{(a_1+\cdots+a_n)^2}{b_1+\cdots+b_n}.$$</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Nesbitt</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $a,b,c&gt;0$, $$\sum_{\text{cyc}}\frac a{b+c}=\sum_{\text{cyc}}\frac{a^2}{ab+ac}\ge\frac{(a+b+c)^2}{2(ab+bc+ca)}\ge\frac32,$$ since $(a+b+c)^2\ge3(ab+bc+ca)$.</p></div></div>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Hölder</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For non-negative $a_{ij}$ ($1\le i\le m$, $1\le j\le n$), $$\prod_{i=1}^m\Big(\sum_{j=1}^na_{ij}\Big)\ge\Big(\sum_{j=1}^n\sqrt[m]{a_{1j}a_{2j}\cdots a_{mj}}\Big)^m.$$ Equivalently, for $p,q&gt;1$ with $\frac1p+\frac1q=1$, $\;\sum a_ib_i\le\big(\sum a_i^p\big)^{1/p}\big(\sum b_i^q\big)^{1/q}$.</p></div></div>
+<p><em>Proof idea.</em> Normalize each row sum to $1$ and apply AM–GM to each column, $\sqrt[m]{a_{1j}\cdots a_{mj}}\le\frac1m\sum_ia_{ij}$; then sum over $j$. For $m=2$ <span class="obsidian-red">Hölder&#039;s inequality</span> is Cauchy–Schwarz.</p>
+<ul>
+<li>Radon (power-sum form): for $p&gt;0$ and $a_i,b_i&gt;0$,</li>
+</ul>
+<p>$$\frac{a_1^{p+1}}{b_1^p}+\cdots+\frac{a_n^{p+1}}{b_n^p}\ge\frac{(a_1+\cdots+a_n)^{p+1}}{(b_1+\cdots+b_n)^p}.$$ The case $p=1$ is the Engel form.</p>
+<ul>
+<li>Minkowski: for $p\ge1$, $\big(\sum(a_i+b_i)^p\big)^{1/p}\le\big(\sum a_i^p\big)^{1/p}+\big(\sum b_i^p\big)^{1/p}$. For $p=2$, $\;\sum_i\sqrt{a_i^2+b_i^2}\ge\sqrt{\big(\sum a_i\big)^2+\big(\sum b_i\big)^2}$.</li>
+</ul>
+<h3 id="rearrangement-and-chebyshev">Rearrangement and Chebyshev</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Rearrangement Inequality</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $a_1\le\cdots\le a_n$ and $b_1\le\cdots\le b_n$, then for every permutation $\sigma$, $$a_1b_n+a_2b_{n-1}+\cdots+a_nb_1\le\sum_{i=1}^na_ib_{\sigma(i)}\le a_1b_1+a_2b_2+\cdots+a_nb_n.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $i&lt;j$ and $b_{\sigma(i)}&gt;b_{\sigma(j)}$, exchanging the two values changes the sum by $(a_j-a_i)(b_{\sigma(i)}-b_{\sigma(j)})\ge0$. Finitely many exchanges sort $\sigma$ into the identity.</p></div></div>
+<p>In words, the <span class="obsidian-red">rearrangement inequality</span> says: similarly sorted sum $\ge$ mixed sum $\ge$ oppositely sorted sum. For example $a^3+b^3+c^3\ge a^2b+b^2c+c^2a$ for positive $a,b,c$, since $(a,b,c)$ and $(a^2,b^2,c^2)$ are similarly sorted.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Chebyshev&#039;s Sum Inequality</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $(a_i)$ and $(b_i)$ are similarly sorted, then $$\frac1n\sum_{i=1}^na_ib_i\ge\Big(\frac1n\sum_{i=1}^na_i\Big)\Big(\frac1n\sum_{i=1}^nb_i\Big),$$ and the inequality is reversed if they are oppositely sorted.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$n\sum_ia_ib_i-\sum_ia_i\sum_jb_j=\frac12\sum_{i,j}(a_i-a_j)(b_i-b_j)\ge0$.</p></div></div>
+<h3 id="convexity">Convexity</h3>
+<p>A function $f$ on an interval $I$ is <span class="obsidian-red">convex</span> if $f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)$ for all $x,y\in I$, $\lambda\in[0,1]$, and concave if $-f$ is convex. If $f&#039;&#039;\ge0$ on $I$ then $f$ is convex.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Jensen</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $f$ is convex on $I$, $x_i\in I$ and $w_i\ge0$ with $\sum w_i=1$, then $$\boxed{f\Big(\sum_iw_ix_i\Big)\le\sum_iw_if(x_i)}$$</p></div></div>
+<p><span class="obsidian-red">Jensen&#039;s inequality</span> with $f=-\ln$ gives weighted AM–GM, and with $f(x)=x^{s/r}$ the power mean inequality.</p>
+<p>A sequence $x_1\ge\cdots\ge x_n$ <span class="obsidian-red">majorizes</span> $y_1\ge\cdots\ge y_n$, written $x\succ y$, if $x_1+\cdots+x_k\ge y_1+\cdots+y_k$ for $k&lt;n$ and $x_1+\cdots+x_n=y_1+\cdots+y_n$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Karamata</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $f$ is convex and $x\succ y$, then $f(x_1)+\cdots+f(x_n)\ge f(y_1)+\cdots+f(y_n)$.</p></div></div>
+<p>Since $(x_1,\dots,x_n)\succ(\bar x,\dots,\bar x)$ for the mean $\bar x$, Karamata contains the unweighted Jensen inequality.</p>
+<p>Tangent line trick. When $f$ is not convex but the variables satisfy $\sum x_i=s$, try the tangent line at the equality point $c=s/n$: if $f(x)\ge f(c)+f&#039;(c)(x-c)$ on the allowed range, then summing gives $\sum f(x_i)\ge nf(c)$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $a,b,c&gt;0$ with $a+b+c=1$. Then $\sum_{\text{cyc}}\dfrac a{1+a^2}\le\dfrac9{10}$. The tangent line of $\frac x{1+x^2}$ at $x=\frac13$ is $\frac{36x+3}{50}$, and $$\frac{36x+3}{50}-\frac x{1+x^2}=\frac{(3x-1)^2(4x+3)}{50(1+x^2)}\ge0\qquad(x&gt;0).$$ Summing over $a,b,c$ gives $\frac{36+9}{50}=\frac9{10}$.</p></div></div>
+<h3 id="symmetric-inequalities">Symmetric Inequalities</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Schur</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $a,b,c\ge0$ and $t&gt;0$, $$a^t(a-b)(a-c)+b^t(b-c)(b-a)+c^t(c-a)(c-b)\ge0,$$ with equality iff $a=b=c$, or two of them are equal and the third is $0$. <em>Proof.</em> Assume $a\ge b\ge c$. The left side is $(a-b)\big(a^t(a-c)-b^t(b-c)\big)+c^t(a-c)(b-c)$, and both terms are non-negative.</p></div></div>
+<p>For $t=1$, <span class="obsidian-red">Schur&#039;s inequality</span> has the equivalent forms $$a^3+b^3+c^3+3abc\ge a^2b+a^2c+b^2a+b^2c+c^2a+c^2b,\qquad abc\ge(a+b-c)(b+c-a)(c+a-b).$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Muirhead</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $\alpha=(\alpha_1,\dots,\alpha_n)$ and $\beta=(\beta_1,\dots,\beta_n)$ be exponent vectors with $\alpha\succ\beta$. Then for positive $x_1,\dots,x_n$, $$\sum_{\sigma\in S_n}x_{\sigma(1)}^{\alpha_1}\cdots x_{\sigma(n)}^{\alpha_n}\ge\sum_{\sigma\in S_n}x_{\sigma(1)}^{\beta_1}\cdots x_{\sigma(n)}^{\beta_n}.$$</p></div></div>
+<p>For example $(2,0,0)\succ(1,1,0)$ gives $a^2+b^2+c^2\ge ab+bc+ca$, and $(3,0,0)\succ(2,1,0)\succ(1,1,1)$ gives $2\sum a^3\ge\sum_{\text{sym}}a^2b\ge6abc$. Schur&#039;s inequality compares $(3,0,0)$ and $(1,1,1)$ against $(2,1,0)$ and is not a consequence of <span class="obsidian-red">Muirhead&#039;s inequality</span>.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Newton and Maclaurin</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $e_k=\sum_{i_1&lt;\cdots&lt;i_k}x_{i_1}\cdots x_{i_k}$ be the elementary symmetric sums of $x_1,\dots,x_n$ and $d_k=e_k\big/\binom nk$ their averages, $d_0=1$.</p>
+<ul>
+<li>Newton: $d_k^2\ge d_{k-1}d_{k+1}$ for all real $x_i$.</li>
+<li>Maclaurin: for positive $x_i$, $\;d_1\ge\sqrt{d_2}\ge\sqrt[3]{d_3}\ge\cdots\ge\sqrt[n]{d_n}$.</li>
+</ul></div></div>
+<p>The two ends of Maclaurin&#039;s chain are AM–GM.</p>
+<h2 id="sequences-and-recurrences">Sequences and Recurrences</h2>
+<h3 id="summation">Summation</h3>
+<p>An arithmetic progression $a_n=a_1+(n-1)d$ has $S_n=\frac{n(a_1+a_n)}2$; a geometric progression $a_n=a_1q^{n-1}$ with $q\ne1$ has $S_n=a_1\frac{1-q^n}{1-q}$.</p>
+<p><span class="obsidian-red">Telescoping</span>: if $a_k=b_{k+1}-b_k$ then $\sum_{k=1}^na_k=b_{n+1}-b_1$. Typical splittings: $$\frac1{k(k+1)}=\frac1k-\frac1{k+1},\qquad \frac1{k(k+1)(k+2)}=\frac12\Big(\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\Big),$$ $$\frac1{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k,\qquad k\cdot k!=(k+1)!-k!.$$</p>
+<p>Power sums: $$\sum_{k=1}^nk=\frac{n(n+1)}2,\qquad \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad \sum_{k=1}^nk^3=\Big(\frac{n(n+1)}2\Big)^2.$$ In general $\sum_{k=1}^nk^m$ is a polynomial of degree $m+1$ in $n$, obtained from the hockey-stick identity $\sum_{k=m}^n\binom km=\binom{n+1}{m+1}$ after writing $k^m$ in terms of $\binom k0,\dots,\binom km$.</p>
+<p>Arithmetico-geometric sums $\sum kx^k$ are computed by subtracting $x$ times the sum from itself: $$\sum_{k=1}^nkx^k=\frac{x-(n+1)x^{n+1}+nx^{n+2}}{(1-x)^2},\qquad x\ne1.$$ Sums of products $\sum a_kb_k$ with known partial sums of $a_k$ are handled by Abel summation, <a href="#proof-techniques">Proof Techniques</a>.</p>
+<h3 id="linear-recurrences">Linear Recurrences</h3>
+<p>A linear recurrence of order $k$ with constant coefficients is $$a_{n+k}=c_1a_{n+k-1}+c_2a_{n+k-2}+\cdots+c_ka_n,\qquad c_k\ne0,$$ and its <span class="obsidian-red">characteristic equation</span> is $x^k=c_1x^{k-1}+\cdots+c_k$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If the characteristic equation has distinct roots $\lambda_1,\dots,\lambda_s$ with multiplicities $m_1,\dots,m_s$, the solutions of the recurrence are exactly $$a_n=\sum_{i=1}^sP_i(n)\lambda_i^n,\qquad \deg P_i&lt;m_i,$$ and the $k$ coefficients are determined by the initial values $a_0,\dots,a_{k-1}$.</p></div></div>
+<p>For order $2$ with roots $\alpha,\beta$: $$a_n=\begin{cases}A\alpha^n+B\beta^n,&amp;\alpha\ne\beta\\(A+Bn)\alpha^n,&amp;\alpha=\beta\\r^n(A\cos n\theta+B\sin n\theta),&amp;\alpha,\beta=re^{\pm i\theta}\end{cases}$$</p>
+<p>Inhomogeneous recurrences: general solution $=$ one particular solution $+$ general homogeneous solution.</p>
+<ul>
+<li>$a_{n+1}=pa_n+q$, $p\ne1$: with the fixed point $x=\frac q{1-p}$, $a_{n+1}-x=p(a_n-x)$, so $a_n=x+p^{n-1}(a_1-x)$.</li>
+<li>$a_{n+1}=pa_n+f(n)$: divide by $p^{n+1}$ and telescope $\frac{a_{n+1}}{p^{n+1}}-\frac{a_n}{p^n}=\frac{f(n)}{p^{n+1}}$.</li>
+<li>Right side $f(n)=Q(n)\mu^n$: try $a_n=n^mR(n)\mu^n$ with $\deg R=\deg Q$, where $m$ is the multiplicity of $\mu$ as a characteristic root.</li>
+</ul>
+<h3 id="fibonacci-and-lucas-numbers">Fibonacci and Lucas Numbers</h3>
+<p>The Fibonacci numbers $F_n$ and Lucas numbers $L_n$ satisfy $x_{n+2}=x_{n+1}+x_n$ with $F_0=0,F_1=1$ and $L_0=2,L_1=1$. With $\varphi=\frac{1+\sqrt5}2$ and $\psi=\frac{1-\sqrt5}2$, the roots of $x^2=x+1$, <span class="obsidian-red">Binet&#039;s formula</span> reads $$\boxed{F_n=\frac{\varphi^n-\psi^n}{\sqrt5}},\qquad L_n=\varphi^n+\psi^n=F_{n-1}+F_{n+1}.$$</p>
+<ul>
+<li>Sums: $F_1+\cdots+F_n=F_{n+2}-1$, $\;F_1+F_3+\cdots+F_{2n-1}=F_{2n}$, and $F_1^2+\cdots+F_n^2=F_nF_{n+1}$.</li>
+<li>Matrix form: $\begin{pmatrix}1&amp;1\\1&amp;0\end{pmatrix}^n=\begin{pmatrix}F_{n+1}&amp;F_n\\F_n&amp;F_{n-1}\end{pmatrix}$. Taking determinants gives Cassini&#039;s identity $F_{n-1}F_{n+1}-F_n^2=(-1)^n$, and multiplying the $m$-th and $n$-th powers gives the addition formula $F_{m+n}=F_mF_{n+1}+F_{m-1}F_n$.</li>
+<li>$F_n=\sum_{k\ge0}\binom{n-1-k}k$ (sums along the shallow diagonals of Pascal&#039;s triangle).</li>
+<li>$F_{n+1}$ is the number of tilings of a $1\times n$ strip by squares and dominoes, equivalently the number of binary strings of length $n-1$ without two consecutive ones.</li>
+</ul>
+<p>The arithmetic properties, such as $(F_m,F_n)=F_{(m,n)}$, periodicity modulo $m$ and Zeckendorf&#039;s theorem, are in <a href="number-theory.html#fibonacci-numbers">Fibonacci Numbers</a>.</p>
+<h3 id="nonlinear-recurrences">Nonlinear Recurrences</h3>
+<p>Fractional linear recurrence $a_{n+1}=\dfrac{pa_n+q}{ra_n+s}$, $r\ne0$, $ps-qr\ne0$. Let $\alpha,\beta$ be the <span class="obsidian-red">fixed points</span>, the roots of $x=\dfrac{px+q}{rx+s}$.</p>
+<ul>
+<li>If $\alpha\ne\beta$: $\dfrac{a_{n+1}-\alpha}{a_{n+1}-\beta}=\lambda\,\dfrac{a_n-\alpha}{a_n-\beta}$ with $\lambda=\dfrac{p-r\alpha}{p-r\beta}$, a geometric progression.</li>
+<li>If $\alpha=\beta$: $\dfrac1{a_{n+1}-\alpha}=\dfrac1{a_n-\alpha}+\dfrac{2r}{p+s}$, an arithmetic progression.</li>
+</ul>
+<p>Other standard devices:</p>
+<ul>
+<li>Reciprocals and logarithms: $a_{n+1}=\frac{a_n}{1+ca_n}$ gives $\frac1{a_{n+1}}=\frac1{a_n}+c$; $a_{n+1}=ca_n^k$ becomes linear after taking logarithms.</li>
+<li>Trigonometric and hyperbolic substitution: for $a_{n+1}=2a_n^2-1$, $a_1=\cos\theta$ gives $a_n=\cos2^{n-1}\theta$, and $a_1=\frac12(t+t^{-1})$ gives $a_n=\frac12\big(t^{2^{n-1}}+t^{-2^{n-1}}\big)$. Similarly $a_{n+1}=a_n^2-2$ with $a_1=t+t^{-1}$.</li>
+<li>Hidden linearity: from $a_{n+1}a_{n-1}=a_n^2+c$, subtracting consecutive relations gives $\frac{a_{n+1}+a_{n-1}}{a_n}=\frac{a_n+a_{n-2}}{a_{n-1}}$, so $a_{n+1}=ka_n-a_{n-1}$ with constant $k$.</li>
+<li>Limits: a monotone bounded sequence converges, and the limit of $a_{n+1}=g(a_n)$ is a fixed point of a continuous $g$; see <a href="numerical_analysis.html#fixedpoint-iteration">Fixed-Point Iteration</a>.</li>
+<li>Periodicity and invariants: compute the first terms; look for a quantity $I(a_n,a_{n+1})$ that does not depend on $n$.</li>
+</ul>
+<h3 id="generating-functions">Generating Functions</h3>
+<p>The <span class="obsidian-red">generating function</span> of $(a_n)_{n\ge0}$ is the formal power series $A(x)=\sum_{n\ge0}a_nx^n$. Shifting the index corresponds to multiplying by $x$, and the product $A(x)B(x)$ generates the convolution $\sum_{k=0}^na_kb_{n-k}$.</p>
+<p>Basic series: $$\frac1{1-x}=\sum_{n\ge0}x^n,\qquad \frac1{(1-x)^{m+1}}=\sum_{n\ge0}\binom{n+m}mx^n,\qquad (1+x)^\alpha=\sum_{n\ge0}\binom\alpha nx^n,$$ with $\binom\alpha n=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$(a_n)$ satisfies $a_{n+k}=c_1a_{n+k-1}+\cdots+c_ka_n$ if and only if $$A(x)=\frac{P(x)}{1-c_1x-\cdots-c_kx^k},\qquad \deg P&lt;k.$$ Decomposing into partial fractions gives the closed form of <a href="#linear-recurrences">Linear Recurrences</a>.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Fibonacci: $\sum_{n\ge0}F_nx^n=\dfrac x{1-x-x^2}$. Catalan numbers: $C_0=1$, $C_{n+1}=\sum_{k=0}^nC_kC_{n-k}$ gives $C(x)=1+xC(x)^2$, so $$C(x)=\frac{1-\sqrt{1-4x}}{2x},\qquad C_n=\frac1{n+1}\binom{2n}n.$$</p></div></div>
+<p>Sums of coefficients along a residue class are extracted with the filter of <a href="complex-analysis.html#roots-of-unity">Roots of Unity</a>.</p>
 <h2 id="riemann-integral-and-lebesgue-integral-todo">Riemann Integral and Lebesgue Integral (TODO)</h2>
 <h2 id="series-and-improper-integral-todo">Series and Improper Integral (TODO)</h2>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"mathematical-logic","level":1,"text":"Mathematical Logic"},{"id":"g-del-s-incompleteness-theorems-todo","level":2,"text":"Gödel's Incompleteness Theorems (TODO)"},{"id":"set-theory-todo","level":1,"text":"Set Theory (TODO)"},{"id":"real-number-theory-todo","level":1,"text":"Real Number Theory (TODO)"},{"id":"measure-theory","level":1,"text":"Measure Theory"},{"id":"derivative-todo","level":1,"text":"Derivative (TODO)"},{"id":"riemann-integral-and-lebesgue-integral-todo","level":1,"text":"Riemann Integral and Lebesgue Integral (TODO)"},{"id":"series-and-improper-integral-todo","level":1,"text":"Series and Improper Integral (TODO)"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"mathematical-logic","level":1,"text":"Mathematical Logic"},{"id":"g-del-s-incompleteness-theorems-todo","level":2,"text":"Gödel's Incompleteness Theorems (TODO)"},{"id":"set-theory-todo","level":1,"text":"Set Theory (TODO)"},{"id":"real-number-theory-todo","level":1,"text":"Real Number Theory (TODO)"},{"id":"measure-theory","level":1,"text":"Measure Theory"},{"id":"functional-equations","level":1,"text":"Functional Equations"},{"id":"cauchy-s-equation","level":2,"text":"Cauchy's Equation"},{"id":"derivative-todo","level":1,"text":"Derivative (TODO)"},{"id":"inequalities","level":1,"text":"Inequalities"},{"id":"means","level":2,"text":"Means"},{"id":"cauchy-schwarz-h-lder-and-minkowski","level":2,"text":"Cauchy–Schwarz, Hölder and Minkowski"},{"id":"rearrangement-and-chebyshev","level":2,"text":"Rearrangement and Chebyshev"},{"id":"convexity","level":2,"text":"Convexity"},{"id":"symmetric-inequalities","level":2,"text":"Symmetric Inequalities"},{"id":"sequences-and-recurrences","level":1,"text":"Sequences and Recurrences"},{"id":"summation","level":2,"text":"Summation"},{"id":"linear-recurrences","level":2,"text":"Linear Recurrences"},{"id":"fibonacci-and-lucas-numbers","level":2,"text":"Fibonacci and Lucas Numbers"},{"id":"nonlinear-recurrences","level":2,"text":"Nonlinear Recurrences"},{"id":"generating-functions","level":2,"text":"Generating Functions"},{"id":"riemann-integral-and-lebesgue-integral-todo","level":1,"text":"Riemann Integral and Lebesgue Integral (TODO)"},{"id":"series-and-improper-integral-todo","level":1,"text":"Series and Improper Integral (TODO)"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -115,7 +220,239 @@
    $$\mu (\bigcup _{n=1}^\infty A_n)=\sum_{n=1}^\infty \mu(A_n)$$
 
 
+# Functional Equations
+
+A <span style="color: red;">functional equation</span> asks for all functions satisfying a given identity on a given domain. A solution consists of two parts: deriving the candidates, and checking that they satisfy the equation.
+
+## Cauchy's Equation
+
+<span style="color: red;">Cauchy's functional equation</span> is $f(x+y)=f(x)+f(y)$ for $f:\mathbb R\to\mathbb R$; its solutions are called additive.
+
+> [!THEOREM]
+> An additive function satisfies $f(qx)=qf(x)$ for all $q\in\mathbb Q$, so $f(q)=cq$ on $\mathbb Q$ with $c=f(1)$. If in addition $f$ is continuous at one point, or monotone, or bounded above (or below) on some interval, then
+> $$\boxed{f(x)=cx\ \text{ for all }x\in\mathbb R}$$
+
+> [!PROOF]
+> $f(0)=0$ and $f(-x)=-f(x)$. By induction $f(nx)=nf(x)$, and $f(x)=f\big(n\cdot\frac xn\big)=nf\big(\frac xn\big)$, so $f(qx)=qf(x)$ for rational $q$.
+> Each of the three conditions implies that $f$ is bounded above or below on some interval $[a,b]$; say above. Then $g(x)=f(x)-cx$ is additive, vanishes on $\mathbb Q$, hence $g(x+q)=g(x)$ for $q\in\mathbb Q$, and $g$ is bounded above on $[a,b]$. Every real number differs from a point of $[a,b]$ by a rational, so $g$ is bounded above on $\mathbb R$. If $g(x_0)\ne0$, then $g(nx_0)=ng(x_0)$ is unbounded above for $n\in\mathbb Z$ of suitable sign. So $g=0$. $\square$
+
+Without a regularity condition there are other solutions (constructed from a basis of $\mathbb R$ over $\mathbb Q$); their graphs are dense in the plane.
+
+The classical equations and their continuous solutions:
+
+| Equation | Continuous solutions | Reduction |
+| --- | --- | --- |
+| $f(x+y)=f(x)+f(y)$ | $cx$ | |
+| $f(x+y)=f(x)f(y)$ | $0$, $e^{cx}$ | $f=f(x/2)^2\ge0$; take $\ln f$ |
+| $f(xy)=f(x)+f(y)$, $x,y>0$ | $c\ln x$ | $g(t)=f(e^t)$ |
+| $f(xy)=f(x)f(y)$, $x,y>0$ | $0$, $x^c$ | $g(t)=\ln f(e^t)$ |
+| $f\big(\frac{x+y}2\big)=\frac{f(x)+f(y)}2$ (Jensen) | $ax+b$ | $g=f-f(0)$ is additive |
+| $f(x+y)+f(x-y)=2f(x)f(y)$ (d'Alembert) | $0$, $\cos cx$, $\cosh cx$ | |
+| $f(x+y)+f(x-y)=2f(x)+2f(y)$ | $cx^2$ | |
+
+> [!EXAMPLE]
+> Find all monotone $f:\mathbb R\to\mathbb R$ with $f(x+f(y))=f(x)+y$. Putting $x=0$ gives $f(f(y))=y+f(0)$, so $f$ is bijective. Putting $y=0$ gives $f(x+f(0))=f(x)$, so $f(0)=0$ by injectivity and $f(f(y))=y$. Replacing $y$ by $f(y)$ gives $f(x+y)=f(x)+f(y)$. Hence $f(x)=cx$ with $c^2=1$: $f(x)=x$ or $f(x)=-x$, and both satisfy the equation.
+
 # Derivative (TODO)
+
+# Inequalities
+
+Throughout, $a_i,b_i,x_i$ are real numbers, positive when roots or quotients appear. For three variables, $\sum_{\text{cyc}}$ runs over the $3$ cyclic shifts of $(a,b,c)$ and $\sum_{\text{sym}}$ over all $6$ permutations.
+
+## Means
+
+For positive $a_1,\dots,a_n$ and real $r\ne0$, the <span style="color: red;">power mean</span> is
+$$M_r=\Big(\frac{a_1^r+\cdots+a_n^r}n\Big)^{1/r},\qquad M_0=\lim_{r\to0}M_r=\sqrt[n]{a_1\cdots a_n}.$$
+
+> [!THEOREM] Power Mean Inequality
+> $M_r\le M_s$ for $r<s$, with equality iff $a_1=\cdots=a_n$. In particular, for $r=-1,0,1,2$,
+> $$\boxed{\frac n{\frac1{a_1}+\cdots+\frac1{a_n}}\le\sqrt[n]{a_1\cdots a_n}\le\frac{a_1+\cdots+a_n}n\le\sqrt{\frac{a_1^2+\cdots+a_n^2}n}}$$
+
+The middle inequality is the <span style="color: red;">AM–GM inequality</span>.
+
+> [!PROOF]
+> AM–GM. Let $A=\frac1n\sum a_i$. From $e^{x-1}\ge x$,
+> $$\prod_{i=1}^n\frac{a_i}A\le\prod_{i=1}^ne^{a_i/A-1}=e^{\sum a_i/A-n}=1,$$
+> with equality iff every $a_i/A=1$. Applying AM–GM to $1/a_i$ gives the harmonic–geometric inequality; the general case follows from Jensen's inequality below.
+
+- Weighted AM–GM: for weights $w_i\ge0$ with $\sum w_i=1$, $\;\sum w_ia_i\ge\prod a_i^{w_i}$.
+- Bernoulli: for $x>-1$, $(1+x)^r\ge1+rx$ if $r\ge1$ or $r\le0$, and $(1+x)^r\le1+rx$ if $0\le r\le1$.
+
+## Cauchy–Schwarz, Hölder and Minkowski
+
+> [!THEOREM] Cauchy–Schwarz
+> $$\boxed{(a_1^2+\cdots+a_n^2)(b_1^2+\cdots+b_n^2)\ge(a_1b_1+\cdots+a_nb_n)^2}$$
+> with equality iff $(a_i)$ and $(b_i)$ are proportional.
+> *Proof.* By Lagrange's identity,
+> $$\Big(\sum_ia_i^2\Big)\Big(\sum_ib_i^2\Big)-\Big(\sum_ia_ib_i\Big)^2=\sum_{i<j}(a_ib_j-a_jb_i)^2\ge0.$$
+
+The <span style="color: red;">Cauchy–Schwarz inequality</span> is most often applied in Engel form (Titu's lemma): for $b_i>0$,
+$$\frac{a_1^2}{b_1}+\cdots+\frac{a_n^2}{b_n}\ge\frac{(a_1+\cdots+a_n)^2}{b_1+\cdots+b_n}.$$
+
+> [!EXAMPLE] Nesbitt
+> For $a,b,c>0$,
+> $$\sum_{\text{cyc}}\frac a{b+c}=\sum_{\text{cyc}}\frac{a^2}{ab+ac}\ge\frac{(a+b+c)^2}{2(ab+bc+ca)}\ge\frac32,$$
+> since $(a+b+c)^2\ge3(ab+bc+ca)$.
+
+> [!THEOREM] Hölder
+> For non-negative $a_{ij}$ ($1\le i\le m$, $1\le j\le n$),
+> $$\prod_{i=1}^m\Big(\sum_{j=1}^na_{ij}\Big)\ge\Big(\sum_{j=1}^n\sqrt[m]{a_{1j}a_{2j}\cdots a_{mj}}\Big)^m.$$
+> Equivalently, for $p,q>1$ with $\frac1p+\frac1q=1$, $\;\sum a_ib_i\le\big(\sum a_i^p\big)^{1/p}\big(\sum b_i^q\big)^{1/q}$.
+
+*Proof idea.* Normalize each row sum to $1$ and apply AM–GM to each column, $\sqrt[m]{a_{1j}\cdots a_{mj}}\le\frac1m\sum_ia_{ij}$; then sum over $j$. For $m=2$ <span style="color: red;">Hölder's inequality</span> is Cauchy–Schwarz.
+
+- Radon (power-sum form): for $p>0$ and $a_i,b_i>0$,
+  $$\frac{a_1^{p+1}}{b_1^p}+\cdots+\frac{a_n^{p+1}}{b_n^p}\ge\frac{(a_1+\cdots+a_n)^{p+1}}{(b_1+\cdots+b_n)^p}.$$
+  The case $p=1$ is the Engel form.
+- Minkowski: for $p\ge1$, $\big(\sum(a_i+b_i)^p\big)^{1/p}\le\big(\sum a_i^p\big)^{1/p}+\big(\sum b_i^p\big)^{1/p}$. For $p=2$, $\;\sum_i\sqrt{a_i^2+b_i^2}\ge\sqrt{\big(\sum a_i\big)^2+\big(\sum b_i\big)^2}$.
+
+## Rearrangement and Chebyshev
+
+> [!THEOREM] Rearrangement Inequality
+> If $a_1\le\cdots\le a_n$ and $b_1\le\cdots\le b_n$, then for every permutation $\sigma$,
+> $$a_1b_n+a_2b_{n-1}+\cdots+a_nb_1\le\sum_{i=1}^na_ib_{\sigma(i)}\le a_1b_1+a_2b_2+\cdots+a_nb_n.$$
+
+> [!PROOF] 
+> If $i<j$ and $b_{\sigma(i)}>b_{\sigma(j)}$, exchanging the two values changes the sum by $(a_j-a_i)(b_{\sigma(i)}-b_{\sigma(j)})\ge0$. Finitely many exchanges sort $\sigma$ into the identity. 
+
+In words, the <span style="color: red;">rearrangement inequality</span> says: similarly sorted sum $\ge$ mixed sum $\ge$ oppositely sorted sum. For example $a^3+b^3+c^3\ge a^2b+b^2c+c^2a$ for positive $a,b,c$, since $(a,b,c)$ and $(a^2,b^2,c^2)$ are similarly sorted.
+
+> [!THEOREM] Chebyshev's Sum Inequality
+> If $(a_i)$ and $(b_i)$ are similarly sorted, then
+> $$\frac1n\sum_{i=1}^na_ib_i\ge\Big(\frac1n\sum_{i=1}^na_i\Big)\Big(\frac1n\sum_{i=1}^nb_i\Big),$$
+> and the inequality is reversed if they are oppositely sorted.
+
+> [!PROOF]  
+> $n\sum_ia_ib_i-\sum_ia_i\sum_jb_j=\frac12\sum_{i,j}(a_i-a_j)(b_i-b_j)\ge0$. 
+
+## Convexity
+
+A function $f$ on an interval $I$ is <span style="color: red;">convex</span> if $f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)$ for all $x,y\in I$, $\lambda\in[0,1]$, and concave if $-f$ is convex. If $f''\ge0$ on $I$ then $f$ is convex.
+
+> [!THEOREM] Jensen
+> If $f$ is convex on $I$, $x_i\in I$ and $w_i\ge0$ with $\sum w_i=1$, then
+> $$\boxed{f\Big(\sum_iw_ix_i\Big)\le\sum_iw_if(x_i)}$$
+
+<span style="color: red;">Jensen's inequality</span> with $f=-\ln$ gives weighted AM–GM, and with $f(x)=x^{s/r}$ the power mean inequality.
+
+A sequence $x_1\ge\cdots\ge x_n$ <span style="color: red;">majorizes</span> $y_1\ge\cdots\ge y_n$, written $x\succ y$, if $x_1+\cdots+x_k\ge y_1+\cdots+y_k$ for $k<n$ and $x_1+\cdots+x_n=y_1+\cdots+y_n$.
+
+> [!THEOREM] Karamata
+> If $f$ is convex and $x\succ y$, then $f(x_1)+\cdots+f(x_n)\ge f(y_1)+\cdots+f(y_n)$.
+
+Since $(x_1,\dots,x_n)\succ(\bar x,\dots,\bar x)$ for the mean $\bar x$, Karamata contains the unweighted Jensen inequality.
+
+Tangent line trick. When $f$ is not convex but the variables satisfy $\sum x_i=s$, try the tangent line at the equality point $c=s/n$: if $f(x)\ge f(c)+f'(c)(x-c)$ on the allowed range, then summing gives $\sum f(x_i)\ge nf(c)$.
+
+> [!EXAMPLE]
+> Let $a,b,c>0$ with $a+b+c=1$. Then $\sum_{\text{cyc}}\dfrac a{1+a^2}\le\dfrac9{10}$. The tangent line of $\frac x{1+x^2}$ at $x=\frac13$ is $\frac{36x+3}{50}$, and
+> $$\frac{36x+3}{50}-\frac x{1+x^2}=\frac{(3x-1)^2(4x+3)}{50(1+x^2)}\ge0\qquad(x>0).$$
+> Summing over $a,b,c$ gives $\frac{36+9}{50}=\frac9{10}$.
+
+## Symmetric Inequalities
+
+> [!THEOREM] Schur
+> For $a,b,c\ge0$ and $t>0$,
+> $$a^t(a-b)(a-c)+b^t(b-c)(b-a)+c^t(c-a)(c-b)\ge0,$$
+> with equality iff $a=b=c$, or two of them are equal and the third is $0$.
+> *Proof.* Assume $a\ge b\ge c$. The left side is $(a-b)\big(a^t(a-c)-b^t(b-c)\big)+c^t(a-c)(b-c)$, and both terms are non-negative. 
+
+For $t=1$, <span style="color: red;">Schur's inequality</span> has the equivalent forms
+$$a^3+b^3+c^3+3abc\ge a^2b+a^2c+b^2a+b^2c+c^2a+c^2b,\qquad abc\ge(a+b-c)(b+c-a)(c+a-b).$$
+
+> [!THEOREM] Muirhead
+> Let $\alpha=(\alpha_1,\dots,\alpha_n)$ and $\beta=(\beta_1,\dots,\beta_n)$ be exponent vectors with $\alpha\succ\beta$. Then for positive $x_1,\dots,x_n$,
+> $$\sum_{\sigma\in S_n}x_{\sigma(1)}^{\alpha_1}\cdots x_{\sigma(n)}^{\alpha_n}\ge\sum_{\sigma\in S_n}x_{\sigma(1)}^{\beta_1}\cdots x_{\sigma(n)}^{\beta_n}.$$
+
+For example $(2,0,0)\succ(1,1,0)$ gives $a^2+b^2+c^2\ge ab+bc+ca$, and $(3,0,0)\succ(2,1,0)\succ(1,1,1)$ gives $2\sum a^3\ge\sum_{\text{sym}}a^2b\ge6abc$. Schur's inequality compares $(3,0,0)$ and $(1,1,1)$ against $(2,1,0)$ and is not a consequence of <span style="color: red;">Muirhead's inequality</span>.
+
+> [!THEOREM] Newton and Maclaurin
+> Let $e_k=\sum_{i_1<\cdots<i_k}x_{i_1}\cdots x_{i_k}$ be the elementary symmetric sums of $x_1,\dots,x_n$ and $d_k=e_k\big/\binom nk$ their averages, $d_0=1$.
+> - Newton: $d_k^2\ge d_{k-1}d_{k+1}$ for all real $x_i$.
+> - Maclaurin: for positive $x_i$, $\;d_1\ge\sqrt{d_2}\ge\sqrt[3]{d_3}\ge\cdots\ge\sqrt[n]{d_n}$.
+
+The two ends of Maclaurin's chain are AM–GM.
+# Sequences and Recurrences
+
+## Summation
+
+An arithmetic progression $a_n=a_1+(n-1)d$ has $S_n=\frac{n(a_1+a_n)}2$; a geometric progression $a_n=a_1q^{n-1}$ with $q\ne1$ has $S_n=a_1\frac{1-q^n}{1-q}$.
+
+<span style="color: red;">Telescoping</span>: if $a_k=b_{k+1}-b_k$ then $\sum_{k=1}^na_k=b_{n+1}-b_1$. Typical splittings:
+$$\frac1{k(k+1)}=\frac1k-\frac1{k+1},\qquad \frac1{k(k+1)(k+2)}=\frac12\Big(\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\Big),$$
+$$\frac1{\sqrt k+\sqrt{k+1}}=\sqrt{k+1}-\sqrt k,\qquad k\cdot k!=(k+1)!-k!.$$
+
+Power sums:
+$$\sum_{k=1}^nk=\frac{n(n+1)}2,\qquad \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad \sum_{k=1}^nk^3=\Big(\frac{n(n+1)}2\Big)^2.$$
+In general $\sum_{k=1}^nk^m$ is a polynomial of degree $m+1$ in $n$, obtained from the hockey-stick identity $\sum_{k=m}^n\binom km=\binom{n+1}{m+1}$ after writing $k^m$ in terms of $\binom k0,\dots,\binom km$.
+
+Arithmetico-geometric sums $\sum kx^k$ are computed by subtracting $x$ times the sum from itself:
+$$\sum_{k=1}^nkx^k=\frac{x-(n+1)x^{n+1}+nx^{n+2}}{(1-x)^2},\qquad x\ne1.$$
+Sums of products $\sum a_kb_k$ with known partial sums of $a_k$ are handled by Abel summation, [Proof Techniques](#proof-techniques).
+
+## Linear Recurrences
+
+A linear recurrence of order $k$ with constant coefficients is
+$$a_{n+k}=c_1a_{n+k-1}+c_2a_{n+k-2}+\cdots+c_ka_n,\qquad c_k\ne0,$$
+and its <span style="color: red;">characteristic equation</span> is $x^k=c_1x^{k-1}+\cdots+c_k$.
+
+> [!THEOREM]
+> If the characteristic equation has distinct roots $\lambda_1,\dots,\lambda_s$ with multiplicities $m_1,\dots,m_s$, the solutions of the recurrence are exactly
+> $$a_n=\sum_{i=1}^sP_i(n)\lambda_i^n,\qquad \deg P_i<m_i,$$
+> and the $k$ coefficients are determined by the initial values $a_0,\dots,a_{k-1}$.
+
+For order $2$ with roots $\alpha,\beta$:
+$$a_n=\begin{cases}A\alpha^n+B\beta^n,&\alpha\ne\beta\\(A+Bn)\alpha^n,&\alpha=\beta\\r^n(A\cos n\theta+B\sin n\theta),&\alpha,\beta=re^{\pm i\theta}\end{cases}$$
+
+Inhomogeneous recurrences: general solution $=$ one particular solution $+$ general homogeneous solution.
+- $a_{n+1}=pa_n+q$, $p\ne1$: with the fixed point $x=\frac q{1-p}$, $a_{n+1}-x=p(a_n-x)$, so $a_n=x+p^{n-1}(a_1-x)$.
+- $a_{n+1}=pa_n+f(n)$: divide by $p^{n+1}$ and telescope $\frac{a_{n+1}}{p^{n+1}}-\frac{a_n}{p^n}=\frac{f(n)}{p^{n+1}}$.
+- Right side $f(n)=Q(n)\mu^n$: try $a_n=n^mR(n)\mu^n$ with $\deg R=\deg Q$, where $m$ is the multiplicity of $\mu$ as a characteristic root.
+
+## Fibonacci and Lucas Numbers
+
+The Fibonacci numbers $F_n$ and Lucas numbers $L_n$ satisfy $x_{n+2}=x_{n+1}+x_n$ with $F_0=0,F_1=1$ and $L_0=2,L_1=1$. With $\varphi=\frac{1+\sqrt5}2$ and $\psi=\frac{1-\sqrt5}2$, the roots of $x^2=x+1$, <span style="color: red;">Binet's formula</span> reads
+$$\boxed{F_n=\frac{\varphi^n-\psi^n}{\sqrt5}},\qquad L_n=\varphi^n+\psi^n=F_{n-1}+F_{n+1}.$$
+
+- Sums: $F_1+\cdots+F_n=F_{n+2}-1$, $\;F_1+F_3+\cdots+F_{2n-1}=F_{2n}$, and $F_1^2+\cdots+F_n^2=F_nF_{n+1}$.
+- Matrix form: $\begin{pmatrix}1&1\\1&0\end{pmatrix}^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$. Taking determinants gives Cassini's identity $F_{n-1}F_{n+1}-F_n^2=(-1)^n$, and multiplying the $m$-th and $n$-th powers gives the addition formula $F_{m+n}=F_mF_{n+1}+F_{m-1}F_n$.
+- $F_n=\sum_{k\ge0}\binom{n-1-k}k$ (sums along the shallow diagonals of Pascal's triangle).
+- $F_{n+1}$ is the number of tilings of a $1\times n$ strip by squares and dominoes, equivalently the number of binary strings of length $n-1$ without two consecutive ones.
+
+The arithmetic properties, such as $(F_m,F_n)=F_{(m,n)}$, periodicity modulo $m$ and Zeckendorf's theorem, are in [Fibonacci Numbers](number-theory.html#fibonacci-numbers).
+
+## Nonlinear Recurrences
+
+Fractional linear recurrence $a_{n+1}=\dfrac{pa_n+q}{ra_n+s}$, $r\ne0$, $ps-qr\ne0$. Let $\alpha,\beta$ be the <span style="color: red;">fixed points</span>, the roots of $x=\dfrac{px+q}{rx+s}$.
+- If $\alpha\ne\beta$: $\dfrac{a_{n+1}-\alpha}{a_{n+1}-\beta}=\lambda\,\dfrac{a_n-\alpha}{a_n-\beta}$ with $\lambda=\dfrac{p-r\alpha}{p-r\beta}$, a geometric progression.
+- If $\alpha=\beta$: $\dfrac1{a_{n+1}-\alpha}=\dfrac1{a_n-\alpha}+\dfrac{2r}{p+s}$, an arithmetic progression.
+
+Other standard devices:
+- Reciprocals and logarithms: $a_{n+1}=\frac{a_n}{1+ca_n}$ gives $\frac1{a_{n+1}}=\frac1{a_n}+c$; $a_{n+1}=ca_n^k$ becomes linear after taking logarithms.
+- Trigonometric and hyperbolic substitution: for $a_{n+1}=2a_n^2-1$, $a_1=\cos\theta$ gives $a_n=\cos2^{n-1}\theta$, and $a_1=\frac12(t+t^{-1})$ gives $a_n=\frac12\big(t^{2^{n-1}}+t^{-2^{n-1}}\big)$. Similarly $a_{n+1}=a_n^2-2$ with $a_1=t+t^{-1}$.
+- Hidden linearity: from $a_{n+1}a_{n-1}=a_n^2+c$, subtracting consecutive relations gives $\frac{a_{n+1}+a_{n-1}}{a_n}=\frac{a_n+a_{n-2}}{a_{n-1}}$, so $a_{n+1}=ka_n-a_{n-1}$ with constant $k$.
+- Limits: a monotone bounded sequence converges, and the limit of $a_{n+1}=g(a_n)$ is a fixed point of a continuous $g$; see [Fixed-Point Iteration](numerical_analysis.html#fixedpoint-iteration).
+- Periodicity and invariants: compute the first terms; look for a quantity $I(a_n,a_{n+1})$ that does not depend on $n$.
+
+## Generating Functions
+
+The <span style="color: red;">generating function</span> of $(a_n)_{n\ge0}$ is the formal power series $A(x)=\sum_{n\ge0}a_nx^n$. Shifting the index corresponds to multiplying by $x$, and the product $A(x)B(x)$ generates the convolution $\sum_{k=0}^na_kb_{n-k}$.
+
+Basic series:
+$$\frac1{1-x}=\sum_{n\ge0}x^n,\qquad \frac1{(1-x)^{m+1}}=\sum_{n\ge0}\binom{n+m}mx^n,\qquad (1+x)^\alpha=\sum_{n\ge0}\binom\alpha nx^n,$$
+with $\binom\alpha n=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}$.
+
+> [!THEOREM]
+> $(a_n)$ satisfies $a_{n+k}=c_1a_{n+k-1}+\cdots+c_ka_n$ if and only if
+> $$A(x)=\frac{P(x)}{1-c_1x-\cdots-c_kx^k},\qquad \deg P<k.$$
+> Decomposing into partial fractions gives the closed form of [Linear Recurrences](#linear-recurrences).
+
+> [!EXAMPLE]
+> Fibonacci: $\sum_{n\ge0}F_nx^n=\dfrac x{1-x-x^2}$. Catalan numbers: $C_0=1$, $C_{n+1}=\sum_{k=0}^nC_kC_{n-k}$ gives $C(x)=1+xC(x)^2$, so
+> $$C(x)=\frac{1-\sqrt{1-4x}}{2x},\qquad C_n=\frac1{n+1}\binom{2n}n.$$
+
+Sums of coefficients along a residue class are extracted with the filter of [Roots of Unity](complex-analysis.html#roots-of-unity).
+
 
 # Riemann Integral and Lebesgue Integral (TODO)
 

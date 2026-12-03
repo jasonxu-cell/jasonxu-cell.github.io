@@ -52,7 +52,7 @@
                     <span>Tectonics</span>
                     <span>Stratigraphy</span>
                 </div>
-                <time datetime="2026-08-08">Aug 8, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -252,6 +252,46 @@
 <li>Midplate oceanic (Hawaii, Bermuda …)</li>
 <li>On or near ridge (Iceland, Azores, Easter …)</li>
 </ul>
+<h3 id="midocean-ridges-and-oceanic-transform-faults">Mid-Ocean Ridges and Oceanic Transform Faults</h3>
+<h4 id="thermal-structure-of-the-oceanic-lithosphere">Thermal Structure of the Oceanic Lithosphere</h4>
+<p>The half-space cooling solution derived in <a href="#ridge-push">Ridge Push</a> gives the temperature of oceanic lithosphere of age $t$: $$\frac{T(z,t)-T_0}{T_m-T_0}=\operatorname{erf}\Big(\frac{z}{2\sqrt{\kappa t}}\Big).$$ Three observables follow from it.</p>
+<ul>
+<li>Isotherm depth. The depth of a given temperature $T_c$ grows as the square root of age:</li>
+</ul>
+<p>$$z_c=2\operatorname{erf}^{-1}\Big(\frac{T_c-T_0}{T_m-T_0}\Big)\sqrt{\kappa t}.$$ With $T_0=0\ ^\circ$C, $T_m=1300\ ^\circ$C and $\kappa=10^{-6}$ m$^2$ s$^{-1}$, the $600\ ^\circ$C isotherm lies at $z=0.87\sqrt{\kappa t}$: $15$ km at $10$ Myr and $44$ km at $80$ Myr.</p>
+<ul>
+<li>Surface heat flow: $q=\dfrac{k(T_m-T_0)}{\sqrt{\pi\kappa t}}\propto t^{-1/2}$. For $k=3$ W m$^{-1}$ K$^{-1}$ it is $124$ mW m$^{-2}$ at $10$ Myr and $44$ mW m$^{-2}$ at $80$ Myr.</li>
+<li>Seafloor depth. Thermal contraction of the cooling column, with isostatic compensation, gives a depth increasing as $d=d_0+c\sqrt t$, with $d_0\approx2.6$ km at the ridge axis and $c\approx350$ m Myr$^{-1/2}$.</li>
+</ul>
+<p>Depth and heat flow follow these laws out to about $80$ Myr and flatten in older lithosphere, which is described by a plate of finite thickness instead of a half-space. Near the ridge, measured conductive heat flow falls far below the prediction, because much of the heat is removed by circulating seawater.</p>
+<p>Rocks deform by brittle failure at low temperature and by ductile flow at high temperature. The base of the <span class="obsidian-red">seismogenic zone</span> in oceanic lithosphere follows an isotherm of about $600\ ^\circ$C, the temperature at which olivine changes from velocity-weakening to velocity-strengthening friction, so the maximum depth of earthquakes also grows as $\sqrt t$.</p>
+<h4 id="spreading-rate-and-ridge-morphology">Spreading Rate and Ridge Morphology</h4>
+<p>A <span class="obsidian-red">mid-ocean ridge</span> is a divergent plate boundary where mantle rises, melts by decompression and forms new oceanic crust, about $6$–$7$ km thick. Its structure depends on the full spreading rate.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Fast (above about $80$ mm/yr)</th><th>Slow (below about $55$ mm/yr)</th></tr></thead><tbody><tr><td>Example</td><td>East Pacific Rise</td><td>Mid-Atlantic Ridge</td></tr><tr><td>Axial morphology</td><td>Smooth axial high</td><td>Rift valley $1$–$2$ km deep</td></tr><tr><td>Magma supply</td><td>Steady melt lens at $1$–$2$ km depth</td><td>Intermittent</td></tr><tr><td>Crust</td><td>Uniform layered crust</td><td>Variable; mantle rocks exposed on detachment faults</td></tr><tr><td>Lithosphere at the axis</td><td>Thin and hot</td><td>Thick and cold</td></tr><tr><td>Earthquakes at the axis</td><td>Small and shallow</td><td>Up to magnitude 6, to $10$ km or deeper</td></tr></tbody></table></div>
+<h4 id="transform-faults">Transform Faults</h4>
+<p>Ridges are divided into segments, which are offset by <span class="obsidian-red">transform faults</span>, strike-slip plate boundaries parallel to the direction of plate motion. Two geometric facts distinguish them from ordinary strike-slip faults.</p>
+<ul>
+<li>The sense of slip is opposite to the apparent offset of the ridge. Crust on both sides moves away from its own ridge segment, so where the ridge appears offset to the left, the slip is right-lateral. This was Wilson&#039;s prediction, confirmed by focal mechanisms, and it is direct evidence for seafloor spreading.</li>
+<li>Only the part between the two ridge segments is an active plate boundary. Beyond the ridge–transform intersections both sides belong to the same plate and move together; the trace continues as an inactive <span class="obsidian-red">fracture zone</span>, across which the lithosphere differs in age and therefore in depth.</li>
+</ul>
+<p>Along the transform, lithosphere of different ages is juxtaposed. A common thermal model averages the half-space solutions of the two sides. For a transform of length $L$ and full slip rate $v$, the point at the centre has age $t=L/v$ on both sides and is the coldest; toward either end one side approaches zero age. The seismogenic zone is thus widest in the middle and narrows toward the ridges, and its area scales as $L^{3/2}v^{-1/2}$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A transform segment $90$ km long slipping at $140$ mm/yr has an age of $0.64$ Myr at its centre. The $600\ ^\circ$C isotherm there lies at $3.9$ km below the seafloor, and at $2.8$ km halfway to the ridge. The seismogenic layer of a fast-slipping transform is only a few kilometres thick, comparable to the crust itself.</p></div></div>
+<p>Real transforms depart from this model in both directions. Hydrothermal circulation cools the shallow part and deepens the isotherms, while upwelling beneath the transform and shear heating raise them. Earthquakes located well below the predicted $600\ ^\circ$C isotherm therefore indicate either deep cooling by fluids or a location bias, and the distinction rests on the accuracy of the depths.</p>
+<h4 id="seismic-deficit-and-segmentation">Seismic Deficit and Segmentation</h4>
+<p>The seismic moment that would be released if the whole seismogenic area $A$ slipped only in earthquakes at the plate rate $v$ is $\dot M_0=\mu Av$. The <span class="obsidian-red">seismic coupling coefficient</span> is the ratio of the observed moment release rate to this value, $$\chi=\frac{\sum M_0/\Delta t}{\mu Av}.$$ For oceanic transforms $\chi$ is small, of the order of $0.15$ globally, against values near $1$ for many continental strike-slip faults. Most of the plate motion is accommodated without earthquakes, and the largest events rupture only a fraction of the fault.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With $\mu=30$ GPa, a seismogenic area of $90\times4$ km$^2$ and $v=140$ mm/yr, $\mu Av=1.5\times10^{18}$ N m per year. A magnitude 6 earthquake releases $1.3\times10^{18}$ N m. Full coupling would require one such event every $0.8$ years; one every $5$–$6$ years corresponds to $\chi\approx0.15$. At this rate $0.77$ m of plate motion accumulates between events.</p></div></div>
+<p>On fast-slipping transforms of the East Pacific Rise the behaviour is organized along strike. Some patches fail in earthquakes of magnitude about 6 at quasi-regular intervals of a few years, short enough to observe several cycles. They are separated by <span class="obsidian-red">rupture barriers</span>, segments that stop these ruptures, slip mostly aseismically, and host abundant microearthquakes and swarms, including foreshock sequences in the days before a mainshock on the neighbouring patch. The barriers tend to show low seismic velocity, high $V_p/V_s$ and seismicity extending deeper than in the locked patches.</p>
+<p>Proposed explanations for a barrier are not exclusive: a wide, intensely fractured damage zone with high porosity; fluids at elevated pore pressure, which lower the effective normal stress and favour stable sliding; alteration minerals with velocity-strengthening friction; and dilatancy during slip, which lowers pore pressure and arrests a rupture. Distinguishing them requires the spatial distribution of slip type and stress, which is what focal mechanisms of the small earthquakes provide.</p>
+<h4 id="hydrothermal-circulation-and-serpentinization">Hydrothermal Circulation and Serpentinization</h4>
+<p>Seawater enters the young crust through fractures, is heated at depth and rises again. At the ridge axis it emerges at up to about $400\ ^\circ$C in black smoker vents; on the flanks, cooler circulation continues for tens of millions of years. Circulation extends as deep as open cracks exist, which is roughly the depth of the brittle layer, and along transforms the faulted, permeable zone may allow it to reach the mantle.</p>
+<p>Where water reaches peridotite below about $400$–$500\ ^\circ$C, olivine reacts to serpentine. This <span class="obsidian-red">serpentinization</span>, schematically $$\text{olivine}+\mathrm{H_2O}\rightarrow\text{serpentine}+\text{brucite}+\text{magnetite}+\mathrm{H_2},$$ has several geophysical consequences:</p>
+<ul>
+<li>The rock takes up to about $13$ wt% water and its density falls from $3.3$ to about $2.5$–$2.6$ g cm$^{-3}$, with a volume increase of up to $40\%$.</li>
+<li>Seismic velocities drop, from $V_p\approx8$ km/s to about $5$ km/s when fully altered, and $V_p/V_s$ rises from about $1.75$ to above $2$.</li>
+<li>Magnetite is produced, so serpentinized bodies are magnetic, and the hydrogen released supports chemosynthetic life at vents.</li>
+<li>Serpentine minerals are weak, with friction coefficients well below those of unaltered rock, and at low slip rates they tend to slide stably.</li>
+</ul>
+<p>Low velocity and high $V_p/V_s$ in a fault zone therefore have two candidate causes, fluid-filled cracks and serpentinized rock, with different mechanical implications. They can be separated in part by the magnitude of the anomalies, by whether they change with time (porosity and fluid pressure can change within months, mineralogy cannot), and by electrical conductivity, which is raised strongly by connected saline fluid.</p>
 <h3 id="morphology-and-fate-of-subducted-slabs">Morphology and Fate of Subducted Slabs</h3>
 <p>Subduction zones</p>
 <p><img src="../attachments/Pasted%20image%2020260530134323-optimized.webp" alt="Pasted image 20260530134323" loading="lazy" decoding="async" style="width: min(100%, 532px);"></p>
@@ -298,7 +338,7 @@
 <h2 id="structural-geology-todo">Structural Geology (TODO)</h2>
 <h2 id="regional-tectonics-of-china-todo">Regional Tectonics of China (TODO)</h2>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"crystallography-todo","level":1,"text":"Crystallography (TODO)"},{"id":"rock-todo","level":1,"text":"Rock (TODO)"},{"id":"igneous-rock-todo","level":2,"text":"Igneous Rock (TODO)"},{"id":"sedimentary-rock-todo","level":2,"text":"Sedimentary Rock (TODO)"},{"id":"metamorphic-rock-todo","level":2,"text":"Metamorphic Rock (TODO)"},{"id":"earth-s-age","level":1,"text":"Earth's Age"},{"id":"geologic-time-scale","level":2,"text":"Geologic Time Scale"},{"id":"the-structure-and-composition-of-earth","level":1,"text":"The Structure and Composition of Earth"},{"id":"crust","level":2,"text":"Crust"},{"id":"composition-in-different-depth","level":2,"text":"Composition in Different Depth"},{"id":"formation-of-continental-crust","level":2,"text":"Formation of Continental Crust"},{"id":"formation-of-oceanic-crust","level":2,"text":"Formation of Oceanic Crust"},{"id":"infinite-onions","level":3,"text":"Infinite Onions"},{"id":"infinite-leek","level":3,"text":"Infinite Leek"},{"id":"mantle","level":2,"text":"Mantle"},{"id":"km","level":3,"text":"km"},{"id":"km-2","level":3,"text":"km"},{"id":"km-3","level":3,"text":"km"},{"id":"composition-and-mineralogy-of-the-lower-mantle","level":3,"text":"Composition and Mineralogy of the Lower Mantle"},{"id":"midocean-ridge-basalts-morb","level":3,"text":"Mid-Ocean Ridge Basalts (MORB)"},{"id":"large-low-shear-velocity-provinces-llsvp","level":3,"text":"Large Low Shear Velocity Provinces (LLSVP)"},{"id":"core","level":2,"text":"Core"},{"id":"core-formation","level":3,"text":"Core Formation"},{"id":"the-theory-of-plate-tectonics","level":1,"text":"The Theory of Plate Tectonics"},{"id":"continental-drift","level":2,"text":"Continental Drift"},{"id":"seafloor-spreading","level":2,"text":"Seafloor Spreading"},{"id":"world-plates","level":2,"text":"World Plates"},{"id":"three-types-of-plate-boundaries","level":2,"text":"Three Types of Plate Boundaries"},{"id":"driving-force-of-plate-tectonics","level":2,"text":"Driving Force of Plate Tectonics"},{"id":"slab-pull","level":3,"text":"Slab Pull"},{"id":"ridge-push","level":3,"text":"Ridge Push"},{"id":"plate-motions","level":2,"text":"Plate Motions"},{"id":"relative-plate-motions","level":3,"text":"Relative Plate Motions"},{"id":"absolute-plate-motions","level":3,"text":"Absolute Plate Motions"},{"id":"morphology-and-fate-of-subducted-slabs","level":2,"text":"Morphology and Fate of Subducted Slabs"},{"id":"earth-evolution","level":1,"text":"Earth Evolution"},{"id":"wilson-cycle","level":2,"text":"Wilson Cycle"},{"id":"snowball-incident","level":2,"text":"Snowball Incident"},{"id":"structural-geology-todo","level":1,"text":"Structural Geology (TODO)"},{"id":"regional-tectonics-of-china-todo","level":1,"text":"Regional Tectonics of China (TODO)"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"crystallography-todo","level":1,"text":"Crystallography (TODO)"},{"id":"rock-todo","level":1,"text":"Rock (TODO)"},{"id":"igneous-rock-todo","level":2,"text":"Igneous Rock (TODO)"},{"id":"sedimentary-rock-todo","level":2,"text":"Sedimentary Rock (TODO)"},{"id":"metamorphic-rock-todo","level":2,"text":"Metamorphic Rock (TODO)"},{"id":"earth-s-age","level":1,"text":"Earth's Age"},{"id":"geologic-time-scale","level":2,"text":"Geologic Time Scale"},{"id":"the-structure-and-composition-of-earth","level":1,"text":"The Structure and Composition of Earth"},{"id":"crust","level":2,"text":"Crust"},{"id":"composition-in-different-depth","level":2,"text":"Composition in Different Depth"},{"id":"formation-of-continental-crust","level":2,"text":"Formation of Continental Crust"},{"id":"formation-of-oceanic-crust","level":2,"text":"Formation of Oceanic Crust"},{"id":"infinite-onions","level":3,"text":"Infinite Onions"},{"id":"infinite-leek","level":3,"text":"Infinite Leek"},{"id":"mantle","level":2,"text":"Mantle"},{"id":"km","level":3,"text":"km"},{"id":"km-2","level":3,"text":"km"},{"id":"km-3","level":3,"text":"km"},{"id":"composition-and-mineralogy-of-the-lower-mantle","level":3,"text":"Composition and Mineralogy of the Lower Mantle"},{"id":"midocean-ridge-basalts-morb","level":3,"text":"Mid-Ocean Ridge Basalts (MORB)"},{"id":"large-low-shear-velocity-provinces-llsvp","level":3,"text":"Large Low Shear Velocity Provinces (LLSVP)"},{"id":"core","level":2,"text":"Core"},{"id":"core-formation","level":3,"text":"Core Formation"},{"id":"the-theory-of-plate-tectonics","level":1,"text":"The Theory of Plate Tectonics"},{"id":"continental-drift","level":2,"text":"Continental Drift"},{"id":"seafloor-spreading","level":2,"text":"Seafloor Spreading"},{"id":"world-plates","level":2,"text":"World Plates"},{"id":"three-types-of-plate-boundaries","level":2,"text":"Three Types of Plate Boundaries"},{"id":"driving-force-of-plate-tectonics","level":2,"text":"Driving Force of Plate Tectonics"},{"id":"slab-pull","level":3,"text":"Slab Pull"},{"id":"ridge-push","level":3,"text":"Ridge Push"},{"id":"plate-motions","level":2,"text":"Plate Motions"},{"id":"relative-plate-motions","level":3,"text":"Relative Plate Motions"},{"id":"absolute-plate-motions","level":3,"text":"Absolute Plate Motions"},{"id":"midocean-ridges-and-oceanic-transform-faults","level":2,"text":"Mid-Ocean Ridges and Oceanic Transform Faults"},{"id":"thermal-structure-of-the-oceanic-lithosphere","level":3,"text":"Thermal Structure of the Oceanic Lithosphere"},{"id":"spreading-rate-and-ridge-morphology","level":3,"text":"Spreading Rate and Ridge Morphology"},{"id":"transform-faults","level":3,"text":"Transform Faults"},{"id":"seismic-deficit-and-segmentation","level":3,"text":"Seismic Deficit and Segmentation"},{"id":"hydrothermal-circulation-and-serpentinization","level":3,"text":"Hydrothermal Circulation and Serpentinization"},{"id":"morphology-and-fate-of-subducted-slabs","level":2,"text":"Morphology and Fate of Subducted Slabs"},{"id":"earth-evolution","level":1,"text":"Earth Evolution"},{"id":"wilson-cycle","level":2,"text":"Wilson Cycle"},{"id":"snowball-incident","level":2,"text":"Snowball Incident"},{"id":"structural-geology-todo","level":1,"text":"Structural Geology (TODO)"},{"id":"regional-tectonics-of-china-todo","level":1,"text":"Regional Tectonics of China (TODO)"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -604,6 +644,79 @@ Hot Spot distribution
 - Midplate continental (Yellowstone …)
 - Midplate oceanic (Hawaii, Bermuda …)
 - On or near ridge (Iceland, Azores, Easter …)
+
+## Mid-Ocean Ridges and Oceanic Transform Faults
+
+### Thermal Structure of the Oceanic Lithosphere
+
+The half-space cooling solution derived in [Ridge Push](#ridge-push) gives the temperature of oceanic lithosphere of age $t$:
+$$\frac{T(z,t)-T_0}{T_m-T_0}=\operatorname{erf}\Big(\frac{z}{2\sqrt{\kappa t}}\Big).$$
+Three observables follow from it.
+
+- Isotherm depth. The depth of a given temperature $T_c$ grows as the square root of age:
+  $$z_c=2\operatorname{erf}^{-1}\Big(\frac{T_c-T_0}{T_m-T_0}\Big)\sqrt{\kappa t}.$$
+  With $T_0=0\ ^\circ$C, $T_m=1300\ ^\circ$C and $\kappa=10^{-6}$ m$^2$ s$^{-1}$, the $600\ ^\circ$C isotherm lies at $z=0.87\sqrt{\kappa t}$: $15$ km at $10$ Myr and $44$ km at $80$ Myr.
+- Surface heat flow: $q=\dfrac{k(T_m-T_0)}{\sqrt{\pi\kappa t}}\propto t^{-1/2}$. For $k=3$ W m$^{-1}$ K$^{-1}$ it is $124$ mW m$^{-2}$ at $10$ Myr and $44$ mW m$^{-2}$ at $80$ Myr.
+- Seafloor depth. Thermal contraction of the cooling column, with isostatic compensation, gives a depth increasing as $d=d_0+c\sqrt t$, with $d_0\approx2.6$ km at the ridge axis and $c\approx350$ m Myr$^{-1/2}$.
+
+Depth and heat flow follow these laws out to about $80$ Myr and flatten in older lithosphere, which is described by a plate of finite thickness instead of a half-space. Near the ridge, measured conductive heat flow falls far below the prediction, because much of the heat is removed by circulating seawater.
+
+Rocks deform by brittle failure at low temperature and by ductile flow at high temperature. The base of the <span style="color: red;">seismogenic zone</span> in oceanic lithosphere follows an isotherm of about $600\ ^\circ$C, the temperature at which olivine changes from velocity-weakening to velocity-strengthening friction, so the maximum depth of earthquakes also grows as $\sqrt t$.
+
+### Spreading Rate and Ridge Morphology
+
+A <span style="color: red;">mid-ocean ridge</span> is a divergent plate boundary where mantle rises, melts by decompression and forms new oceanic crust, about $6$–$7$ km thick. Its structure depends on the full spreading rate.
+
+| | Fast (above about $80$ mm/yr) | Slow (below about $55$ mm/yr) |
+| --- | --- | --- |
+| Example | East Pacific Rise | Mid-Atlantic Ridge |
+| Axial morphology | Smooth axial high | Rift valley $1$–$2$ km deep |
+| Magma supply | Steady melt lens at $1$–$2$ km depth | Intermittent |
+| Crust | Uniform layered crust | Variable; mantle rocks exposed on detachment faults |
+| Lithosphere at the axis | Thin and hot | Thick and cold |
+| Earthquakes at the axis | Small and shallow | Up to magnitude 6, to $10$ km or deeper |
+
+### Transform Faults
+
+Ridges are divided into segments, which are offset by <span style="color: red;">transform faults</span>, strike-slip plate boundaries parallel to the direction of plate motion. Two geometric facts distinguish them from ordinary strike-slip faults.
+
+- The sense of slip is opposite to the apparent offset of the ridge. Crust on both sides moves away from its own ridge segment, so where the ridge appears offset to the left, the slip is right-lateral. This was Wilson's prediction, confirmed by focal mechanisms, and it is direct evidence for seafloor spreading.
+- Only the part between the two ridge segments is an active plate boundary. Beyond the ridge–transform intersections both sides belong to the same plate and move together; the trace continues as an inactive <span style="color: red;">fracture zone</span>, across which the lithosphere differs in age and therefore in depth.
+
+Along the transform, lithosphere of different ages is juxtaposed. A common thermal model averages the half-space solutions of the two sides. For a transform of length $L$ and full slip rate $v$, the point at the centre has age $t=L/v$ on both sides and is the coldest; toward either end one side approaches zero age. The seismogenic zone is thus widest in the middle and narrows toward the ridges, and its area scales as $L^{3/2}v^{-1/2}$.
+
+>[!EXAMPLE]
+>A transform segment $90$ km long slipping at $140$ mm/yr has an age of $0.64$ Myr at its centre. The $600\ ^\circ$C isotherm there lies at $3.9$ km below the seafloor, and at $2.8$ km halfway to the ridge. The seismogenic layer of a fast-slipping transform is only a few kilometres thick, comparable to the crust itself.
+
+Real transforms depart from this model in both directions. Hydrothermal circulation cools the shallow part and deepens the isotherms, while upwelling beneath the transform and shear heating raise them. Earthquakes located well below the predicted $600\ ^\circ$C isotherm therefore indicate either deep cooling by fluids or a location bias, and the distinction rests on the accuracy of the depths.
+
+### Seismic Deficit and Segmentation
+
+The seismic moment that would be released if the whole seismogenic area $A$ slipped only in earthquakes at the plate rate $v$ is $\dot M_0=\mu Av$. The <span style="color: red;">seismic coupling coefficient</span> is the ratio of the observed moment release rate to this value,
+$$\chi=\frac{\sum M_0/\Delta t}{\mu Av}.$$
+For oceanic transforms $\chi$ is small, of the order of $0.15$ globally, against values near $1$ for many continental strike-slip faults. Most of the plate motion is accommodated without earthquakes, and the largest events rupture only a fraction of the fault.
+
+>[!EXAMPLE]
+>With $\mu=30$ GPa, a seismogenic area of $90\times4$ km$^2$ and $v=140$ mm/yr, $\mu Av=1.5\times10^{18}$ N m per year. A magnitude 6 earthquake releases $1.3\times10^{18}$ N m. Full coupling would require one such event every $0.8$ years; one every $5$–$6$ years corresponds to $\chi\approx0.15$. At this rate $0.77$ m of plate motion accumulates between events.
+
+On fast-slipping transforms of the East Pacific Rise the behaviour is organized along strike. Some patches fail in earthquakes of magnitude about 6 at quasi-regular intervals of a few years, short enough to observe several cycles. They are separated by <span style="color: red;">rupture barriers</span>, segments that stop these ruptures, slip mostly aseismically, and host abundant microearthquakes and swarms, including foreshock sequences in the days before a mainshock on the neighbouring patch. The barriers tend to show low seismic velocity, high $V_p/V_s$ and seismicity extending deeper than in the locked patches.
+
+Proposed explanations for a barrier are not exclusive: a wide, intensely fractured damage zone with high porosity; fluids at elevated pore pressure, which lower the effective normal stress and favour stable sliding; alteration minerals with velocity-strengthening friction; and dilatancy during slip, which lowers pore pressure and arrests a rupture. Distinguishing them requires the spatial distribution of slip type and stress, which is what focal mechanisms of the small earthquakes provide.
+
+### Hydrothermal Circulation and Serpentinization
+
+Seawater enters the young crust through fractures, is heated at depth and rises again. At the ridge axis it emerges at up to about $400\ ^\circ$C in black smoker vents; on the flanks, cooler circulation continues for tens of millions of years. Circulation extends as deep as open cracks exist, which is roughly the depth of the brittle layer, and along transforms the faulted, permeable zone may allow it to reach the mantle.
+
+Where water reaches peridotite below about $400$–$500\ ^\circ$C, olivine reacts to serpentine. This <span style="color: red;">serpentinization</span>, schematically
+$$\text{olivine}+\mathrm{H_2O}\rightarrow\text{serpentine}+\text{brucite}+\text{magnetite}+\mathrm{H_2},$$
+has several geophysical consequences:
+
+- The rock takes up to about $13$ wt% water and its density falls from $3.3$ to about $2.5$–$2.6$ g cm$^{-3}$, with a volume increase of up to $40\%$.
+- Seismic velocities drop, from $V_p\approx8$ km/s to about $5$ km/s when fully altered, and $V_p/V_s$ rises from about $1.75$ to above $2$.
+- Magnetite is produced, so serpentinized bodies are magnetic, and the hydrogen released supports chemosynthetic life at vents.
+- Serpentine minerals are weak, with friction coefficients well below those of unaltered rock, and at low slip rates they tend to slide stably.
+
+Low velocity and high $V_p/V_s$ in a fault zone therefore have two candidate causes, fluid-filled cracks and serpentinized rock, with different mechanical implications. They can be separated in part by the magnitude of the anomalies, by whether they change with time (porosity and fluid pressure can change within months, mineralogy cannot), and by electrical conductivity, which is raised strongly by connected saline fluid.
 
 ## Morphology and Fate of Subducted Slabs
 

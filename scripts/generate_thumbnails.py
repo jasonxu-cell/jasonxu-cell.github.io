@@ -304,6 +304,97 @@ def probability():
     return thumb(body, defs)
 
 
+def differential_geometry():
+    cx, cy, sx, sy, sz = 200, 204, 84, 60, 30  # 2 * sz <= sy keeps the outline from folding over
+
+    def P(u, v):
+        return cx + sx * (u - v), cy + sy * (u + v) - sz * (u * u - v * v)
+
+    steps = [i / 20 - 1 for i in range(41)]
+    grid = []
+    for c in [i / 4 - 1 for i in range(9)]:
+        grid.append(f'<path d="{poly_path([P(u, c) for u in steps])}"/>')
+        grid.append(f'<path d="{poly_path([P(c, v) for v in steps])}"/>')
+    edge = [P(u, -1) for u in steps] + [P(1, v) for v in steps] + [P(u, 1) for u in reversed(steps)] + [P(-1, v) for v in reversed(steps)]
+    defs = grad_v("saddle", SKY, "#ffffff", 0.55, 0.5)
+    body = f"""
+<path d="{poly_path(edge)}Z" fill="url(#saddle)" stroke="{INK}" stroke-width="4.5" stroke-linejoin="round"/>
+<g fill="none" stroke="{TEAL}" stroke-width="1.8" stroke-opacity="0.55">{"".join(grid)}</g>
+<path d="{poly_path([P(u, 0) for u in steps])}" fill="none" stroke="{BLUSH}" stroke-width="5" stroke-linecap="round"/>
+<path d="{poly_path([P(0, v) for v in steps])}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/>
+{arrow(cx, cy, cx, cy - 66, INK, 4, 11)}
+{dot(cx, cy, 8, INK)}
+{sparkle(332, 96, 9, GOLD, 0.8)}{sparkle(66, 322, 8, SKY, 0.9)}
+"""
+    return thumb(body, defs)
+
+
+def combinatorics():
+    top, dy, dx, rows = 88, 44, 50, 6
+
+    def pos(r, k):
+        return 200 + (k - r / 2) * dx, top + r * dy
+
+    edges = []
+    for r in range(rows - 1):
+        for k in range(r + 1):
+            x, y = pos(r, k)
+            for kk in (k, k + 1):
+                x2, y2 = pos(r + 1, kk)
+                edges.append(f'<path d="M{n(x)} {n(y)}L{n(x2)} {n(y2)}"/>')
+    walk = [(0, 0), (1, 0), (2, 1), (3, 1), (4, 2), (5, 3)]
+    on_walk = set(walk)
+    nodes = []
+    for r in range(rows):
+        for k in range(r + 1):
+            x, y = pos(r, k)
+            if (r, k) in on_walk:
+                continue
+            size = 7 + 2.2 * math.log(math.comb(r, k))
+            nodes.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{n(size)}" fill="{CARD}" stroke="{TEAL}" stroke-width="3.5"/>')
+    path = [pos(r, k) for r, k in walk]
+    body = f"""
+<g stroke="{MUTED}" stroke-width="2.5">{"".join(edges)}</g>
+<path d="{poly_path(path)}" fill="none" stroke="{BLUSH}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+{"".join(nodes)}
+{"".join(dot(x, y, 10, BLUSH, "#ffffff", 3) for x, y in path[:-1])}
+{dot(*path[-1], 13, GOLD)}
+{sparkle(70, 96, 9, GOLD, 0.8)}{sparkle(338, 110, 8, SKY, 0.9)}
+"""
+    return thumb(body)
+
+
+def statistics():
+    rnd = random.Random(11)
+    ox, oy, x_end, y_end = 62, 318, 350, 76
+
+    def line(x):
+        return 286 - 0.62 * (x - 80)
+
+    def half_width(x):
+        return 16 + 0.0011 * (x - 205) ** 2
+
+    xs = list(range(80, 331, 5))
+    band = [(x, line(x) - half_width(x)) for x in xs] + [(x, line(x) + half_width(x)) for x in reversed(xs)]
+    points = []
+    for i in range(22):
+        x = 88 + i * 11.4 + rnd.uniform(-5, 5)
+        points.append((x, line(x) + rnd.gauss(0, 15)))
+    rx, ry = points[13]
+    body = f"""
+<path d="{poly_path(band)}Z" fill="{SKY}" fill-opacity="0.32"/>
+<path d="{poly_path(band[:len(xs)])}" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="5 6"/>
+<path d="{poly_path(band[len(xs):])}" fill="none" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="5 6"/>
+<path d="M{n(rx)} {n(ry)}V{n(line(rx))}" stroke="{BLUSH}" stroke-width="3.5"/>
+<path d="M80 {n(line(80))}L330 {n(line(330))}" stroke="{INK}" stroke-width="5.5" stroke-linecap="round"/>
+{"".join(dot(x, y, 6.5, TEAL, "#ffffff", 2.5) for x, y in points if (x, y) != (rx, ry))}
+{dot(rx, ry, 8.5, BLUSH)}
+{axes(ox, oy, x_end, y_end)}
+{sparkle(92, 104, 9, GOLD, 0.8)}
+"""
+    return thumb(body)
+
+
 def topology():
     cx, cy = 200, 205
     outer = f"M{cx - 152} {cy}A152 92 0 1 1 {cx + 152} {cy}A152 92 0 1 1 {cx - 152} {cy}Z"
@@ -486,6 +577,55 @@ def optics():
 {sparkle(66, 92, 9, GOLD, 0.8)}{sparkle(330, 74, 8, SKY, 0.9)}
 """
     return thumb(body, defs)
+
+
+def solid_state():
+    ox, oy, a, sx, sy, count = 92, 300, 76, 34, -30, 3
+
+    def pos(i, j, k):
+        return ox + i * a + k * sx, oy - j * a + k * sy
+
+    bonds = {"back": [], "front": []}
+    for i in range(count):
+        for j in range(count):
+            for k in range(2):
+                layer = "front" if k == 0 else "back"
+                x, y = pos(i, j, k)
+                if i + 1 < count:
+                    bonds[layer].append((x, y, *pos(i + 1, j, k)))
+                if j + 1 < count:
+                    bonds[layer].append((x, y, *pos(i, j + 1, k)))
+                if k == 0:
+                    bonds["back"].append((x, y, *pos(i, j, 1)))
+
+    def lines(items):
+        return "".join(f'<path d="M{n(x1)} {n(y1)}L{n(x2)} {n(y2)}"/>' for x1, y1, x2, y2 in items)
+
+    cell = [pos(0, 0, 0), pos(1, 0, 0), pos(1, 1, 0), pos(0, 1, 0)]
+    cell_top = [pos(0, 1, 0), pos(1, 1, 0), pos(1, 1, 1), pos(0, 1, 1)]
+    cell_side = [pos(1, 0, 0), pos(1, 0, 1), pos(1, 1, 1), pos(1, 1, 0)]
+    corners = {(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+
+    def atoms(k):
+        out = []
+        for j in range(count):
+            for i in range(count):
+                x, y = pos(i, j, k)
+                gold = (i, j, k) in corners
+                out.append(dot(x, y, 11 if k == 0 else 8.5, GOLD if gold else (TEAL if k == 0 else SKY), "#ffffff", 3))
+        return "".join(out)
+
+    body = f"""
+<g stroke="{MUTED}" stroke-width="2.5">{lines(bonds["back"])}</g>
+{atoms(1)}
+<path d="{poly_path(cell_top)}Z" fill="{BLUSH}" fill-opacity="0.16"/>
+<path d="{poly_path(cell_side)}Z" fill="{BLUSH}" fill-opacity="0.1"/>
+<path d="{poly_path(cell)}Z" fill="{BLUSH}" fill-opacity="0.2" stroke="{BLUSH}" stroke-width="4.5" stroke-linejoin="round"/>
+<g stroke="{INK}" stroke-width="3.5" stroke-linecap="round">{lines(bonds["front"])}</g>
+{atoms(0)}
+{sparkle(338, 330, 8, GOLD, 0.8)}
+"""
+    return thumb(body)
 
 
 def quantum():
@@ -864,6 +1004,68 @@ def gravity_tides():
     return thumb(body, defs)
 
 
+def geodynamics():
+    left, right, top, plate, bottom = 44, 356, 96, 136, 318
+    mid = (left + right) / 2
+    defs = (grad_v("mantle", "#f6dcc9", "#e9a98f") + grad_v("plate", "#dfeef3", SKY)
+            + f'<clipPath id="slab"><rect x="{left}" y="{top}" width="{right - left}" height="{bottom - top}" rx="12"/></clipPath>')
+
+    def cell(cx, direction):
+        rx, ry, cy = 58, 62, 232
+        start, sweep = (-60 if direction > 0 else -120), 300  # mirror images of each other
+        points = [(cx + rx * math.cos(math.radians(start + direction * sweep * t / 60)),
+                   cy + ry * math.sin(math.radians(start + direction * sweep * t / 60))) for t in range(61)]
+        (x1, y1), (x2, y2) = points[-2], points[-1]
+        return (f'<path d="{poly_path(points)}" fill="none" stroke="{INK}" stroke-width="4.5" stroke-linecap="round"/>'
+                + head(x2, y2, math.degrees(math.atan2(y2 - y1, x2 - x1)), INK, 4.5, 12))
+
+    body = f"""
+<g clip-path="url(#slab)">
+<rect x="{left}" y="{top}" width="{right - left}" height="{bottom - top}" fill="url(#mantle)"/>
+<path d="M{n(mid - 26)} {bottom}C{n(mid - 22)} 250 {n(mid - 12)} 190 {n(mid)} {plate}C{n(mid + 12)} 190 {n(mid + 22)} 250 {n(mid + 26)} {bottom}Z" fill="{GOLD}" fill-opacity="0.55"/>
+<rect x="{left}" y="{top}" width="{right - left}" height="{plate - top}" fill="url(#plate)"/>
+<path d="M{left} {plate}H{right}" stroke="{INK}" stroke-width="3.5"/>
+<path d="M{n(mid)} {top}V{plate}" stroke="{INK}" stroke-width="3.5" stroke-dasharray="6 5"/>
+</g>
+{cell(mid - 82, -1)}{cell(mid + 82, 1)}
+{arrow(mid - 22, top - 20, mid - 86, top - 20, BLUSH, 4.5, 12)}
+{arrow(mid + 22, top - 20, mid + 86, top - 20, BLUSH, 4.5, 12)}
+<rect x="{left}" y="{top}" width="{right - left}" height="{bottom - top}" rx="12" fill="none" stroke="{INK}" stroke-width="4.5"/>
+{sparkle(338, 348, 8, GOLD, 0.8)}
+"""
+    return thumb(body, defs)
+
+
+def remote_sensing():
+    cx, cy, R = 200, 560, 290
+    sx, sy = 132, 112
+    fx, fw = 226, 54
+    ground = cy - math.sqrt(R * R - (fx - cx) ** 2)
+    defs = (grad_v("land", "#e3f1f5", SKY) + grad_v("beam", GOLD, GOLD, 0.42, 0.06)
+            + f'<clipPath id="frame"><rect x="30" y="60" width="340" height="280" rx="14"/></clipPath>')
+    swath = [(x, cy - math.sqrt(R * R - (x - cx) ** 2)) for x in range(fx - fw, fx + fw + 1, 4)]
+    panels = "".join(f'<rect x="{n(x)}" y="-9" width="30" height="18" rx="2" fill="{SKY}" stroke="{INK}" stroke-width="3"/>'
+                     f'<path d="M{n(x + 10)} -9V9M{n(x + 20)} -9V9" stroke="{INK}" stroke-width="1.5"/>' for x in (-48, 18))
+    waves = "".join(f'<path d="M{n(fx - 60 - 9 * k)} {n(ground - 34 - 20 * k)}q{n(8 + 5 * k)} {n(-11 - 6 * k)} {n(26 + 14 * k)} {n(-3 - 2 * k)}" '
+                    f'fill="none" stroke="{BLUSH}" stroke-width="3.5" stroke-linecap="round" opacity="{n(1 - 0.25 * k)}"/>' for k in range(3))
+    body = f"""
+<g clip-path="url(#frame)">
+<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#land)" stroke="{INK}" stroke-width="4.5"/>
+<path d="M{sx} {sy}{''.join(f'L{n(x)} {n(y)}' for x, y in swath)}Z" fill="url(#beam)"/>
+<path d="M{sx} {sy}L{n(swath[0][0])} {n(swath[0][1])}M{sx} {sy}L{n(swath[-1][0])} {n(swath[-1][1])}" stroke="{GOLD}" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="{poly_path(swath)}" fill="none" stroke="{BLUSH}" stroke-width="6" stroke-linecap="round"/>
+</g>
+{waves}
+<g transform="translate({sx} {sy}) rotate(-24)">
+{panels}
+<rect x="-18" y="-15" width="36" height="30" rx="6" fill="{CARD}" stroke="{INK}" stroke-width="4"/>
+<circle cx="0" cy="22" r="7" fill="{GOLD}" stroke="{INK}" stroke-width="3"/>
+</g>
+{sparkle(322, 104, 9, GOLD, 0.8)}{sparkle(286, 152, 6, SKY, 0.9)}
+"""
+    return thumb(body, defs)
+
+
 # ==================================================== electronic engineering
 def signals():
     def s(x):
@@ -948,8 +1150,11 @@ THUMBS = {
     "math/algebra.svg": algebra,
     "math/number-theory.svg": number_theory,
     "math/functional-analysis.svg": functional_analysis,
-    "math/geometry.svg": geometry,
-    "math/probability-and-statistics.svg": probability,
+    "math/classical-geometry.svg": geometry,
+    "math/probability-theory.svg": probability,
+    "math/mathematical-statistics.svg": statistics,
+    "math/combinatorics.svg": combinatorics,
+    "math/differential-geometry.svg": differential_geometry,
     "math/topology.svg": topology,
     "math/numerical-analysis.svg": numerical_analysis,
     "physics/mechanics.svg": mechanics,
@@ -957,6 +1162,7 @@ THUMBS = {
     "physics/thermodynamics.svg": thermodynamics,
     "physics/optics.svg": optics,
     "physics/quantum-physics.svg": quantum,
+    "physics/solid-state-physics.svg": solid_state,
     "cs/data-structures.svg": data_structures,
     "cs/computer-organization.svg": computer_organization,
     "cs/operating-system.svg": operating_system,
@@ -968,6 +1174,8 @@ THUMBS = {
     "geoscience/geomagnetism.svg": geomagnetism,
     "geoscience/seismology.svg": seismology,
     "geoscience/gravity-and-tides.svg": gravity_tides,
+    "geoscience/geodynamics.svg": geodynamics,
+    "geoscience/remote-sensing.svg": remote_sensing,
     "electronic_engineering/signals-and-systems.svg": signals,
     "electronic_engineering/analog-circuits.svg": analog_circuits,
     "electronic_engineering/digital-circuits.svg": digital_circuits,

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An outline of classical plane, solid, and projective geometry by Yang; still being filled in.">
+    <meta name="robots" content="noindex,follow">
+    <meta property="og:title" content="Classical Geometry | Yang">
+    <meta property="og:description" content="An outline of classical plane, solid, and projective geometry by Yang; still being filled in.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/math/classical-geometry.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Classical Geometry | Yang">
+    <meta name="twitter:description" content="An outline of classical plane, solid, and projective geometry by Yang; still being filled in.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Classical Geometry | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../math.html" class="article-back-link">&larr; Mathematics</a>
+            <h1>Classical Geometry</h1>
+            <p>Note about Classical Geometry.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Triangles</span>
+                    <span>Circles</span>
+                    <span>Projective Geometry</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="axioms-of-plane-geometry">Axioms of Plane Geometry</h2>
+<h2 id="triangle">Triangle</h2>
+<h3 id="congruent-triangles">Congruent Triangles</h3>
+<h3 id="similar-triangles">Similar Triangles</h3>
+<h3 id="angle-bisector-theorem">Angle Bisector Theorem</h3>
+<h3 id="median-length-and-stewart-s-theorem">Median Length and Stewart&#039;s Theorem</h3>
+<h3 id="area-formulas">Area Formulas</h3>
+<h4 id="heron-s-formula">Heron&#039;s Formula</h4>
+<h4 id="area-in-terms-of-inradius-and-circumradius">Area in Terms of Inradius and Circumradius</h4>
+<h3 id="triangle-centers">Triangle Centers</h3>
+<h4 id="circumcenter">Circumcenter</h4>
+<h4 id="incenter-and-excenters">Incenter and Excenters</h4>
+<h4 id="incenter-excenter-lemma">Incenter–Excenter Lemma</h4>
+<h4 id="contact-triangle-and-tangent-lengths">Contact Triangle and Tangent Lengths</h4>
+<h4 id="centroid">Centroid</h4>
+<h4 id="orthocenter">Orthocenter</h4>
+<h4 id="orthic-triangle-and-reflections-of-the-orthocenter">Orthic Triangle and Reflections of the Orthocenter</h4>
+<h4 id="euler-line">Euler Line</h4>
+<h4 id="euler-s-triangle-formula">Euler&#039;s Triangle Formula</h4>
+<h3 id="isogonal-and-isotomic-conjugates">Isogonal and Isotomic Conjugates</h3>
+<h4 id="symmedians-and-the-lemoine-point">Symmedians and the Lemoine Point</h4>
+<h3 id="other-special-points">Other Special Points</h3>
+<h4 id="fermat-point">Fermat Point</h4>
+<h4 id="gergonne-point-and-nagel-point">Gergonne Point and Nagel Point</h4>
+<h4 id="brocard-points">Brocard Points</h4>
+<h2 id="quadrilateral">Quadrilateral</h2>
+<h3 id="trapezoid">Trapezoid</h3>
+<h3 id="parallelogram">Parallelogram</h3>
+<h3 id="rectangle">Rectangle</h3>
+<h3 id="diamond">Diamond</h3>
+<h3 id="square">Square</h3>
+<h3 id="cyclic-quadrilateral">Cyclic Quadrilateral</h3>
+<h4 id="brahmagupta-s-formula">Brahmagupta&#039;s Formula</h4>
+<h3 id="tangential-quadrilateral">Tangential Quadrilateral</h3>
+<h4 id="pitot-s-theorem">Pitot&#039;s Theorem</h4>
+<h4 id="newton-s-theorem">Newton&#039;s Theorem</h4>
+<h3 id="complete-quadrilateral">Complete Quadrilateral</h3>
+<h4 id="miquel-point">Miquel Point</h4>
+<h4 id="newton-gauss-line">Newton–Gauss Line</h4>
+<h2 id="circle">Circle</h2>
+<h3 id="inscribed-angle-and-tangentchord-angle">Inscribed Angle and Tangent-Chord Angle</h3>
+<h3 id="concyclic-points">Concyclic Points</h3>
+<h3 id="directed-angles">Directed Angles</h3>
+<h3 id="circle-power-and-radical-axis">Circle Power and Radical Axis</h3>
+<h4 id="radical-center">Radical Center</h4>
+<h4 id="coaxal-circles">Coaxal Circles</h4>
+<h3 id="apollonius-circle">Apollonius Circle</h3>
+<h3 id="homothety-of-two-circles-and-monge-s-theorem">Homothety of Two Circles and Monge&#039;s Theorem</h3>
+<h3 id="ninepoint-circle">Nine-point Circle</h3>
+<h4 id="feuerbach-s-theorem">Feuerbach&#039;s Theorem</h4>
+<h3 id="mixtilinear-incircles">Mixtilinear Incircles</h3>
+<h4 id="mannheim-s-theorem">Mannheim&#039;s Theorem</h4>
+<h4 id="sawayama-th-bault-theorem">Sawayama–Thébault Theorem</h4>
+<h3 id="inversion">Inversion</h3>
+<h3 id="poles-and-polars-with-respect-to-a-circle">Poles and Polars with Respect to a Circle</h3>
+<h4 id="brocard-s-theorem">Brocard&#039;s Theorem</h4>
+<h3 id="ptolemaic-theorem">Ptolemaic Theorem</h3>
+<h4 id="ptolemy-s-inequality">Ptolemy&#039;s Inequality</h4>
+<h4 id="casey-s-theorem">Casey&#039;s Theorem</h4>
+<h3 id="harmonic-division-and-harmonic-pencils">Harmonic Division and Harmonic Pencils</h3>
+<h3 id="harmonic-quadrilateral">Harmonic Quadrilateral</h3>
+<h2 id="trigonometric-functions">Trigonometric Functions</h2>
+<h3 id="subtended-angle-theorem">Subtended Angle Theorem</h3>
+<h3 id="sine-theorem">Sine Theorem</h3>
+<h3 id="cosine-theorem">Cosine Theorem</h3>
+<h2 id="important-theorem-in-plane-geometry">Important Theorem in Plane Geometry</h2>
+<h3 id="menelaus-theorem">Menelaus&#039; Theorem</h3>
+<h3 id="ceva-s-theorem">Ceva&#039;s Theorem</h3>
+<h4 id="trigonometric-form-of-ceva-s-theorem">Trigonometric Form of Ceva&#039;s Theorem</h4>
+<h3 id="simson-s-theorem">Simson&#039;s Theorem</h3>
+<h4 id="steiner-line">Steiner Line</h4>
+<h3 id="miquel-s-theorem">Miquel&#039;s Theorem</h3>
+<h3 id="pascal-s-theorem-on-a-circle">Pascal&#039;s Theorem on a Circle</h3>
+<h3 id="brianchon-s-theorem-on-a-circle">Brianchon&#039;s Theorem on a Circle</h3>
+<h3 id="carnot-s-theorem">Carnot&#039;s Theorem</h3>
+<h3 id="pedal-triangle-and-pedal-circle">Pedal Triangle and Pedal Circle</h3>
+<h3 id="steiner-lehmus-theorem">Steiner–Lehmus Theorem</h3>
+<h3 id="napoleon-s-theorem">Napoleon&#039;s Theorem</h3>
+<h3 id="morley-s-theorem">Morley&#039;s Theorem</h3>
+<h2 id="geometric-transformations">Geometric Transformations</h2>
+<h3 id="translation">Translation</h3>
+<h3 id="rotation">Rotation</h3>
+<h3 id="reflection">Reflection</h3>
+<h3 id="homothety">Homothety</h3>
+<h3 id="spiral-similarity">Spiral Similarity</h3>
+<h2 id="computational-methods">Computational Methods</h2>
+<h3 id="area-method">Area Method</h3>
+<h3 id="trigonometric-method">Trigonometric Method</h3>
+<h3 id="vector-method">Vector Method</h3>
+<h3 id="coordinate-method">Coordinate Method</h3>
+<h3 id="complex-numbers">Complex Numbers</h3>
+<p>Identify the point $(x,y)$ with the complex number $z=x+iy$ (<a href="complex-analysis.html#complex-numbers">Complex Numbers</a>); lower-case letters denote the complex coordinates of the points $A,B,C,\dots$</p>
+<ul>
+<li>Distance and angle: $|AB|=|a-b|$, and the directed angle from ray $AB$ to ray $AC$ is $\arg\dfrac{c-a}{b-a}$.</li>
+<li>Rotation about $a$ by $\theta$: $z\mapsto a+e^{i\theta}(z-a)$. Reflection in the real axis: $z\mapsto\overline z$.</li>
+<li>$A,B,C$ collinear $\iff\dfrac{c-a}{b-a}\in\mathbb R$; $\;AB\parallel CD\iff\dfrac{a-b}{c-d}\in\mathbb R$; $\;AB\perp CD\iff\dfrac{a-b}{c-d}\in i\mathbb R$.</li>
+<li>$A,B,C,D$ concyclic or collinear $\iff$ the cross ratio $\dfrac{(a-c)(b-d)}{(a-d)(b-c)}\in\mathbb R$.</li>
+<li>Triangles $ABC$ and $A&#039;B&#039;C&#039;$ are directly similar $\iff\dfrac{c-a}{b-a}=\dfrac{c&#039;-a&#039;}{b&#039;-a&#039;}$.</li>
+<li>$ABC$ is equilateral $\iff a+\omega b+\omega^2c=0$ or $a+\omega^2b+\omega c=0$ with $\omega=e^{2\pi i/3}$ (according to orientation) $\iff a^2+b^2+c^2=ab+bc+ca$.</li>
+<li>Signed area: $[ABC]=\dfrac i4\begin{vmatrix}a&amp;\overline a&amp;1\\b&amp;\overline b&amp;1\\c&amp;\overline c&amp;1\end{vmatrix}$, positive for counterclockwise orientation.</li>
+</ul>
+<p>The method is most effective when the main circle is the <span class="obsidian-red">unit circle</span>, where $\overline a=1/a$. For $a,b,c,d$ on the unit circle:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Object</th><th>Formula</th></tr></thead><tbody><tr><td>Line $AB$ (chord)</td><td>$z+ab\,\overline z=a+b$</td></tr><tr><td>Tangent at $A$</td><td>$z+a^2\overline z=2a$</td></tr><tr><td>Intersection of the tangents at $A$ and $B$</td><td>$\dfrac{2ab}{a+b}$</td></tr><tr><td>Intersection of the chords $AB$ and $CD$</td><td>$\dfrac{ab(c+d)-cd(a+b)}{ab-cd}$</td></tr><tr><td>Foot of the perpendicular from $z$ to $AB$</td><td>$\dfrac12\big(a+b+z-ab\,\overline z\big)$</td></tr><tr><td>$AB\parallel CD$</td><td>$ab=cd$</td></tr><tr><td>$AB\perp CD$</td><td>$ab+cd=0$</td></tr></tbody></table></div>
+<p>For a triangle $ABC$ inscribed in the unit circle: circumcenter $o=0$, centroid $g=\frac{a+b+c}3$, orthocenter $h=a+b+c$, nine-point center $\frac{a+b+c}2$; this shows the Euler line and $OH=3\,OG$ at once. Writing $a=x^2$, $b=y^2$, $c=z^2$ with suitable signs, the midpoints of the arcs $BC,CA,AB$ not containing the opposite vertex are $-yz,-zx,-xy$ and the incenter is $-(xy+yz+zx)$.</p>
+<h3 id="barycentric-coordinates">Barycentric Coordinates</h3>
+<h2 id="geometric-inequalities-and-extrema">Geometric Inequalities and Extrema</h2>
+<h3 id="erd-s-mordell-inequality">Erdős–Mordell Inequality</h3>
+<h3 id="isoperimetric-inequality">Isoperimetric Inequality</h3>
+<h2 id="classical-constructions">Classical Constructions</h2>
+<h2 id="axioms-of-solid-geometry">Axioms of Solid Geometry</h2>
+<h2 id="polyhedra">Polyhedra</h2>
+<h3 id="euler-s-formula">Euler&#039;s Formula</h3>
+<h3 id="dual-polyhedron">Dual Polyhedron</h3>
+<h2 id="angle-in-solid-geometry">Angle in Solid Geometry</h2>
+<h2 id="spherical-geometry">Spherical Geometry</h2>
+<h2 id="projective-geometry">Projective Geometry</h2>
+<h3 id="projective-plane-and-duality">Projective Plane and Duality</h3>
+<h3 id="cross-ratio-and-harmonic-ranges">Cross Ratio and Harmonic Ranges</h3>
+<h3 id="desargues-and-pappus-theorems">Desargues&#039; and Pappus&#039; Theorems</h3>
+<h3 id="pascal-s-and-brianchon-s-theorems">Pascal&#039;s and Brianchon&#039;s Theorems</h3>
+<h3 id="poles-polars-and-projective-conics">Poles, Polars and Projective Conics</h3>
+<h2 id="conic-sections">Conic sections</h2>
+<h3 id="dandelin-spheres-model">Dandelin Spheres Model</h3>
+<h3 id="ellipse">Ellipse</h3>
+<h3 id="hyperbola">Hyperbola</h3>
+<h3 id="parabola">Parabola</h3>
+<h3 id="butterfly-theorem">Butterfly Theorem</h3>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"axioms-of-plane-geometry","level":1,"text":"Axioms of Plane Geometry"},{"id":"triangle","level":1,"text":"Triangle"},{"id":"congruent-triangles","level":2,"text":"Congruent Triangles"},{"id":"similar-triangles","level":2,"text":"Similar Triangles"},{"id":"angle-bisector-theorem","level":2,"text":"Angle Bisector Theorem"},{"id":"median-length-and-stewart-s-theorem","level":2,"text":"Median Length and Stewart's Theorem"},{"id":"area-formulas","level":2,"text":"Area Formulas"},{"id":"heron-s-formula","level":3,"text":"Heron's Formula"},{"id":"area-in-terms-of-inradius-and-circumradius","level":3,"text":"Area in Terms of Inradius and Circumradius"},{"id":"triangle-centers","level":2,"text":"Triangle Centers"},{"id":"circumcenter","level":3,"text":"Circumcenter"},{"id":"incenter-and-excenters","level":3,"text":"Incenter and Excenters"},{"id":"incenter-excenter-lemma","level":3,"text":"Incenter–Excenter Lemma"},{"id":"contact-triangle-and-tangent-lengths","level":3,"text":"Contact Triangle and Tangent Lengths"},{"id":"centroid","level":3,"text":"Centroid"},{"id":"orthocenter","level":3,"text":"Orthocenter"},{"id":"orthic-triangle-and-reflections-of-the-orthocenter","level":3,"text":"Orthic Triangle and Reflections of the Orthocenter"},{"id":"euler-line","level":3,"text":"Euler Line"},{"id":"euler-s-triangle-formula","level":3,"text":"Euler's Triangle Formula"},{"id":"isogonal-and-isotomic-conjugates","level":2,"text":"Isogonal and Isotomic Conjugates"},{"id":"symmedians-and-the-lemoine-point","level":3,"text":"Symmedians and the Lemoine Point"},{"id":"other-special-points","level":2,"text":"Other Special Points"},{"id":"fermat-point","level":3,"text":"Fermat Point"},{"id":"gergonne-point-and-nagel-point","level":3,"text":"Gergonne Point and Nagel Point"},{"id":"brocard-points","level":3,"text":"Brocard Points"},{"id":"quadrilateral","level":1,"text":"Quadrilateral"},{"id":"trapezoid","level":2,"text":"Trapezoid"},{"id":"parallelogram","level":2,"text":"Parallelogram"},{"id":"rectangle","level":2,"text":"Rectangle"},{"id":"diamond","level":2,"text":"Diamond"},{"id":"square","level":2,"text":"Square"},{"id":"cyclic-quadrilateral","level":2,"text":"Cyclic Quadrilateral"},{"id":"brahmagupta-s-formula","level":3,"text":"Brahmagupta's Formula"},{"id":"tangential-quadrilateral","level":2,"text":"Tangential Quadrilateral"},{"id":"pitot-s-theorem","level":3,"text":"Pitot's Theorem"},{"id":"newton-s-theorem","level":3,"text":"Newton's Theorem"},{"id":"complete-quadrilateral","level":2,"text":"Complete Quadrilateral"},{"id":"miquel-point","level":3,"text":"Miquel Point"},{"id":"newton-gauss-line","level":3,"text":"Newton–Gauss Line"},{"id":"circle","level":1,"text":"Circle"},{"id":"inscribed-angle-and-tangentchord-angle","level":2,"text":"Inscribed Angle and Tangent-Chord Angle"},{"id":"concyclic-points","level":2,"text":"Concyclic Points"},{"id":"directed-angles","level":2,"text":"Directed Angles"},{"id":"circle-power-and-radical-axis","level":2,"text":"Circle Power and Radical Axis"},{"id":"radical-center","level":3,"text":"Radical Center"},{"id":"coaxal-circles","level":3,"text":"Coaxal Circles"},{"id":"apollonius-circle","level":2,"text":"Apollonius Circle"},{"id":"homothety-of-two-circles-and-monge-s-theorem","level":2,"text":"Homothety of Two Circles and Monge's Theorem"},{"id":"ninepoint-circle","level":2,"text":"Nine-point Circle"},{"id":"feuerbach-s-theorem","level":3,"text":"Feuerbach's Theorem"},{"id":"mixtilinear-incircles","level":2,"text":"Mixtilinear Incircles"},{"id":"mannheim-s-theorem","level":3,"text":"Mannheim's Theorem"},{"id":"sawayama-th-bault-theorem","level":3,"text":"Sawayama–Thébault Theorem"},{"id":"inversion","level":2,"text":"Inversion"},{"id":"poles-and-polars-with-respect-to-a-circle","level":2,"text":"Poles and Polars with Respect to a Circle"},{"id":"brocard-s-theorem","level":3,"text":"Brocard's Theorem"},{"id":"ptolemaic-theorem","level":2,"text":"Ptolemaic Theorem"},{"id":"ptolemy-s-inequality","level":3,"text":"Ptolemy's Inequality"},{"id":"casey-s-theorem","level":3,"text":"Casey's Theorem"},{"id":"harmonic-division-and-harmonic-pencils","level":2,"text":"Harmonic Division and Harmonic Pencils"},{"id":"harmonic-quadrilateral","level":2,"text":"Harmonic Quadrilateral"},{"id":"trigonometric-functions","level":1,"text":"Trigonometric Functions"},{"id":"subtended-angle-theorem","level":2,"text":"Subtended Angle Theorem"},{"id":"sine-theorem","level":2,"text":"Sine Theorem"},{"id":"cosine-theorem","level":2,"text":"Cosine Theorem"},{"id":"important-theorem-in-plane-geometry","level":1,"text":"Important Theorem in Plane Geometry"},{"id":"menelaus-theorem","level":2,"text":"Menelaus' Theorem"},{"id":"ceva-s-theorem","level":2,"text":"Ceva's Theorem"},{"id":"trigonometric-form-of-ceva-s-theorem","level":3,"text":"Trigonometric Form of Ceva's Theorem"},{"id":"simson-s-theorem","level":2,"text":"Simson's Theorem"},{"id":"steiner-line","level":3,"text":"Steiner Line"},{"id":"miquel-s-theorem","level":2,"text":"Miquel's Theorem"},{"id":"pascal-s-theorem-on-a-circle","level":2,"text":"Pascal's Theorem on a Circle"},{"id":"brianchon-s-theorem-on-a-circle","level":2,"text":"Brianchon's Theorem on a Circle"},{"id":"carnot-s-theorem","level":2,"text":"Carnot's Theorem"},{"id":"pedal-triangle-and-pedal-circle","level":2,"text":"Pedal Triangle and Pedal Circle"},{"id":"steiner-lehmus-theorem","level":2,"text":"Steiner–Lehmus Theorem"},{"id":"napoleon-s-theorem","level":2,"text":"Napoleon's Theorem"},{"id":"morley-s-theorem","level":2,"text":"Morley's Theorem"},{"id":"geometric-transformations","level":1,"text":"Geometric Transformations"},{"id":"translation","level":2,"text":"Translation"},{"id":"rotation","level":2,"text":"Rotation"},{"id":"reflection","level":2,"text":"Reflection"},{"id":"homothety","level":2,"text":"Homothety"},{"id":"spiral-similarity","level":2,"text":"Spiral Similarity"},{"id":"computational-methods","level":1,"text":"Computational Methods"},{"id":"area-method","level":2,"text":"Area Method"},{"id":"trigonometric-method","level":2,"text":"Trigonometric Method"},{"id":"vector-method","level":2,"text":"Vector Method"},{"id":"coordinate-method","level":2,"text":"Coordinate Method"},{"id":"complex-numbers","level":2,"text":"Complex Numbers"},{"id":"barycentric-coordinates","level":2,"text":"Barycentric Coordinates"},{"id":"geometric-inequalities-and-extrema","level":1,"text":"Geometric Inequalities and Extrema"},{"id":"erd-s-mordell-inequality","level":2,"text":"Erdős–Mordell Inequality"},{"id":"isoperimetric-inequality","level":2,"text":"Isoperimetric Inequality"},{"id":"classical-constructions","level":1,"text":"Classical Constructions"},{"id":"axioms-of-solid-geometry","level":1,"text":"Axioms of Solid Geometry"},{"id":"polyhedra","level":1,"text":"Polyhedra"},{"id":"euler-s-formula","level":2,"text":"Euler's Formula"},{"id":"dual-polyhedron","level":2,"text":"Dual Polyhedron"},{"id":"angle-in-solid-geometry","level":1,"text":"Angle in Solid Geometry"},{"id":"spherical-geometry","level":1,"text":"Spherical Geometry"},{"id":"projective-geometry","level":1,"text":"Projective Geometry"},{"id":"projective-plane-and-duality","level":2,"text":"Projective Plane and Duality"},{"id":"cross-ratio-and-harmonic-ranges","level":2,"text":"Cross Ratio and Harmonic Ranges"},{"id":"desargues-and-pappus-theorems","level":2,"text":"Desargues' and Pappus' Theorems"},{"id":"pascal-s-and-brianchon-s-theorems","level":2,"text":"Pascal's and Brianchon's Theorems"},{"id":"poles-polars-and-projective-conics","level":2,"text":"Poles, Polars and Projective Conics"},{"id":"conic-sections","level":1,"text":"Conic sections"},{"id":"dandelin-spheres-model","level":2,"text":"Dandelin Spheres Model"},{"id":"ellipse","level":2,"text":"Ellipse"},{"id":"hyperbola","level":2,"text":"Hyperbola"},{"id":"parabola","level":2,"text":"Parabola"},{"id":"butterfly-theorem","level":2,"text":"Butterfly Theorem"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# Axioms of Plane Geometry
+
+# Triangle
+
+## Congruent Triangles
+
+## Similar Triangles
+
+## Angle Bisector Theorem
+
+## Median Length and Stewart's Theorem
+
+## Area Formulas
+
+### Heron's Formula
+
+### Area in Terms of Inradius and Circumradius
+
+## Triangle Centers
+
+### Circumcenter
+
+### Incenter and Excenters
+
+### Incenter–Excenter Lemma
+
+### Contact Triangle and Tangent Lengths
+
+### Centroid
+
+### Orthocenter
+
+### Orthic Triangle and Reflections of the Orthocenter
+
+### Euler Line
+
+### Euler's Triangle Formula
+
+## Isogonal and Isotomic Conjugates
+
+### Symmedians and the Lemoine Point
+
+## Other Special Points
+
+### Fermat Point
+
+### Gergonne Point and Nagel Point
+
+### Brocard Points
+
+# Quadrilateral
+
+## Trapezoid
+
+## Parallelogram
+
+## Rectangle
+
+## Diamond
+
+## Square
+
+## Cyclic Quadrilateral
+
+### Brahmagupta's Formula
+
+## Tangential Quadrilateral
+
+### Pitot's Theorem
+
+### Newton's Theorem
+
+## Complete Quadrilateral
+
+### Miquel Point
+
+### Newton–Gauss Line
+
+# Circle
+
+## Inscribed Angle and Tangent-Chord Angle
+
+## Concyclic Points
+
+## Directed Angles
+
+## Circle Power and Radical Axis
+
+### Radical Center
+
+### Coaxal Circles
+
+## Apollonius Circle
+
+## Homothety of Two Circles and Monge's Theorem
+
+## Nine-point Circle
+
+### Feuerbach's Theorem
+
+## Mixtilinear Incircles
+
+### Mannheim's Theorem
+
+### Sawayama–Thébault Theorem
+
+## Inversion
+
+## Poles and Polars with Respect to a Circle
+
+### Brocard's Theorem
+
+## Ptolemaic Theorem
+
+### Ptolemy's Inequality
+
+### Casey's Theorem
+
+## Harmonic Division and Harmonic Pencils
+
+## Harmonic Quadrilateral
+
+# Trigonometric Functions
+
+## Subtended Angle Theorem
+
+## Sine Theorem
+
+## Cosine Theorem
+
+# Important Theorem in Plane Geometry
+
+## Menelaus' Theorem 
+
+## Ceva's Theorem
+
+### Trigonometric Form of Ceva's Theorem
+
+## Simson's Theorem
+
+### Steiner Line
+
+## Miquel's Theorem
+
+## Pascal's Theorem on a Circle
+
+## Brianchon's Theorem on a Circle
+
+## Carnot's Theorem
+
+## Pedal Triangle and Pedal Circle
+
+## Steiner–Lehmus Theorem
+
+## Napoleon's Theorem
+
+## Morley's Theorem
+
+# Geometric Transformations
+
+## Translation
+
+## Rotation
+
+## Reflection
+
+## Homothety
+
+## Spiral Similarity
+
+# Computational Methods
+
+## Area Method
+
+## Trigonometric Method
+
+## Vector Method
+
+## Coordinate Method
+
+## Complex Numbers
+
+Identify the point $(x,y)$ with the complex number $z=x+iy$ ([Complex Numbers](complex-analysis.html#complex-numbers)); lower-case letters denote the complex coordinates of the points $A,B,C,\dots$
+
+- Distance and angle: $|AB|=|a-b|$, and the directed angle from ray $AB$ to ray $AC$ is $\arg\dfrac{c-a}{b-a}$.
+- Rotation about $a$ by $\theta$: $z\mapsto a+e^{i\theta}(z-a)$. Reflection in the real axis: $z\mapsto\overline z$.
+- $A,B,C$ collinear $\iff\dfrac{c-a}{b-a}\in\mathbb R$; $\;AB\parallel CD\iff\dfrac{a-b}{c-d}\in\mathbb R$; $\;AB\perp CD\iff\dfrac{a-b}{c-d}\in i\mathbb R$.
+- $A,B,C,D$ concyclic or collinear $\iff$ the cross ratio $\dfrac{(a-c)(b-d)}{(a-d)(b-c)}\in\mathbb R$.
+- Triangles $ABC$ and $A'B'C'$ are directly similar $\iff\dfrac{c-a}{b-a}=\dfrac{c'-a'}{b'-a'}$.
+- $ABC$ is equilateral $\iff a+\omega b+\omega^2c=0$ or $a+\omega^2b+\omega c=0$ with $\omega=e^{2\pi i/3}$ (according to orientation) $\iff a^2+b^2+c^2=ab+bc+ca$.
+- Signed area: $[ABC]=\dfrac i4\begin{vmatrix}a&\overline a&1\\b&\overline b&1\\c&\overline c&1\end{vmatrix}$, positive for counterclockwise orientation.
+
+The method is most effective when the main circle is the <span style="color: red;">unit circle</span>, where $\overline a=1/a$. For $a,b,c,d$ on the unit circle:
+
+| Object | Formula |
+| --- | --- |
+| Line $AB$ (chord) | $z+ab\,\overline z=a+b$ |
+| Tangent at $A$ | $z+a^2\overline z=2a$ |
+| Intersection of the tangents at $A$ and $B$ | $\dfrac{2ab}{a+b}$ |
+| Intersection of the chords $AB$ and $CD$ | $\dfrac{ab(c+d)-cd(a+b)}{ab-cd}$ |
+| Foot of the perpendicular from $z$ to $AB$ | $\dfrac12\big(a+b+z-ab\,\overline z\big)$ |
+| $AB\parallel CD$ | $ab=cd$ |
+| $AB\perp CD$ | $ab+cd=0$ |
+
+For a triangle $ABC$ inscribed in the unit circle: circumcenter $o=0$, centroid $g=\frac{a+b+c}3$, orthocenter $h=a+b+c$, nine-point center $\frac{a+b+c}2$; this shows the Euler line and $OH=3\,OG$ at once. Writing $a=x^2$, $b=y^2$, $c=z^2$ with suitable signs, the midpoints of the arcs $BC,CA,AB$ not containing the opposite vertex are $-yz,-zx,-xy$ and the incenter is $-(xy+yz+zx)$.
+
+## Barycentric Coordinates
+
+# Geometric Inequalities and Extrema
+
+## Erdős–Mordell Inequality
+
+## Isoperimetric Inequality
+
+# Classical Constructions
+
+# Axioms of Solid Geometry
+
+# Polyhedra
+
+## Euler's Formula 
+
+## Dual Polyhedron
+# Angle in Solid Geometry
+
+# Spherical Geometry
+
+# Projective Geometry
+
+## Projective Plane and Duality
+
+## Cross Ratio and Harmonic Ranges
+
+## Desargues' and Pappus' Theorems
+
+## Pascal's and Brianchon's Theorems
+
+## Poles, Polars and Projective Conics
+
+# Conic sections
+
+## Dandelin Spheres Model
+
+## Ellipse
+
+## Hyperbola
+
+## Parabola
+
+## Butterfly Theorem
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

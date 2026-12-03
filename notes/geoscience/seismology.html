@@ -52,7 +52,7 @@
                     <span>Seismic Waves</span>
                     <span>Earth Interior</span>
                 </div>
-                <time datetime="2026-07-30">Jul 30, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -115,7 +115,181 @@
 <p>crust-mantle boundary / <span class="obsidian-red">Moho boundary</span> (Andrija Mohorovičić) <img src="../attachments/Screenshot%202026-05-12%20at%2013.29.03-optimized.webp" alt="Screenshot 2026-05-12 at 13.29.03" loading="lazy" decoding="async" style="width: min(100%, 450px);"> mantle-core boundary / <span class="obsidian-red">Gutenberg boundary</span> (Beno Gutenberg) <img src="../attachments/Screenshot%202026-05-12%20at%2013.30.20-optimized.webp" alt="Screenshot 2026-05-12 at 13.30.20" loading="lazy" decoding="async" style="width: min(100%, 343px);"></p>
 <p><img src="../attachments/Screenshot%202026-05-11%20at%2022.08.55-optimized.webp" alt="Screenshot 2026-05-11 at 22.08.55" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
 <p>Seismic Discontinuities <img src="../attachments/Screenshot%202026-05-27%20at%2022.54.52-optimized.webp" alt="Screenshot 2026-05-27 at 22.54.52" loading="lazy" decoding="async" style="width: min(100%, 450px);">(Deuss &amp; Woodhouse, 2002)</p>
-<h2 id="seismic-wave-excitation-and-focal-mechanism-todo">Seismic Wave Excitation and Focal Mechanism (TODO)</h2>
+<h2 id="earthquake-location-ray-tracing-and-tomography">Earthquake Location, Ray Tracing, and Tomography</h2>
+<p>Everything inferred from an earthquake recording rests on a model of how the waves travelled from the source to the stations. Travel times give the location, the direction in which each ray leaves the source gives the focal mechanism, and the misfit of the predicted travel times gives the velocity structure.</p>
+<h3 id="ray-parameter-and-snell-s-law">Ray Parameter and Snell&#039;s Law</h3>
+<p>In a medium whose velocity $v(z)$ depends only on depth, let $i(z)$ be the angle between the ray and the vertical. Snell&#039;s law at every interface, and in the limit of thin layers for a continuous $v(z)$, gives a constant along the ray, $$\boxed{p=\frac{\sin i(z)}{v(z)}}$$ called the <span class="obsidian-red">ray parameter</span>. It is the horizontal slowness: if $T(X)$ is the travel time to epicentral distance $X$, then $p=\dfrac{\mathrm{d}T}{\mathrm{d}X}$. In a spherically symmetric Earth the invariant is $p=\dfrac{r\sin i}{v(r)}$. With the slowness $u=1/v$, the vertical slowness is $\eta=\sqrt{u^2-p^2}$, and the ray turns where $u(z_p)=p$.</p>
+<p>For a surface source and receiver, integrating $\mathrm{d}x=\tan i\,\mathrm{d}z$ and $\mathrm{d}t=\dfrac{u\,\mathrm{d}z}{\cos i}$ along the ray down to the turning depth and back gives $$X(p)=2\int_0^{z_p}\frac{p}{\sqrt{u^2(z)-p^2}}\,\mathrm{d}z,\qquad T(p)=2\int_0^{z_p}\frac{u^2(z)}{\sqrt{u^2(z)-p^2}}\,\mathrm{d}z.$$ Two special cases are used constantly:</p>
+<ul>
+<li>Constant velocity: rays are straight lines, and for a source at depth $h$, $T=\dfrac{\sqrt{X^2+h^2}}{v}$.</li>
+<li>Constant gradient $v=v_0+gz$: rays are arcs of circles of radius $\dfrac{1}{pg}$ whose centres lie at the height $z=-\dfrac{v_0}{g}$ where the velocity would vanish.</li>
+</ul>
+<p>At an interface where the velocity jumps from $v_1$ to $v_2&gt;v_1$, a ray incident at the critical angle $i_c=\arcsin\dfrac{v_1}{v_2}$ travels along the interface with speed $v_2$ and radiates back into the upper layer. This head wave has $p=1/v_2$ and becomes the first arrival beyond a crossover distance.</p>
+<p>The angle at which a ray leaves the source is the <span class="obsidian-red">takeoff angle</span> $i_h$, measured from the downward vertical, so that upgoing rays have $i_h&gt;90°$. It follows from the ray parameter and the velocity at the source depth $h$: $$\sin i_h=p\,v(h).$$</p>
+<h3 id="eikonal-equation-and-fermat-s-principle">Eikonal Equation and Fermat&#039;s Principle</h3>
+<p>In a general medium $v(\mathbf x)$, insert the trial solution $\phi=A(\mathbf x)e^{i\omega[T(\mathbf x)-t]}$ into the wave equation $\nabla^2\phi=\dfrac{1}{v^2}\dfrac{\partial^2\phi}{\partial t^2}$: $$\nabla^2A-\omega^2A|\nabla T|^2+i\omega\left(2\nabla A\cdot\nabla T+A\nabla^2T\right)=-\frac{\omega^2}{v^2}A.$$ At high frequency the terms in $\omega^2$ dominate and give the <span class="obsidian-red">eikonal equation</span> $$\boxed{|\nabla T|^2=\frac{1}{v^2(\mathbf x)}=u^2(\mathbf x)}$$ The surfaces $T=\text{const}$ are wavefronts, and rays are the curves orthogonal to them, with unit tangent $\hat{\mathbf s}=\dfrac{\nabla T}{u}$. Differentiating $u\hat{\mathbf s}=\nabla T$ along the ray gives the ray equation $$\frac{\mathrm{d}}{\mathrm{d}s}\left(u\frac{\mathrm{d}\mathbf x}{\mathrm{d}s}\right)=\nabla u,$$ so rays bend toward higher slowness, i.e. toward lower velocity. The terms in $\omega$ give the transport equation for the amplitude $A$. The approximation requires the velocity to vary little over a wavelength, and it fails near caustics and sharp, small heterogeneities.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Fermat&#039;s Principle</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Among all paths joining two points, the ray is a path for which the travel time $T=\displaystyle\int u\,\mathrm{d}s$ is stationary.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With a parameter $\xi$ along the path and $\dot{\mathbf x}=\mathrm{d}\mathbf x/\mathrm{d}\xi$, $T=\int u(\mathbf x)|\dot{\mathbf x}|\,\mathrm{d}\xi$. The Euler–Lagrange equation of the integrand $L=u|\dot{\mathbf x}|$ is $$\frac{\mathrm{d}}{\mathrm{d}\xi}\left(u\frac{\dot{\mathbf x}}{|\dot{\mathbf x}|}\right)=|\dot{\mathbf x}|\nabla u.$$ Since $\mathrm{d}s=|\dot{\mathbf x}|\,\mathrm{d}\xi$, this is the ray equation. $\square$</p></div></div>
+<p><span class="obsidian-red">Fermat&#039;s principle</span> has a consequence that matters for everything below. A perturbation of the path of size $\varepsilon$ changes the travel time only by $O(\varepsilon^2)$, whereas it changes the direction of the ray at the source by $O(\varepsilon)$. Travel times are therefore robust against errors in the ray path, and a velocity model can fit travel times well while still giving inaccurate takeoff angles.</p>
+<h3 id="traveltime-tables-and-takeoff-angles">Travel-Time Tables and Takeoff Angles</h3>
+<p>For a layered model the travel time $T(X,h)$ and the takeoff angle are usually precomputed on a grid of distances and source depths and interpolated. The takeoff angle is obtained from the table by numerical differentiation, $p=\partial T/\partial X$, followed by $\sin i_h=p\,v(h)$. Three sources of error follow.</p>
+<ul>
+<li>Interpolation: $T$ is smooth, but $p$ is its derivative, so a table that reproduces travel times to a few milliseconds may still give takeoff angles wrong by degrees. The error is largest where $T(X,h)$ is most curved, at small epicentral distances.</li>
+<li>Branch switching: the first arrival changes from the direct wave to a refracted wave at the crossover distance, and the takeoff angle jumps from upgoing to downgoing. A small error in distance, depth or layer velocity near the crossover moves a station across the focal sphere.</li>
+<li>Reference level: tables assume receivers at one depth. Stations at different elevations or on the seafloor need a correction, which changes $X$ and $T$ consistently only if it is applied before the differentiation.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Constant velocity $v=6$ km/s, source at depth $h=8$ km. The direct ray to a station at distance $X$ leaves at the angle $\arctan(X/h)$ from the upward vertical, $14.0°$ for $X=2$ km and $68.2°$ for $X=20$ km. If the table has depth nodes at $5$ and $10$ km and $p$ is interpolated linearly between them, the angles come out as $15.4°$ and $67.6°$: the error is $1.4°$ at the near station and $0.6°$ at the far one.</p>
+<p>Now put a layer with $v_1=5$ km/s and thickness $6$ km over a half-space with $v_2=8$ km/s, and the source at depth $3$ km. The head wave leaves downward at $i_h=i_c=38.7°$ and overtakes the direct wave at $X=18.1$ km, where the direct ray has $i_h=99.4°$. Across the crossover the takeoff angle jumps by about $61°$.</p></div></div>
+<h3 id="ray-tracing-in-threedimensional-models">Ray Tracing in Three-Dimensional Models</h3>
+<p>In a laterally varying model the rays leave the vertical plane through source and receiver, so both the takeoff angle and the azimuth at the source change. Two-point ray tracing is done in three ways.</p>
+<ul>
+<li>Shooting: integrate the ray equation from the source for trial takeoff directions and adjust them until the ray hits the receiver. It is accurate but may fail to converge in strongly heterogeneous models.</li>
+<li>Bending: start from a path joining the two fixed end points and deform it until the travel time is stationary. In <span class="obsidian-red">pseudo-bending</span> the path is a chain of points; each interior point is moved, given its two neighbours, along the component of $\nabla v$ normal to the path by the amount that locally satisfies the ray equation, and the sweep is repeated until the travel time stops decreasing. The method is fast, but it finds a local stationary path that depends on the initial guess, and the takeoff direction is only as accurate as the first segment of the chain.</li>
+<li>Grid-based eikonal solvers: compute the first-arrival travel time $T(\mathbf x)$ at all grid nodes at once, then obtain the ray to each receiver by following $-\nabla T$ back to the source.</li>
+</ul>
+<p>The <span class="obsidian-red">fast marching method</span> (FMM) is the standard eikonal solver. It advances a narrow band of trial nodes outward from the source, always accepting the trial node with the smallest travel time, exactly as <a href="../cs/data_structure_and_algorithm.html#dijkstra-algorithm">Dijkstra Algorithm</a> accepts the closest vertex. Causality makes this valid: the travel time at a node depends only on neighbours with smaller travel times. Each trial value is computed from an upwind difference approximation of the eikonal equation; in two dimensions with grid spacing $\Delta$, $$\max\left(\frac{T-T_x}{\Delta},0\right)^2+\max\left(\frac{T-T_z}{\Delta},0\right)^2=u^2,$$ where $T_x$ and $T_z$ are the smaller of the two neighbouring values in each direction. If both neighbours contribute, this is a quadratic equation, $$T=\frac{T_x+T_z+\sqrt{2u^2\Delta^2-(T_x-T_z)^2}}{2}.$$ With a heap for the narrow band the cost is $O(N\log N)$ for $N$ nodes. FMM is unconditionally stable and always returns the first arrival, including diffracted and head waves. Its error is first order in $\Delta$ and is largest near the source, where the wavefront curvature is high, so the source neighbourhood is usually refined. Because takeoff angles depend on $\nabla T$ at the source, they converge more slowly than the travel times, and convergence under grid refinement has to be checked on the angles, or on the quantities derived from them, and not on the travel times alone.</p>
+<h3 id="earthquake-location">Earthquake Location</h3>
+<p>A hypocentre has four unknowns $\mathbf m=(x,y,z,\tau)$, the position and the origin time. For station $k$ the residual is $$r_k=t_k^{\text{obs}}-\tau-T_k(x,y,z).$$ The problem is nonlinear in the position. <span class="obsidian-red">Geiger&#039;s method</span> linearizes about a trial solution and iterates: $$r_k=\Delta\tau+\frac{\partial T_k}{\partial x}\Delta x+\frac{\partial T_k}{\partial y}\Delta y+\frac{\partial T_k}{\partial z}\Delta z,\qquad \mathbf r=G\Delta\mathbf m.$$ The derivatives are given by the ray leaving the source: $\nabla_{\text{src}}T_k=-u(\mathbf x_{\text{src}})\hat{\mathbf s}_k$, where $\hat{\mathbf s}_k$ is its unit direction. Each step is the least-squares problem of <a href="../math/numerical_analysis.html#fitting">Fitting</a>, $\Delta\mathbf m=(G^\top WG)^{-1}G^\top W\mathbf r$, with weights $W$ from the pick uncertainties.</p>
+<p>The geometry of the network decides which parameters are resolved:</p>
+<ul>
+<li>Epicentre: well constrained when the stations surround the event; the largest azimuthal gap is the usual quality measure.</li>
+<li>Depth and origin time: if all rays leave the source at similar angles, the column $\partial T/\partial z$ is nearly proportional to the column for $\Delta\tau$, and depth trades off against origin time. The trade-off is broken by a station at an epicentral distance smaller than about the focal depth, by rays leaving both upward and downward, or by S arrivals, since $t_S-t_P$ does not depend on $\tau$.</li>
+<li>Velocity model: an error in the model biases all events of a region in the same way. Absolute locations inherit this bias, and so do the takeoff angles.</li>
+</ul>
+<h3 id="doubledifference-location">Double-Difference Location</h3>
+<p>For two nearby events $i$ and $j$ recorded at the same station $k$, the rays share almost their entire path. The <span class="obsidian-red">double difference</span> is the difference between the observed and the calculated differential travel time, $$\mathrm{d}r_k^{ij}=(t_k^i-t_k^j)^{\text{obs}}-(t_k^i-t_k^j)^{\text{cal}},$$ and to first order $$\mathrm{d}r_k^{ij}=\frac{\partial t_k^i}{\partial\mathbf m}\Delta\mathbf m^i-\frac{\partial t_k^j}{\partial\mathbf m}\Delta\mathbf m^j.$$ The travel-time error caused by unmodelled structure along the common path cancels in the difference, provided the distance between the events is small compared with the path length and with the scale of the velocity heterogeneity. Solving the system for all pairs and stations gives relative locations far more precise than the absolute ones. The differential times can be measured by waveform cross-correlation to a small fraction of a sampling interval, since nearby events with similar mechanisms have nearly identical waveforms.</p>
+<p>Two limitations: the centroid of a cluster is constrained no better than by the absolute times, and the relative depths are still affected by an error in the velocity near the sources, which changes the derivatives.</p>
+<h3 id="seismic-tomography-and-resolution">Seismic Tomography and Resolution</h3>
+<p><span class="obsidian-red">Seismic tomography</span> inverts travel-time residuals for the velocity structure. By Fermat&#039;s principle, a slowness perturbation $\delta u$ changes the travel time to first order by its integral along the unperturbed ray, $$\delta T=\int_{\text{ray}}\delta u\,\mathrm{d}s.$$ With the model discretized on nodes this is a linear system $\mathbf d=G\mathbf m$, in which hypocentre corrections are included as further unknowns, because locations and velocities trade off. Double-difference tomography uses absolute and differential times together: the absolute times constrain the large-scale structure, the differential times the structure near the sources.</p>
+<p>The system is under-determined in poorly sampled regions and is regularized. With damping $\varepsilon$, the damped least-squares solution is $$\hat{\mathbf m}=(G^\top G+\varepsilon^2I)^{-1}G^\top\mathbf d.$$ Substituting $\mathbf d=G\mathbf m_{\text{true}}$ shows what the solution means: $$\hat{\mathbf m}=R\,\mathbf m_{\text{true}},\qquad R=(G^\top G+\varepsilon^2I)^{-1}G^\top G.$$ $R$ is the <span class="obsidian-red">resolution matrix</span>. The estimate at each node is a weighted average of the true model, the weights being a row of $R$; only where $R\approx I$ can the image be read at face value. In terms of the singular values $\sigma_i$ of $G$ (<a href="../math/algebra.html#svd-decomposition">SVD Decomposition</a>), damping multiplies the component along the $i$-th right singular vector by $\dfrac{\sigma_i^2}{\sigma_i^2+\varepsilon^2}$, so amplitudes are always underestimated and poorly sampled combinations are removed.</p>
+<p>Because $R$ is too large to inspect, resolution is assessed by synthetic tests: compute travel times through a known model along the actual rays, add noise, invert with the same settings, and compare.</p>
+<ul>
+<li>Checkerboard test: the input is an alternating pattern of positive and negative anomalies. It shows where structure of that particular size can be recovered.</li>
+<li>Restoration (recovery) test: the input is the inverted model itself, or a specific feature of it such as a fault-zone low-velocity core. It shows whether the feature, with its width and amplitude, would survive the inversion.</li>
+</ul>
+<p>Such tests have limits. They use the same rays and the same linearization as the real inversion, so they do not detect errors from wrong ray paths; good recovery of a checkerboard of one cell size says nothing about other scales; and smearing along the dominant ray direction can make a narrow feature appear wide or a wide one narrow. A simple measure of sampling is the derivative weight sum, the total ray length associated with each node.</p>
+<h2 id="seismic-wave-excitation-and-focal-mechanism">Seismic Wave Excitation and Focal Mechanism</h2>
+<h3 id="equivalent-body-forces-and-the-double-couple">Equivalent Body Forces and the Double Couple</h3>
+<p>An earthquake is a sudden slip on a fault surface $\Sigma$ inside the Earth. No external force acts, so the source must be represented by internal forces with zero resultant and zero net torque. Let $[\mathbf u]$ be the displacement discontinuity across $\Sigma$ and $\mathbf n$ its unit normal. In an isotropic medium the discontinuity radiates exactly like a distribution of force couples on $\Sigma$ with moment density $$m_{ij}=\lambda[u_k]n_k\delta_{ij}+\mu\left([u_i]n_j+[u_j]n_i\right).$$ For shear faulting the slip lies in the fault plane, $[\mathbf u]\cdot\mathbf n=0$. If the source is small compared with the wavelength and the distance, it acts as a point, and integrating over $\Sigma$ with the unit slip direction $\mathbf d$ gives $$\boxed{M_{ij}=M_0\left(n_id_j+n_jd_i\right)},\qquad M_0=\mu\bar DA,$$ with the scalar moment $M_0$ of <a href="#seismic-moment">Seismic Moment</a>. This is the <span class="obsidian-red">double couple</span>: the term $n_id_j$ is a pair of opposite forces in the direction $\mathbf d$ separated along $\mathbf n$, and $n_jd_i$ is the perpendicular couple that cancels its torque. A single couple would have a net torque and cannot represent an internal source.</p>
+<p>The tensor is symmetric in $\mathbf n$ and $\mathbf d$. A fault with normal $\mathbf n$ slipping along $\mathbf d$ and a fault with normal $\mathbf d$ slipping along $\mathbf n$ radiate identically, so a point source determines two orthogonal <span class="obsidian-red">nodal planes</span>, the fault plane and the auxiliary plane, without telling which is which. The choice needs other information: aftershock or relocated hypocentre alignment, rupture directivity, surface geology.</p>
+<h3 id="moment-tensor">Moment Tensor</h3>
+<p>A general point source is described by the symmetric <span class="obsidian-red">moment tensor</span> $M_{ij}$, whose component $M_{ij}$ is a couple of forces in direction $i$ separated along $j$. It has six independent components, and by the spectral theorem (<a href="../math/algebra.html#hermitian-operators">Hermitian Operators</a>) three real eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$ with orthogonal principal axes. It is decomposed as follows.</p>
+<ul>
+<li>Isotropic part: $\frac13\operatorname{Tr}(M)\,\delta_{ij}$, a volume change (explosion or implosion).</li>
+<li>Deviatoric part: $M&#039;_{ij}=M_{ij}-\frac13\operatorname{Tr}(M)\,\delta_{ij}$, with eigenvalues $\lambda_i&#039;$ summing to zero.</li>
+<li>Double couple: a deviatoric tensor with eigenvalues $(M_0,0,-M_0)$.</li>
+<li>Compensated linear vector dipole (CLVD): a deviatoric tensor with eigenvalues proportional to $(2,-1,-1)$ or $(1,1,-2)$.</li>
+</ul>
+<p>The departure of a deviatoric tensor from a double couple is measured by $$\varepsilon=-\frac{\lambda&#039;_{\min}}{|\lambda&#039;_{\max}|},$$ where $\lambda&#039;_{\min}$ and $\lambda&#039;_{\max}$ are the deviatoric eigenvalues of smallest and largest absolute value: $\varepsilon=0$ for a pure double couple and $\varepsilon=\pm\frac12$ for a pure CLVD. The scalar moment of a general tensor is $M_0=\sqrt{\frac12\sum_{ij}M_{ij}^2}$, which reduces to $\mu\bar DA$ for a double couple. Non-double-couple components arise from tensile opening, slip on curved or multiple faults, and anisotropy, and also as artefacts of noise and of an inaccurate velocity model.</p>
+<h3 id="fault-geometry-and-principal-axes">Fault Geometry and Principal Axes</h3>
+<p>Use coordinates $x_1$ north, $x_2$ east, $x_3$ down. A fault is described by three angles:</p>
+<ul>
+<li>Strike $\phi_s\in[0°,360°)$: the azimuth of the horizontal line in the fault plane, chosen so that the fault dips to the right when looking along the strike.</li>
+<li>Dip $\delta\in[0°,90°]$: the angle between the fault plane and the horizontal.</li>
+<li>Rake $\lambda\in(-180°,180°]$: the angle in the fault plane from the strike direction to the slip vector of the hanging wall relative to the footwall.</li>
+</ul>
+<p>$\lambda=0°$ is left-lateral strike-slip, $\lambda=\pm180°$ right-lateral, $\lambda=90°$ reverse (thrust) and $\lambda=-90°$ normal faulting. The fault normal and the slip direction are $$\mathbf n=\begin{pmatrix}-\sin\delta\sin\phi_s\\\sin\delta\cos\phi_s\\-\cos\delta\end{pmatrix},\qquad \mathbf d=\begin{pmatrix}\cos\lambda\cos\phi_s+\cos\delta\sin\lambda\sin\phi_s\\\cos\lambda\sin\phi_s-\cos\delta\sin\lambda\cos\phi_s\\-\sin\lambda\sin\delta\end{pmatrix},$$ with $\mathbf n\cdot\mathbf d=0$.</p>
+<p>The principal axes of the double couple are the <span class="obsidian-red">P, T and B axes</span>: $$\mathbf t=\frac{\mathbf n+\mathbf d}{\sqrt2},\qquad \mathbf p=\frac{\mathbf n-\mathbf d}{\sqrt2},\qquad \mathbf b=\mathbf n\times\mathbf d,$$ with eigenvalues $M_0$, $-M_0$ and $0$. Indeed $M\mathbf t=M_0\left[\mathbf n(\mathbf d\cdot\mathbf t)+\mathbf d(\mathbf n\cdot\mathbf t)\right]=M_0\mathbf t$, and similarly for the others. The T (tension) axis bisects the quadrants in which the first P motion is away from the source, the P (pressure) axis bisects the quadrants in which it is toward the source, and the B (null) axis is the intersection of the two nodal planes. Both $\mathbf p$ and $\mathbf t$ lie at $45°$ to the fault plane.</p>
+<p>The plunge of an axis is its angle below the horizontal. The plunges satisfy $$\sin^2\delta_P+\sin^2\delta_B+\sin^2\delta_T=1,$$ because the three axes are orthonormal and the plunge sines are their vertical components. From $b_3=n_1d_2-n_2d_1$, $$\boxed{\sin\delta_B=\sin\delta\,|\cos\lambda|}$$ so the B axis is vertical exactly for pure strike-slip on a vertical fault. The plunges classify the faulting style. One common convention is</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Style</th><th>Condition</th><th>Vertical axis</th></tr></thead><tbody><tr><td>Strike-slip</td><td>$\delta_B\ge60°$</td><td>B</td></tr><tr><td>Normal</td><td>$\delta_P\ge60°$</td><td>P</td></tr><tr><td>Reverse (thrust)</td><td>$\delta_T\ge50°$</td><td>T</td></tr><tr><td>Oblique</td><td>none of the above</td><td></td></tr></tbody></table></div>
+<p>A proportion of strike-slip events defined by such thresholds changes discontinuously when a mechanism crosses a boundary, whereas the B-axis plunge itself is a continuous measure of how close a mechanism is to vertical strike-slip.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For strike $30°$, dip $60°$, rake $-40°$: $\sin\delta_B=\sin60°\cos40°=0.663$, so $\delta_B=41.6°$. The eigenvectors of $M$ give $\delta_P=48.4°$ and $\delta_T=2.3°$, and $\sin^248.4°+\sin^241.6°+\sin^22.3°=1$. No plunge reaches its threshold: the mechanism is oblique, between normal and strike-slip.</p></div></div>
+<h3 id="radiation-pattern">Radiation Pattern</h3>
+<p>Let $\hat{\mathbf{r}}$ be the unit vector from the source to the receiver at distance $r$ in a homogeneous medium with density $\rho$ and wave speeds $\alpha$, $\beta$ (<a href="../physics/mechanism.html#p-wave-and-s-wave">P Wave and S Wave</a>). The far-field displacements of a point moment tensor with time function $M_0(t)$ are $$\mathbf u^P=\frac{\mathcal R^P}{4\pi\rho\alpha^3r}\,\dot M_0\!\left(t-\frac r\alpha\right)\hat{\mathbf{r}},\qquad \mathbf u^S=\frac{\mathbf{R}^S}{4\pi\rho\beta^3r}\,\dot M_0\!\left(t-\frac r\beta\right),$$ with the <span class="obsidian-red">radiation patterns</span>, for a double couple with unit moment $\hat M_{ij}=n_id_j+n_jd_i$, $$\mathcal R^P=\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}}=2(\hat{\mathbf{r}}\cdot\mathbf n)(\hat{\mathbf{r}}\cdot\mathbf d),\qquad \mathbf{R}^S=\hat M\hat{\mathbf{r}}-(\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}})\hat{\mathbf{r}}.$$ Consequences:</p>
+<ul>
+<li>The pulse shape is the moment rate $\dot M_0(t)$, and the amplitude decays as $1/r$.</li>
+<li>P motion is radial. $\mathcal R^P$ vanishes on the two nodal planes $\hat{\mathbf{r}}\cdot\mathbf n=0$ and $\hat{\mathbf{r}}\cdot\mathbf d=0$ and changes sign across them, giving four quadrants. It reaches $+1$ along $\mathbf t$ and $-1$ along $\mathbf p$.</li>
+<li>S motion is transverse. $|\mathbf{R}^S|$ is largest, equal to $1$, along $\mathbf n$ and $\mathbf d$, where P is nodal, and vanishes along $\mathbf p$, $\mathbf t$ and $\mathbf b$.</li>
+<li>The factor $\beta^{-3}$ against $\alpha^{-3}$ makes S waves larger than P waves by about $(\alpha/\beta)^3\approx5.2$ for $\alpha/\beta=\sqrt3$.</li>
+</ul>
+<p>In a heterogeneous Earth, $\hat{\mathbf{r}}$ is the direction in which the ray leaves the source, specified by the takeoff angle and the azimuth, and the geometrical spreading replaces $1/r$.</p>
+<h3 id="focal-sphere-and-beach-ball">Focal Sphere and Beach Ball</h3>
+<p>The <span class="obsidian-red">focal sphere</span> is a small sphere around the source. Each station is represented by the point where its ray leaves the sphere, given by the azimuth $\phi$ and the takeoff angle $i_h$ of <a href="#ray-parameter-and-snell-s-law">Ray Parameter and Snell&#039;s Law</a>. The lower hemisphere is projected onto the horizontal plane; a point at angle $i_h\le90°$ from the downward vertical is plotted at azimuth $\phi$ and radius</p>
+<ul>
+<li>$r=\sqrt2R\sin\dfrac{i_h}{2}$ in the equal-area (Schmidt) projection;</li>
+<li>$r=R\tan\dfrac{i_h}{2}$ in the stereographic (Wulff) projection.</li>
+</ul>
+<p>An upgoing ray, $i_h&gt;90°$, is plotted at its antipode, $i_h\to180°-i_h$ and $\phi\to\phi+180°$. This is permitted because the P radiation pattern is even: $\mathcal R^P(-\hat{\mathbf{r}})=\mathcal R^P(\hat{\mathbf{r}})$.</p>
+<p>The beach ball is this projection with the quadrants of positive $\mathcal R^P$ shaded; the T axis lies in the shaded region and the P axis in the white one. The pattern identifies the style at a glance: a cross of two straight lines through the centre for vertical strike-slip, a shaded centre for reverse faulting, a white centre for normal faulting.</p>
+<h3 id="firstmotion-polarity-method">First-Motion Polarity Method</h3>
+<p>The first motion of the P wave at a station is up (compressional) if $\mathcal R^P&gt;0$ in the direction of its ray and down (dilatational) if $\mathcal R^P&lt;0$. The <span class="obsidian-red">focal mechanism</span> is found by searching for the strike, dip and rake whose nodal planes separate the observed up and down polarities on the focal sphere. The solution is limited by three things:</p>
+<ul>
+<li>Coverage: nodal planes are only constrained where they pass between stations of opposite polarity. Small local networks, and ocean-bottom networks in particular, sample a limited part of the focal sphere.</li>
+<li>Polarity errors: picks on emergent or noisy onsets, and instruments with reversed polarity. A reversed station acts as a systematic error for all events, so instrument polarities must be verified, for example with teleseismic arrivals of known sign.</li>
+<li>Takeoff angle errors: a station&#039;s position on the focal sphere depends on the hypocentre and on the velocity model, as discussed in <a href="#traveltime-tables-and-takeoff-angles">Travel-Time Tables and Takeoff Angles</a>. A station near a nodal plane may be moved across it.</li>
+</ul>
+<p>The HASH method treats the third item explicitly. For each event it draws many trials, each with a hypocentre perturbed within the location uncertainty and takeoff angles computed in one of several plausible velocity models. In every trial a grid search over strike, dip and rake retains all mechanisms whose number of misfit polarities does not exceed a prescribed tolerance $n_{\text{mis}}^{\max}$. The set of all acceptable mechanisms from all trials represents the uncertainty of the solution:</p>
+<ul>
+<li>The preferred mechanism is the average of the acceptable set, after removing outliers.</li>
+<li>The uncertainty is the root-mean-square angular difference between the acceptable mechanisms and the preferred one.</li>
+<li>A set that splits into several clusters is reported as multiple solutions.</li>
+</ul>
+<p>The quality of a mechanism is graded by how tightly the acceptable set is clustered, together with the fraction of misfit polarities and the station distribution ratio (STDR), which is small when the observations lie close to the nodal planes. In the original paper, quality A requires an RMS difference of at most $25°$, at least $90\%$ of the acceptable mechanisms within $30°$ of the preferred one, a misfit of at most $15\%$ and $\text{STDR}\ge0.5$; the limits for B are $35°$, $60\%$, $20\%$, $0.4$, and for C $45°$, $50\%$, $30\%$, $0.3$.</p>
+<p>The tolerance matters. With a larger $n_{\text{mis}}^{\max}$ more mechanisms are acceptable, the preferred mechanism is an average over a wider set, and averages over a wide set are biased away from extreme orientations. A result that depends on this setting is a property of the processing as much as of the earthquakes. Moreover, the trials only span the velocity models supplied, so an error shared by all of them, such as the use of one-dimensional models in a strongly three-dimensional structure, is not contained in the reported uncertainty.</p>
+<h3 id="s-p-amplitude-ratios">S/P Amplitude Ratios</h3>
+<p>Polarities use only the sign of $\mathcal R^P$. Amplitudes carry more information: near a P nodal plane the P amplitude is small and the S amplitude large. The ratio $$\frac{A_S}{A_P}\approx\left(\frac{\alpha}{\beta}\right)^3\frac{|\mathbf{R}^S|}{|\mathcal R^P|}$$ is used instead of absolute amplitudes because the moment, the geometrical spreading and much of the instrument and site response cancel when P and S travel nearly the same path. The misfit of $\log_{10}(A_S/A_P)$ is added to the polarity misfit in the search. For a sparse network this can turn an unconstrained mechanism into a usable one.</p>
+<p>The ratio is not free of bias:</p>
+<ul>
+<li>Noise: close to a nodal plane the true P amplitude tends to zero, but the measured one is bounded below by the noise, so large ratios are systematically underestimated.</li>
+<li>Attenuation and site effects: S waves are attenuated more strongly than P waves, and the free-surface and near-surface amplification differ for the two.</li>
+<li>Scattering and converted phases contaminate the S window, especially on the vertical component.</li>
+<li>The same takeoff-angle errors that affect polarities also affect the predicted ratios.</li>
+</ul>
+<p>The ratios should therefore be down-weighted or calibrated per station, and their influence on the solution checked by comparing mechanisms with and without them.</p>
+<h2 id="stress-inversion-and-fault-mechanics">Stress Inversion and Fault Mechanics</h2>
+<h3 id="stress-inversion-from-focal-mechanisms">Stress Inversion from Focal Mechanisms</h3>
+<p>A single focal mechanism does not give the orientation of the stress. The P and T axes are the principal axes of the moment tensor, at $45°$ to the fault plane; they would be the principal stress axes only if the fault were a plane of maximum shear stress in an intact material. Slip on a pre-existing weak fault can occur under a stress whose greatest compression lies anywhere in the quadrant containing the P axis. The stress tensor has to be inferred from many mechanisms of different orientation.</p>
+<p>Take compression positive and order the principal stresses $\sigma_1\ge\sigma_2\ge\sigma_3$ (<a href="../physics/mechanism.html#principal-stress">Principal Stress</a>). On a fault with unit normal $\mathbf n$ the traction is $\overleftrightarrow{\sigma}\mathbf n$ (<a href="../physics/mechanism.html#cauchy-s-stress-formula">Cauchy&#039;s Stress Formula</a>), with normal and shear parts $$\sigma_n=\mathbf n^\top\overleftrightarrow{\sigma}\mathbf n,\qquad \mathbf{t}_s=\overleftrightarrow{\sigma}\mathbf n-(\mathbf n^\top\overleftrightarrow{\sigma}\mathbf n)\mathbf n.$$ The <span class="obsidian-red">Wallace–Bott hypothesis</span> states that slip occurs in the direction of the shear traction resolved on the fault plane.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The slip directions predicted by the Wallace–Bott hypothesis depend only on the orientations of the principal axes and on the <span class="obsidian-red">stress shape ratio</span> $$R=\frac{\sigma_1-\sigma_2}{\sigma_1-\sigma_3}\in[0,1].$$ Slip data therefore constrain four of the six components of the stress tensor.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Adding an isotropic stress $q\mathbf I$ changes $\overleftrightarrow{\sigma}\mathbf n$ by $q\mathbf n$, which is normal to the plane, so $\mathbf{t}_s$ is unchanged. Multiplying $\overleftrightarrow{\sigma}$ by $c&gt;0$ multiplies $\mathbf{t}_s$ by $c$ without changing its direction. Using these two operations, the principal values can be brought to $(1,1-R,0)$. What remains is the three angles of the principal axes and $R$. $\square$</p></div></div>
+<p>Conventions differ: some authors use $\phi=\dfrac{\sigma_2-\sigma_3}{\sigma_1-\sigma_3}=1-R$. With $R=0$ the stress is axially symmetric about $\sigma_3$ ($\sigma_1=\sigma_2$), and with $R=1$ about $\sigma_1$ ($\sigma_2=\sigma_3$).</p>
+<p>Michael&#039;s method makes the problem linear by assuming in addition that the shear traction has the same magnitude on all the faults. After normalization, $\mathbf{t}_s=\mathbf d$ for every event with unit slip vector $\mathbf d$. Since $\mathbf{t}_s$ is linear in $\overleftrightarrow{\sigma}$ for a given $\mathbf n$, and the isotropic part does not matter, each event gives three linear equations in the five independent components of the deviatoric stress: $$A_k\mathbf s=\mathbf d_k,\qquad \mathbf s=(\sigma_{11},\sigma_{12},\sigma_{13},\sigma_{22},\sigma_{23})^\top,\quad \sigma_{33}=-\sigma_{11}-\sigma_{22}.$$ Stacking all events gives a least-squares problem; the eigenvectors of the solution are the principal axes and its eigenvalues give $R$. Confidence regions are obtained by resampling the events.</p>
+<p>Requirements and pitfalls:</p>
+<ul>
+<li>Homogeneity: the stress is assumed uniform over the volume and time interval spanned by the events. Inversions in space–time bins trade resolution against the number of events per bin, and damped inversions over many bins penalize differences between neighbours.</li>
+<li>Diversity: if all faults are parallel, the equations do not determine the tensor. The mechanisms must be diverse, which in practice also means that their errors must not dominate their real variability.</li>
+<li>Nodal plane ambiguity: $\mathbf n$ must be the normal of the actual fault. Choosing the wrong nodal plane leaves the orientations of the axes little affected but biases $R$. Either the choice is randomized in the resampling, or the plane closer to failure under the current stress estimate is selected iteratively.</li>
+<li>Input errors propagate: systematic errors in the mechanisms, for instance from the velocity model, appear as an apparent rotation or an apparent change of $R$.</li>
+</ul>
+<p>Near the Earth&#039;s surface one principal stress is nearly vertical, because the free surface carries no shear traction. Anderson&#039;s classification follows from which one it is:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Vertical principal stress</th><th>Faulting regime</th></tr></thead><tbody><tr><td>$\sigma_1$</td><td>Normal</td></tr><tr><td>$\sigma_2$</td><td>Strike-slip</td></tr><tr><td>$\sigma_3$</td><td>Reverse (thrust)</td></tr></tbody></table></div>
+<h3 id="coulomb-failure-and-pore-pressure">Coulomb Failure and Pore Pressure</h3>
+<p>The <span class="obsidian-red">Coulomb failure criterion</span> states that a plane slips when the shear traction reaches $$\boxed{|\tau|=C+\mu(\sigma_n-p)}$$ where $C$ is the cohesion, $\mu$ the coefficient of friction and $p$ the pore fluid pressure. For most rocks $\mu\approx0.6$ to $0.85$ (Byerlee&#039;s law); clay minerals and serpentine are much weaker. The combination $$\sigma_n&#039;=\sigma_n-p$$ is the <span class="obsidian-red">effective stress</span>: fluid pressure supports part of the normal load without supporting any shear.</p>
+<p>Consider planes containing the $\sigma_2$ axis, and let $\theta$ be the angle between the plane and the $\sigma_1$ direction. Then $$\sigma_n=\frac{\sigma_1+\sigma_3}{2}-\frac{\sigma_1-\sigma_3}{2}\cos2\theta,\qquad \tau=\frac{\sigma_1-\sigma_3}{2}\sin2\theta.$$ As $\theta$ varies, the point $(\sigma_n,\tau)$ describes the Mohr circle with centre $\frac{\sigma_1+\sigma_3}{2}$ and radius $\frac{\sigma_1-\sigma_3}{2}$. Raising the pore pressure shifts the circle of effective stress to the left by $p$ without changing its radius, toward the failure line $\tau=C+\mu\sigma_n&#039;$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The plane on which the Coulomb criterion is first met makes the angle $$\theta^*=\frac12\arctan\frac1\mu$$ with the $\sigma_1$ axis. For $C=0$ it slips when $$\frac{\sigma_1-p}{\sigma_3-p}=\left(\sqrt{1+\mu^2}+\mu\right)^2.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Failure occurs first where $\tau-\mu\sigma_n&#039;$ is largest. Its derivative with respect to $\theta$ is $(\sigma_1-\sigma_3)(\cos2\theta-\mu\sin2\theta)$, which vanishes for $\tan2\theta=1/\mu$. Then $\sin2\theta=\dfrac{1}{\sqrt{1+\mu^2}}$ and $\cos2\theta=\dfrac{\mu}{\sqrt{1+\mu^2}}$, and with $\sigma_i&#039;=\sigma_i-p$ the condition $\tau=\mu\sigma_n&#039;$ becomes $$\frac{\sigma_1&#039;-\sigma_3&#039;}{2}\sqrt{1+\mu^2}=\mu\frac{\sigma_1&#039;+\sigma_3&#039;}{2},$$ i.e. $\dfrac{\sigma_1&#039;}{\sigma_3&#039;}=\dfrac{\sqrt{1+\mu^2}+\mu}{\sqrt{1+\mu^2}-\mu}=\left(\sqrt{1+\mu^2}+\mu\right)^2$. $\square$</p></div></div>
+<p>For $\mu=0.6$, $\theta^*=29.5°$ and the critical ratio is $3.12$. Faults form at about $30°$ to $\sigma_1$, not at the $45°$ of maximum shear stress, which is why the P axis is only an approximation to the $\sigma_1$ direction.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $\sigma_1=100$ MPa, $\sigma_3=40$ MPa, $\mu=0.6$, $C=0$. On the optimally oriented plane, $\sigma_n=54.6$ MPa and $\tau=25.7$ MPa. Without fluid, $\tau/\sigma_n=0.47&lt;0.6$ and the fault is stable. It fails when $\tau=\mu(\sigma_n-p)$, i.e. at $p=54.6-25.7/0.6=11.7$ MPa. The same value follows from the ratio: $\dfrac{100-p}{40-p}=3.12$.</p></div></div>
+<p>Two derived quantities are in common use.</p>
+<ul>
+<li>Fault instability: for a given stress tensor, friction and plane, a number between $0$ and $1$ that measures how close the point $(\sigma_n,\tau)$ of that plane lies to the failure line, relative to the optimally oriented plane. Of the two nodal planes, the one with the larger instability is taken as the fault. This is the selection rule used for the nodal plane ambiguity in <a href="#stress-inversion-from-focal-mechanisms">Stress Inversion from Focal Mechanisms</a>.</li>
+<li><span class="obsidian-red">Coulomb stress change</span>: when a nearby earthquake or a change of fluid pressure perturbs the stress on a fault,</li>
+</ul>
+<p>$$\Delta\text{CFS}=\Delta\tau-\mu(\Delta\sigma_n-\Delta p),$$ with $\Delta\tau$ taken in the slip direction. A positive change brings the fault closer to failure.</p>
+<h3 id="stress-drop">Stress Drop</h3>
+<p>The <span class="obsidian-red">stress drop</span> $\Delta\sigma$ is the difference between the average shear stress on the fault before and after the earthquake. For a circular crack of radius $r$ in a uniform elastic medium with $\lambda=\mu$, $$\boxed{\Delta\sigma=\frac{7}{16}\frac{M_0}{r^3}}$$ The source radius is not observed directly; it is estimated from the spectrum. The displacement amplitude spectrum of the far-field pulse is flat at low frequency, with a level $\Omega_0$ proportional to $M_0$, and falls off above the <span class="obsidian-red">corner frequency</span> $f_c$, which is inversely proportional to the duration of the rupture. In the Brune model $$\Omega(f)=\frac{\Omega_0}{1+(f/f_c)^2},\qquad r=\frac{k\beta}{f_c},\quad k=\frac{2.34}{2\pi}=0.372,$$ where $\beta$ is the shear wave speed at the source. Other rupture models give the same form with a different constant, for instance $k=0.21$ for S waves in Madariaga&#039;s model, which changes $\Delta\sigma$ by a factor $(0.372/0.21)^3\approx5.6$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>An $M_W=3$ earthquake has $M_0=10^{1.5(3+6.07)}=4.0\times10^{13}$ N·m. With $\beta=3.5$ km/s and $f_c=10$ Hz, the Brune radius is $r=130$ m and $\Delta\sigma=8.0$ MPa.</p></div></div>
+<p>Since $\Delta\sigma\propto M_0f_c^3$, a $10\%$ error in $f_c$ gives a $33\%$ error in the stress drop. The corner frequency trades off with attenuation, which also removes high frequencies, so path effects are usually removed by dividing by the spectrum of a smaller collocated event (an empirical Green&#039;s function). Absolute values are comparable only between studies using the same model and method; relative variations within one data set are more reliable. Observed stress drops scatter between about $0.1$ and $100$ MPa with no strong dependence on magnitude, which means that the slip scales with the rupture dimension.</p>
+<h3 id="rateandstate-friction">Rate-and-State Friction</h3>
+<p>Laboratory experiments show that friction is not a constant. It depends on the slip velocity $V$ and on the history of the contact surface, described by a state variable $\theta$ with the dimension of time. <span class="obsidian-red">Rate-and-state friction</span> is the constitutive law $$\mu=\mu_0+a\ln\frac{V}{V_0}+b\ln\frac{V_0\theta}{D_c},\qquad \frac{\mathrm{d}\theta}{\mathrm{d}t}=1-\frac{V\theta}{D_c},$$ with $a,b&gt;0$ of order $10^{-2}$ and a characteristic slip distance $D_c$ of micrometres in the laboratory. The second equation is the aging law: at rest $\theta$ grows with time (contacts heal), and during slip it is renewed over the distance $D_c$. After a sudden increase of velocity the friction first rises by $a\ln(V/V_0)$, the direct effect, and then decays over the slip $D_c$ to a new steady state. At steady state $\theta=D_c/V$ and $$\mu_{ss}=\mu_0+(a-b)\ln\frac{V}{V_0}.$$</p>
+<ul>
+<li>$a-b&gt;0$, velocity strengthening: resistance increases with slip rate, any acceleration is damped, and the fault creeps stably.</li>
+<li>$a-b&lt;0$, velocity weakening: resistance drops with slip rate, and unstable slip, an earthquake, is possible.</li>
+</ul>
+<p>Velocity weakening is necessary but not sufficient. A slipping patch is loaded by the surrounding elastic medium, which acts as a spring of stiffness $k$ (stress per unit slip). Linear stability analysis of a spring–slider gives instability only if $$k&lt;k_c=\frac{(b-a)\sigma_n&#039;}{D_c}.$$ An elastic crack of size $h$ has stiffness of order $G/h$, with $G$ the shear modulus, so a velocity-weakening patch can nucleate an earthquake only if it is larger than $$h^*\sim\frac{GD_c}{(b-a)\sigma_n&#039;}.$$ With $a=0.010$, $b=0.015$, $\sigma_n&#039;=50$ MPa, $D_c=10\ \mu$m and $G=30$ GPa, $h^*$ is of order $1$ m.</p>
+<p>The dependence on $\sigma_n&#039;$ links friction to fluids. High pore pressure lowers the effective normal stress, which lowers the strength, the stress drop available, and $k_c$, and raises $h^*$. A fault segment with nearly lithostatic fluid pressure, or one made dilatant and velocity-strengthening by damage, tends to slip in swarms of small earthquakes, slow slip and creep, and can stop a rupture arriving from a neighbouring locked segment. The earthquake cycle of a fault then appears as a pattern of velocity-weakening asperities separated by such barriers.</p>
+<h3 id="vp-vs-ratio-and-fluids">Vp/Vs Ratio and Fluids</h3>
+<p>Fluid in a fault zone cannot be seen directly, but it changes the elastic wave speeds. The ratio of the P and S speeds of <a href="../physics/mechanism.html#p-wave-and-s-wave">P Wave and S Wave</a> depends only on Poisson&#039;s ratio $\nu$: $$\frac{V_P}{V_S}=\sqrt{\frac{2(1-\nu)}{1-2\nu}},\qquad \nu=\frac{(V_P/V_S)^2-2}{2\left[(V_P/V_S)^2-1\right]}.$$ A Poisson solid, $\nu=0.25$, has $V_P/V_S=\sqrt3\approx1.73$; $V_P/V_S=1.6$ corresponds to $\nu=0.18$ and $V_P/V_S=2.0$ to $\nu=0.33$.</p>
+<p>Cracks and pores lower both speeds, and the ratio tells what fills them. A fluid has no shear rigidity but resists compression.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Pore space</th><th>Effect on $V_P$</th><th>Effect on $V_S$</th><th>$V_P/V_S$</th></tr></thead><tbody><tr><td>Thin cracks, liquid-saturated</td><td>Small decrease</td><td>Large decrease</td><td>Increases</td></tr><tr><td>Thin cracks, dry or gas-filled</td><td>Large decrease</td><td>Decrease</td><td>Decreases</td></tr><tr><td>Equant pores, liquid-saturated</td><td>Decrease</td><td>Decrease</td><td>Little change</td></tr><tr><td>Serpentinization</td><td>Decrease</td><td>Larger decrease</td><td>Increases</td></tr><tr><td>Partial melt</td><td>Decrease</td><td>Larger decrease</td><td>Increases</td></tr></tbody></table></div>
+<p>The effect of a given porosity depends strongly on the aspect ratio of the pores: thin cracks are compliant and change the moduli far more than the same volume of round pores. The interpretation is therefore not unique, and a high $V_P/V_S$ may reflect fluid-filled cracks, altered mineralogy, or both.</p>
+<p>The ratio is measured in three ways.</p>
+<ul>
+<li>Wadati diagram: for one event, $t_S-t_P=\left(\dfrac{V_P}{V_S}-1\right)(t_P-\tau)$, so plotting $t_S-t_P$ against $t_P$ over the stations gives a line whose slope is $V_P/V_S-1$ and whose intercept gives the origin time $\tau$. This is an average over all the ray paths.</li>
+<li>Tomography: separate inversions for $V_P$ and $V_S$, or a direct inversion for the ratio, which is more stable because the two models then share the same resolution.</li>
+<li>In-situ estimate: for two neighbouring events observed at many stations, the differential times satisfy $\delta t_S=\dfrac{V_P}{V_S}\delta t_P$ after removing the mean, where the ratio is that of the small volume containing the two sources. The method needs precise differential times and rays leaving the cluster in many directions.</li>
+</ul>
+<p>A change of the ratio with time in one place, measured with repeating sources, is more diagnostic of fluid pressure or crack opening than its absolute value, because the lithology does not change on the time scale of an earthquake cycle.</p>
 <h2 id="main-features-and-causal-hypothesis-of-the-earthquake">Main Features and Causal Hypothesis of the Earthquake</h2>
 <p>Guttenberg-Richter law $$\lg N=a-bM$$ N is the number of earthquakes of magnitude over M.</p>
 <p>Beach ball representation of focal mechanism solution</p>
@@ -144,7 +318,7 @@
 <h2 id="prediction-of-the-earthquake">Prediction of the Earthquake</h2>
 <p><span class="obsidian-red">Elastic Rebound Theory</span> <img src="../attachments/Screenshot%202026-05-11%20at%2022.50.15-optimized.webp" alt="Screenshot 2026-05-11 at 22.50.15" loading="lazy" decoding="async" style="width: min(100%, 450px);"><img src="../attachments/Screenshot%202026-05-27%20at%2022.16.43-optimized.webp" alt="Screenshot 2026-05-27 at 22.16.43" loading="lazy" decoding="async" style="width: min(100%, 483px);"></p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"macroseismic-observation","level":1,"text":"Macroseismic Observation"},{"id":"earthquake-magnitude","level":2,"text":"Earthquake Magnitude"},{"id":"seismic-moment","level":2,"text":"Seismic Moment"},{"id":"transportation-of-the-seismic-wave-and-tectonics-of-the-earth-inside","level":1,"text":"Transportation of the Seismic Wave and Tectonics of the Earth Inside"},{"id":"physical-property-and-chemical-composition-of-the-earth-inside","level":1,"text":"Physical Property and Chemical Composition of the Earth Inside"},{"id":"seismic-wave-excitation-and-focal-mechanism-todo","level":1,"text":"Seismic Wave Excitation and Focal Mechanism (TODO)"},{"id":"main-features-and-causal-hypothesis-of-the-earthquake","level":1,"text":"Main Features and Causal Hypothesis of the Earthquake"},{"id":"prediction-of-the-earthquake","level":1,"text":"Prediction of the Earthquake"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"macroseismic-observation","level":1,"text":"Macroseismic Observation"},{"id":"earthquake-magnitude","level":2,"text":"Earthquake Magnitude"},{"id":"seismic-moment","level":2,"text":"Seismic Moment"},{"id":"transportation-of-the-seismic-wave-and-tectonics-of-the-earth-inside","level":1,"text":"Transportation of the Seismic Wave and Tectonics of the Earth Inside"},{"id":"physical-property-and-chemical-composition-of-the-earth-inside","level":1,"text":"Physical Property and Chemical Composition of the Earth Inside"},{"id":"earthquake-location-ray-tracing-and-tomography","level":1,"text":"Earthquake Location, Ray Tracing, and Tomography"},{"id":"ray-parameter-and-snell-s-law","level":2,"text":"Ray Parameter and Snell's Law"},{"id":"eikonal-equation-and-fermat-s-principle","level":2,"text":"Eikonal Equation and Fermat's Principle"},{"id":"traveltime-tables-and-takeoff-angles","level":2,"text":"Travel-Time Tables and Takeoff Angles"},{"id":"ray-tracing-in-threedimensional-models","level":2,"text":"Ray Tracing in Three-Dimensional Models"},{"id":"earthquake-location","level":2,"text":"Earthquake Location"},{"id":"doubledifference-location","level":2,"text":"Double-Difference Location"},{"id":"seismic-tomography-and-resolution","level":2,"text":"Seismic Tomography and Resolution"},{"id":"seismic-wave-excitation-and-focal-mechanism","level":1,"text":"Seismic Wave Excitation and Focal Mechanism"},{"id":"equivalent-body-forces-and-the-double-couple","level":2,"text":"Equivalent Body Forces and the Double Couple"},{"id":"moment-tensor","level":2,"text":"Moment Tensor"},{"id":"fault-geometry-and-principal-axes","level":2,"text":"Fault Geometry and Principal Axes"},{"id":"radiation-pattern","level":2,"text":"Radiation Pattern"},{"id":"focal-sphere-and-beach-ball","level":2,"text":"Focal Sphere and Beach Ball"},{"id":"firstmotion-polarity-method","level":2,"text":"First-Motion Polarity Method"},{"id":"s-p-amplitude-ratios","level":2,"text":"S/P Amplitude Ratios"},{"id":"stress-inversion-and-fault-mechanics","level":1,"text":"Stress Inversion and Fault Mechanics"},{"id":"stress-inversion-from-focal-mechanisms","level":2,"text":"Stress Inversion from Focal Mechanisms"},{"id":"coulomb-failure-and-pore-pressure","level":2,"text":"Coulomb Failure and Pore Pressure"},{"id":"stress-drop","level":2,"text":"Stress Drop"},{"id":"rateandstate-friction","level":2,"text":"Rate-and-State Friction"},{"id":"vp-vs-ratio-and-fluids","level":2,"text":"Vp/Vs Ratio and Fluids"},{"id":"main-features-and-causal-hypothesis-of-the-earthquake","level":1,"text":"Main Features and Causal Hypothesis of the Earthquake"},{"id":"prediction-of-the-earthquake","level":1,"text":"Prediction of the Earthquake"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -254,7 +428,366 @@ Seismic Discontinuities
 
 
 
-# Seismic Wave Excitation and Focal Mechanism (TODO)
+# Earthquake Location, Ray Tracing, and Tomography
+
+Everything inferred from an earthquake recording rests on a model of how the waves travelled from the source to the stations. Travel times give the location, the direction in which each ray leaves the source gives the focal mechanism, and the misfit of the predicted travel times gives the velocity structure.
+
+## Ray Parameter and Snell's Law
+
+In a medium whose velocity $v(z)$ depends only on depth, let $i(z)$ be the angle between the ray and the vertical. Snell's law at every interface, and in the limit of thin layers for a continuous $v(z)$, gives a constant along the ray,
+$$\boxed{p=\frac{\sin i(z)}{v(z)}}$$
+called the <span style="color: red;">ray parameter</span>. It is the horizontal slowness: if $T(X)$ is the travel time to epicentral distance $X$, then $p=\dfrac{\mathrm{d}T}{\mathrm{d}X}$. In a spherically symmetric Earth the invariant is $p=\dfrac{r\sin i}{v(r)}$. With the slowness $u=1/v$, the vertical slowness is $\eta=\sqrt{u^2-p^2}$, and the ray turns where $u(z_p)=p$.
+
+For a surface source and receiver, integrating $\mathrm{d}x=\tan i\,\mathrm{d}z$ and $\mathrm{d}t=\dfrac{u\,\mathrm{d}z}{\cos i}$ along the ray down to the turning depth and back gives
+$$X(p)=2\int_0^{z_p}\frac{p}{\sqrt{u^2(z)-p^2}}\,\mathrm{d}z,\qquad T(p)=2\int_0^{z_p}\frac{u^2(z)}{\sqrt{u^2(z)-p^2}}\,\mathrm{d}z.$$
+Two special cases are used constantly:
+
+- Constant velocity: rays are straight lines, and for a source at depth $h$, $T=\dfrac{\sqrt{X^2+h^2}}{v}$.
+- Constant gradient $v=v_0+gz$: rays are arcs of circles of radius $\dfrac{1}{pg}$ whose centres lie at the height $z=-\dfrac{v_0}{g}$ where the velocity would vanish.
+
+At an interface where the velocity jumps from $v_1$ to $v_2>v_1$, a ray incident at the critical angle $i_c=\arcsin\dfrac{v_1}{v_2}$ travels along the interface with speed $v_2$ and radiates back into the upper layer. This head wave has $p=1/v_2$ and becomes the first arrival beyond a crossover distance.
+
+The angle at which a ray leaves the source is the <span style="color: red;">takeoff angle</span> $i_h$, measured from the downward vertical, so that upgoing rays have $i_h>90°$. It follows from the ray parameter and the velocity at the source depth $h$:
+$$\sin i_h=p\,v(h).$$
+
+## Eikonal Equation and Fermat's Principle
+
+In a general medium $v(\mathbf x)$, insert the trial solution $\phi=A(\mathbf x)e^{i\omega[T(\mathbf x)-t]}$ into the wave equation $\nabla^2\phi=\dfrac{1}{v^2}\dfrac{\partial^2\phi}{\partial t^2}$:
+$$\nabla^2A-\omega^2A|\nabla T|^2+i\omega\left(2\nabla A\cdot\nabla T+A\nabla^2T\right)=-\frac{\omega^2}{v^2}A.$$
+At high frequency the terms in $\omega^2$ dominate and give the <span style="color: red;">eikonal equation</span>
+$$\boxed{|\nabla T|^2=\frac{1}{v^2(\mathbf x)}=u^2(\mathbf x)}$$
+The surfaces $T=\text{const}$ are wavefronts, and rays are the curves orthogonal to them, with unit tangent $\hat{\mathbf s}=\dfrac{\nabla T}{u}$. Differentiating $u\hat{\mathbf s}=\nabla T$ along the ray gives the ray equation
+$$\frac{\mathrm{d}}{\mathrm{d}s}\left(u\frac{\mathrm{d}\mathbf x}{\mathrm{d}s}\right)=\nabla u,$$
+so rays bend toward higher slowness, i.e. toward lower velocity. The terms in $\omega$ give the transport equation for the amplitude $A$. The approximation requires the velocity to vary little over a wavelength, and it fails near caustics and sharp, small heterogeneities.
+
+>[!THEOREM] Fermat's Principle
+>Among all paths joining two points, the ray is a path for which the travel time $T=\displaystyle\int u\,\mathrm{d}s$ is stationary.
+
+>[!PROOF]
+>With a parameter $\xi$ along the path and $\dot{\mathbf x}=\mathrm{d}\mathbf x/\mathrm{d}\xi$, $T=\int u(\mathbf x)|\dot{\mathbf x}|\,\mathrm{d}\xi$. The Euler–Lagrange equation of the integrand $L=u|\dot{\mathbf x}|$ is
+>$$\frac{\mathrm{d}}{\mathrm{d}\xi}\left(u\frac{\dot{\mathbf x}}{|\dot{\mathbf x}|}\right)=|\dot{\mathbf x}|\nabla u.$$
+>Since $\mathrm{d}s=|\dot{\mathbf x}|\,\mathrm{d}\xi$, this is the ray equation. $\square$
+
+<span style="color: red;">Fermat's principle</span> has a consequence that matters for everything below. A perturbation of the path of size $\varepsilon$ changes the travel time only by $O(\varepsilon^2)$, whereas it changes the direction of the ray at the source by $O(\varepsilon)$. Travel times are therefore robust against errors in the ray path, and a velocity model can fit travel times well while still giving inaccurate takeoff angles.
+
+## Travel-Time Tables and Takeoff Angles
+
+For a layered model the travel time $T(X,h)$ and the takeoff angle are usually precomputed on a grid of distances and source depths and interpolated. The takeoff angle is obtained from the table by numerical differentiation, $p=\partial T/\partial X$, followed by $\sin i_h=p\,v(h)$. Three sources of error follow.
+
+- Interpolation: $T$ is smooth, but $p$ is its derivative, so a table that reproduces travel times to a few milliseconds may still give takeoff angles wrong by degrees. The error is largest where $T(X,h)$ is most curved, at small epicentral distances.
+- Branch switching: the first arrival changes from the direct wave to a refracted wave at the crossover distance, and the takeoff angle jumps from upgoing to downgoing. A small error in distance, depth or layer velocity near the crossover moves a station across the focal sphere.
+- Reference level: tables assume receivers at one depth. Stations at different elevations or on the seafloor need a correction, which changes $X$ and $T$ consistently only if it is applied before the differentiation.
+
+>[!EXAMPLE]
+>Constant velocity $v=6$ km/s, source at depth $h=8$ km. The direct ray to a station at distance $X$ leaves at the angle $\arctan(X/h)$ from the upward vertical, $14.0°$ for $X=2$ km and $68.2°$ for $X=20$ km. If the table has depth nodes at $5$ and $10$ km and $p$ is interpolated linearly between them, the angles come out as $15.4°$ and $67.6°$: the error is $1.4°$ at the near station and $0.6°$ at the far one.
+>
+>Now put a layer with $v_1=5$ km/s and thickness $6$ km over a half-space with $v_2=8$ km/s, and the source at depth $3$ km. The head wave leaves downward at $i_h=i_c=38.7°$ and overtakes the direct wave at $X=18.1$ km, where the direct ray has $i_h=99.4°$. Across the crossover the takeoff angle jumps by about $61°$.
+
+## Ray Tracing in Three-Dimensional Models
+
+In a laterally varying model the rays leave the vertical plane through source and receiver, so both the takeoff angle and the azimuth at the source change. Two-point ray tracing is done in three ways.
+
+- Shooting: integrate the ray equation from the source for trial takeoff directions and adjust them until the ray hits the receiver. It is accurate but may fail to converge in strongly heterogeneous models.
+- Bending: start from a path joining the two fixed end points and deform it until the travel time is stationary. In <span style="color: red;">pseudo-bending</span> the path is a chain of points; each interior point is moved, given its two neighbours, along the component of $\nabla v$ normal to the path by the amount that locally satisfies the ray equation, and the sweep is repeated until the travel time stops decreasing. The method is fast, but it finds a local stationary path that depends on the initial guess, and the takeoff direction is only as accurate as the first segment of the chain.
+- Grid-based eikonal solvers: compute the first-arrival travel time $T(\mathbf x)$ at all grid nodes at once, then obtain the ray to each receiver by following $-\nabla T$ back to the source.
+
+The <span style="color: red;">fast marching method</span> (FMM) is the standard eikonal solver. It advances a narrow band of trial nodes outward from the source, always accepting the trial node with the smallest travel time, exactly as [Dijkstra Algorithm](../cs/data_structure_and_algorithm.html#dijkstra-algorithm) accepts the closest vertex. Causality makes this valid: the travel time at a node depends only on neighbours with smaller travel times. Each trial value is computed from an upwind difference approximation of the eikonal equation; in two dimensions with grid spacing $\Delta$,
+$$\max\left(\frac{T-T_x}{\Delta},0\right)^2+\max\left(\frac{T-T_z}{\Delta},0\right)^2=u^2,$$
+where $T_x$ and $T_z$ are the smaller of the two neighbouring values in each direction. If both neighbours contribute, this is a quadratic equation,
+$$T=\frac{T_x+T_z+\sqrt{2u^2\Delta^2-(T_x-T_z)^2}}{2}.$$
+With a heap for the narrow band the cost is $O(N\log N)$ for $N$ nodes. FMM is unconditionally stable and always returns the first arrival, including diffracted and head waves. Its error is first order in $\Delta$ and is largest near the source, where the wavefront curvature is high, so the source neighbourhood is usually refined. Because takeoff angles depend on $\nabla T$ at the source, they converge more slowly than the travel times, and convergence under grid refinement has to be checked on the angles, or on the quantities derived from them, and not on the travel times alone.
+
+## Earthquake Location
+
+A hypocentre has four unknowns $\mathbf m=(x,y,z,\tau)$, the position and the origin time. For station $k$ the residual is
+$$r_k=t_k^{\text{obs}}-\tau-T_k(x,y,z).$$
+The problem is nonlinear in the position. <span style="color: red;">Geiger's method</span> linearizes about a trial solution and iterates:
+$$r_k=\Delta\tau+\frac{\partial T_k}{\partial x}\Delta x+\frac{\partial T_k}{\partial y}\Delta y+\frac{\partial T_k}{\partial z}\Delta z,\qquad \mathbf r=G\Delta\mathbf m.$$
+The derivatives are given by the ray leaving the source: $\nabla_{\text{src}}T_k=-u(\mathbf x_{\text{src}})\hat{\mathbf s}_k$, where $\hat{\mathbf s}_k$ is its unit direction. Each step is the least-squares problem of [Fitting](../math/numerical_analysis.html#fitting), $\Delta\mathbf m=(G^\top WG)^{-1}G^\top W\mathbf r$, with weights $W$ from the pick uncertainties.
+
+The geometry of the network decides which parameters are resolved:
+
+- Epicentre: well constrained when the stations surround the event; the largest azimuthal gap is the usual quality measure.
+- Depth and origin time: if all rays leave the source at similar angles, the column $\partial T/\partial z$ is nearly proportional to the column for $\Delta\tau$, and depth trades off against origin time. The trade-off is broken by a station at an epicentral distance smaller than about the focal depth, by rays leaving both upward and downward, or by S arrivals, since $t_S-t_P$ does not depend on $\tau$.
+- Velocity model: an error in the model biases all events of a region in the same way. Absolute locations inherit this bias, and so do the takeoff angles.
+
+## Double-Difference Location
+
+For two nearby events $i$ and $j$ recorded at the same station $k$, the rays share almost their entire path. The <span style="color: red;">double difference</span> is the difference between the observed and the calculated differential travel time,
+$$\mathrm{d}r_k^{ij}=(t_k^i-t_k^j)^{\text{obs}}-(t_k^i-t_k^j)^{\text{cal}},$$
+and to first order
+$$\mathrm{d}r_k^{ij}=\frac{\partial t_k^i}{\partial\mathbf m}\Delta\mathbf m^i-\frac{\partial t_k^j}{\partial\mathbf m}\Delta\mathbf m^j.$$
+The travel-time error caused by unmodelled structure along the common path cancels in the difference, provided the distance between the events is small compared with the path length and with the scale of the velocity heterogeneity. Solving the system for all pairs and stations gives relative locations far more precise than the absolute ones. The differential times can be measured by waveform cross-correlation to a small fraction of a sampling interval, since nearby events with similar mechanisms have nearly identical waveforms.
+
+Two limitations: the centroid of a cluster is constrained no better than by the absolute times, and the relative depths are still affected by an error in the velocity near the sources, which changes the derivatives.
+
+## Seismic Tomography and Resolution
+
+<span style="color: red;">Seismic tomography</span> inverts travel-time residuals for the velocity structure. By Fermat's principle, a slowness perturbation $\delta u$ changes the travel time to first order by its integral along the unperturbed ray,
+$$\delta T=\int_{\text{ray}}\delta u\,\mathrm{d}s.$$
+With the model discretized on nodes this is a linear system $\mathbf d=G\mathbf m$, in which hypocentre corrections are included as further unknowns, because locations and velocities trade off. Double-difference tomography uses absolute and differential times together: the absolute times constrain the large-scale structure, the differential times the structure near the sources.
+
+The system is under-determined in poorly sampled regions and is regularized. With damping $\varepsilon$, the damped least-squares solution is
+$$\hat{\mathbf m}=(G^\top G+\varepsilon^2I)^{-1}G^\top\mathbf d.$$
+Substituting $\mathbf d=G\mathbf m_{\text{true}}$ shows what the solution means:
+$$\hat{\mathbf m}=R\,\mathbf m_{\text{true}},\qquad R=(G^\top G+\varepsilon^2I)^{-1}G^\top G.$$
+$R$ is the <span style="color: red;">resolution matrix</span>. The estimate at each node is a weighted average of the true model, the weights being a row of $R$; only where $R\approx I$ can the image be read at face value. In terms of the singular values $\sigma_i$ of $G$ ([SVD Decomposition](../math/algebra.html#svd-decomposition)), damping multiplies the component along the $i$-th right singular vector by $\dfrac{\sigma_i^2}{\sigma_i^2+\varepsilon^2}$, so amplitudes are always underestimated and poorly sampled combinations are removed.
+
+Because $R$ is too large to inspect, resolution is assessed by synthetic tests: compute travel times through a known model along the actual rays, add noise, invert with the same settings, and compare.
+
+- Checkerboard test: the input is an alternating pattern of positive and negative anomalies. It shows where structure of that particular size can be recovered.
+- Restoration (recovery) test: the input is the inverted model itself, or a specific feature of it such as a fault-zone low-velocity core. It shows whether the feature, with its width and amplitude, would survive the inversion.
+
+Such tests have limits. They use the same rays and the same linearization as the real inversion, so they do not detect errors from wrong ray paths; good recovery of a checkerboard of one cell size says nothing about other scales; and smearing along the dominant ray direction can make a narrow feature appear wide or a wide one narrow. A simple measure of sampling is the derivative weight sum, the total ray length associated with each node.
+
+# Seismic Wave Excitation and Focal Mechanism
+
+## Equivalent Body Forces and the Double Couple
+
+An earthquake is a sudden slip on a fault surface $\Sigma$ inside the Earth. No external force acts, so the source must be represented by internal forces with zero resultant and zero net torque. Let $[\mathbf u]$ be the displacement discontinuity across $\Sigma$ and $\mathbf n$ its unit normal. In an isotropic medium the discontinuity radiates exactly like a distribution of force couples on $\Sigma$ with moment density
+$$m_{ij}=\lambda[u_k]n_k\delta_{ij}+\mu\left([u_i]n_j+[u_j]n_i\right).$$
+For shear faulting the slip lies in the fault plane, $[\mathbf u]\cdot\mathbf n=0$. If the source is small compared with the wavelength and the distance, it acts as a point, and integrating over $\Sigma$ with the unit slip direction $\mathbf d$ gives
+$$\boxed{M_{ij}=M_0\left(n_id_j+n_jd_i\right)},\qquad M_0=\mu\bar DA,$$
+with the scalar moment $M_0$ of [Seismic Moment](#seismic-moment). This is the <span style="color: red;">double couple</span>: the term $n_id_j$ is a pair of opposite forces in the direction $\mathbf d$ separated along $\mathbf n$, and $n_jd_i$ is the perpendicular couple that cancels its torque. A single couple would have a net torque and cannot represent an internal source.
+
+The tensor is symmetric in $\mathbf n$ and $\mathbf d$. A fault with normal $\mathbf n$ slipping along $\mathbf d$ and a fault with normal $\mathbf d$ slipping along $\mathbf n$ radiate identically, so a point source determines two orthogonal <span style="color: red;">nodal planes</span>, the fault plane and the auxiliary plane, without telling which is which. The choice needs other information: aftershock or relocated hypocentre alignment, rupture directivity, surface geology.
+
+## Moment Tensor
+
+A general point source is described by the symmetric <span style="color: red;">moment tensor</span> $M_{ij}$, whose component $M_{ij}$ is a couple of forces in direction $i$ separated along $j$. It has six independent components, and by the spectral theorem ([Hermitian Operators](../math/algebra.html#hermitian-operators)) three real eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$ with orthogonal principal axes. It is decomposed as follows.
+
+- Isotropic part: $\frac13\operatorname{Tr}(M)\,\delta_{ij}$, a volume change (explosion or implosion).
+- Deviatoric part: $M'_{ij}=M_{ij}-\frac13\operatorname{Tr}(M)\,\delta_{ij}$, with eigenvalues $\lambda_i'$ summing to zero.
+- Double couple: a deviatoric tensor with eigenvalues $(M_0,0,-M_0)$.
+- Compensated linear vector dipole (CLVD): a deviatoric tensor with eigenvalues proportional to $(2,-1,-1)$ or $(1,1,-2)$.
+
+The departure of a deviatoric tensor from a double couple is measured by
+$$\varepsilon=-\frac{\lambda'_{\min}}{|\lambda'_{\max}|},$$
+where $\lambda'_{\min}$ and $\lambda'_{\max}$ are the deviatoric eigenvalues of smallest and largest absolute value: $\varepsilon=0$ for a pure double couple and $\varepsilon=\pm\frac12$ for a pure CLVD. The scalar moment of a general tensor is $M_0=\sqrt{\frac12\sum_{ij}M_{ij}^2}$, which reduces to $\mu\bar DA$ for a double couple. Non-double-couple components arise from tensile opening, slip on curved or multiple faults, and anisotropy, and also as artefacts of noise and of an inaccurate velocity model.
+
+## Fault Geometry and Principal Axes
+
+Use coordinates $x_1$ north, $x_2$ east, $x_3$ down. A fault is described by three angles:
+
+- Strike $\phi_s\in[0°,360°)$: the azimuth of the horizontal line in the fault plane, chosen so that the fault dips to the right when looking along the strike.
+- Dip $\delta\in[0°,90°]$: the angle between the fault plane and the horizontal.
+- Rake $\lambda\in(-180°,180°]$: the angle in the fault plane from the strike direction to the slip vector of the hanging wall relative to the footwall.
+
+$\lambda=0°$ is left-lateral strike-slip, $\lambda=\pm180°$ right-lateral, $\lambda=90°$ reverse (thrust) and $\lambda=-90°$ normal faulting. The fault normal and the slip direction are
+$$\mathbf n=\begin{pmatrix}-\sin\delta\sin\phi_s\\\sin\delta\cos\phi_s\\-\cos\delta\end{pmatrix},\qquad \mathbf d=\begin{pmatrix}\cos\lambda\cos\phi_s+\cos\delta\sin\lambda\sin\phi_s\\\cos\lambda\sin\phi_s-\cos\delta\sin\lambda\cos\phi_s\\-\sin\lambda\sin\delta\end{pmatrix},$$
+with $\mathbf n\cdot\mathbf d=0$.
+
+The principal axes of the double couple are the <span style="color: red;">P, T and B axes</span>:
+$$\mathbf t=\frac{\mathbf n+\mathbf d}{\sqrt2},\qquad \mathbf p=\frac{\mathbf n-\mathbf d}{\sqrt2},\qquad \mathbf b=\mathbf n\times\mathbf d,$$
+with eigenvalues $M_0$, $-M_0$ and $0$. Indeed $M\mathbf t=M_0\left[\mathbf n(\mathbf d\cdot\mathbf t)+\mathbf d(\mathbf n\cdot\mathbf t)\right]=M_0\mathbf t$, and similarly for the others. The T (tension) axis bisects the quadrants in which the first P motion is away from the source, the P (pressure) axis bisects the quadrants in which it is toward the source, and the B (null) axis is the intersection of the two nodal planes. Both $\mathbf p$ and $\mathbf t$ lie at $45°$ to the fault plane.
+
+The plunge of an axis is its angle below the horizontal. The plunges satisfy
+$$\sin^2\delta_P+\sin^2\delta_B+\sin^2\delta_T=1,$$
+because the three axes are orthonormal and the plunge sines are their vertical components. From $b_3=n_1d_2-n_2d_1$,
+$$\boxed{\sin\delta_B=\sin\delta\,|\cos\lambda|}$$
+so the B axis is vertical exactly for pure strike-slip on a vertical fault. The plunges classify the faulting style. One common convention is
+
+| Style | Condition | Vertical axis |
+| --- | --- | --- |
+| Strike-slip | $\delta_B\ge60°$ | B |
+| Normal | $\delta_P\ge60°$ | P |
+| Reverse (thrust) | $\delta_T\ge50°$ | T |
+| Oblique | none of the above | |
+
+A proportion of strike-slip events defined by such thresholds changes discontinuously when a mechanism crosses a boundary, whereas the B-axis plunge itself is a continuous measure of how close a mechanism is to vertical strike-slip.
+
+>[!EXAMPLE]
+>For strike $30°$, dip $60°$, rake $-40°$: $\sin\delta_B=\sin60°\cos40°=0.663$, so $\delta_B=41.6°$. The eigenvectors of $M$ give $\delta_P=48.4°$ and $\delta_T=2.3°$, and $\sin^248.4°+\sin^241.6°+\sin^22.3°=1$. No plunge reaches its threshold: the mechanism is oblique, between normal and strike-slip.
+
+## Radiation Pattern
+
+Let $\hat{\mathbf{r}}$ be the unit vector from the source to the receiver at distance $r$ in a homogeneous medium with density $\rho$ and wave speeds $\alpha$, $\beta$ ([P Wave and S Wave](../physics/mechanism.html#p-wave-and-s-wave)). The far-field displacements of a point moment tensor with time function $M_0(t)$ are
+$$\mathbf u^P=\frac{\mathcal R^P}{4\pi\rho\alpha^3r}\,\dot M_0\!\left(t-\frac r\alpha\right)\hat{\mathbf{r}},\qquad \mathbf u^S=\frac{\mathbf{R}^S}{4\pi\rho\beta^3r}\,\dot M_0\!\left(t-\frac r\beta\right),$$
+with the <span style="color: red;">radiation patterns</span>, for a double couple with unit moment $\hat M_{ij}=n_id_j+n_jd_i$,
+$$\mathcal R^P=\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}}=2(\hat{\mathbf{r}}\cdot\mathbf n)(\hat{\mathbf{r}}\cdot\mathbf d),\qquad \mathbf{R}^S=\hat M\hat{\mathbf{r}}-(\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}})\hat{\mathbf{r}}.$$
+Consequences:
+
+- The pulse shape is the moment rate $\dot M_0(t)$, and the amplitude decays as $1/r$.
+- P motion is radial. $\mathcal R^P$ vanishes on the two nodal planes $\hat{\mathbf{r}}\cdot\mathbf n=0$ and $\hat{\mathbf{r}}\cdot\mathbf d=0$ and changes sign across them, giving four quadrants. It reaches $+1$ along $\mathbf t$ and $-1$ along $\mathbf p$.
+- S motion is transverse. $|\mathbf{R}^S|$ is largest, equal to $1$, along $\mathbf n$ and $\mathbf d$, where P is nodal, and vanishes along $\mathbf p$, $\mathbf t$ and $\mathbf b$.
+- The factor $\beta^{-3}$ against $\alpha^{-3}$ makes S waves larger than P waves by about $(\alpha/\beta)^3\approx5.2$ for $\alpha/\beta=\sqrt3$.
+
+In a heterogeneous Earth, $\hat{\mathbf{r}}$ is the direction in which the ray leaves the source, specified by the takeoff angle and the azimuth, and the geometrical spreading replaces $1/r$.
+
+## Focal Sphere and Beach Ball
+
+The <span style="color: red;">focal sphere</span> is a small sphere around the source. Each station is represented by the point where its ray leaves the sphere, given by the azimuth $\phi$ and the takeoff angle $i_h$ of [Ray Parameter and Snell's Law](#ray-parameter-and-snell-s-law). The lower hemisphere is projected onto the horizontal plane; a point at angle $i_h\le90°$ from the downward vertical is plotted at azimuth $\phi$ and radius
+
+- $r=\sqrt2R\sin\dfrac{i_h}{2}$ in the equal-area (Schmidt) projection;
+- $r=R\tan\dfrac{i_h}{2}$ in the stereographic (Wulff) projection.
+
+An upgoing ray, $i_h>90°$, is plotted at its antipode, $i_h\to180°-i_h$ and $\phi\to\phi+180°$. This is permitted because the P radiation pattern is even: $\mathcal R^P(-\hat{\mathbf{r}})=\mathcal R^P(\hat{\mathbf{r}})$.
+
+The beach ball is this projection with the quadrants of positive $\mathcal R^P$ shaded; the T axis lies in the shaded region and the P axis in the white one. The pattern identifies the style at a glance: a cross of two straight lines through the centre for vertical strike-slip, a shaded centre for reverse faulting, a white centre for normal faulting.
+
+## First-Motion Polarity Method
+
+The first motion of the P wave at a station is up (compressional) if $\mathcal R^P>0$ in the direction of its ray and down (dilatational) if $\mathcal R^P<0$. The <span style="color: red;">focal mechanism</span> is found by searching for the strike, dip and rake whose nodal planes separate the observed up and down polarities on the focal sphere. The solution is limited by three things:
+
+- Coverage: nodal planes are only constrained where they pass between stations of opposite polarity. Small local networks, and ocean-bottom networks in particular, sample a limited part of the focal sphere.
+- Polarity errors: picks on emergent or noisy onsets, and instruments with reversed polarity. A reversed station acts as a systematic error for all events, so instrument polarities must be verified, for example with teleseismic arrivals of known sign.
+- Takeoff angle errors: a station's position on the focal sphere depends on the hypocentre and on the velocity model, as discussed in [Travel-Time Tables and Takeoff Angles](#traveltime-tables-and-takeoff-angles). A station near a nodal plane may be moved across it.
+
+The HASH method treats the third item explicitly. For each event it draws many trials, each with a hypocentre perturbed within the location uncertainty and takeoff angles computed in one of several plausible velocity models. In every trial a grid search over strike, dip and rake retains all mechanisms whose number of misfit polarities does not exceed a prescribed tolerance $n_{\text{mis}}^{\max}$. The set of all acceptable mechanisms from all trials represents the uncertainty of the solution:
+
+- The preferred mechanism is the average of the acceptable set, after removing outliers.
+- The uncertainty is the root-mean-square angular difference between the acceptable mechanisms and the preferred one.
+- A set that splits into several clusters is reported as multiple solutions.
+
+The quality of a mechanism is graded by how tightly the acceptable set is clustered, together with the fraction of misfit polarities and the station distribution ratio (STDR), which is small when the observations lie close to the nodal planes. In the original paper, quality A requires an RMS difference of at most $25°$, at least $90\%$ of the acceptable mechanisms within $30°$ of the preferred one, a misfit of at most $15\%$ and $\text{STDR}\ge0.5$; the limits for B are $35°$, $60\%$, $20\%$, $0.4$, and for C $45°$, $50\%$, $30\%$, $0.3$.
+
+The tolerance matters. With a larger $n_{\text{mis}}^{\max}$ more mechanisms are acceptable, the preferred mechanism is an average over a wider set, and averages over a wide set are biased away from extreme orientations. A result that depends on this setting is a property of the processing as much as of the earthquakes. Moreover, the trials only span the velocity models supplied, so an error shared by all of them, such as the use of one-dimensional models in a strongly three-dimensional structure, is not contained in the reported uncertainty.
+
+## S/P Amplitude Ratios
+
+Polarities use only the sign of $\mathcal R^P$. Amplitudes carry more information: near a P nodal plane the P amplitude is small and the S amplitude large. The ratio
+$$\frac{A_S}{A_P}\approx\left(\frac{\alpha}{\beta}\right)^3\frac{|\mathbf{R}^S|}{|\mathcal R^P|}$$
+is used instead of absolute amplitudes because the moment, the geometrical spreading and much of the instrument and site response cancel when P and S travel nearly the same path. The misfit of $\log_{10}(A_S/A_P)$ is added to the polarity misfit in the search. For a sparse network this can turn an unconstrained mechanism into a usable one.
+
+The ratio is not free of bias:
+
+- Noise: close to a nodal plane the true P amplitude tends to zero, but the measured one is bounded below by the noise, so large ratios are systematically underestimated.
+- Attenuation and site effects: S waves are attenuated more strongly than P waves, and the free-surface and near-surface amplification differ for the two.
+- Scattering and converted phases contaminate the S window, especially on the vertical component.
+- The same takeoff-angle errors that affect polarities also affect the predicted ratios.
+
+The ratios should therefore be down-weighted or calibrated per station, and their influence on the solution checked by comparing mechanisms with and without them.
+
+# Stress Inversion and Fault Mechanics
+
+## Stress Inversion from Focal Mechanisms
+
+A single focal mechanism does not give the orientation of the stress. The P and T axes are the principal axes of the moment tensor, at $45°$ to the fault plane; they would be the principal stress axes only if the fault were a plane of maximum shear stress in an intact material. Slip on a pre-existing weak fault can occur under a stress whose greatest compression lies anywhere in the quadrant containing the P axis. The stress tensor has to be inferred from many mechanisms of different orientation.
+
+Take compression positive and order the principal stresses $\sigma_1\ge\sigma_2\ge\sigma_3$ ([Principal Stress](../physics/mechanism.html#principal-stress)). On a fault with unit normal $\mathbf n$ the traction is $\overleftrightarrow{\sigma}\mathbf n$ ([Cauchy's Stress Formula](../physics/mechanism.html#cauchy-s-stress-formula)), with normal and shear parts
+$$\sigma_n=\mathbf n^\top\overleftrightarrow{\sigma}\mathbf n,\qquad \mathbf{t}_s=\overleftrightarrow{\sigma}\mathbf n-(\mathbf n^\top\overleftrightarrow{\sigma}\mathbf n)\mathbf n.$$
+The <span style="color: red;">Wallace–Bott hypothesis</span> states that slip occurs in the direction of the shear traction resolved on the fault plane.
+
+>[!THEOREM]
+>The slip directions predicted by the Wallace–Bott hypothesis depend only on the orientations of the principal axes and on the <span style="color: red;">stress shape ratio</span>
+>$$R=\frac{\sigma_1-\sigma_2}{\sigma_1-\sigma_3}\in[0,1].$$
+>Slip data therefore constrain four of the six components of the stress tensor.
+
+>[!PROOF]
+>Adding an isotropic stress $q\mathbf I$ changes $\overleftrightarrow{\sigma}\mathbf n$ by $q\mathbf n$, which is normal to the plane, so $\mathbf{t}_s$ is unchanged. Multiplying $\overleftrightarrow{\sigma}$ by $c>0$ multiplies $\mathbf{t}_s$ by $c$ without changing its direction. Using these two operations, the principal values can be brought to $(1,1-R,0)$. What remains is the three angles of the principal axes and $R$. $\square$
+
+Conventions differ: some authors use $\phi=\dfrac{\sigma_2-\sigma_3}{\sigma_1-\sigma_3}=1-R$. With $R=0$ the stress is axially symmetric about $\sigma_3$ ($\sigma_1=\sigma_2$), and with $R=1$ about $\sigma_1$ ($\sigma_2=\sigma_3$).
+
+Michael's method makes the problem linear by assuming in addition that the shear traction has the same magnitude on all the faults. After normalization, $\mathbf{t}_s=\mathbf d$ for every event with unit slip vector $\mathbf d$. Since $\mathbf{t}_s$ is linear in $\overleftrightarrow{\sigma}$ for a given $\mathbf n$, and the isotropic part does not matter, each event gives three linear equations in the five independent components of the deviatoric stress:
+$$A_k\mathbf s=\mathbf d_k,\qquad \mathbf s=(\sigma_{11},\sigma_{12},\sigma_{13},\sigma_{22},\sigma_{23})^\top,\quad \sigma_{33}=-\sigma_{11}-\sigma_{22}.$$
+Stacking all events gives a least-squares problem; the eigenvectors of the solution are the principal axes and its eigenvalues give $R$. Confidence regions are obtained by resampling the events.
+
+Requirements and pitfalls:
+
+- Homogeneity: the stress is assumed uniform over the volume and time interval spanned by the events. Inversions in space–time bins trade resolution against the number of events per bin, and damped inversions over many bins penalize differences between neighbours.
+- Diversity: if all faults are parallel, the equations do not determine the tensor. The mechanisms must be diverse, which in practice also means that their errors must not dominate their real variability.
+- Nodal plane ambiguity: $\mathbf n$ must be the normal of the actual fault. Choosing the wrong nodal plane leaves the orientations of the axes little affected but biases $R$. Either the choice is randomized in the resampling, or the plane closer to failure under the current stress estimate is selected iteratively.
+- Input errors propagate: systematic errors in the mechanisms, for instance from the velocity model, appear as an apparent rotation or an apparent change of $R$.
+
+Near the Earth's surface one principal stress is nearly vertical, because the free surface carries no shear traction. Anderson's classification follows from which one it is:
+
+| Vertical principal stress | Faulting regime |
+| --- | --- |
+| $\sigma_1$ | Normal |
+| $\sigma_2$ | Strike-slip |
+| $\sigma_3$ | Reverse (thrust) |
+
+## Coulomb Failure and Pore Pressure
+
+The <span style="color: red;">Coulomb failure criterion</span> states that a plane slips when the shear traction reaches
+$$\boxed{|\tau|=C+\mu(\sigma_n-p)}$$
+where $C$ is the cohesion, $\mu$ the coefficient of friction and $p$ the pore fluid pressure. For most rocks $\mu\approx0.6$ to $0.85$ (Byerlee's law); clay minerals and serpentine are much weaker. The combination
+$$\sigma_n'=\sigma_n-p$$
+is the <span style="color: red;">effective stress</span>: fluid pressure supports part of the normal load without supporting any shear.
+
+Consider planes containing the $\sigma_2$ axis, and let $\theta$ be the angle between the plane and the $\sigma_1$ direction. Then
+$$\sigma_n=\frac{\sigma_1+\sigma_3}{2}-\frac{\sigma_1-\sigma_3}{2}\cos2\theta,\qquad \tau=\frac{\sigma_1-\sigma_3}{2}\sin2\theta.$$
+As $\theta$ varies, the point $(\sigma_n,\tau)$ describes the Mohr circle with centre $\frac{\sigma_1+\sigma_3}{2}$ and radius $\frac{\sigma_1-\sigma_3}{2}$. Raising the pore pressure shifts the circle of effective stress to the left by $p$ without changing its radius, toward the failure line $\tau=C+\mu\sigma_n'$.
+
+>[!THEOREM]
+>The plane on which the Coulomb criterion is first met makes the angle
+>$$\theta^*=\frac12\arctan\frac1\mu$$
+>with the $\sigma_1$ axis. For $C=0$ it slips when
+>$$\frac{\sigma_1-p}{\sigma_3-p}=\left(\sqrt{1+\mu^2}+\mu\right)^2.$$
+
+>[!PROOF]
+>Failure occurs first where $\tau-\mu\sigma_n'$ is largest. Its derivative with respect to $\theta$ is $(\sigma_1-\sigma_3)(\cos2\theta-\mu\sin2\theta)$, which vanishes for $\tan2\theta=1/\mu$. Then $\sin2\theta=\dfrac{1}{\sqrt{1+\mu^2}}$ and $\cos2\theta=\dfrac{\mu}{\sqrt{1+\mu^2}}$, and with $\sigma_i'=\sigma_i-p$ the condition $\tau=\mu\sigma_n'$ becomes
+>$$\frac{\sigma_1'-\sigma_3'}{2}\sqrt{1+\mu^2}=\mu\frac{\sigma_1'+\sigma_3'}{2},$$
+>i.e. $\dfrac{\sigma_1'}{\sigma_3'}=\dfrac{\sqrt{1+\mu^2}+\mu}{\sqrt{1+\mu^2}-\mu}=\left(\sqrt{1+\mu^2}+\mu\right)^2$. $\square$
+
+For $\mu=0.6$, $\theta^*=29.5°$ and the critical ratio is $3.12$. Faults form at about $30°$ to $\sigma_1$, not at the $45°$ of maximum shear stress, which is why the P axis is only an approximation to the $\sigma_1$ direction.
+
+>[!EXAMPLE]
+>Let $\sigma_1=100$ MPa, $\sigma_3=40$ MPa, $\mu=0.6$, $C=0$. On the optimally oriented plane, $\sigma_n=54.6$ MPa and $\tau=25.7$ MPa. Without fluid, $\tau/\sigma_n=0.47<0.6$ and the fault is stable. It fails when $\tau=\mu(\sigma_n-p)$, i.e. at $p=54.6-25.7/0.6=11.7$ MPa. The same value follows from the ratio: $\dfrac{100-p}{40-p}=3.12$.
+
+Two derived quantities are in common use.
+
+- Fault instability: for a given stress tensor, friction and plane, a number between $0$ and $1$ that measures how close the point $(\sigma_n,\tau)$ of that plane lies to the failure line, relative to the optimally oriented plane. Of the two nodal planes, the one with the larger instability is taken as the fault. This is the selection rule used for the nodal plane ambiguity in [Stress Inversion from Focal Mechanisms](#stress-inversion-from-focal-mechanisms).
+- <span style="color: red;">Coulomb stress change</span>: when a nearby earthquake or a change of fluid pressure perturbs the stress on a fault,
+  $$\Delta\text{CFS}=\Delta\tau-\mu(\Delta\sigma_n-\Delta p),$$
+  with $\Delta\tau$ taken in the slip direction. A positive change brings the fault closer to failure.
+
+## Stress Drop
+
+The <span style="color: red;">stress drop</span> $\Delta\sigma$ is the difference between the average shear stress on the fault before and after the earthquake. For a circular crack of radius $r$ in a uniform elastic medium with $\lambda=\mu$,
+$$\boxed{\Delta\sigma=\frac{7}{16}\frac{M_0}{r^3}}$$
+The source radius is not observed directly; it is estimated from the spectrum. The displacement amplitude spectrum of the far-field pulse is flat at low frequency, with a level $\Omega_0$ proportional to $M_0$, and falls off above the <span style="color: red;">corner frequency</span> $f_c$, which is inversely proportional to the duration of the rupture. In the Brune model
+$$\Omega(f)=\frac{\Omega_0}{1+(f/f_c)^2},\qquad r=\frac{k\beta}{f_c},\quad k=\frac{2.34}{2\pi}=0.372,$$
+where $\beta$ is the shear wave speed at the source. Other rupture models give the same form with a different constant, for instance $k=0.21$ for S waves in Madariaga's model, which changes $\Delta\sigma$ by a factor $(0.372/0.21)^3\approx5.6$.
+
+>[!EXAMPLE]
+>An $M_W=3$ earthquake has $M_0=10^{1.5(3+6.07)}=4.0\times10^{13}$ N·m. With $\beta=3.5$ km/s and $f_c=10$ Hz, the Brune radius is $r=130$ m and $\Delta\sigma=8.0$ MPa.
+
+Since $\Delta\sigma\propto M_0f_c^3$, a $10\%$ error in $f_c$ gives a $33\%$ error in the stress drop. The corner frequency trades off with attenuation, which also removes high frequencies, so path effects are usually removed by dividing by the spectrum of a smaller collocated event (an empirical Green's function). Absolute values are comparable only between studies using the same model and method; relative variations within one data set are more reliable. Observed stress drops scatter between about $0.1$ and $100$ MPa with no strong dependence on magnitude, which means that the slip scales with the rupture dimension.
+
+## Rate-and-State Friction
+
+Laboratory experiments show that friction is not a constant. It depends on the slip velocity $V$ and on the history of the contact surface, described by a state variable $\theta$ with the dimension of time. <span style="color: red;">Rate-and-state friction</span> is the constitutive law
+$$\mu=\mu_0+a\ln\frac{V}{V_0}+b\ln\frac{V_0\theta}{D_c},\qquad \frac{\mathrm{d}\theta}{\mathrm{d}t}=1-\frac{V\theta}{D_c},$$
+with $a,b>0$ of order $10^{-2}$ and a characteristic slip distance $D_c$ of micrometres in the laboratory. The second equation is the aging law: at rest $\theta$ grows with time (contacts heal), and during slip it is renewed over the distance $D_c$. After a sudden increase of velocity the friction first rises by $a\ln(V/V_0)$, the direct effect, and then decays over the slip $D_c$ to a new steady state. At steady state $\theta=D_c/V$ and
+$$\mu_{ss}=\mu_0+(a-b)\ln\frac{V}{V_0}.$$
+
+- $a-b>0$, velocity strengthening: resistance increases with slip rate, any acceleration is damped, and the fault creeps stably.
+- $a-b<0$, velocity weakening: resistance drops with slip rate, and unstable slip, an earthquake, is possible.
+
+Velocity weakening is necessary but not sufficient. A slipping patch is loaded by the surrounding elastic medium, which acts as a spring of stiffness $k$ (stress per unit slip). Linear stability analysis of a spring–slider gives instability only if
+$$k<k_c=\frac{(b-a)\sigma_n'}{D_c}.$$
+An elastic crack of size $h$ has stiffness of order $G/h$, with $G$ the shear modulus, so a velocity-weakening patch can nucleate an earthquake only if it is larger than
+$$h^*\sim\frac{GD_c}{(b-a)\sigma_n'}.$$
+With $a=0.010$, $b=0.015$, $\sigma_n'=50$ MPa, $D_c=10\ \mu$m and $G=30$ GPa, $h^*$ is of order $1$ m.
+
+The dependence on $\sigma_n'$ links friction to fluids. High pore pressure lowers the effective normal stress, which lowers the strength, the stress drop available, and $k_c$, and raises $h^*$. A fault segment with nearly lithostatic fluid pressure, or one made dilatant and velocity-strengthening by damage, tends to slip in swarms of small earthquakes, slow slip and creep, and can stop a rupture arriving from a neighbouring locked segment. The earthquake cycle of a fault then appears as a pattern of velocity-weakening asperities separated by such barriers.
+
+## Vp/Vs Ratio and Fluids
+
+Fluid in a fault zone cannot be seen directly, but it changes the elastic wave speeds. The ratio of the P and S speeds of [P Wave and S Wave](../physics/mechanism.html#p-wave-and-s-wave) depends only on Poisson's ratio $\nu$:
+$$\frac{V_P}{V_S}=\sqrt{\frac{2(1-\nu)}{1-2\nu}},\qquad \nu=\frac{(V_P/V_S)^2-2}{2\left[(V_P/V_S)^2-1\right]}.$$
+A Poisson solid, $\nu=0.25$, has $V_P/V_S=\sqrt3\approx1.73$; $V_P/V_S=1.6$ corresponds to $\nu=0.18$ and $V_P/V_S=2.0$ to $\nu=0.33$.
+
+Cracks and pores lower both speeds, and the ratio tells what fills them. A fluid has no shear rigidity but resists compression.
+
+| Pore space | Effect on $V_P$ | Effect on $V_S$ | $V_P/V_S$ |
+| --- | --- | --- | --- |
+| Thin cracks, liquid-saturated | Small decrease | Large decrease | Increases |
+| Thin cracks, dry or gas-filled | Large decrease | Decrease | Decreases |
+| Equant pores, liquid-saturated | Decrease | Decrease | Little change |
+| Serpentinization | Decrease | Larger decrease | Increases |
+| Partial melt | Decrease | Larger decrease | Increases |
+
+The effect of a given porosity depends strongly on the aspect ratio of the pores: thin cracks are compliant and change the moduli far more than the same volume of round pores. The interpretation is therefore not unique, and a high $V_P/V_S$ may reflect fluid-filled cracks, altered mineralogy, or both.
+
+The ratio is measured in three ways.
+
+- Wadati diagram: for one event, $t_S-t_P=\left(\dfrac{V_P}{V_S}-1\right)(t_P-\tau)$, so plotting $t_S-t_P$ against $t_P$ over the stations gives a line whose slope is $V_P/V_S-1$ and whose intercept gives the origin time $\tau$. This is an average over all the ray paths.
+- Tomography: separate inversions for $V_P$ and $V_S$, or a direct inversion for the ratio, which is more stable because the two models then share the same resolution.
+- In-situ estimate: for two neighbouring events observed at many stations, the differential times satisfy $\delta t_S=\dfrac{V_P}{V_S}\delta t_P$ after removing the mean, where the ratio is that of the small volume containing the two sources. The method needs precise differential times and rays leaving the cluster in many directions.
+
+A change of the ratio with time in one place, measured with repeating sources, is more diagnostic of fluid pressure or crack opening than its absolute value, because the lithology does not change on the time scale of an earthquake cycle.
 
 # Main Features and Causal Hypothesis of the Earthquake
 

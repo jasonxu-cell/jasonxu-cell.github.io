@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Probability Theory, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Probability Theory | Yang">
+    <meta property="og:description" content="Study notes by Yang on Probability Theory, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/math/probability-theory.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Probability Theory | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Probability Theory, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Probability Theory | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../math.html" class="article-back-link">&larr; Mathematics</a>
+            <h1>Probability Theory</h1>
+            <p>Corresponding courses in USTC:<br>
+            Probability Theory and Mathematical Statistics (STAT2002)</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Random Variables</span>
+                    <span>Limit Theorems</span>
+                    <span>Markov Chains</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="probability-space-and-conditional-probability">Probability Space and Conditional Probability</h2>
+<p>A <span class="obsidian-red">probability space</span> is a triple $(\Omega,\mathcal F,P)$: a sample space $\Omega$, a collection $\mathcal F$ of events (subsets of $\Omega$ closed under complements and countable unions), and a function $P:\mathcal F\to[0,1]$ satisfying Kolmogorov&#039;s axioms</p>
+<ol>
+<li>$P(A)\ge0$;</li>
+<li>$P(\Omega)=1$;</li>
+<li>$P\big(\bigcup_iA_i\big)=\sum_iP(A_i)$ for countably many pairwise disjoint events.</li>
+</ol>
+<p>Consequences: $P(A^c)=1-P(A)$, $P(A\cup B)=P(A)+P(B)-P(A\cap B)$, and the union bound $P\big(\bigcup_iA_i\big)\le\sum_iP(A_i)$.</p>
+<p>For $P(B)&gt;0$, the <span class="obsidian-red">conditional probability</span> of $A$ given $B$ is $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$ Events are <span class="obsidian-red">independent</span> if $P(A\cap B)=P(A)P(B)$, equivalently $P(A\mid B)=P(A)$. Pairwise independence of several events does not imply mutual independence.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Law of Total Probability and Bayes&#039; Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $B_1,B_2,\dots$ partition $\Omega$ with $P(B_i)&gt;0$, then $$P(A)=\sum_iP(A\mid B_i)P(B_i),\qquad \boxed{P(B_k\mid A)=\frac{P(A\mid B_k)P(B_k)}{\sum_iP(A\mid B_i)P(B_i)}}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$A$ is the disjoint union of the $A\cap B_i$, so $P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)P(B_i)$. Then $P(B_k\mid A)=P(A\cap B_k)/P(A)$. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A detector fires on $99\%$ of true targets and on $5\%$ of non-targets, and $1\%$ of the cells contain a target. Given that the detector fired, $$P(\text{target}\mid\text{fire})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac16.$$ With a low base rate, most detections are false even for a sensitive detector.</p></div></div>
+<h2 id="random-variables-and-distributions">Random Variables and Distributions</h2>
+<p>A <span class="obsidian-red">random variable</span> is a function $X:\Omega\to\mathbb R$ such that $\{X\le x\}$ is an event for every $x$. Its distribution function is $F(x)=P(X\le x)$, which is nondecreasing and right-continuous with $F(-\infty)=0$, $F(+\infty)=1$. A discrete variable has a probability mass function $p(x)=P(X=x)$; a continuous one has a density $f=F&#039;$, with $P(a&lt;X\le b)=\int_a^bf(x)\,\mathrm{d}x$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Distribution</th><th>Mass function or density</th><th>Mean</th><th>Variance</th></tr></thead><tbody><tr><td>Bernoulli$(p)$</td><td>$p^x(1-p)^{1-x}$, $x\in\{0,1\}$</td><td>$p$</td><td>$p(1-p)$</td></tr><tr><td>Binomial$(n,p)$</td><td>$\binom nxp^x(1-p)^{n-x}$</td><td>$np$</td><td>$np(1-p)$</td></tr><tr><td>Geometric$(p)$</td><td>$(1-p)^{x-1}p$, $x\ge1$</td><td>$\frac1p$</td><td>$\frac{1-p}{p^2}$</td></tr><tr><td>Poisson$(\lambda)$</td><td>$e^{-\lambda}\frac{\lambda^x}{x!}$</td><td>$\lambda$</td><td>$\lambda$</td></tr><tr><td>Uniform$(a,b)$</td><td>$\frac{1}{b-a}$ on $[a,b]$</td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td></tr><tr><td>Exponential$(\lambda)$</td><td>$\lambda e^{-\lambda x}$, $x\ge0$</td><td>$\frac1\lambda$</td><td>$\frac1{\lambda^2}$</td></tr><tr><td>Normal $N(\mu,\sigma^2)$</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}$</td><td>$\mu$</td><td>$\sigma^2$</td></tr><tr><td>Gamma$(\alpha,\beta)$</td><td>$\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}$, $x&gt;0$</td><td>$\frac\alpha\beta$</td><td>$\frac{\alpha}{\beta^2}$</td></tr><tr><td>Beta$(a,b)$</td><td>$\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1}$ on $[0,1]$</td><td>$\frac{a}{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td></tr></tbody></table></div>
+<p>The Poisson distribution is the limit of Binomial$(n,\lambda/n)$ as $n\to\infty$. The exponential distribution is memoryless, $P(X&gt;s+t\mid X&gt;s)=P(X&gt;t)$, and it is the only continuous distribution with this property.</p>
+<p>For two variables, the joint density $f(x,y)$ gives the marginal $f_X(x)=\int f(x,y)\,\mathrm{d}y$ and the conditional density $f_{Y\mid X}(y\mid x)=f(x,y)/f_X(x)$. $X$ and $Y$ are independent if and only if $f(x,y)=f_X(x)f_Y(y)$. If $Y=g(X)$ with $g$ monotone and differentiable, then $$f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y)\right|,$$ and in several dimensions the derivative is replaced by the absolute value of the Jacobian determinant. The sum of independent variables has the density $f_{X+Y}=f_X*f_Y$.</p>
+<h2 id="mathematical-expectation-and-variance">Mathematical Expectation and Variance</h2>
+<p>The <span class="obsidian-red">expectation</span> of $X$ is $$E[X]=\sum_xx\,p(x)\qquad\text{or}\qquad E[X]=\int_{-\infty}^\infty xf(x)\,\mathrm{d}x,$$ when the sum or integral converges absolutely, and $E[g(X)]=\int g(x)f(x)\,\mathrm{d}x$. Expectation is linear, $E[aX+bY]=aE[X]+bE[Y]$, with no independence required; if $X$ and $Y$ are independent, $E[XY]=E[X]E[Y]$.</p>
+<p>The <span class="obsidian-red">variance</span> and covariance are $$\operatorname{Var}(X)=E\big[(X-E[X])^2\big]=E[X^2]-E[X]^2,\qquad \operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y].$$ Then $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$ and $$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).$$ The correlation coefficient $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}$ satisfies $|\rho|\le1$ by the Cauchy–Schwarz inequality in <a href="algebra.html#inner-product-spaces">Inner Product Spaces</a>. Independent variables are uncorrelated, but not conversely: for $X\sim N(0,1)$ and $Y=X^2$, $\operatorname{Cov}(X,Y)=E[X^3]=0$.</p>
+<p>For a random vector $\mathbf X$, the mean vector is $\mathbf{\mu}=E[\mathbf X]$ and the covariance matrix is $\Sigma=E\big[(\mathbf X-\mathbf{\mu})(\mathbf X-\mathbf{\mu})^\top\big]$, which is symmetric positive semidefinite. For a fixed matrix $A$, $$E[A\mathbf X]=A\mathbf{\mu},\qquad \operatorname{Cov}(A\mathbf X)=A\Sigma A^\top.$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Markov and Chebyshev Inequalities</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $X\ge0$ and $a&gt;0$, then $P(X\ge a)\le\dfrac{E[X]}{a}$. For any $X$ with finite variance and $\varepsilon&gt;0$, $$P\big(|X-E[X]|\ge\varepsilon\big)\le\frac{\operatorname{Var}(X)}{\varepsilon^2}.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Since $X\ge a\,\mathbf 1_{\{X\ge a\}}$, taking expectations gives $E[X]\ge aP(X\ge a)$. Applying this to $(X-E[X])^2$ with $a=\varepsilon^2$ gives the second inequality. $\square$</p></div></div>
+<p>The conditional expectation $E[X\mid Y]$ is the function of $Y$ equal to $\int xf_{X\mid Y}(x\mid y)\,\mathrm{d}x$ at $Y=y$. It satisfies the tower law and the law of total variance: $$E\big[E[X\mid Y]\big]=E[X],\qquad \operatorname{Var}(X)=E\big[\operatorname{Var}(X\mid Y)\big]+\operatorname{Var}\big(E[X\mid Y]\big).$$</p>
+<p>The moment generating function $M_X(t)=E[e^{tX}]$ and the <span class="obsidian-red">characteristic function</span> $\varphi_X(t)=E[e^{itX}]$ determine the distribution; the latter always exists. $M_X^{(k)}(0)=E[X^k]$, and for independent variables $\varphi_{X+Y}=\varphi_X\varphi_Y$. For $N(\mu,\sigma^2)$, $\varphi(t)=e^{i\mu t-\sigma^2t^2/2}$.</p>
+<h2 id="multivariate-normal-distribution">Multivariate Normal Distribution</h2>
+<p>A random vector $\mathbf X\in\mathbb R^n$ has the <span class="obsidian-red">multivariate normal distribution</span> $N(\mathbf{\mu},\Sigma)$, with $\Sigma$ positive definite, if its density is $$f(\mathbf x)=\frac{1}{(2\pi)^{n/2}\sqrt{\det\Sigma}}\exp\Big[-\frac12(\mathbf x-\mathbf{\mu})^\top\Sigma^{-1}(\mathbf x-\mathbf{\mu})\Big].$$ Equivalently, $\mathbf X=\mathbf{\mu}+L\mathbf Z$ where $LL^\top=\Sigma$ and the components of $\mathbf Z$ are independent $N(0,1)$.</p>
+<ul>
+<li>Affine maps: $A\mathbf X+\mathbf b\sim N(A\mathbf{\mu}+\mathbf b,A\Sigma A^\top)$. In particular every linear combination of the components is normal.</li>
+<li>For jointly normal variables, uncorrelated implies independent.</li>
+<li>The level sets of $f$ are ellipsoids whose axes are the eigenvectors of $\Sigma$, with semi-axes proportional to the square roots of its eigenvalues, by the spectral theorem in <a href="algebra.html#hermitian-operators">Hermitian Operators</a>.</li>
+</ul>
+<p>Partition $\mathbf X=(\mathbf X_1,\mathbf X_2)$ with the corresponding blocks $\mathbf{\mu}_i$, $\Sigma_{ij}$. The marginal of $\mathbf X_1$ is $N(\mathbf{\mu}_1,\Sigma_{11})$, and the conditional distribution is again normal: $$\boxed{\mathbf X_1\mid\mathbf X_2=\mathbf x_2\ \sim\ N\Big(\mathbf{\mu}_1+\Sigma_{12}\Sigma_{22}^{-1}(\mathbf x_2-\mathbf{\mu}_2),\ \Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}\Big)}$$ The conditional mean is linear in $\mathbf x_2$ and the conditional covariance does not depend on $\mathbf x_2$. This formula is the basis of linear regression, Kriging and Gaussian process prediction.</p>
+<h2 id="limit-theorems">Limit Theorems</h2>
+<p>Let $X_1,X_2,\dots$ be independent and identically distributed with mean $\mu$ and variance $\sigma^2&lt;\infty$, and $\bar X_n=\frac1n\sum_{i=1}^nX_i$. Then $E[\bar X_n]=\mu$ and $\operatorname{Var}(\bar X_n)=\sigma^2/n$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Weak Law of Large Numbers</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For every $\varepsilon&gt;0$, $P\big(|\bar X_n-\mu|\ge\varepsilon\big)\to0$ as $n\to\infty$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>By Chebyshev&#039;s inequality, $P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\dfrac{\sigma^2}{n\varepsilon^2}\to0$. $\square$</p></div></div>
+<p>The strong law states more: $\bar X_n\to\mu$ with probability $1$, and it needs only $E|X_1|&lt;\infty$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Central Limit Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\ \xrightarrow{\ d\ }\ N(0,1).$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $Y_i=(X_i-\mu)/\sigma$, with characteristic function $\varphi(t)=1-\frac{t^2}{2}+o(t^2)$, since $E[Y_i]=0$ and $E[Y_i^2]=1$. The characteristic function of $\frac{1}{\sqrt n}\sum_iY_i$ is $$\varphi\Big(\frac{t}{\sqrt n}\Big)^n=\Big(1-\frac{t^2}{2n}+o\Big(\frac1n\Big)\Big)^n\to e^{-t^2/2},$$ the characteristic function of $N(0,1)$. By Lévy&#039;s continuity theorem, pointwise convergence of characteristic functions implies convergence in distribution. $\square$</p></div></div>
+<p>So the error of a sample mean is of order $\sigma/\sqrt n$ and approximately normal, whatever the distribution of the $X_i$, provided the variance is finite. The theorem fails for heavy-tailed distributions such as the Cauchy distribution, whose sample mean has the same distribution as a single observation.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $X\sim$ Binomial$(100,\frac12)$, the exact value is $P(X\ge60)=0.0284$. The normal approximation with mean $50$, standard deviation $5$ and continuity correction gives $1-\Phi\big(\frac{59.5-50}{5}\big)=1-\Phi(1.9)=0.0287$.</p></div></div>
+<h2 id="markov-chains">Markov Chains</h2>
+<p>A sequence $X_0,X_1,\dots$ with values in a countable state space is a <span class="obsidian-red">Markov chain</span> if the future depends on the past only through the present: $$P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)=P(X_{n+1}=j\mid X_n=i)=p_{ij}.$$ The transition matrix $P=(p_{ij})$ has nonnegative entries and row sums $1$. If $\mathbf{\pi}^{(n)}$ is the row vector of the distribution of $X_n$, then $\mathbf{\pi}^{(n+1)}=\mathbf{\pi}^{(n)}P$, so $\mathbf{\pi}^{(n)}=\mathbf{\pi}^{(0)}P^n$ (the Chapman–Kolmogorov equations).</p>
+<p>A distribution $\mathbf{\pi}$ is <span class="obsidian-red">stationary</span> if $\mathbf{\pi} P=\mathbf{\pi}$. A sufficient condition is <span class="obsidian-red">detailed balance</span>: $$\pi_ip_{ij}=\pi_jp_{ji}\quad\text{for all }i,j,$$ because then $\sum_i\pi_ip_{ij}=\pi_j\sum_ip_{ji}=\pi_j$. A chain satisfying it is called reversible.</p>
+<p>A chain is irreducible if every state can be reached from every other, and aperiodic if the possible return times to a state have greatest common divisor $1$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Convergence of Markov Chains</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A finite, irreducible, aperiodic Markov chain has a unique stationary distribution $\mathbf{\pi}$, with all $\pi_i&gt;0$, and $P(X_n=j)\to\pi_j$ for every initial distribution. Moreover, for every function $g$, the time average converges with probability $1$: $$\frac1n\sum_{k=1}^ng(X_k)\to\sum_j\pi_jg(j).$$</p></div></div>
+<p>The second statement, the ergodic theorem, holds without aperiodicity. Since the largest eigenvalue of $P$ is $1$, the rate of convergence is governed by the second largest eigenvalue modulus.</p>
+<h3 id="poisson-process">Poisson Process</h3>
+<p>A counting process $N(t)$ is a <span class="obsidian-red">Poisson process</span> of rate $\lambda$ if $N(0)=0$, the numbers of events in disjoint intervals are independent, and $N(t+s)-N(s)\sim$ Poisson$(\lambda t)$. Equivalently, the times between successive events are independent Exponential$(\lambda)$ variables. Two further properties are used constantly:</p>
+<ul>
+<li>Superposition: the sum of independent Poisson processes of rates $\lambda_1,\lambda_2$ is a Poisson process of rate $\lambda_1+\lambda_2$.</li>
+<li>Thinning: keeping each event independently with probability $p$ gives a Poisson process of rate $p\lambda$.</li>
+</ul>
+<p>In continuous time, a Markov chain stays in state $i$ for an exponential time and then jumps; in the stationary state the probability flow out of each state equals the flow into it. This balance is how the models below are solved.</p>
+<h2 id="queueing-theory">Queueing Theory</h2>
+<h3 id="notation-explanation">Notation Explanation</h3>
+<p>In 1953, D.G.Kendall proposed a classification method for queueing theory:</p>
+<ol>
+<li>the distribution of the interval between successive customer arrivals ($X$)</li>
+<li>the distribution of service time ($Y$)</li>
+<li>the number of service counters ($Z$)</li>
+</ol>
+<p>We use Kendall’s notation: $X/Y/Z$</p>
+<p>Some common distribution notation:</p>
+<ul>
+<li>$M$: exponential distribution, which is like a Markov chain.</li>
+<li>$D$: deterministic</li>
+<li>$E_k$: k-stage Erlang distribution</li>
+<li>$GI$: the distribution of the general independent interval time</li>
+<li>$G$: the distribution of the general interval time</li>
+</ul>
+<p>In 1971, the notation was extended as: $X/Y/Z/A/B/C$, where the meanings of the first three items remains, and the meanings of the last three items are respectively:</p>
+<ol>
+<li>the restraint of the captivity ($N$)</li>
+<li>the number of ($m$)</li>
+<li>the rule of service, such as first come first service(FCFS), last come first service(LCFS).</li>
+</ol>
+<p>We only talk about the FCFS circumstance, so we omit the sixth item.</p>
+<h3 id="model-establishment">Model Establishment</h3>
+<p>We want to know the following index:</p>
+<ul>
+<li>average number of customers in the system ($L_s$)</li>
+<li>average number of customers in the queue ($L_q$)</li>
+<li>average waiting time of customers in the system ($W_s$)</li>
+<li>average waiting time of customers in the queue ($W_q$)</li>
+</ul>
+<p>We define $P_n(t)$ as the probability of $n$ service counters working at the $t$ moment. Given that $n$ is integer, we need to establish an equation, which is a differential equation with respect to $t$, and a difference equation with respect to $n$. The solution of the equation is the transient state solution, but solve this equation is really hard, so we usually solve the steady state solution: $$\lim_{t\rightarrow \infty} P_n(t)=P_n $$ We only need to make $P_n’(t)=0$.</p>
+<p>Let $P_n(t_1,t_2)$ be the probability of $n$ customers arrive in the interval time $[t_1,t_2)$. The arrival of customers is <span class="obsidian-red">Poisson Stream</span> if:</p>
+<ol>
+<li>In the non-overlapping interval time, the number of arrivals of customers is independent.</li>
+<li>$$P_1(t,t+\Delta t)=\lambda \Delta t+o(\Delta t)$$</li>
+<li>$$\sum_{n=2}^{\infty}P_n(t,t+\Delta t)=o(\Delta t)$$</li>
+</ol>
+<p>As a result, $$P_0(t,t+\Delta t)=1-\lambda \Delta t +o(\Delta t)$$</p>
+<p>$$P_n(t+\Delta t)=P_n(t)(1-\lambda \Delta t)+P_{n-1}(t)\lambda \Delta t+o(\Delta t)$$</p>
+<p>$$P_n’(t)=\lambda (P_{n-1}(t)-P_n(t))+o(\Delta t)/\Delta t$$ Let $\Delta t \rightarrow 0$, we can set up the following system of equations: $$\left\{\begin{matrix} \frac{\mathrm{d}P_n (t)}{\mathrm{d} t}=-\lambda P_n(t)+\lambda P_{n-1}(t),n\ge 1\\P_n(0)=0 \end{matrix}\right.$$ $$\left\{\begin{matrix} \frac{\mathrm{d}P_0 (t)}{\mathrm{d} t}=-\lambda P_0(t)\\P_0(0)=1 \end{matrix}\right.$$ The solution of the system of equations is $$P_n (t)=\frac{(\lambda t )^n}{n!}e^{-\lambda t},t&gt;0,n=0,1,2,\dots$$ It follows Poisson distribution.</p>
+<h3 id="m-m-1-model">$M/M/1$ Model</h3>
+<p>Let the time of service follow the exponential distribution with parameter $\mu$ and the system is unlimited ($M/M/1/\infty/\infty$). Similarly,</p>
+<p>$$\left\{\begin{matrix} \frac{\mathrm{d}P_0 (t)}{\mathrm{d} t}=-\lambda P_0(t)+\mu P_1(t)\\\frac{\mathrm{d}P_n (t)}{\mathrm{d} t}=-(\lambda+\mu) P_n(t)+\lambda P_{n-1}(t)+\mu P_{n+1}(t),n\ge 1\\P_n(0)=0 \end{matrix}\right.$$</p>
+<p>$$\left\{\begin{matrix} -\lambda P_0+\mu P_1=0\\ \lambda P_{n-1}+\mu P_{n+1}-(\lambda +\mu)P_n=0\\ \sum \limits_{n=0}^{\infty}P_n=1 \end{matrix}\right.$$ Let $\rho =\frac{\lambda}{\mu}&lt;1$, then $$P_n=(1-\rho)\rho^n$$ We can solve: $$L_s=\sum _{n=0}^{\infty} nP_n=\sum_{n=1}^{\infty}n(1-\rho)\rho^n=\frac{\rho}{1-\rho}=\frac{\lambda}{\mu-\lambda}$$ $$L_q=\sum _{n=1}^{\infty} (n-1)P_n=\sum_{n=1}^{\infty}nP_n-\sum_{n=1}^{\infty}P_n=L_s-\rho=\frac{\rho^2}{1-\rho}=\frac{\lambda^2}{\mu(\mu-\lambda)}$$ $$W_s=\frac{L_s}{\lambda}$$ $$W_q=\frac{L_q}{\lambda}$$ If the system is restrained ($M/M/1/N/\infty$), then $$\sum_{n=0}^N P_n=1$$ $$P_n=\frac{1-\rho}{1-\rho^{N+1}}\rho^N,\rho \ne 1,n\le N$$ $$L_s=\sum _{n=0}^{N} nP_n=\frac{\rho}{1-\rho}-\frac{(N+1)\rho^{N+1}}{1-\rho ^{N+1}},\rho \ne 1$$ $$L_q=\sum _{n=1}^{N} (n-1)P_n=L_s-(1-P_0)$$ $$W_s=\frac{L_s}{\mu (1-P_0)}=\frac{L_q}{\mu (1-P_N)}+\frac{1}{\mu}$$ $$W_q=W_s-\frac{1}{\mu}$$ If the system is restrained ($M/M/1/\infty/m$, or $M/M/1/m/m$), then we define the rate of effective arrival $\lambda_e$ as $$\lambda_e=\lambda (m-L_s)$$ As a result, $$\left\{\begin{matrix} \mu P_1=m\lambda P_0 \\ \mu P_{n+1} +(m+n-1)\lambda P_{n-1}=[(m-n)\lambda +\mu]P_n,1\le n\le m-1\\ \mu P_m=\lambda P_{m-1}\\\sum_{i=0}\limits^m P_i=1 \end{matrix}\right.$$ yields $$\left\{\begin{matrix} P_0=\frac{1}{\sum \limits_{i=0}^m\frac{m!}{(m-i)!}(\frac{\lambda}{\mu})^i} \\ P_n=\frac{m!}{(m-i)!}(\frac{\lambda}{\mu})^nP_0 \end{matrix}\right.$$</p>
+<p>$$L_s=m-\frac{\mu}{\lambda}(1-P_0)$$</p>
+<p>$$L_q=m-\frac{(\lambda+\mu)}{\lambda}(1-P_0)=L_s-(1-P_0)$$</p>
+<p>$$W_s=\frac{m}{\mu(1-P_0)}-\frac{1}{\lambda}$$</p>
+<p>$$W_q=W_s-\frac{1}{\mu}$$</p>
+<h3 id="m-m-c-model">$M/M/c$ Model</h3>
+<p>Let $$\rho=\frac{\lambda}{c\mu}$$ Then $$\left\{\begin{matrix} \mu P_1=\lambda P_0 \\ (n+1)\mu P_{n+1} +\lambda P_{n-1}=(\lambda +n\mu)P_n,1\le n\le c\\ c\mu P_{n+1}+\lambda P_{n-1}=(\lambda +c\mu)P_n,n&gt;c \end{matrix}\right.$$</p>
+<ul>
+<li>$M/M/c/\infty/\infty$</li>
+</ul>
+<p>$$\sum \limits_{n=0}^{\infty}P_n=1$$ $$\left\{\begin{matrix} P_0=[\sum \limits _{k=0}^{c-1}\frac{1}{k!}(\frac{\lambda}{\mu})^k+\frac{1}{c!}\frac{1}{1-\rho}(\frac{\lambda}{\mu})^c]^{-1}\\P_n=\left\{\begin{matrix}\frac{1}{n!}(\frac{\lambda}{\mu})^nP_0,n\le c\\\frac{1}{c!c^{n-c}}(\frac{\lambda}{\mu})^nP_0,n&gt; c\end{matrix}\right. \end{matrix}\right.$$ $$\left\{\begin{matrix} L_q=\sum \limits _{n=c+1}^{\infty}(n-c)P_n=\frac{(c\rho)^c}{c!(1-\rho)^2}P_0\\L_s=L_q+\frac{\lambda}{\mu}\\W_q=\frac{L_q}{\lambda}\\W_s=\frac{L_s}{\lambda} \end{matrix}\right.$$</p>
+<ul>
+<li>$M/M/c/N/\infty$</li>
+</ul>
+<p>$$\sum \limits_{n=0}^{N}P_n=1$$ $$\left\{\begin{matrix} P_0=[\sum \limits _{k=0}^{c}\frac{(c\rho)^k}{k!}+\frac{c^c}{c!}\frac{\rho(\rho^c-\rho^N)}{1-\rho}]^{-1}\\P_n=\left\{\begin{matrix}\frac{(c\rho)^n}{n!}P_0,n\le c\\\frac{c^c}{c!}\rho^nP_0,c\le n \le N\end{matrix}\right. \end{matrix}\right.$$ $$\left\{\begin{matrix} L_q=\frac{P_0 \rho(c\rho)^c}{c!(1-\rho)^2}[1-\rho^{N-c}-(N-c)\rho^{N-c}(1-\rho)]\\L_s=L_q+c\rho(1-P_N)\\W_q=\frac{L_q}{\lambda(1-P_N)}\\W_s=W_q+\frac{1}{\mu} \end{matrix}\right.$$</p>
+<ul>
+<li>$M/M/c/m/m$</li>
+</ul>
+<p>$$\left\{\begin{matrix} \mu P_1=\lambda P_0 \\ (n+1)\mu P_{n+1} +\lambda P_{n-1}=(\lambda +n\mu)P_n,1\le n\le c\\ c\mu P_{n+1}+\lambda P_{n-1}=(\lambda +c\mu)P_n,n&gt;c \end{matrix}\right.$$ $$\left\{\begin{matrix} P_0=[\sum \limits _{k=0}^{c}\frac{(c\rho)^k}{k!}+\frac{c^c}{c!}\frac{\rho(\rho^c-\rho^N)}{1-\rho}]^{-1}\\P_n=\left\{\begin{matrix}\frac{(c\rho)^n}{n!}P_0,n\le c\\\frac{c^c}{c!}\rho^nP_0,c\le n \le N\end{matrix}\right. \end{matrix}\right.$$ $$\left\{\begin{matrix} L_q=\frac{P_0 \rho(c\rho)^c}{c!(1-\rho)^2}[1-\rho^{N-c}-(N-c)\rho^{N-c}(1-\rho)]\\L_s=L_q+c\rho(1-P_N)\\W_q=\frac{L_q}{\lambda(1-P_N)}\\W_s=W_q+\frac{1}{\mu} \end{matrix}\right.$$</p>
+<h3 id="m-g-1-infty-infty-model">$M/G/1/\infty/\infty$ Model</h3>
+<p>Pollaczek-Khintchine formula $$L_s=\rho+\frac{\rho^2+\lambda^2 Var[T]}{2(1-\rho )},\rho=\lambda \mathbb{E}[T]$$ $$L_s=\rho+L_q$$ $$W_s=\frac{L_s}{\lambda}$$ $$W_q=\frac{L_q}{\lambda}$$</p>
+<ul>
+<li>$M/D/1$ Model</li>
+</ul>
+<p>$$Var[T]=0$$</p>
+<ul>
+<li>$M/E_k/1$ Model</li>
+</ul>
+<p>$$Var[T]=\frac{1}{k\mu^2}$$</p>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"probability-space-and-conditional-probability","level":1,"text":"Probability Space and Conditional Probability"},{"id":"random-variables-and-distributions","level":1,"text":"Random Variables and Distributions"},{"id":"mathematical-expectation-and-variance","level":1,"text":"Mathematical Expectation and Variance"},{"id":"multivariate-normal-distribution","level":1,"text":"Multivariate Normal Distribution"},{"id":"limit-theorems","level":1,"text":"Limit Theorems"},{"id":"markov-chains","level":1,"text":"Markov Chains"},{"id":"poisson-process","level":2,"text":"Poisson Process"},{"id":"queueing-theory","level":1,"text":"Queueing Theory"},{"id":"notation-explanation","level":2,"text":"Notation Explanation"},{"id":"model-establishment","level":2,"text":"Model Establishment"},{"id":"m-m-1-model","level":2,"text":"$M/M/1$ Model"},{"id":"m-m-c-model","level":2,"text":"$M/M/c$ Model"},{"id":"m-g-1-infty-infty-model","level":2,"text":"$M/G/1/\\infty/\\infty$ Model"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# Probability Space and Conditional Probability
+
+A <span style="color: red;">probability space</span> is a triple $(\Omega,\mathcal F,P)$: a sample space $\Omega$, a collection $\mathcal F$ of events (subsets of $\Omega$ closed under complements and countable unions), and a function $P:\mathcal F\to[0,1]$ satisfying Kolmogorov's axioms
+
+1. $P(A)\ge0$;
+2. $P(\Omega)=1$;
+3. $P\big(\bigcup_iA_i\big)=\sum_iP(A_i)$ for countably many pairwise disjoint events.
+
+Consequences: $P(A^c)=1-P(A)$, $P(A\cup B)=P(A)+P(B)-P(A\cap B)$, and the union bound $P\big(\bigcup_iA_i\big)\le\sum_iP(A_i)$.
+
+For $P(B)>0$, the <span style="color: red;">conditional probability</span> of $A$ given $B$ is
+$$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$
+Events are <span style="color: red;">independent</span> if $P(A\cap B)=P(A)P(B)$, equivalently $P(A\mid B)=P(A)$. Pairwise independence of several events does not imply mutual independence.
+
+>[!THEOREM] Law of Total Probability and Bayes' Theorem
+>If $B_1,B_2,\dots$ partition $\Omega$ with $P(B_i)>0$, then
+>$$P(A)=\sum_iP(A\mid B_i)P(B_i),\qquad \boxed{P(B_k\mid A)=\frac{P(A\mid B_k)P(B_k)}{\sum_iP(A\mid B_i)P(B_i)}}$$
+
+>[!PROOF]
+>$A$ is the disjoint union of the $A\cap B_i$, so $P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)P(B_i)$. Then $P(B_k\mid A)=P(A\cap B_k)/P(A)$. $\square$
+
+>[!EXAMPLE]
+>A detector fires on $99\%$ of true targets and on $5\%$ of non-targets, and $1\%$ of the cells contain a target. Given that the detector fired,
+>$$P(\text{target}\mid\text{fire})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac16.$$
+>With a low base rate, most detections are false even for a sensitive detector.
+
+# Random Variables and Distributions
+
+A <span style="color: red;">random variable</span> is a function $X:\Omega\to\mathbb R$ such that $\{X\le x\}$ is an event for every $x$. Its distribution function is $F(x)=P(X\le x)$, which is nondecreasing and right-continuous with $F(-\infty)=0$, $F(+\infty)=1$. A discrete variable has a probability mass function $p(x)=P(X=x)$; a continuous one has a density $f=F'$, with $P(a<X\le b)=\int_a^bf(x)\,\mathrm{d}x$.
+
+| Distribution | Mass function or density | Mean | Variance |
+| --- | --- | --- | --- |
+| Bernoulli$(p)$ | $p^x(1-p)^{1-x}$, $x\in\{0,1\}$ | $p$ | $p(1-p)$ |
+| Binomial$(n,p)$ | $\binom nxp^x(1-p)^{n-x}$ | $np$ | $np(1-p)$ |
+| Geometric$(p)$ | $(1-p)^{x-1}p$, $x\ge1$ | $\frac1p$ | $\frac{1-p}{p^2}$ |
+| Poisson$(\lambda)$ | $e^{-\lambda}\frac{\lambda^x}{x!}$ | $\lambda$ | $\lambda$ |
+| Uniform$(a,b)$ | $\frac{1}{b-a}$ on $[a,b]$ | $\frac{a+b}{2}$ | $\frac{(b-a)^2}{12}$ |
+| Exponential$(\lambda)$ | $\lambda e^{-\lambda x}$, $x\ge0$ | $\frac1\lambda$ | $\frac1{\lambda^2}$ |
+| Normal $N(\mu,\sigma^2)$ | $\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}$ | $\mu$ | $\sigma^2$ |
+| Gamma$(\alpha,\beta)$ | $\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}$, $x>0$ | $\frac\alpha\beta$ | $\frac{\alpha}{\beta^2}$ |
+| Beta$(a,b)$ | $\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1}$ on $[0,1]$ | $\frac{a}{a+b}$ | $\frac{ab}{(a+b)^2(a+b+1)}$ |
+
+The Poisson distribution is the limit of Binomial$(n,\lambda/n)$ as $n\to\infty$. The exponential distribution is memoryless, $P(X>s+t\mid X>s)=P(X>t)$, and it is the only continuous distribution with this property.
+
+For two variables, the joint density $f(x,y)$ gives the marginal $f_X(x)=\int f(x,y)\,\mathrm{d}y$ and the conditional density $f_{Y\mid X}(y\mid x)=f(x,y)/f_X(x)$. $X$ and $Y$ are independent if and only if $f(x,y)=f_X(x)f_Y(y)$. If $Y=g(X)$ with $g$ monotone and differentiable, then
+$$f_Y(y)=f_X\big(g^{-1}(y)\big)\left|\frac{\mathrm{d}}{\mathrm{d}y}g^{-1}(y)\right|,$$
+and in several dimensions the derivative is replaced by the absolute value of the Jacobian determinant. The sum of independent variables has the density $f_{X+Y}=f_X*f_Y$.
+
+# Mathematical Expectation and Variance
+
+The <span style="color: red;">expectation</span> of $X$ is
+$$E[X]=\sum_xx\,p(x)\qquad\text{or}\qquad E[X]=\int_{-\infty}^\infty xf(x)\,\mathrm{d}x,$$
+when the sum or integral converges absolutely, and $E[g(X)]=\int g(x)f(x)\,\mathrm{d}x$. Expectation is linear, $E[aX+bY]=aE[X]+bE[Y]$, with no independence required; if $X$ and $Y$ are independent, $E[XY]=E[X]E[Y]$.
+
+The <span style="color: red;">variance</span> and covariance are
+$$\operatorname{Var}(X)=E\big[(X-E[X])^2\big]=E[X^2]-E[X]^2,\qquad \operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y].$$
+Then $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$ and
+$$\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).$$
+The correlation coefficient $\rho=\dfrac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}$ satisfies $|\rho|\le1$ by the Cauchy–Schwarz inequality in [Inner Product Spaces](algebra.html#inner-product-spaces). Independent variables are uncorrelated, but not conversely: for $X\sim N(0,1)$ and $Y=X^2$, $\operatorname{Cov}(X,Y)=E[X^3]=0$.
+
+For a random vector $\mathbf X$, the mean vector is $\mathbf{\mu}=E[\mathbf X]$ and the covariance matrix is $\Sigma=E\big[(\mathbf X-\mathbf{\mu})(\mathbf X-\mathbf{\mu})^\top\big]$, which is symmetric positive semidefinite. For a fixed matrix $A$,
+$$E[A\mathbf X]=A\mathbf{\mu},\qquad \operatorname{Cov}(A\mathbf X)=A\Sigma A^\top.$$
+
+>[!THEOREM] Markov and Chebyshev Inequalities
+>If $X\ge0$ and $a>0$, then $P(X\ge a)\le\dfrac{E[X]}{a}$. For any $X$ with finite variance and $\varepsilon>0$,
+>$$P\big(|X-E[X]|\ge\varepsilon\big)\le\frac{\operatorname{Var}(X)}{\varepsilon^2}.$$
+
+>[!PROOF]
+>Since $X\ge a\,\mathbf 1_{\{X\ge a\}}$, taking expectations gives $E[X]\ge aP(X\ge a)$. Applying this to $(X-E[X])^2$ with $a=\varepsilon^2$ gives the second inequality. $\square$
+
+The conditional expectation $E[X\mid Y]$ is the function of $Y$ equal to $\int xf_{X\mid Y}(x\mid y)\,\mathrm{d}x$ at $Y=y$. It satisfies the tower law and the law of total variance:
+$$E\big[E[X\mid Y]\big]=E[X],\qquad \operatorname{Var}(X)=E\big[\operatorname{Var}(X\mid Y)\big]+\operatorname{Var}\big(E[X\mid Y]\big).$$
+
+The moment generating function $M_X(t)=E[e^{tX}]$ and the <span style="color: red;">characteristic function</span> $\varphi_X(t)=E[e^{itX}]$ determine the distribution; the latter always exists. $M_X^{(k)}(0)=E[X^k]$, and for independent variables $\varphi_{X+Y}=\varphi_X\varphi_Y$. For $N(\mu,\sigma^2)$, $\varphi(t)=e^{i\mu t-\sigma^2t^2/2}$.
+
+# Multivariate Normal Distribution
+
+A random vector $\mathbf X\in\mathbb R^n$ has the <span style="color: red;">multivariate normal distribution</span> $N(\mathbf{\mu},\Sigma)$, with $\Sigma$ positive definite, if its density is
+$$f(\mathbf x)=\frac{1}{(2\pi)^{n/2}\sqrt{\det\Sigma}}\exp\Big[-\frac12(\mathbf x-\mathbf{\mu})^\top\Sigma^{-1}(\mathbf x-\mathbf{\mu})\Big].$$
+Equivalently, $\mathbf X=\mathbf{\mu}+L\mathbf Z$ where $LL^\top=\Sigma$ and the components of $\mathbf Z$ are independent $N(0,1)$.
+
+- Affine maps: $A\mathbf X+\mathbf b\sim N(A\mathbf{\mu}+\mathbf b,A\Sigma A^\top)$. In particular every linear combination of the components is normal.
+- For jointly normal variables, uncorrelated implies independent.
+- The level sets of $f$ are ellipsoids whose axes are the eigenvectors of $\Sigma$, with semi-axes proportional to the square roots of its eigenvalues, by the spectral theorem in [Hermitian Operators](algebra.html#hermitian-operators).
+
+Partition $\mathbf X=(\mathbf X_1,\mathbf X_2)$ with the corresponding blocks $\mathbf{\mu}_i$, $\Sigma_{ij}$. The marginal of $\mathbf X_1$ is $N(\mathbf{\mu}_1,\Sigma_{11})$, and the conditional distribution is again normal:
+$$\boxed{\mathbf X_1\mid\mathbf X_2=\mathbf x_2\ \sim\ N\Big(\mathbf{\mu}_1+\Sigma_{12}\Sigma_{22}^{-1}(\mathbf x_2-\mathbf{\mu}_2),\ \Sigma_{11}-\Sigma_{12}\Sigma_{22}^{-1}\Sigma_{21}\Big)}$$
+The conditional mean is linear in $\mathbf x_2$ and the conditional covariance does not depend on $\mathbf x_2$. This formula is the basis of linear regression, Kriging and Gaussian process prediction.
+
+# Limit Theorems
+
+Let $X_1,X_2,\dots$ be independent and identically distributed with mean $\mu$ and variance $\sigma^2<\infty$, and $\bar X_n=\frac1n\sum_{i=1}^nX_i$. Then $E[\bar X_n]=\mu$ and $\operatorname{Var}(\bar X_n)=\sigma^2/n$.
+
+>[!THEOREM] Weak Law of Large Numbers
+>For every $\varepsilon>0$, $P\big(|\bar X_n-\mu|\ge\varepsilon\big)\to0$ as $n\to\infty$.
+
+>[!PROOF]
+>By Chebyshev's inequality, $P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\dfrac{\sigma^2}{n\varepsilon^2}\to0$. $\square$
+
+The strong law states more: $\bar X_n\to\mu$ with probability $1$, and it needs only $E|X_1|<\infty$.
+
+>[!THEOREM] Central Limit Theorem
+>$$\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\ \xrightarrow{\ d\ }\ N(0,1).$$
+
+>[!PROOF]
+>Let $Y_i=(X_i-\mu)/\sigma$, with characteristic function $\varphi(t)=1-\frac{t^2}{2}+o(t^2)$, since $E[Y_i]=0$ and $E[Y_i^2]=1$. The characteristic function of $\frac{1}{\sqrt n}\sum_iY_i$ is
+>$$\varphi\Big(\frac{t}{\sqrt n}\Big)^n=\Big(1-\frac{t^2}{2n}+o\Big(\frac1n\Big)\Big)^n\to e^{-t^2/2},$$
+>the characteristic function of $N(0,1)$. By Lévy's continuity theorem, pointwise convergence of characteristic functions implies convergence in distribution. $\square$
+
+So the error of a sample mean is of order $\sigma/\sqrt n$ and approximately normal, whatever the distribution of the $X_i$, provided the variance is finite. The theorem fails for heavy-tailed distributions such as the Cauchy distribution, whose sample mean has the same distribution as a single observation.
+
+>[!EXAMPLE]
+>For $X\sim$ Binomial$(100,\frac12)$, the exact value is $P(X\ge60)=0.0284$. The normal approximation with mean $50$, standard deviation $5$ and continuity correction gives $1-\Phi\big(\frac{59.5-50}{5}\big)=1-\Phi(1.9)=0.0287$.
+
+# Markov Chains
+
+A sequence $X_0,X_1,\dots$ with values in a countable state space is a <span style="color: red;">Markov chain</span> if the future depends on the past only through the present:
+$$P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)=P(X_{n+1}=j\mid X_n=i)=p_{ij}.$$
+The transition matrix $P=(p_{ij})$ has nonnegative entries and row sums $1$. If $\mathbf{\pi}^{(n)}$ is the row vector of the distribution of $X_n$, then $\mathbf{\pi}^{(n+1)}=\mathbf{\pi}^{(n)}P$, so $\mathbf{\pi}^{(n)}=\mathbf{\pi}^{(0)}P^n$ (the Chapman–Kolmogorov equations).
+
+A distribution $\mathbf{\pi}$ is <span style="color: red;">stationary</span> if $\mathbf{\pi} P=\mathbf{\pi}$. A sufficient condition is <span style="color: red;">detailed balance</span>:
+$$\pi_ip_{ij}=\pi_jp_{ji}\quad\text{for all }i,j,$$
+because then $\sum_i\pi_ip_{ij}=\pi_j\sum_ip_{ji}=\pi_j$. A chain satisfying it is called reversible.
+
+A chain is irreducible if every state can be reached from every other, and aperiodic if the possible return times to a state have greatest common divisor $1$.
+
+>[!THEOREM] Convergence of Markov Chains
+>A finite, irreducible, aperiodic Markov chain has a unique stationary distribution $\mathbf{\pi}$, with all $\pi_i>0$, and $P(X_n=j)\to\pi_j$ for every initial distribution. Moreover, for every function $g$, the time average converges with probability $1$:
+>$$\frac1n\sum_{k=1}^ng(X_k)\to\sum_j\pi_jg(j).$$
+
+The second statement, the ergodic theorem, holds without aperiodicity. Since the largest eigenvalue of $P$ is $1$, the rate of convergence is governed by the second largest eigenvalue modulus.
+
+## Poisson Process
+
+A counting process $N(t)$ is a <span style="color: red;">Poisson process</span> of rate $\lambda$ if $N(0)=0$, the numbers of events in disjoint intervals are independent, and $N(t+s)-N(s)\sim$ Poisson$(\lambda t)$. Equivalently, the times between successive events are independent Exponential$(\lambda)$ variables. Two further properties are used constantly:
+
+- Superposition: the sum of independent Poisson processes of rates $\lambda_1,\lambda_2$ is a Poisson process of rate $\lambda_1+\lambda_2$.
+- Thinning: keeping each event independently with probability $p$ gives a Poisson process of rate $p\lambda$.
+
+In continuous time, a Markov chain stays in state $i$ for an exponential time and then jumps; in the stationary state the probability flow out of each state equals the flow into it. This balance is how the models below are solved.
+
+# Queueing Theory
+
+## Notation Explanation
+
+In 1953, D.G.Kendall proposed a classification method for queueing theory:
+1. the distribution of the interval between successive customer arrivals ($X$) 
+2. the distribution of service time ($Y$)
+3. the number of service counters ($Z$)
+We use Kendall’s notation: $X/Y/Z$ 
+
+Some common distribution notation:
+- $M$: exponential distribution, which is like a Markov chain.
+- $D$: deterministic
+- $E_k$: k-stage Erlang distribution
+- $GI$: the distribution of the general independent interval time
+- $G$: the distribution of the general interval time
+
+In 1971, the notation was extended as: $X/Y/Z/A/B/C$, where the meanings of the first three items remains, and the meanings of the last three items are respectively:
+4. the restraint of the captivity ($N$)
+5. the number of ($m$)
+6. the rule of service, such as first come first service(FCFS), last come first service(LCFS).
+
+We only talk about the FCFS circumstance, so we omit the sixth item.
+## Model Establishment
+
+We want to know the following index:
+- average number of customers in the system ($L_s$)
+- average number of customers in the queue ($L_q$)
+- average waiting time of customers in the system ($W_s$)
+- average waiting time of customers in the queue ($W_q$)
+
+We define $P_n(t)$ as the probability of $n$ service counters working at the $t$ moment. Given that $n$ is integer, we need to establish an equation, which is a differential equation with respect to $t$, and a difference equation with respect to $n$. The solution of the equation is the transient state solution, but solve this equation is really hard, so we usually solve the steady state solution: 
+$$\lim_{t\rightarrow \infty} P_n(t)=P_n $$
+We only need to make $P_n’(t)=0$.
+
+Let $P_n(t_1,t_2)$ be the probability of $n$ customers arrive in the interval time $[t_1,t_2)$. The arrival of customers is <span style="color: red;">Poisson Stream</span> if: 
+1. In the non-overlapping interval time, the number of arrivals of customers is independent.
+2. $$P_1(t,t+\Delta t)=\lambda \Delta t+o(\Delta t)$$
+3. $$\sum_{n=2}^{\infty}P_n(t,t+\Delta t)=o(\Delta t)$$
+As a result,
+$$P_0(t,t+\Delta t)=1-\lambda \Delta t +o(\Delta t)$$
+
+$$P_n(t+\Delta t)=P_n(t)(1-\lambda \Delta t)+P_{n-1}(t)\lambda \Delta t+o(\Delta t)$$
+
+$$P_n’(t)=\lambda (P_{n-1}(t)-P_n(t))+o(\Delta t)/\Delta t$$
+Let $\Delta t \rightarrow 0$, we can set up the following system of equations:
+$$\left\{\begin{matrix}
+ \frac{\mathrm{d}P_n (t)}{\mathrm{d} t}=-\lambda P_n(t)+\lambda P_{n-1}(t),n\ge 1\\P_n(0)=0
+\end{matrix}\right.$$
+$$\left\{\begin{matrix}
+ \frac{\mathrm{d}P_0 (t)}{\mathrm{d} t}=-\lambda P_0(t)\\P_0(0)=1
+\end{matrix}\right.$$
+The solution of the system of equations is
+$$P_n (t)=\frac{(\lambda t )^n}{n!}e^{-\lambda t},t>0,n=0,1,2,\dots$$
+It follows Poisson distribution.
+## $M/M/1$ Model
+
+Let the time of service follow the exponential distribution with parameter $\mu$ and the system is unlimited ($M/M/1/\infty/\infty$). Similarly,
+
+$$\left\{\begin{matrix}
+ \frac{\mathrm{d}P_0 (t)}{\mathrm{d} t}=-\lambda P_0(t)+\mu P_1(t)\\\frac{\mathrm{d}P_n (t)}{\mathrm{d} t}=-(\lambda+\mu) P_n(t)+\lambda P_{n-1}(t)+\mu P_{n+1}(t),n\ge 1\\P_n(0)=0
+\end{matrix}\right.$$
+
+$$\left\{\begin{matrix}
+-\lambda P_0+\mu P_1=0\\ \lambda P_{n-1}+\mu P_{n+1}-(\lambda +\mu)P_n=0\\ \sum \limits_{n=0}^{\infty}P_n=1
+\end{matrix}\right.$$
+Let $\rho =\frac{\lambda}{\mu}<1$, then
+$$P_n=(1-\rho)\rho^n$$
+We can solve:
+$$L_s=\sum _{n=0}^{\infty} nP_n=\sum_{n=1}^{\infty}n(1-\rho)\rho^n=\frac{\rho}{1-\rho}=\frac{\lambda}{\mu-\lambda}$$
+$$L_q=\sum _{n=1}^{\infty} (n-1)P_n=\sum_{n=1}^{\infty}nP_n-\sum_{n=1}^{\infty}P_n=L_s-\rho=\frac{\rho^2}{1-\rho}=\frac{\lambda^2}{\mu(\mu-\lambda)}$$
+$$W_s=\frac{L_s}{\lambda}$$
+$$W_q=\frac{L_q}{\lambda}$$
+If the system is restrained ($M/M/1/N/\infty$), then 
+$$\sum_{n=0}^N P_n=1$$
+$$P_n=\frac{1-\rho}{1-\rho^{N+1}}\rho^N,\rho \ne 1,n\le N$$
+$$L_s=\sum _{n=0}^{N} nP_n=\frac{\rho}{1-\rho}-\frac{(N+1)\rho^{N+1}}{1-\rho ^{N+1}},\rho \ne 1$$
+$$L_q=\sum _{n=1}^{N} (n-1)P_n=L_s-(1-P_0)$$
+$$W_s=\frac{L_s}{\mu (1-P_0)}=\frac{L_q}{\mu (1-P_N)}+\frac{1}{\mu}$$
+$$W_q=W_s-\frac{1}{\mu}$$
+If the system is restrained ($M/M/1/\infty/m$, or $M/M/1/m/m$), then we define the rate of effective arrival $\lambda_e$ as 
+$$\lambda_e=\lambda (m-L_s)$$
+As a result,
+$$\left\{\begin{matrix}
+\mu P_1=m\lambda P_0 \\ \mu P_{n+1} +(m+n-1)\lambda P_{n-1}=[(m-n)\lambda +\mu]P_n,1\le n\le m-1\\ \mu P_m=\lambda P_{m-1}\\\sum_{i=0}\limits^m P_i=1
+\end{matrix}\right.$$
+ yields
+$$\left\{\begin{matrix}
+P_0=\frac{1}{\sum \limits_{i=0}^m\frac{m!}{(m-i)!}(\frac{\lambda}{\mu})^i} \\ P_n=\frac{m!}{(m-i)!}(\frac{\lambda}{\mu})^nP_0
+\end{matrix}\right.$$
+
+$$L_s=m-\frac{\mu}{\lambda}(1-P_0)$$
+
+$$L_q=m-\frac{(\lambda+\mu)}{\lambda}(1-P_0)=L_s-(1-P_0)$$
+ 
+$$W_s=\frac{m}{\mu(1-P_0)}-\frac{1}{\lambda}$$
+ 
+$$W_q=W_s-\frac{1}{\mu}$$
+## $M/M/c$ Model
+
+Let
+$$\rho=\frac{\lambda}{c\mu}$$
+Then
+$$\left\{\begin{matrix}
+\mu P_1=\lambda P_0 \\ (n+1)\mu P_{n+1} +\lambda P_{n-1}=(\lambda +n\mu)P_n,1\le n\le c\\ c\mu P_{n+1}+\lambda P_{n-1}=(\lambda +c\mu)P_n,n>c
+\end{matrix}\right.$$
+- $M/M/c/\infty/\infty$
+$$\sum \limits_{n=0}^{\infty}P_n=1$$
+$$\left\{\begin{matrix}
+P_0=[\sum \limits _{k=0}^{c-1}\frac{1}{k!}(\frac{\lambda}{\mu})^k+\frac{1}{c!}\frac{1}{1-\rho}(\frac{\lambda}{\mu})^c]^{-1}\\P_n=\left\{\begin{matrix}\frac{1}{n!}(\frac{\lambda}{\mu})^nP_0,n\le c\\\frac{1}{c!c^{n-c}}(\frac{\lambda}{\mu})^nP_0,n> c\end{matrix}\right.
+\end{matrix}\right.$$
+$$\left\{\begin{matrix}
+L_q=\sum \limits _{n=c+1}^{\infty}(n-c)P_n=\frac{(c\rho)^c}{c!(1-\rho)^2}P_0\\L_s=L_q+\frac{\lambda}{\mu}\\W_q=\frac{L_q}{\lambda}\\W_s=\frac{L_s}{\lambda}
+\end{matrix}\right.$$
+- $M/M/c/N/\infty$
+$$\sum \limits_{n=0}^{N}P_n=1$$
+$$\left\{\begin{matrix}
+P_0=[\sum \limits _{k=0}^{c}\frac{(c\rho)^k}{k!}+\frac{c^c}{c!}\frac{\rho(\rho^c-\rho^N)}{1-\rho}]^{-1}\\P_n=\left\{\begin{matrix}\frac{(c\rho)^n}{n!}P_0,n\le c\\\frac{c^c}{c!}\rho^nP_0,c\le n \le N\end{matrix}\right.
+\end{matrix}\right.$$
+$$\left\{\begin{matrix}
+L_q=\frac{P_0 \rho(c\rho)^c}{c!(1-\rho)^2}[1-\rho^{N-c}-(N-c)\rho^{N-c}(1-\rho)]\\L_s=L_q+c\rho(1-P_N)\\W_q=\frac{L_q}{\lambda(1-P_N)}\\W_s=W_q+\frac{1}{\mu}
+\end{matrix}\right.$$
+- $M/M/c/m/m$
+$$\left\{\begin{matrix}
+\mu P_1=\lambda P_0 \\ (n+1)\mu P_{n+1} +\lambda P_{n-1}=(\lambda +n\mu)P_n,1\le n\le c\\ c\mu P_{n+1}+\lambda P_{n-1}=(\lambda +c\mu)P_n,n>c
+\end{matrix}\right.$$
+$$\left\{\begin{matrix}
+P_0=[\sum \limits _{k=0}^{c}\frac{(c\rho)^k}{k!}+\frac{c^c}{c!}\frac{\rho(\rho^c-\rho^N)}{1-\rho}]^{-1}\\P_n=\left\{\begin{matrix}\frac{(c\rho)^n}{n!}P_0,n\le c\\\frac{c^c}{c!}\rho^nP_0,c\le n \le N\end{matrix}\right.
+\end{matrix}\right.$$
+$$\left\{\begin{matrix}
+L_q=\frac{P_0 \rho(c\rho)^c}{c!(1-\rho)^2}[1-\rho^{N-c}-(N-c)\rho^{N-c}(1-\rho)]\\L_s=L_q+c\rho(1-P_N)\\W_q=\frac{L_q}{\lambda(1-P_N)}\\W_s=W_q+\frac{1}{\mu}
+\end{matrix}\right.$$
+
+## $M/G/1/\infty/\infty$ Model
+
+Pollaczek-Khintchine formula
+$$L_s=\rho+\frac{\rho^2+\lambda^2 Var[T]}{2(1-\rho )},\rho=\lambda \mathbb{E}[T]$$
+$$L_s=\rho+L_q$$
+$$W_s=\frac{L_s}{\lambda}$$
+$$W_q=\frac{L_q}{\lambda}$$
+- $M/D/1$ Model 
+  $$Var[T]=0$$
+- $M/E_k/1$ Model 
+  $$Var[T]=\frac{1}{k\mu^2}$$
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

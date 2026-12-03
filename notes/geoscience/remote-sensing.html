@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Remote Sensing, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Remote Sensing | Yang">
+    <meta property="og:description" content="Study notes by Yang on Remote Sensing, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/geoscience/remote-sensing.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Remote Sensing | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Remote Sensing, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Remote Sensing | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../geoscience.html" class="article-back-link">&larr; Geoscience</a>
+            <h1>Remote Sensing</h1>
+            <p>Note about Remote Sensing.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Thermal Infrared</span>
+                    <span>Radar</span>
+                    <span>Spectroscopy</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>What physical quantity does each kind of instrument measure, and which property of the surface controls it?</li>
+<li>How deep below the surface does each measurement sense?</li>
+<li>Over what area does one measurement average, and what does that do to a mixed scene?</li>
+<li>Which different surfaces produce the same signal?</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Technique</th><th>Wavelength or energy</th><th>Measured quantity</th><th>Sensing depth</th><th>Main ambiguity</th></tr></thead><tbody><tr><td>Reflectance spectroscopy</td><td>$0.3$–$3\ \mu$m</td><td>Reflected sunlight versus wavelength</td><td>Micrometres to millimetres</td><td>Grain size, illumination, thermal emission</td></tr><tr><td>Thermal infrared</td><td>$7$–$400\ \mu$m</td><td>Emitted radiance</td><td>Thermal skin depth, centimetres to decimetres</td><td>Subpixel temperature mixing, emissivity</td></tr><tr><td>Radar</td><td>Centimetres to metres</td><td>Backscattered power and polarization</td><td>About ten wavelengths in dry regolith</td><td>Roughness and rocks versus volume scattering</td></tr><tr><td>Neutron spectroscopy</td><td>Thermal to MeV neutrons</td><td>Leakage neutron flux</td><td>About one metre</td><td>Hydrogen form, composition, wide footprint</td></tr><tr><td>Gamma-ray spectroscopy</td><td>$0.2$–$10$ MeV</td><td>Line intensities</td><td>Tens of centimetres</td><td>Low count rates, wide footprint</td></tr><tr><td>Laser altimetry</td><td>One wavelength, e.g. $1064$ nm</td><td>Range and return energy</td><td>Surface</td><td>Albedo causes other than frost</td></tr></tbody></table></div>
+<h2 id="radiometric-quantities">Radiometric Quantities</h2>
+<p><span class="obsidian-red">Radiance</span> $L$ is the power per unit projected area and unit solid angle travelling in a given direction, in W m$^{-2}$ sr$^{-1}$; spectral radiance $L_\lambda$ is radiance per unit wavelength. In empty space radiance is constant along a ray, which is why it is the quantity a calibrated imaging instrument reports. <span class="obsidian-red">Irradiance</span> $E$ is the power received per unit area from all directions, in W m$^{-2}$: $$E=\int L\cos\theta\,\mathrm{d}\Omega.$$ A surface whose radiance is the same in all directions is called Lambertian; it emits or reflects a total flux $M=\pi L$ per unit area.</p>
+<p>The spectral radiance of a black body at temperature $T$ is given by <span class="obsidian-red">Planck&#039;s law</span>: $$\boxed{B_\lambda(T)=\frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda k_BT}-1}}$$</p>
+<ul>
+<li>Wien&#039;s displacement law: the maximum of $B_\lambda$ lies at $\lambda_{\max}T=2898\ \mu\text{m K}$. That is $0.50\ \mu$m for the Sun at $5772$ K, $9.7\ \mu$m at $300$ K, $29\ \mu$m at $100$ K and $72\ \mu$m at $40$ K.</li>
+<li>Stefan–Boltzmann law: integrating over wavelength and over the hemisphere, $M=\sigma T^4$ with $\sigma=5.67\times10^{-8}$ W m$^{-2}$ K$^{-4}$. A surface at $390$ K emits $1312$ W m$^{-2}$, at $100$ K only $5.7$ W m$^{-2}$, and at $40$ K $0.15$ W m$^{-2}$.</li>
+<li>Rayleigh–Jeans limit: for $hc/\lambda k_BT\ll1$, $B_\lambda\approx\dfrac{2ck_BT}{\lambda^4}$, linear in $T$. In the opposite (Wien) limit, $B_\lambda\approx\dfrac{2hc^2}{\lambda^5}e^{-hc/\lambda k_BT}$ depends on temperature exponentially.</li>
+</ul>
+<p>A real surface emits $L_\lambda=\varepsilon_\lambda B_\lambda(T)$, where the <span class="obsidian-red">emissivity</span> satisfies $0\le\varepsilon_\lambda\le1$. Kirchhoff&#039;s law states that, in thermal equilibrium, emissivity equals absorptivity at each wavelength and direction. For an opaque surface this gives $$\varepsilon_\lambda=1-r_\lambda,$$ with $r_\lambda$ the hemispherical reflectance: good reflectors are poor emitters.</p>
+<h2 id="thermal-infrared-remote-sensing">Thermal Infrared Remote Sensing</h2>
+<p>A radiometer measures the radiance in each channel $c$, a weighted integral over the channel&#039;s spectral response $S_c(\lambda)$: $$L_c=\int\varepsilon_\lambda B_\lambda(T)S_c(\lambda)\,\mathrm{d}\lambda.$$ The <span class="obsidian-red">brightness temperature</span> $T_b$ is the temperature of the black body that would give the measured radiance, $B_\lambda(T_b)=L_\lambda$: $$T_b=\frac{hc}{\lambda k_B}\left[\ln\Big(1+\frac{2hc^2}{\lambda^5L_\lambda}\Big)\right]^{-1}.$$ It equals the physical temperature only for a black, isothermal scene.</p>
+<h3 id="subpixel-temperature-mixing">Subpixel Temperature Mixing</h3>
+<p>A field of view containing several temperatures has radiance equal to the area-weighted sum of the component radiances. Because $B_\lambda$ is nonlinear in $T$, the brightness temperature of the mixture is not the mean temperature, and it depends on the wavelength.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A scene is half at $100$ K and half at $250$ K. The arithmetic mean is $175$ K and the bolometric temperature $\big(\frac{100^4+250^4}{2}\big)^{1/4}$ is $212$ K. The brightness temperature is</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Wavelength</th><th>$8\ \mu$m</th><th>$13\ \mu$m</th><th>$25\ \mu$m</th><th>$100\ \mu$m</th><th>$300\ \mu$m</th></tr></thead><tbody><tr><td>$T_b$</td><td>$228$ K</td><td>$217$ K</td><td>$197$ K</td><td>$177$ K</td><td>$175$ K</td></tr></tbody></table></div>
+<p>Short wavelengths see almost only the warm half; long wavelengths, in the Rayleigh–Jeans regime, approach the area mean.</p></div></div>
+<p>Two consequences follow. A spread of brightness temperatures across channels is a measurement of subpixel temperature contrast, caused by slopes, shadows, rocks or roughness. And radiances must be averaged before conversion to temperature: averaging brightness temperatures is biased.</p>
+<p>Cold scenes are difficult for a second reason. At $8\ \mu$m the radiance at $50$ K is $10^{-13}$ of its value at $300$ K, so short channels record only noise, while at $200\ \mu$m the ratio is $0.08$. Temperatures of a few tens of kelvin can be measured only in the far infrared, where calibration offsets and the wide field of view dominate the error.</p>
+<h3 id="surface-energy-balance-and-thermal-inertia">Surface Energy Balance and Thermal Inertia</h3>
+<p>For an airless body, the surface temperature is set by $$(1-A)S\cos i+Q_{\text{scattered}}+Q_{\text{IR}}=\varepsilon\sigma T_s^4-k\frac{\partial T}{\partial z}\Big|_{z=0},$$ where $A$ is the bolometric albedo, $S$ the solar constant at the body, $i$ the solar incidence angle, and the two $Q$ terms are sunlight and thermal radiation received from surrounding terrain; $z$ is depth. At the subsolar point of the Moon ($A=0.12$, $\varepsilon=0.95$, $S=1361$ W m$^{-2}$), neglecting conduction, $T_s=386$ K. In permanent shadow the first term vanishes and the temperature is set entirely by radiation from nearby terrain and by the small interior heat flow.</p>
+<p>Below the surface, temperature obeys the heat equation of <a href="../math/equations-of-mathematical-physics.html#heat-equation">Heat Equation</a>, with diffusivity $\kappa=k/\rho c$. A surface temperature oscillating with period $P$ produces a damped wave whose amplitude decays as $e^{-z/\delta}$, where the <span class="obsidian-red">thermal skin depth</span> is $$\delta=\sqrt{\frac{\kappa P}{\pi}}.$$ For lunar regolith with $k=10^{-3}$ W m$^{-1}$ K$^{-1}$, $\rho=1500$ kg m$^{-3}$ and $c=600$ J kg$^{-1}$ K$^{-1}$, $\kappa=1.1\times10^{-9}$ m$^2$ s$^{-1}$, so $\delta=3$ cm for the diurnal period of $29.5$ days and $11$ cm for the annual one. Thermal measurements therefore sense the top centimetres to decimetres.</p>
+<p>The response of the surface to periodic heating depends on the material only through the <span class="obsidian-red">thermal inertia</span> $$\Gamma=\sqrt{k\rho c},$$ in J m$^{-2}$ K$^{-1}$ s$^{-1/2}$; the values above give $\Gamma=30$. Low thermal inertia (fine, porous regolith) means large day–night swings and fast cooling after sunset; high thermal inertia (rock, ice-cemented soil) means small swings. Night-time cooling curves are therefore used to map rock abundance and regolith density.</p>
+<h2 id="reflectance-spectroscopy">Reflectance Spectroscopy</h2>
+<p>In the visible and near infrared ($0.3$–$3\ \mu$m) the signal is sunlight scattered by the surface. The measured quantity is the reflectance, the ratio of the observed radiance to that of a perfectly diffusing surface under the same illumination, $$r=\frac{\pi L}{E_\odot\cos i},$$ and it depends on the incidence angle $i$, the emission angle $e$ and the phase angle $g$ between them. A Lambertian surface has radiance proportional to $\cos i$ and independent of $e$. Dark particulate surfaces are better described by the Lommel–Seeliger law $r\propto\dfrac{\cos i}{\cos i+\cos e}$, and they brighten sharply toward zero phase (the opposition effect).</p>
+<p>Minerals and ices absorb at characteristic wavelengths. Electronic transitions of Fe$^{2+}$ give broad bands near $1$ and $2\ \mu$m in pyroxene and near $1\ \mu$m in olivine. Molecular vibrations give the bands of water and hydroxyl: the fundamental O–H stretch near $3\ \mu$m, which is very strong, and the weaker overtones and combinations of water ice near $1.3$, $1.5$ and $2.0\ \mu$m. Bound OH absorbs near $2.8\ \mu$m and has no $1.5$ or $2.0\ \mu$m bands, so the overtone bands distinguish water ice from hydroxyl and adsorbed water.</p>
+<p>Band strength is measured after dividing by the <span class="obsidian-red">continuum</span> $R_c$, a smooth curve fitted through the reflectance on both sides of the band: $$D=1-\frac{R_b}{R_c},$$ where $D$ is the band depth and $R_b$ the reflectance at the band centre.</p>
+<p>Within a grain, light is attenuated according to the Beer–Lambert law, $$I=I_0e^{-\alpha s},\qquad \alpha=\frac{4\pi n_i}{\lambda},$$ with $s$ the path length and $n_i$ the imaginary part of the refractive index. Hence:</p>
+<ul>
+<li>Larger grains give longer paths and deeper bands, until the band saturates. Band depth is not proportional to abundance.</li>
+<li>Mixtures at the scale of the pixel (areal mixing) combine linearly in reflectance. Mixtures at the scale of the grains (intimate mixing) are nonlinear, and a small amount of dark material suppresses the bands of a bright one.</li>
+<li>Only the top grains contribute, so the sensing depth is micrometres to millimetres. A thin dust cover hides everything beneath it.</li>
+</ul>
+<p>Beyond about $2.5\ \mu$m a warm surface also emits thermally, which fills in the $3\ \mu$m band and must be removed with a temperature estimate; the correction is the main uncertainty at these wavelengths. In shadowed terrain the only illumination is light scattered from nearby slopes, so the signal is weak, its spectrum is that of the scattering surface, and noise can imitate shallow bands. Any detection rule therefore needs an estimated false-positive rate, obtained from terrain where the absorber cannot be present.</p>
+<h2 id="radar-remote-sensing">Radar Remote Sensing</h2>
+<p>An active radar transmits power $P_t$ with antenna gain $G$ at wavelength $\lambda$ and measures the echo from range $R$. The <span class="obsidian-red">radar equation</span> is $$P_r=\frac{P_tG^2\lambda^2\sigma}{(4\pi)^3R^4},$$ where $\sigma$ is the radar cross-section of the target. For a surface, the measured quantity is the backscatter coefficient $\sigma^0$, the cross-section per unit area, which is dimensionless and quoted in decibels.</p>
+<p>A real antenna of length $D$ resolves $\lambda R/D$ in the along-track direction. A synthetic aperture radar (SAR) combines echoes coherently along the flight path and achieves an along-track resolution of $D/2$, independent of range; the cross-track resolution $\dfrac{c}{2B\sin\theta}$ is set by the bandwidth $B$ and the incidence angle $\theta$. Coherent imaging produces speckle, a multiplicative noise that is reduced by averaging independent looks.</p>
+<p>Three surface properties control the echo.</p>
+<ul>
+<li>Dielectric constant. At normal incidence the power reflection coefficient of a smooth interface is, from <a href="../physics/electromagnetism.html#reflection-and-refraction-fresnel">Reflection and Refraction (Fresnel)</a>,</li>
+</ul>
+<p>$$R_0=\left(\frac{\sqrt{\varepsilon_r}-1}{\sqrt{\varepsilon_r}+1}\right)^2,$$ which is $0.072$ for dry regolith with $\varepsilon_r=3$ and $0.078$ for water ice with $\varepsilon_r=3.15$. Ice and dry regolith are almost indistinguishable by reflectivity.</p>
+<ul>
+<li>Roughness. A surface with height standard deviation $h$ is smooth to the radar if it satisfies the Rayleigh criterion $h&lt;\dfrac{\lambda}{8\cos\theta}$, and then reflects specularly, away from a side-looking radar. For $\lambda=12.6$ cm and $\theta=48^\circ$ the limit is $2.4$ cm. Rougher surfaces, and rocks comparable to the wavelength, scatter diffusely back toward the radar.</li>
+<li>Penetration. In a low-loss medium the power falls by $1/e$ over the depth</li>
+</ul>
+<p>$$\delta_p=\frac{\lambda}{2\pi\sqrt{\varepsilon_r}\tan\delta},$$ where $\tan\delta$ is the loss tangent. For $\lambda=12.6$ cm, $\varepsilon_r=3$ and $\tan\delta=0.005$, $\delta_p=2.3$ m. The radar therefore senses buried rocks and structure within roughly ten wavelengths, and the depth decreases with the abundance of lossy minerals such as ilmenite.</p>
+<h3 id="polarization-and-the-circular-polarization-ratio">Polarization and the Circular Polarization Ratio</h3>
+<p>The polarization state of a wave with field components $E_H$, $E_V$ is described by the <span class="obsidian-red">Stokes parameters</span> $$S_1=\langle|E_H|^2+|E_V|^2\rangle,\quad S_2=\langle|E_H|^2-|E_V|^2\rangle,\quad S_3=2\operatorname{Re}\langle E_HE_V^*\rangle,\quad S_4=-2\operatorname{Im}\langle E_HE_V^*\rangle,$$ where the sign of $S_4$ depends on the handedness convention. The degree of polarization is $m=\sqrt{S_2^2+S_3^2+S_4^2}/S_1\le1$.</p>
+<p>A single reflection from a smooth interface reverses the handedness of a circularly polarized wave. When circular polarization is transmitted, the echo is separated into the opposite-sense (OC) component expected from single reflection, and the same-sense (SC) component. The <span class="obsidian-red">circular polarization ratio</span> is $$\mathrm{CPR}=\frac{\sigma^0_{SC}}{\sigma^0_{OC}}=\frac{S_1-S_4}{S_1+S_4}.$$ A smooth surface gives $\mathrm{CPR}\ll1$. Values near or above $1$ require multiple scattering, and there are two unrelated ways to obtain it:</p>
+<ul>
+<li>Double bounce and wavelength-scale roughness. Blocky ejecta, fresh crater walls and rough lava flows return much same-sense power.</li>
+<li>Volume scattering in a low-loss medium. In clean ice the wave travels far and is scattered many times by cracks and voids. Waves following the same path in opposite directions interfere constructively in the backscatter direction (the coherent backscatter effect), which enhances the same-sense echo and gives $\mathrm{CPR}&gt;1$ together with high total reflectivity, as observed on the icy Galilean satellites and at Mercury&#039;s poles.</li>
+</ul>
+<p>High CPR is therefore not diagnostic of ice by itself. The two cases are separated by context: whether the high values are confined to the crater interior or extend over the ejecta, how they vary with incidence angle, the total backscatter, and independent estimates of rock abundance from thermal data. The comparison must be made against terrain of similar roughness where ice cannot exist.</p>
+<h3 id="radar-interferometry">Radar Interferometry</h3>
+<p>A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span class="obsidian-red">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in <a href="../electronic_engineering/signals_and_systems.html#image-registration">Image Registration</a>.</p>
+<p>After removal of the contributions of the orbit geometry and the topography, the remaining phase is $$\Delta\phi=-\frac{4\pi}{\lambda}d_{\text{LOS}}+\phi_{\text{atm}}+\phi_{\text{noise}},$$ with the sign depending on the convention. One fringe, $2\pi$ of phase, corresponds to $\lambda/2$ of motion along the line of sight: $2.8$ cm at C band and $11.8$ cm at L band. The phase is known only modulo $2\pi$ and must be unwrapped by integrating the phase differences between neighbouring pixels, and the result is relative to a reference pixel assumed stable.</p>
+<p>The radar measures one component of the displacement $\mathbf u=(u_E,u_N,u_U)$, its projection on the <span class="obsidian-red">line of sight</span> (LOS): $$\boxed{d_{\text{LOS}}=\hat{\mathbf l}\cdot\mathbf u=l_Eu_E+l_Nu_N+l_Uu_U}$$ with $\hat{\mathbf l}$ the unit vector from the ground toward the satellite, whose components are the direction cosines with respect to east, north and up. For incidence angle $\theta$, measured from the vertical, $l_U=\cos\theta$. Motion toward the satellite is positive in this convention.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $\hat{\mathbf l}=(0.583,\ -0.107,\ 0.805)$ the incidence angle is $\arccos0.805=36.3^\circ$, and the horizontal part points toward azimuth $100^\circ$: the satellite is east-southeast of the target, as for a right-looking radar on a descending orbit. A subsidence of $10$ mm gives $d_{\text{LOS}}=-8.1$ mm, an eastward motion of $10$ mm gives $+5.8$ mm, and a northward motion of $10$ mm only $-1.1$ mm.</p></div></div>
+<p>Consequences of the geometry:</p>
+<ul>
+<li>Polar orbits run nearly north–south and the radar looks sideways, so the sensitivity to north–south motion is small.</li>
+<li>Ascending and descending passes view the ground from the west and from the east. Their sum is dominated by the vertical component and their difference by the east component; the north component remains poorly determined.</li>
+<li>A single interferogram cannot separate vertical from horizontal motion. Converting LOS displacement to vertical by dividing by $\cos\theta$ assumes that the motion is purely vertical.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Decorrelation. Changes of the scatterers between the acquisitions, from vegetation, water, snow or cultivation, and a large separation of the orbits, randomize the phase. Coherence is highest over rock, dry ground and buildings, and at longer wavelengths.</li>
+<li>Atmosphere. Differences in tropospheric water vapour between the two dates delay the signal by an amount equivalent to centimetres of motion, correlated over tens of kilometres and with topography. It is the main error for small or broad signals.</li>
+<li>Unwrapping errors of whole multiples of $2\pi$ occur where the fringes are denser than one per pixel or the coherence is low.</li>
+</ul>
+<p>A stack of many interferograms is inverted for the displacement at each acquisition date. Averaging reduces the atmospheric term, which is uncorrelated between dates, and gives velocities precise to about a millimetre per year. The resulting displacement time series is a space–time data set of the kind analysed in <a href="../math/mathematical-statistics.html#space-time-data">Space–Time Data</a>.</p>
+<h2 id="neutron-and-gammaray-spectroscopy">Neutron and Gamma-Ray Spectroscopy</h2>
+<p>Galactic cosmic rays strike the surface of an airless body and produce fast neutrons, with energies of MeV, by spallation in the top metre. The neutrons lose energy in collisions with nuclei, and some escape upward, where an orbiting detector counts them in three energy ranges: fast (above about $0.5$ MeV), <span class="obsidian-red">epithermal</span> (about $0.4$ eV to $0.5$ MeV) and thermal (below $0.4$ eV).</p>
+<p>Hydrogen dominates the slowing down because its nucleus has the same mass as the neutron. In an elastic collision with a nucleus of mass number $A$, the neutron keeps at least the fraction $\Big(\dfrac{A-1}{A+1}\Big)^2$ of its energy, and the mean logarithmic energy loss per collision is $$\xi=1+\frac{(A-1)^2}{2A}\ln\frac{A-1}{A+1},\qquad \xi=1\ \text{for}\ A=1.$$ The number of collisions needed to slow from $2$ MeV to $0.025$ eV is $\ln(2\times10^6/0.025)/\xi$:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Nucleus</th><th>$A$</th><th>$\xi$</th><th>Collisions</th></tr></thead><tbody><tr><td>H</td><td>$1$</td><td>$1$</td><td>$18$</td></tr><tr><td>O</td><td>$16$</td><td>$0.120$</td><td>$152$</td></tr><tr><td>Si</td><td>$28$</td><td>$0.070$</td><td>$261$</td></tr><tr><td>Fe</td><td>$56$</td><td>$0.035$</td><td>$516$</td></tr></tbody></table></div>
+<p>A small amount of hydrogen therefore removes neutrons from the epithermal range efficiently. The epithermal leakage flux decreases as the hydrogen content increases, and the suppression relative to dry soil is the measurement. It is reported as water-equivalent hydrogen (WEH), the mass fraction of water that would contain the inferred hydrogen.</p>
+<p>Limits of the method:</p>
+<ul>
+<li>It counts hydrogen nuclei. Water ice, hydroxyl, hydrated minerals and implanted solar-wind hydrogen are not distinguished.</li>
+<li>It senses about the top metre. A dry layer over a hydrogen-rich one changes the fast and epithermal fluxes differently, so the ratio between energy ranges constrains the burial depth.</li>
+<li>Thermal neutrons depend strongly on absorbers such as Fe, Ti, Gd and Sm, so composition must be known to interpret them.</li>
+<li>An uncollimated detector accepts neutrons from the whole visible surface. Its footprint is comparable to the orbital altitude, tens of kilometres, far larger than most shadowed craters. Collimation narrows the footprint at the cost of count rate and of a background from neutrons that pass through the collimator wall.</li>
+<li>Counts follow the Poisson distribution, so the relative uncertainty of $N$ counts is $1/\sqrt N$; a map without the uncertainty of each bin cannot be used quantitatively.</li>
+</ul>
+<p>Gamma-ray spectroscopy measures lines at energies characteristic of each element. The natural radioactive elements K, Th and U emit without any excitation; other elements emit after neutron capture or inelastic neutron scattering, for example the $2.223$ MeV line from capture on hydrogen and lines of Fe, Ti, Si and O. The sensing depth is tens of centimetres and the footprint is again comparable to the altitude.</p>
+<h2 id="spatial-response-and-footprint">Spatial Response and Footprint</h2>
+<p>No measurement comes from a point. Each observation $y_j$ is a weighted average of the surface property $x(\mathbf r)$ over the instrument&#039;s spatial response $K_j$, plus noise: $$y_j=\int K_j(\mathbf r)\,x(\mathbf r)\,\mathrm{d}^2\mathbf r+\epsilon_j,\qquad \int K_j\,\mathrm{d}^2\mathbf r=1.$$ For an imaging system $K$ is the <span class="obsidian-red">point spread function</span>, and the image is the scene convolved with it, as in <a href="../electronic_engineering/signals_and_systems.html#convolution-and-the-unit-impulse-response">Convolution and the Unit Impulse Response</a>. Its width is bounded below by diffraction: a circular aperture of diameter $D$ resolves the angle $$\theta\approx1.22\frac{\lambda}{D}.$$ A $10$ cm aperture at $\lambda=10\ \mu$m resolves $1.2\times10^{-4}$ rad, which is $6$ m from an altitude of $50$ km. Spacecraft motion during the integration time and the detector size broaden the response further, so the effective field of view is elongated along the track and larger than the nominal pixel.</p>
+<p>Consequences for combining data:</p>
+<ul>
+<li>Resampling a map to a finer grid adds no information. The resolution of a data set is the width of $K$, whatever the pixel spacing of the product.</li>
+<li>A feature smaller than the footprint is diluted. If it covers the fraction $f$ of the footprint with contrast $\Delta$, the observed contrast is $f\Delta$; the same observation is produced by a small strong anomaly and a large weak one.</li>
+<li>For a quantity that enters nonlinearly, such as temperature in thermal radiance, the average is taken over the radiance, as shown in <a href="#subpixel-temperature-mixing">Subpixel Temperature Mixing</a>.</li>
+<li>Data sets with different footprints should be compared by applying each instrument&#039;s response to a common model of the surface, and never by overlaying maps pixel by pixel. Recovering $x$ from several such data sets is an inverse problem, treated in <a href="../math/numerical_analysis.html#inverse-problems">Inverse Problems</a>.</li>
+<li>Sampling at a spacing coarser than half the footprint width aliases small-scale structure, by <a href="../electronic_engineering/signals_and_systems.html#sampling-theorem">Sampling Theorem</a>.</li>
+</ul>
+<p>The sensing depth plays the same role vertically. Each instrument has a depth-weighting function, and the table in <a href="#the-core-questions">The Core Questions</a> is a summary of its width. A signal seen by one instrument and absent in another is often a statement about depth and not a contradiction.</p>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"radiometric-quantities","level":1,"text":"Radiometric Quantities"},{"id":"thermal-infrared-remote-sensing","level":1,"text":"Thermal Infrared Remote Sensing"},{"id":"subpixel-temperature-mixing","level":2,"text":"Subpixel Temperature Mixing"},{"id":"surface-energy-balance-and-thermal-inertia","level":2,"text":"Surface Energy Balance and Thermal Inertia"},{"id":"reflectance-spectroscopy","level":1,"text":"Reflectance Spectroscopy"},{"id":"radar-remote-sensing","level":1,"text":"Radar Remote Sensing"},{"id":"polarization-and-the-circular-polarization-ratio","level":2,"text":"Polarization and the Circular Polarization Ratio"},{"id":"radar-interferometry","level":2,"text":"Radar Interferometry"},{"id":"neutron-and-gammaray-spectroscopy","level":1,"text":"Neutron and Gamma-Ray Spectroscopy"},{"id":"spatial-response-and-footprint","level":1,"text":"Spatial Response and Footprint"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- What physical quantity does each kind of instrument measure, and which property of the surface controls it?
+- How deep below the surface does each measurement sense?
+- Over what area does one measurement average, and what does that do to a mixed scene?
+- Which different surfaces produce the same signal?
+
+| Technique | Wavelength or energy | Measured quantity | Sensing depth | Main ambiguity |
+| --- | --- | --- | --- | --- |
+| Reflectance spectroscopy | $0.3$–$3\ \mu$m | Reflected sunlight versus wavelength | Micrometres to millimetres | Grain size, illumination, thermal emission |
+| Thermal infrared | $7$–$400\ \mu$m | Emitted radiance | Thermal skin depth, centimetres to decimetres | Subpixel temperature mixing, emissivity |
+| Radar | Centimetres to metres | Backscattered power and polarization | About ten wavelengths in dry regolith | Roughness and rocks versus volume scattering |
+| Neutron spectroscopy | Thermal to MeV neutrons | Leakage neutron flux | About one metre | Hydrogen form, composition, wide footprint |
+| Gamma-ray spectroscopy | $0.2$–$10$ MeV | Line intensities | Tens of centimetres | Low count rates, wide footprint |
+| Laser altimetry | One wavelength, e.g. $1064$ nm | Range and return energy | Surface | Albedo causes other than frost |
+
+# Radiometric Quantities
+
+<span style="color: red;">Radiance</span> $L$ is the power per unit projected area and unit solid angle travelling in a given direction, in W m$^{-2}$ sr$^{-1}$; spectral radiance $L_\lambda$ is radiance per unit wavelength. In empty space radiance is constant along a ray, which is why it is the quantity a calibrated imaging instrument reports. <span style="color: red;">Irradiance</span> $E$ is the power received per unit area from all directions, in W m$^{-2}$:
+$$E=\int L\cos\theta\,\mathrm{d}\Omega.$$
+A surface whose radiance is the same in all directions is called Lambertian; it emits or reflects a total flux $M=\pi L$ per unit area.
+
+The spectral radiance of a black body at temperature $T$ is given by <span style="color: red;">Planck's law</span>:
+$$\boxed{B_\lambda(T)=\frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda k_BT}-1}}$$
+
+- Wien's displacement law: the maximum of $B_\lambda$ lies at $\lambda_{\max}T=2898\ \mu\text{m K}$. That is $0.50\ \mu$m for the Sun at $5772$ K, $9.7\ \mu$m at $300$ K, $29\ \mu$m at $100$ K and $72\ \mu$m at $40$ K.
+- Stefan–Boltzmann law: integrating over wavelength and over the hemisphere, $M=\sigma T^4$ with $\sigma=5.67\times10^{-8}$ W m$^{-2}$ K$^{-4}$. A surface at $390$ K emits $1312$ W m$^{-2}$, at $100$ K only $5.7$ W m$^{-2}$, and at $40$ K $0.15$ W m$^{-2}$.
+- Rayleigh–Jeans limit: for $hc/\lambda k_BT\ll1$, $B_\lambda\approx\dfrac{2ck_BT}{\lambda^4}$, linear in $T$. In the opposite (Wien) limit, $B_\lambda\approx\dfrac{2hc^2}{\lambda^5}e^{-hc/\lambda k_BT}$ depends on temperature exponentially.
+
+A real surface emits $L_\lambda=\varepsilon_\lambda B_\lambda(T)$, where the <span style="color: red;">emissivity</span> satisfies $0\le\varepsilon_\lambda\le1$. Kirchhoff's law states that, in thermal equilibrium, emissivity equals absorptivity at each wavelength and direction. For an opaque surface this gives
+$$\varepsilon_\lambda=1-r_\lambda,$$
+with $r_\lambda$ the hemispherical reflectance: good reflectors are poor emitters.
+
+# Thermal Infrared Remote Sensing
+
+A radiometer measures the radiance in each channel $c$, a weighted integral over the channel's spectral response $S_c(\lambda)$:
+$$L_c=\int\varepsilon_\lambda B_\lambda(T)S_c(\lambda)\,\mathrm{d}\lambda.$$
+The <span style="color: red;">brightness temperature</span> $T_b$ is the temperature of the black body that would give the measured radiance, $B_\lambda(T_b)=L_\lambda$:
+$$T_b=\frac{hc}{\lambda k_B}\left[\ln\Big(1+\frac{2hc^2}{\lambda^5L_\lambda}\Big)\right]^{-1}.$$
+It equals the physical temperature only for a black, isothermal scene.
+
+## Subpixel Temperature Mixing
+
+A field of view containing several temperatures has radiance equal to the area-weighted sum of the component radiances. Because $B_\lambda$ is nonlinear in $T$, the brightness temperature of the mixture is not the mean temperature, and it depends on the wavelength.
+
+>[!EXAMPLE]
+>A scene is half at $100$ K and half at $250$ K. The arithmetic mean is $175$ K and the bolometric temperature $\big(\frac{100^4+250^4}{2}\big)^{1/4}$ is $212$ K. The brightness temperature is
+>
+>| Wavelength | $8\ \mu$m | $13\ \mu$m | $25\ \mu$m | $100\ \mu$m | $300\ \mu$m |
+>| --- | --- | --- | --- | --- | --- |
+>| $T_b$ | $228$ K | $217$ K | $197$ K | $177$ K | $175$ K |
+>
+>Short wavelengths see almost only the warm half; long wavelengths, in the Rayleigh–Jeans regime, approach the area mean.
+
+Two consequences follow. A spread of brightness temperatures across channels is a measurement of subpixel temperature contrast, caused by slopes, shadows, rocks or roughness. And radiances must be averaged before conversion to temperature: averaging brightness temperatures is biased.
+
+Cold scenes are difficult for a second reason. At $8\ \mu$m the radiance at $50$ K is $10^{-13}$ of its value at $300$ K, so short channels record only noise, while at $200\ \mu$m the ratio is $0.08$. Temperatures of a few tens of kelvin can be measured only in the far infrared, where calibration offsets and the wide field of view dominate the error.
+
+## Surface Energy Balance and Thermal Inertia
+
+For an airless body, the surface temperature is set by
+$$(1-A)S\cos i+Q_{\text{scattered}}+Q_{\text{IR}}=\varepsilon\sigma T_s^4-k\frac{\partial T}{\partial z}\Big|_{z=0},$$
+where $A$ is the bolometric albedo, $S$ the solar constant at the body, $i$ the solar incidence angle, and the two $Q$ terms are sunlight and thermal radiation received from surrounding terrain; $z$ is depth. At the subsolar point of the Moon ($A=0.12$, $\varepsilon=0.95$, $S=1361$ W m$^{-2}$), neglecting conduction, $T_s=386$ K. In permanent shadow the first term vanishes and the temperature is set entirely by radiation from nearby terrain and by the small interior heat flow.
+
+Below the surface, temperature obeys the heat equation of [Heat Equation](../math/equations-of-mathematical-physics.html#heat-equation), with diffusivity $\kappa=k/\rho c$. A surface temperature oscillating with period $P$ produces a damped wave whose amplitude decays as $e^{-z/\delta}$, where the <span style="color: red;">thermal skin depth</span> is
+$$\delta=\sqrt{\frac{\kappa P}{\pi}}.$$
+For lunar regolith with $k=10^{-3}$ W m$^{-1}$ K$^{-1}$, $\rho=1500$ kg m$^{-3}$ and $c=600$ J kg$^{-1}$ K$^{-1}$, $\kappa=1.1\times10^{-9}$ m$^2$ s$^{-1}$, so $\delta=3$ cm for the diurnal period of $29.5$ days and $11$ cm for the annual one. Thermal measurements therefore sense the top centimetres to decimetres.
+
+The response of the surface to periodic heating depends on the material only through the <span style="color: red;">thermal inertia</span>
+$$\Gamma=\sqrt{k\rho c},$$
+in J m$^{-2}$ K$^{-1}$ s$^{-1/2}$; the values above give $\Gamma=30$. Low thermal inertia (fine, porous regolith) means large day–night swings and fast cooling after sunset; high thermal inertia (rock, ice-cemented soil) means small swings. Night-time cooling curves are therefore used to map rock abundance and regolith density.
+
+# Reflectance Spectroscopy
+
+In the visible and near infrared ($0.3$–$3\ \mu$m) the signal is sunlight scattered by the surface. The measured quantity is the reflectance, the ratio of the observed radiance to that of a perfectly diffusing surface under the same illumination,
+$$r=\frac{\pi L}{E_\odot\cos i},$$
+and it depends on the incidence angle $i$, the emission angle $e$ and the phase angle $g$ between them. A Lambertian surface has radiance proportional to $\cos i$ and independent of $e$. Dark particulate surfaces are better described by the Lommel–Seeliger law $r\propto\dfrac{\cos i}{\cos i+\cos e}$, and they brighten sharply toward zero phase (the opposition effect).
+
+Minerals and ices absorb at characteristic wavelengths. Electronic transitions of Fe$^{2+}$ give broad bands near $1$ and $2\ \mu$m in pyroxene and near $1\ \mu$m in olivine. Molecular vibrations give the bands of water and hydroxyl: the fundamental O–H stretch near $3\ \mu$m, which is very strong, and the weaker overtones and combinations of water ice near $1.3$, $1.5$ and $2.0\ \mu$m. Bound OH absorbs near $2.8\ \mu$m and has no $1.5$ or $2.0\ \mu$m bands, so the overtone bands distinguish water ice from hydroxyl and adsorbed water.
+
+Band strength is measured after dividing by the <span style="color: red;">continuum</span> $R_c$, a smooth curve fitted through the reflectance on both sides of the band:
+$$D=1-\frac{R_b}{R_c},$$
+where $D$ is the band depth and $R_b$ the reflectance at the band centre.
+
+Within a grain, light is attenuated according to the Beer–Lambert law,
+$$I=I_0e^{-\alpha s},\qquad \alpha=\frac{4\pi n_i}{\lambda},$$
+with $s$ the path length and $n_i$ the imaginary part of the refractive index. Hence:
+
+- Larger grains give longer paths and deeper bands, until the band saturates. Band depth is not proportional to abundance.
+- Mixtures at the scale of the pixel (areal mixing) combine linearly in reflectance. Mixtures at the scale of the grains (intimate mixing) are nonlinear, and a small amount of dark material suppresses the bands of a bright one.
+- Only the top grains contribute, so the sensing depth is micrometres to millimetres. A thin dust cover hides everything beneath it.
+
+Beyond about $2.5\ \mu$m a warm surface also emits thermally, which fills in the $3\ \mu$m band and must be removed with a temperature estimate; the correction is the main uncertainty at these wavelengths. In shadowed terrain the only illumination is light scattered from nearby slopes, so the signal is weak, its spectrum is that of the scattering surface, and noise can imitate shallow bands. Any detection rule therefore needs an estimated false-positive rate, obtained from terrain where the absorber cannot be present.
+
+# Radar Remote Sensing
+
+An active radar transmits power $P_t$ with antenna gain $G$ at wavelength $\lambda$ and measures the echo from range $R$. The <span style="color: red;">radar equation</span> is
+$$P_r=\frac{P_tG^2\lambda^2\sigma}{(4\pi)^3R^4},$$
+where $\sigma$ is the radar cross-section of the target. For a surface, the measured quantity is the backscatter coefficient $\sigma^0$, the cross-section per unit area, which is dimensionless and quoted in decibels.
+
+A real antenna of length $D$ resolves $\lambda R/D$ in the along-track direction. A synthetic aperture radar (SAR) combines echoes coherently along the flight path and achieves an along-track resolution of $D/2$, independent of range; the cross-track resolution $\dfrac{c}{2B\sin\theta}$ is set by the bandwidth $B$ and the incidence angle $\theta$. Coherent imaging produces speckle, a multiplicative noise that is reduced by averaging independent looks.
+
+Three surface properties control the echo.
+
+- Dielectric constant. At normal incidence the power reflection coefficient of a smooth interface is, from [Reflection and Refraction (Fresnel)](../physics/electromagnetism.html#reflection-and-refraction-fresnel),
+  $$R_0=\left(\frac{\sqrt{\varepsilon_r}-1}{\sqrt{\varepsilon_r}+1}\right)^2,$$
+  which is $0.072$ for dry regolith with $\varepsilon_r=3$ and $0.078$ for water ice with $\varepsilon_r=3.15$. Ice and dry regolith are almost indistinguishable by reflectivity.
+- Roughness. A surface with height standard deviation $h$ is smooth to the radar if it satisfies the Rayleigh criterion $h<\dfrac{\lambda}{8\cos\theta}$, and then reflects specularly, away from a side-looking radar. For $\lambda=12.6$ cm and $\theta=48^\circ$ the limit is $2.4$ cm. Rougher surfaces, and rocks comparable to the wavelength, scatter diffusely back toward the radar.
+- Penetration. In a low-loss medium the power falls by $1/e$ over the depth
+  $$\delta_p=\frac{\lambda}{2\pi\sqrt{\varepsilon_r}\tan\delta},$$
+  where $\tan\delta$ is the loss tangent. For $\lambda=12.6$ cm, $\varepsilon_r=3$ and $\tan\delta=0.005$, $\delta_p=2.3$ m. The radar therefore senses buried rocks and structure within roughly ten wavelengths, and the depth decreases with the abundance of lossy minerals such as ilmenite.
+
+## Polarization and the Circular Polarization Ratio
+
+The polarization state of a wave with field components $E_H$, $E_V$ is described by the <span style="color: red;">Stokes parameters</span>
+$$S_1=\langle|E_H|^2+|E_V|^2\rangle,\quad S_2=\langle|E_H|^2-|E_V|^2\rangle,\quad S_3=2\operatorname{Re}\langle E_HE_V^*\rangle,\quad S_4=-2\operatorname{Im}\langle E_HE_V^*\rangle,$$
+where the sign of $S_4$ depends on the handedness convention. The degree of polarization is $m=\sqrt{S_2^2+S_3^2+S_4^2}/S_1\le1$.
+
+A single reflection from a smooth interface reverses the handedness of a circularly polarized wave. When circular polarization is transmitted, the echo is separated into the opposite-sense (OC) component expected from single reflection, and the same-sense (SC) component. The <span style="color: red;">circular polarization ratio</span> is
+$$\mathrm{CPR}=\frac{\sigma^0_{SC}}{\sigma^0_{OC}}=\frac{S_1-S_4}{S_1+S_4}.$$
+A smooth surface gives $\mathrm{CPR}\ll1$. Values near or above $1$ require multiple scattering, and there are two unrelated ways to obtain it:
+
+- Double bounce and wavelength-scale roughness. Blocky ejecta, fresh crater walls and rough lava flows return much same-sense power.
+- Volume scattering in a low-loss medium. In clean ice the wave travels far and is scattered many times by cracks and voids. Waves following the same path in opposite directions interfere constructively in the backscatter direction (the coherent backscatter effect), which enhances the same-sense echo and gives $\mathrm{CPR}>1$ together with high total reflectivity, as observed on the icy Galilean satellites and at Mercury's poles.
+
+High CPR is therefore not diagnostic of ice by itself. The two cases are separated by context: whether the high values are confined to the crater interior or extend over the ejecta, how they vary with incidence angle, the total backscatter, and independent estimates of rock abundance from thermal data. The comparison must be made against terrain of similar roughness where ice cannot exist.
+
+## Radar Interferometry
+
+A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span style="color: red;">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in [Image Registration](../electronic_engineering/signals_and_systems.html#image-registration).
+
+After removal of the contributions of the orbit geometry and the topography, the remaining phase is
+$$\Delta\phi=-\frac{4\pi}{\lambda}d_{\text{LOS}}+\phi_{\text{atm}}+\phi_{\text{noise}},$$
+with the sign depending on the convention. One fringe, $2\pi$ of phase, corresponds to $\lambda/2$ of motion along the line of sight: $2.8$ cm at C band and $11.8$ cm at L band. The phase is known only modulo $2\pi$ and must be unwrapped by integrating the phase differences between neighbouring pixels, and the result is relative to a reference pixel assumed stable.
+
+The radar measures one component of the displacement $\mathbf u=(u_E,u_N,u_U)$, its projection on the <span style="color: red;">line of sight</span> (LOS):
+$$\boxed{d_{\text{LOS}}=\hat{\mathbf l}\cdot\mathbf u=l_Eu_E+l_Nu_N+l_Uu_U}$$
+with $\hat{\mathbf l}$ the unit vector from the ground toward the satellite, whose components are the direction cosines with respect to east, north and up. For incidence angle $\theta$, measured from the vertical, $l_U=\cos\theta$. Motion toward the satellite is positive in this convention.
+
+>[!EXAMPLE]
+>For $\hat{\mathbf l}=(0.583,\ -0.107,\ 0.805)$ the incidence angle is $\arccos0.805=36.3^\circ$, and the horizontal part points toward azimuth $100^\circ$: the satellite is east-southeast of the target, as for a right-looking radar on a descending orbit. A subsidence of $10$ mm gives $d_{\text{LOS}}=-8.1$ mm, an eastward motion of $10$ mm gives $+5.8$ mm, and a northward motion of $10$ mm only $-1.1$ mm.
+
+Consequences of the geometry:
+
+- Polar orbits run nearly north–south and the radar looks sideways, so the sensitivity to north–south motion is small.
+- Ascending and descending passes view the ground from the west and from the east. Their sum is dominated by the vertical component and their difference by the east component; the north component remains poorly determined.
+- A single interferogram cannot separate vertical from horizontal motion. Converting LOS displacement to vertical by dividing by $\cos\theta$ assumes that the motion is purely vertical.
+
+Limitations:
+
+- Decorrelation. Changes of the scatterers between the acquisitions, from vegetation, water, snow or cultivation, and a large separation of the orbits, randomize the phase. Coherence is highest over rock, dry ground and buildings, and at longer wavelengths.
+- Atmosphere. Differences in tropospheric water vapour between the two dates delay the signal by an amount equivalent to centimetres of motion, correlated over tens of kilometres and with topography. It is the main error for small or broad signals.
+- Unwrapping errors of whole multiples of $2\pi$ occur where the fringes are denser than one per pixel or the coherence is low.
+
+A stack of many interferograms is inverted for the displacement at each acquisition date. Averaging reduces the atmospheric term, which is uncorrelated between dates, and gives velocities precise to about a millimetre per year. The resulting displacement time series is a space–time data set of the kind analysed in [Space–Time Data](../math/mathematical-statistics.html#space-time-data).
+
+# Neutron and Gamma-Ray Spectroscopy
+
+Galactic cosmic rays strike the surface of an airless body and produce fast neutrons, with energies of MeV, by spallation in the top metre. The neutrons lose energy in collisions with nuclei, and some escape upward, where an orbiting detector counts them in three energy ranges: fast (above about $0.5$ MeV), <span style="color: red;">epithermal</span> (about $0.4$ eV to $0.5$ MeV) and thermal (below $0.4$ eV).
+
+Hydrogen dominates the slowing down because its nucleus has the same mass as the neutron. In an elastic collision with a nucleus of mass number $A$, the neutron keeps at least the fraction $\Big(\dfrac{A-1}{A+1}\Big)^2$ of its energy, and the mean logarithmic energy loss per collision is
+$$\xi=1+\frac{(A-1)^2}{2A}\ln\frac{A-1}{A+1},\qquad \xi=1\ \text{for}\ A=1.$$
+The number of collisions needed to slow from $2$ MeV to $0.025$ eV is $\ln(2\times10^6/0.025)/\xi$:
+
+| Nucleus | $A$ | $\xi$ | Collisions |
+| --- | --- | --- | --- |
+| H | $1$ | $1$ | $18$ |
+| O | $16$ | $0.120$ | $152$ |
+| Si | $28$ | $0.070$ | $261$ |
+| Fe | $56$ | $0.035$ | $516$ |
+
+A small amount of hydrogen therefore removes neutrons from the epithermal range efficiently. The epithermal leakage flux decreases as the hydrogen content increases, and the suppression relative to dry soil is the measurement. It is reported as water-equivalent hydrogen (WEH), the mass fraction of water that would contain the inferred hydrogen.
+
+Limits of the method:
+
+- It counts hydrogen nuclei. Water ice, hydroxyl, hydrated minerals and implanted solar-wind hydrogen are not distinguished.
+- It senses about the top metre. A dry layer over a hydrogen-rich one changes the fast and epithermal fluxes differently, so the ratio between energy ranges constrains the burial depth.
+- Thermal neutrons depend strongly on absorbers such as Fe, Ti, Gd and Sm, so composition must be known to interpret them.
+- An uncollimated detector accepts neutrons from the whole visible surface. Its footprint is comparable to the orbital altitude, tens of kilometres, far larger than most shadowed craters. Collimation narrows the footprint at the cost of count rate and of a background from neutrons that pass through the collimator wall.
+- Counts follow the Poisson distribution, so the relative uncertainty of $N$ counts is $1/\sqrt N$; a map without the uncertainty of each bin cannot be used quantitatively.
+
+Gamma-ray spectroscopy measures lines at energies characteristic of each element. The natural radioactive elements K, Th and U emit without any excitation; other elements emit after neutron capture or inelastic neutron scattering, for example the $2.223$ MeV line from capture on hydrogen and lines of Fe, Ti, Si and O. The sensing depth is tens of centimetres and the footprint is again comparable to the altitude.
+
+# Spatial Response and Footprint
+
+No measurement comes from a point. Each observation $y_j$ is a weighted average of the surface property $x(\mathbf r)$ over the instrument's spatial response $K_j$, plus noise:
+$$y_j=\int K_j(\mathbf r)\,x(\mathbf r)\,\mathrm{d}^2\mathbf r+\epsilon_j,\qquad \int K_j\,\mathrm{d}^2\mathbf r=1.$$
+For an imaging system $K$ is the <span style="color: red;">point spread function</span>, and the image is the scene convolved with it, as in [Convolution and the Unit Impulse Response](../electronic_engineering/signals_and_systems.html#convolution-and-the-unit-impulse-response). Its width is bounded below by diffraction: a circular aperture of diameter $D$ resolves the angle
+$$\theta\approx1.22\frac{\lambda}{D}.$$
+A $10$ cm aperture at $\lambda=10\ \mu$m resolves $1.2\times10^{-4}$ rad, which is $6$ m from an altitude of $50$ km. Spacecraft motion during the integration time and the detector size broaden the response further, so the effective field of view is elongated along the track and larger than the nominal pixel.
+
+Consequences for combining data:
+
+- Resampling a map to a finer grid adds no information. The resolution of a data set is the width of $K$, whatever the pixel spacing of the product.
+- A feature smaller than the footprint is diluted. If it covers the fraction $f$ of the footprint with contrast $\Delta$, the observed contrast is $f\Delta$; the same observation is produced by a small strong anomaly and a large weak one.
+- For a quantity that enters nonlinearly, such as temperature in thermal radiance, the average is taken over the radiance, as shown in [Subpixel Temperature Mixing](#subpixel-temperature-mixing).
+- Data sets with different footprints should be compared by applying each instrument's response to a common model of the surface, and never by overlaying maps pixel by pixel. Recovering $x$ from several such data sets is an inverse problem, treated in [Inverse Problems](../math/numerical_analysis.html#inverse-problems).
+- Sampling at a spacing coarser than half the footprint width aliases small-scale structure, by [Sampling Theorem](../electronic_engineering/signals_and_systems.html#sampling-theorem).
+
+The sensing depth plays the same role vertically. Each instrument has a depth-weighting function, and the table in [The Core Questions](#the-core-questions) is a summary of its width. A signal seen by one instrument and absent in another is often a statement about depth and not a contradiction.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

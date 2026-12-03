@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Solid-state Physics, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Solid-state Physics | Yang">
+    <meta property="og:description" content="Study notes by Yang on Solid-state Physics, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/physics/solid-state-physics.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solid-state Physics | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Solid-state Physics, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Solid-state Physics | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../physics.html" class="article-back-link">&larr; Physics</a>
+            <h1>Solid-state Physics</h1>
+            <p>Note about Solid-state Physics.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Crystal Structure</span>
+                    <span>Lattices</span>
+                    <span>Unit Cells</span>
+                </div>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="crystal-structure">Crystal Structure</h2>
+<h3 id="crystals-and-amorphous-solids">Crystals and Amorphous Solids</h3>
+<p>Solids are of two kinds. In a <span class="obsidian-red">crystal</span> the atoms, ions or molecules are arranged in a pattern that repeats periodically in three dimensions, so that the order extends over distances very large compared with the atomic spacing. In an <span class="obsidian-red">amorphous solid</span>, such as glass, rosin or rubber, each atom has a regular arrangement of nearest neighbours but the order does not persist: the structure is that of a liquid whose molecules have lost their mobility.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Property</th><th>Crystal</th><th>Amorphous solid</th></tr></thead><tbody><tr><td>Arrangement</td><td>Long-range periodic order</td><td>Short-range order only</td></tr><tr><td>Melting</td><td>Sharp melting point, with latent heat</td><td>Softens gradually over a range of temperature</td></tr><tr><td>External form</td><td>Plane faces meeting at fixed angles</td><td>No regular form</td></tr><tr><td>Physical properties</td><td>Anisotropic in a single crystal</td><td>Isotropic</td></tr></tbody></table></div>
+<ul>
+<li>Anisotropy: in a single crystal, properties such as thermal conductivity, thermal expansion, electrical conductivity, refractive index and strength depend on the direction, because the spacing and arrangement of the atoms differ along different directions. Mica conducts heat better along its sheets than across them, and it cleaves along them.</li>
+<li>A polycrystal is an aggregate of many small crystal grains with random orientations. Metals are usually polycrystalline: each grain is anisotropic, but the body as a whole is isotropic. It still has a sharp melting point, which distinguishes it from an amorphous solid.</li>
+<li>The same substance can occur in both forms: quartz is crystalline and fused silica amorphous. An amorphous solid is metastable and may crystallize in time.</li>
+<li>Polymorphism: one substance can crystallize in different structures with very different properties, as carbon does in diamond and graphite.</li>
+<li>A liquid crystal flows like a liquid, but its elongated molecules keep a common orientation, so that its optical properties are anisotropic and can be controlled by an electric field.</li>
+</ul>
+<p>The atoms of a solid are not at rest. Each vibrates about its equilibrium site with an amplitude that grows with temperature, and the energy of this motion accounts for the heat capacity (<a href="thermodynamics-and-statistical-physics.html#equipartition-and-heat-capacities">Equipartition and Heat Capacities</a>). Because the interatomic potential rises more steeply on the side of compression than on the side of extension, the mean separation increases with the amplitude; this is the origin of thermal expansion. Melting begins when the amplitude becomes an appreciable fraction of the spacing.</p>
+<h3 id="lattices-and-unit-cells">Lattices and Unit Cells</h3>
+<p>The periodicity of a crystal is described by a <span class="obsidian-red">lattice</span>, a set of points in space each of which has identical surroundings. The crystal is obtained by attaching the same group of atoms, the basis, to every lattice point. A <span class="obsidian-red">unit cell</span> is a volume that fills all space when repeated by the translations of the lattice; its edge lengths are the lattice constants.</p>
+<p>Three lattices have a cubic unit cell of edge $a$. An atom at a corner is shared among eight cells and one on a face between two, which gives the number of atoms per cell.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Lattice</th><th>Atoms per cell</th><th><span class="obsidian-red">Coordination number</span></th><th>Nearest-neighbour distance</th><th>Packing fraction</th></tr></thead><tbody><tr><td>Simple cubic</td><td>$1$</td><td>$6$</td><td>$a$</td><td>$\dfrac{\pi}{6}=0.52$</td></tr><tr><td>Body-centred cubic</td><td>$2$</td><td>$8$</td><td>$\dfrac{\sqrt3}{2}a$</td><td>$\dfrac{\sqrt3\,\pi}{8}=0.68$</td></tr><tr><td>Face-centred cubic</td><td>$4$</td><td>$12$</td><td>$\dfrac{a}{\sqrt2}$</td><td>$\dfrac{\sqrt2\,\pi}{6}=0.74$</td></tr></tbody></table></div>
+<p>The coordination number is the number of nearest neighbours of an atom, and the packing fraction is the fraction of the volume filled when the atoms are taken as spheres in contact. The value $0.74$ of the face-centred cubic and hexagonal close-packed structures is the greatest possible for equal spheres. Iron at room temperature and the alkali metals are body-centred cubic; copper, aluminium, silver and gold are face-centred cubic.</p>
+<p>A crystal with $Z$ formula units of molar mass $M$ in a cubic cell has the density $$\boxed{\rho=\frac{ZM}{N_Aa^3}}$$ which connects the lattice constant, measured by X-ray diffraction (<a href="optics.html#diffraction-by-crystals">Diffraction by Crystals</a>), with the Avogadro constant.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In rock salt the Na⁺ and Cl⁻ ions occupy alternate sites of a simple cubic arrangement, each ion having six neighbours of the other kind. The cubic cell of edge $a=5.64\times10^{-10}$ m contains $Z=4$ formula units of molar mass $58.44$ g/mol, so $\rho=2.16\times10^3$ kg/m³, and the distance between neighbouring ions is $a/2=2.82\times10^{-10}$ m.</p></div></div>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"crystal-structure","level":1,"text":"Crystal Structure"},{"id":"crystals-and-amorphous-solids","level":2,"text":"Crystals and Amorphous Solids"},{"id":"lattices-and-unit-cells","level":2,"text":"Lattices and Unit Cells"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# Crystal Structure
+
+## Crystals and Amorphous Solids
+
+Solids are of two kinds. In a <span style="color: red;">crystal</span> the atoms, ions or molecules are arranged in a pattern that repeats periodically in three dimensions, so that the order extends over distances very large compared with the atomic spacing. In an <span style="color: red;">amorphous solid</span>, such as glass, rosin or rubber, each atom has a regular arrangement of nearest neighbours but the order does not persist: the structure is that of a liquid whose molecules have lost their mobility.
+
+| Property | Crystal | Amorphous solid |
+| --- | --- | --- |
+| Arrangement | Long-range periodic order | Short-range order only |
+| Melting | Sharp melting point, with latent heat | Softens gradually over a range of temperature |
+| External form | Plane faces meeting at fixed angles | No regular form |
+| Physical properties | Anisotropic in a single crystal | Isotropic |
+
+- Anisotropy: in a single crystal, properties such as thermal conductivity, thermal expansion, electrical conductivity, refractive index and strength depend on the direction, because the spacing and arrangement of the atoms differ along different directions. Mica conducts heat better along its sheets than across them, and it cleaves along them.
+- A polycrystal is an aggregate of many small crystal grains with random orientations. Metals are usually polycrystalline: each grain is anisotropic, but the body as a whole is isotropic. It still has a sharp melting point, which distinguishes it from an amorphous solid.
+- The same substance can occur in both forms: quartz is crystalline and fused silica amorphous. An amorphous solid is metastable and may crystallize in time.
+- Polymorphism: one substance can crystallize in different structures with very different properties, as carbon does in diamond and graphite.
+- A liquid crystal flows like a liquid, but its elongated molecules keep a common orientation, so that its optical properties are anisotropic and can be controlled by an electric field.
+
+The atoms of a solid are not at rest. Each vibrates about its equilibrium site with an amplitude that grows with temperature, and the energy of this motion accounts for the heat capacity ([Equipartition and Heat Capacities](thermodynamics-and-statistical-physics.html#equipartition-and-heat-capacities)). Because the interatomic potential rises more steeply on the side of compression than on the side of extension, the mean separation increases with the amplitude; this is the origin of thermal expansion. Melting begins when the amplitude becomes an appreciable fraction of the spacing.
+
+## Lattices and Unit Cells
+
+The periodicity of a crystal is described by a <span style="color: red;">lattice</span>, a set of points in space each of which has identical surroundings. The crystal is obtained by attaching the same group of atoms, the basis, to every lattice point. A <span style="color: red;">unit cell</span> is a volume that fills all space when repeated by the translations of the lattice; its edge lengths are the lattice constants.
+
+Three lattices have a cubic unit cell of edge $a$. An atom at a corner is shared among eight cells and one on a face between two, which gives the number of atoms per cell.
+
+| Lattice | Atoms per cell | <span style="color: red;">Coordination number</span> | Nearest-neighbour distance | Packing fraction |
+| --- | --- | --- | --- | --- |
+| Simple cubic | $1$ | $6$ | $a$ | $\dfrac{\pi}{6}=0.52$ |
+| Body-centred cubic | $2$ | $8$ | $\dfrac{\sqrt3}{2}a$ | $\dfrac{\sqrt3\,\pi}{8}=0.68$ |
+| Face-centred cubic | $4$ | $12$ | $\dfrac{a}{\sqrt2}$ | $\dfrac{\sqrt2\,\pi}{6}=0.74$ |
+
+The coordination number is the number of nearest neighbours of an atom, and the packing fraction is the fraction of the volume filled when the atoms are taken as spheres in contact. The value $0.74$ of the face-centred cubic and hexagonal close-packed structures is the greatest possible for equal spheres. Iron at room temperature and the alkali metals are body-centred cubic; copper, aluminium, silver and gold are face-centred cubic.
+
+A crystal with $Z$ formula units of molar mass $M$ in a cubic cell has the density
+$$\boxed{\rho=\frac{ZM}{N_Aa^3}}$$
+which connects the lattice constant, measured by X-ray diffraction ([Diffraction by Crystals](optics.html#diffraction-by-crystals)), with the Avogadro constant.
+
+>[!EXAMPLE]
+>In rock salt the Na⁺ and Cl⁻ ions occupy alternate sites of a simple cubic arrangement, each ion having six neighbours of the other kind. The cubic cell of edge $a=5.64\times10^{-10}$ m contains $Z=4$ formula units of molar mass $58.44$ g/mol, so $\rho=2.16\times10^3$ kg/m³, and the distance between neighbouring ions is $a/2=2.82\times10^{-10}$ m.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

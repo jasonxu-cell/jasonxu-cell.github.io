@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/interactive.html</loc>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/cs.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/cs/artificial_intelligence.html</loc>
@@ -52,11 +52,11 @@
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/cs/data_structure_and_algorithm.html</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/electronic_engineering.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/electronic_engineering/analog_circuits.html</loc>
@@ -64,15 +64,15 @@
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/electronic_engineering/digital_circuits.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/electronic_engineering/signals_and_systems.html</loc>
-    <lastmod>2026-03-04</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/geoscience.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/geoscience/The_Gravity_and_The_Tide_of_Earth.html</loc>
@@ -80,75 +80,95 @@
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/geoscience/astronomy.html</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://jasonxu-cell.github.io/notes/geoscience/geodynamics.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/geoscience/geology.html</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/geoscience/geomagnetism_and_geoelectricity.html</loc>
     <lastmod>2026-10-27</lastmod>
   </url>
   <url>
+    <loc>https://jasonxu-cell.github.io/notes/geoscience/remote-sensing.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
     <loc>https://jasonxu-cell.github.io/notes/geoscience/seismology.html</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math/algebra.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://jasonxu-cell.github.io/notes/math/combinatorics.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math/complex-analysis.html</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math/equations-of-mathematical-physics.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math/mathematical-analysis.html</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://jasonxu-cell.github.io/notes/math/mathematical-statistics.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math/number-theory.html</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/math/numerical_analysis.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
-    <loc>https://jasonxu-cell.github.io/notes/math/probability-and-statistics.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <loc>https://jasonxu-cell.github.io/notes/math/probability-theory.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/physics.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/physics/electromagnetism.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/physics/mechanism.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/physics/optics.html</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/physics/quantum-physics.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://jasonxu-cell.github.io/notes/physics/solid-state-physics.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/notes/physics/thermodynamics-and-statistical-physics.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://jasonxu-cell.github.io/projects.html</loc>

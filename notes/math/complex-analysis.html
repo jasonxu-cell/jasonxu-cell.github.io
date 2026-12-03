@@ -50,7 +50,7 @@
                     <span>Residues</span>
                     <span>Contour Integrals</span>
                 </div>
-                <time datetime="2026-08-08">Aug 8, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -61,6 +61,49 @@
             </aside>
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="complex-numbers">Complex Numbers</h2>
+<p>A complex number is $z=x+iy$ with $x,y\in\mathbb R$ and $i^2=-1$. Its <span class="obsidian-red">conjugate</span> is $\overline z=x-iy$ and its <span class="obsidian-red">modulus</span> is $|z|=\sqrt{x^2+y^2}$, so that $$z\overline z=|z|^2,\qquad \overline{z+w}=\overline z+\overline w,\qquad \overline{zw}=\overline z\,\overline w,\qquad |zw|=|z||w|.$$ $z$ is real iff $z=\overline z$ and purely imaginary iff $z=-\overline z$; for $z\ne0$, $z^{-1}=\overline z/|z|^2$.</p>
+<p>Every $z\ne0$ has a <span class="obsidian-red">polar form</span> $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$ with $r=|z|$ and argument $\theta=\arg z$ determined modulo $2\pi$, where $e^{i\theta}$ denotes $\cos\theta+i\sin\theta$. Multiplication multiplies the moduli and adds the arguments: multiplying by $e^{i\theta}$ is the rotation of the plane by $\theta$ about the origin.</p>
+<h3 id="de-moivre-s-formula">De Moivre&#039;s Formula</h3>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">De Moivre</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For every integer $n$, $$\boxed{(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta}$$</p></div></div>
+<p>Consequences, with $z=e^{i\theta}$, $\cos\theta=\frac{z+z^{-1}}2$, $\sin\theta=\frac{z-z^{-1}}{2i}$:</p>
+<ul>
+<li>Multiple angles. Taking real parts of $(\cos\theta+i\sin\theta)^n$,</li>
+</ul>
+<p>$$\cos n\theta=\sum_{k\ge0}(-1)^k\binom n{2k}\cos^{n-2k}\theta\,\sin^{2k}\theta.$$</p>
+<ul>
+<li>Powers. Expanding $(z+z^{-1})^n$,</li>
+</ul>
+<p>$$2^n\cos^n\theta=\sum_{k=0}^n\binom nk\cos(n-2k)\theta.$$</p>
+<ul>
+<li>Trigonometric sums. Summing the geometric progression $\sum_{k=0}^{n-1}e^{i(a+kd)}$ and taking real and imaginary parts,</li>
+</ul>
+<p>$$\sum_{k=0}^{n-1}\cos(a+kd)=\frac{\sin\frac{nd}2}{\sin\frac d2}\cos\Big(a+\frac{(n-1)d}2\Big),\qquad \sum_{k=0}^{n-1}\sin(a+kd)=\frac{\sin\frac{nd}2}{\sin\frac d2}\sin\Big(a+\frac{(n-1)d}2\Big).$$</p>
+<h3 id="roots-of-unity">Roots of Unity</h3>
+<p>The solutions of $z^n=1$ are the <span class="obsidian-red">$n$-th roots of unity</span> $1,\omega,\dots,\omega^{n-1}$ with $\omega=e^{2\pi i/n}$, the vertices of a regular $n$-gon inscribed in the unit circle. More generally, the $n$-th roots of $a=re^{i\theta}\ne0$ are $\sqrt[n]r\,e^{i(\theta+2k\pi)/n}$, $k=0,\dots,n-1$. The root $\omega^k$ is primitive (its powers give all $n$ roots) iff $(k,n)=1$.</p>
+<ul>
+<li>Factorization: $x^n-1=\prod_{k=0}^{n-1}(x-\omega^k)$ and $x^{n-1}+\cdots+x+1=\prod_{k=1}^{n-1}(x-\omega^k)$.</li>
+<li>Sums of powers:</li>
+</ul>
+<p>$$\sum_{k=0}^{n-1}\omega^{km}=\begin{cases}n,&amp;n\mid m\\0,&amp;n\nmid m\end{cases}$$</p>
+<ul>
+<li>Products: putting $x=1$ in the second factorization gives $\prod_{k=1}^{n-1}(1-\omega^k)=n$. Since $|1-\omega^k|=2\sin\frac{k\pi}n$,</li>
+</ul>
+<p>$$\prod_{k=1}^{n-1}\sin\frac{k\pi}n=\frac n{2^{n-1}}.$$</p>
+<ul>
+<li>Cube roots: for $\omega=e^{2\pi i/3}$, $\omega^2+\omega+1=0$, $\overline\omega=\omega^2$, $1+\omega=-\omega^2=e^{i\pi/3}$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Roots of Unity Filter</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For a polynomial (or convergent power series) $f(x)=\sum_ka_kx^k$ and $\omega=e^{2\pi i/n}$, $$\sum_{k\equiv r\ (\mathrm{mod}\ n)}a_k=\frac1n\sum_{j=0}^{n-1}\omega^{-jr}f(\omega^j).$$ <em>Proof.</em> The coefficient of $a_k$ on the right is $\frac1n\sum_j\omega^{j(k-r)}$, which is $1$ if $n\mid k-r$ and $0$ otherwise. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With $f(x)=(1+x)^n$ and the cube roots of unity, $$\sum_{k\ge0}\binom n{3k}=\frac13\big(2^n+(1+\omega)^n+(1+\omega^2)^n\big)=\frac13\Big(2^n+2\cos\frac{n\pi}3\Big).$$</p></div></div>
+<h3 id="modulus-inequalities">Modulus Inequalities</h3>
+<p>The <span class="obsidian-red">triangle inequality</span> for complex numbers is $$\big||z|-|w|\big|\le|z\pm w|\le|z|+|w|,\qquad |z_1+\cdots+z_n|\le|z_1|+\cdots+|z_n|,$$ with $|z+w|=|z|+|w|$ iff one of $z,w$ is a non-negative real multiple of the other. It follows from $|z+w|^2=|z|^2+|w|^2+2\operatorname{Re}(z\overline w)$ and $\operatorname{Re}(z\overline w)\le|z||w|$.</p>
+<p>Useful identities:</p>
+<ul>
+<li>Parallelogram law: $|z+w|^2+|z-w|^2=2\big(|z|^2+|w|^2\big)$.</li>
+<li>$|1-\overline zw|^2-|z-w|^2=(1-|z|^2)(1-|w|^2)$; hence $|z|,|w|&lt;1$ implies $\left|\dfrac{z-w}{1-\overline zw}\right|&lt;1$.</li>
+<li>$|zw|=|z||w|$ written in coordinates is $(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$, see <a href="number-theory.html#sums-of-squares">Sums of Squares</a>.</li>
+</ul>
+<p>Complex numbers as coordinates in plane geometry are treated in <a href="classical-geometry.html#complex-numbers">Complex Numbers</a>.</p>
 <h2 id="complex-functions-and-differentiability">Complex Functions and Differentiability</h2>
 <p>Let</p>
 <p>$$ z=x+iy, \qquad \overline z=x-iy, \qquad |z|=\sqrt{x^2+y^2}. $$</p>
@@ -573,7 +616,7 @@
 <p>$$ \boxed{ w=A+C\int^z \prod_{k=1}^{n}(\zeta-a_k)^{\alpha_k-1}\,\mathrm{d}\zeta. } $$</p>
 <p>The constants $A$ and $C$, together with the prevertices $a_k$, are chosen to place and scale the polygon. Three real degrees of freedom in the prevertices can be fixed by a preliminary Mobius automorphism of the upper half-plane.</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"complex-functions-and-differentiability","level":1,"text":"Complex Functions and Differentiability"},{"id":"continuity","level":2,"text":"Continuity"},{"id":"complex-derivative","level":2,"text":"Complex Derivative"},{"id":"harmonic-functions-and-harmonic-conjugates","level":2,"text":"Harmonic Functions and Harmonic Conjugates"},{"id":"elementary-complex-functions","level":1,"text":"Elementary Complex Functions"},{"id":"exponential-trigonometric-and-hyperbolic-functions","level":2,"text":"Exponential, Trigonometric, and Hyperbolic Functions"},{"id":"the-complex-logarithm","level":2,"text":"The Complex Logarithm"},{"id":"complex-powers","level":2,"text":"Complex Powers"},{"id":"roots-and-branch-points","level":2,"text":"Roots and Branch Points"},{"id":"inverse-trigonometric-functions","level":2,"text":"Inverse Trigonometric Functions"},{"id":"cauchy-s-theorem-and-integral-formula","level":1,"text":"Cauchy's Theorem and Integral Formula"},{"id":"power-series-and-fundamental-consequences","level":1,"text":"Power Series and Fundamental Consequences"},{"id":"meanvalue-formula","level":2,"text":"Mean-Value Formula"},{"id":"maximum-modulus-principle","level":2,"text":"Maximum Modulus Principle"},{"id":"cauchy-estimates","level":2,"text":"Cauchy Estimates"},{"id":"liouville-s-theorem","level":2,"text":"Liouville's Theorem"},{"id":"fundamental-theorem-of-algebra","level":2,"text":"Fundamental Theorem of Algebra"},{"id":"harmonic-functions-and-the-poisson-formula","level":1,"text":"Harmonic Functions and the Poisson Formula"},{"id":"taylor-and-laurent-series","level":1,"text":"Taylor and Laurent Series"},{"id":"taylor-s-theorem","level":2,"text":"Taylor's Theorem"},{"id":"laurent-s-theorem","level":2,"text":"Laurent's Theorem"},{"id":"uniqueness","level":2,"text":"Uniqueness"},{"id":"isolated-singularities","level":1,"text":"Isolated Singularities"},{"id":"removable-singularity","level":2,"text":"Removable Singularity"},{"id":"pole","level":2,"text":"Pole"},{"id":"essential-singularity","level":2,"text":"Essential Singularity"},{"id":"residues","level":1,"text":"Residues"},{"id":"residue-theorem","level":2,"text":"Residue Theorem"},{"id":"residue-at-a-pole-of-order-m","level":2,"text":"Residue at a Pole of Order $m$"},{"id":"the-logarithmic-derivative","level":2,"text":"The Logarithmic Derivative"},{"id":"argument-principle-and-rouche-s-theorem","level":1,"text":"Argument Principle and Rouche's Theorem"},{"id":"argument-principle","level":2,"text":"Argument Principle"},{"id":"rouche-s-theorem","level":2,"text":"Rouche's Theorem"},{"id":"counting-polynomial-zeros-from-a-change-of-argument","level":2,"text":"Counting Polynomial Zeros from a Change of Argument"},{"id":"integral-estimates-on-circular-arcs","level":1,"text":"Integral Estimates on Circular Arcs"},{"id":"largearc-lemma","level":2,"text":"Large-Arc Lemma"},{"id":"smallarc-lemma","level":2,"text":"Small-Arc Lemma"},{"id":"jordan-s-lemma","level":2,"text":"Jordan's Lemma"},{"id":"evaluating-integrals-by-residues","level":1,"text":"Evaluating Integrals by Residues"},{"id":"trigonometric-integrals","level":2,"text":"Trigonometric Integrals"},{"id":"rational-integrals-over-the-real-axis","level":2,"text":"Rational Integrals over the Real Axis"},{"id":"fouriertype-integrals","level":2,"text":"Fourier-Type Integrals"},{"id":"keyhole-contours","level":2,"text":"Keyhole Contours"},{"id":"identity-theorem-and-analytic-continuation","level":1,"text":"Identity Theorem and Analytic Continuation"},{"id":"identity-theorem","level":2,"text":"Identity Theorem"},{"id":"analytic-continuation","level":2,"text":"Analytic Continuation"},{"id":"parameterdependent-holomorphic-integrals","level":1,"text":"Parameter-Dependent Holomorphic Integrals"},{"id":"finite-intervals","level":2,"text":"Finite Intervals"},{"id":"improper-integrals-and-uniform-convergence","level":2,"text":"Improper Integrals and Uniform Convergence"},{"id":"gamma-and-beta-functions","level":1,"text":"Gamma and Beta Functions"},{"id":"gamma-function","level":2,"text":"Gamma Function"},{"id":"beta-function","level":2,"text":"Beta Function"},{"id":"euler-reflection-formula","level":2,"text":"Euler Reflection Formula"},{"id":"conformal-mappings","level":1,"text":"Conformal Mappings"},{"id":"geometric-meaning-of-the-derivative","level":2,"text":"Geometric Meaning of the Derivative"},{"id":"a-univalent-holomorphic-map-has-nonzero-derivative","level":2,"text":"A Univalent Holomorphic Map Has Nonzero Derivative"},{"id":"the-riemann-mapping-theorem","level":2,"text":"The Riemann Mapping Theorem"},{"id":"linear-fractional-transformations","level":1,"text":"Linear Fractional Transformations"},{"id":"generalized-circles","level":2,"text":"Generalized Circles"},{"id":"symmetric-points-with-respect-to-a-circle","level":2,"text":"Symmetric Points with Respect to a Circle"},{"id":"mapping-three-points","level":2,"text":"Mapping Three Points"},{"id":"standard-mapping-functions","level":1,"text":"Standard Mapping Functions"},{"id":"powers-and-roots","level":2,"text":"Powers and Roots"},{"id":"exponential-and-logarithm","level":2,"text":"Exponential and Logarithm"},{"id":"halfplane-and-disk","level":2,"text":"Half-Plane and Disk"},{"id":"joukowski-transformation","level":2,"text":"Joukowski Transformation"},{"id":"schwarzchristoffel-transformation","level":1,"text":"Schwarz-Christoffel Transformation"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"complex-numbers","level":1,"text":"Complex Numbers"},{"id":"de-moivre-s-formula","level":2,"text":"De Moivre's Formula"},{"id":"roots-of-unity","level":2,"text":"Roots of Unity"},{"id":"modulus-inequalities","level":2,"text":"Modulus Inequalities"},{"id":"complex-functions-and-differentiability","level":1,"text":"Complex Functions and Differentiability"},{"id":"continuity","level":2,"text":"Continuity"},{"id":"complex-derivative","level":2,"text":"Complex Derivative"},{"id":"harmonic-functions-and-harmonic-conjugates","level":2,"text":"Harmonic Functions and Harmonic Conjugates"},{"id":"elementary-complex-functions","level":1,"text":"Elementary Complex Functions"},{"id":"exponential-trigonometric-and-hyperbolic-functions","level":2,"text":"Exponential, Trigonometric, and Hyperbolic Functions"},{"id":"the-complex-logarithm","level":2,"text":"The Complex Logarithm"},{"id":"complex-powers","level":2,"text":"Complex Powers"},{"id":"roots-and-branch-points","level":2,"text":"Roots and Branch Points"},{"id":"inverse-trigonometric-functions","level":2,"text":"Inverse Trigonometric Functions"},{"id":"cauchy-s-theorem-and-integral-formula","level":1,"text":"Cauchy's Theorem and Integral Formula"},{"id":"power-series-and-fundamental-consequences","level":1,"text":"Power Series and Fundamental Consequences"},{"id":"meanvalue-formula","level":2,"text":"Mean-Value Formula"},{"id":"maximum-modulus-principle","level":2,"text":"Maximum Modulus Principle"},{"id":"cauchy-estimates","level":2,"text":"Cauchy Estimates"},{"id":"liouville-s-theorem","level":2,"text":"Liouville's Theorem"},{"id":"fundamental-theorem-of-algebra","level":2,"text":"Fundamental Theorem of Algebra"},{"id":"harmonic-functions-and-the-poisson-formula","level":1,"text":"Harmonic Functions and the Poisson Formula"},{"id":"taylor-and-laurent-series","level":1,"text":"Taylor and Laurent Series"},{"id":"taylor-s-theorem","level":2,"text":"Taylor's Theorem"},{"id":"laurent-s-theorem","level":2,"text":"Laurent's Theorem"},{"id":"uniqueness","level":2,"text":"Uniqueness"},{"id":"isolated-singularities","level":1,"text":"Isolated Singularities"},{"id":"removable-singularity","level":2,"text":"Removable Singularity"},{"id":"pole","level":2,"text":"Pole"},{"id":"essential-singularity","level":2,"text":"Essential Singularity"},{"id":"residues","level":1,"text":"Residues"},{"id":"residue-theorem","level":2,"text":"Residue Theorem"},{"id":"residue-at-a-pole-of-order-m","level":2,"text":"Residue at a Pole of Order $m$"},{"id":"the-logarithmic-derivative","level":2,"text":"The Logarithmic Derivative"},{"id":"argument-principle-and-rouche-s-theorem","level":1,"text":"Argument Principle and Rouche's Theorem"},{"id":"argument-principle","level":2,"text":"Argument Principle"},{"id":"rouche-s-theorem","level":2,"text":"Rouche's Theorem"},{"id":"counting-polynomial-zeros-from-a-change-of-argument","level":2,"text":"Counting Polynomial Zeros from a Change of Argument"},{"id":"integral-estimates-on-circular-arcs","level":1,"text":"Integral Estimates on Circular Arcs"},{"id":"largearc-lemma","level":2,"text":"Large-Arc Lemma"},{"id":"smallarc-lemma","level":2,"text":"Small-Arc Lemma"},{"id":"jordan-s-lemma","level":2,"text":"Jordan's Lemma"},{"id":"evaluating-integrals-by-residues","level":1,"text":"Evaluating Integrals by Residues"},{"id":"trigonometric-integrals","level":2,"text":"Trigonometric Integrals"},{"id":"rational-integrals-over-the-real-axis","level":2,"text":"Rational Integrals over the Real Axis"},{"id":"fouriertype-integrals","level":2,"text":"Fourier-Type Integrals"},{"id":"keyhole-contours","level":2,"text":"Keyhole Contours"},{"id":"identity-theorem-and-analytic-continuation","level":1,"text":"Identity Theorem and Analytic Continuation"},{"id":"identity-theorem","level":2,"text":"Identity Theorem"},{"id":"analytic-continuation","level":2,"text":"Analytic Continuation"},{"id":"parameterdependent-holomorphic-integrals","level":1,"text":"Parameter-Dependent Holomorphic Integrals"},{"id":"finite-intervals","level":2,"text":"Finite Intervals"},{"id":"improper-integrals-and-uniform-convergence","level":2,"text":"Improper Integrals and Uniform Convergence"},{"id":"gamma-and-beta-functions","level":1,"text":"Gamma and Beta Functions"},{"id":"gamma-function","level":2,"text":"Gamma Function"},{"id":"beta-function","level":2,"text":"Beta Function"},{"id":"euler-reflection-formula","level":2,"text":"Euler Reflection Formula"},{"id":"conformal-mappings","level":1,"text":"Conformal Mappings"},{"id":"geometric-meaning-of-the-derivative","level":2,"text":"Geometric Meaning of the Derivative"},{"id":"a-univalent-holomorphic-map-has-nonzero-derivative","level":2,"text":"A Univalent Holomorphic Map Has Nonzero Derivative"},{"id":"the-riemann-mapping-theorem","level":2,"text":"The Riemann Mapping Theorem"},{"id":"linear-fractional-transformations","level":1,"text":"Linear Fractional Transformations"},{"id":"generalized-circles","level":2,"text":"Generalized Circles"},{"id":"symmetric-points-with-respect-to-a-circle","level":2,"text":"Symmetric Points with Respect to a Circle"},{"id":"mapping-three-points","level":2,"text":"Mapping Three Points"},{"id":"standard-mapping-functions","level":1,"text":"Standard Mapping Functions"},{"id":"powers-and-roots","level":2,"text":"Powers and Roots"},{"id":"exponential-and-logarithm","level":2,"text":"Exponential and Logarithm"},{"id":"halfplane-and-disk","level":2,"text":"Half-Plane and Disk"},{"id":"joukowski-transformation","level":2,"text":"Joukowski Transformation"},{"id":"schwarzchristoffel-transformation","level":1,"text":"Schwarz-Christoffel Transformation"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -587,6 +630,62 @@
         </section>
 
         <script type="text/plain" id="article-markdown">
+# Complex Numbers
+
+A complex number is $z=x+iy$ with $x,y\in\mathbb R$ and $i^2=-1$. Its <span style="color: red;">conjugate</span> is $\overline z=x-iy$ and its <span style="color: red;">modulus</span> is $|z|=\sqrt{x^2+y^2}$, so that
+$$z\overline z=|z|^2,\qquad \overline{z+w}=\overline z+\overline w,\qquad \overline{zw}=\overline z\,\overline w,\qquad |zw|=|z||w|.$$
+$z$ is real iff $z=\overline z$ and purely imaginary iff $z=-\overline z$; for $z\ne0$, $z^{-1}=\overline z/|z|^2$.
+
+Every $z\ne0$ has a <span style="color: red;">polar form</span> $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$ with $r=|z|$ and argument $\theta=\arg z$ determined modulo $2\pi$, where $e^{i\theta}$ denotes $\cos\theta+i\sin\theta$. Multiplication multiplies the moduli and adds the arguments: multiplying by $e^{i\theta}$ is the rotation of the plane by $\theta$ about the origin.
+
+## De Moivre's Formula
+
+> [!THEOREM] De Moivre
+> For every integer $n$,
+> $$\boxed{(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta}$$
+
+Consequences, with $z=e^{i\theta}$, $\cos\theta=\frac{z+z^{-1}}2$, $\sin\theta=\frac{z-z^{-1}}{2i}$:
+
+- Multiple angles. Taking real parts of $(\cos\theta+i\sin\theta)^n$,
+  $$\cos n\theta=\sum_{k\ge0}(-1)^k\binom n{2k}\cos^{n-2k}\theta\,\sin^{2k}\theta.$$
+- Powers. Expanding $(z+z^{-1})^n$,
+  $$2^n\cos^n\theta=\sum_{k=0}^n\binom nk\cos(n-2k)\theta.$$
+- Trigonometric sums. Summing the geometric progression $\sum_{k=0}^{n-1}e^{i(a+kd)}$ and taking real and imaginary parts,
+  $$\sum_{k=0}^{n-1}\cos(a+kd)=\frac{\sin\frac{nd}2}{\sin\frac d2}\cos\Big(a+\frac{(n-1)d}2\Big),\qquad \sum_{k=0}^{n-1}\sin(a+kd)=\frac{\sin\frac{nd}2}{\sin\frac d2}\sin\Big(a+\frac{(n-1)d}2\Big).$$
+
+## Roots of Unity
+
+The solutions of $z^n=1$ are the <span style="color: red;">$n$-th roots of unity</span> $1,\omega,\dots,\omega^{n-1}$ with $\omega=e^{2\pi i/n}$, the vertices of a regular $n$-gon inscribed in the unit circle. More generally, the $n$-th roots of $a=re^{i\theta}\ne0$ are $\sqrt[n]r\,e^{i(\theta+2k\pi)/n}$, $k=0,\dots,n-1$. The root $\omega^k$ is primitive (its powers give all $n$ roots) iff $(k,n)=1$.
+
+- Factorization: $x^n-1=\prod_{k=0}^{n-1}(x-\omega^k)$ and $x^{n-1}+\cdots+x+1=\prod_{k=1}^{n-1}(x-\omega^k)$.
+- Sums of powers:
+  $$\sum_{k=0}^{n-1}\omega^{km}=\begin{cases}n,&n\mid m\\0,&n\nmid m\end{cases}$$
+- Products: putting $x=1$ in the second factorization gives $\prod_{k=1}^{n-1}(1-\omega^k)=n$. Since $|1-\omega^k|=2\sin\frac{k\pi}n$,
+  $$\prod_{k=1}^{n-1}\sin\frac{k\pi}n=\frac n{2^{n-1}}.$$
+- Cube roots: for $\omega=e^{2\pi i/3}$, $\omega^2+\omega+1=0$, $\overline\omega=\omega^2$, $1+\omega=-\omega^2=e^{i\pi/3}$.
+
+> [!THEOREM] Roots of Unity Filter
+> For a polynomial (or convergent power series) $f(x)=\sum_ka_kx^k$ and $\omega=e^{2\pi i/n}$,
+> $$\sum_{k\equiv r\ (\mathrm{mod}\ n)}a_k=\frac1n\sum_{j=0}^{n-1}\omega^{-jr}f(\omega^j).$$
+> *Proof.* The coefficient of $a_k$ on the right is $\frac1n\sum_j\omega^{j(k-r)}$, which is $1$ if $n\mid k-r$ and $0$ otherwise. $\square$
+
+> [!EXAMPLE]
+> With $f(x)=(1+x)^n$ and the cube roots of unity,
+> $$\sum_{k\ge0}\binom n{3k}=\frac13\big(2^n+(1+\omega)^n+(1+\omega^2)^n\big)=\frac13\Big(2^n+2\cos\frac{n\pi}3\Big).$$
+
+## Modulus Inequalities
+
+The <span style="color: red;">triangle inequality</span> for complex numbers is
+$$\big||z|-|w|\big|\le|z\pm w|\le|z|+|w|,\qquad |z_1+\cdots+z_n|\le|z_1|+\cdots+|z_n|,$$
+with $|z+w|=|z|+|w|$ iff one of $z,w$ is a non-negative real multiple of the other. It follows from $|z+w|^2=|z|^2+|w|^2+2\operatorname{Re}(z\overline w)$ and $\operatorname{Re}(z\overline w)\le|z||w|$.
+
+Useful identities:
+- Parallelogram law: $|z+w|^2+|z-w|^2=2\big(|z|^2+|w|^2\big)$.
+- $|1-\overline zw|^2-|z-w|^2=(1-|z|^2)(1-|w|^2)$; hence $|z|,|w|<1$ implies $\left|\dfrac{z-w}{1-\overline zw}\right|<1$.
+- $|zw|=|z||w|$ written in coordinates is $(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ad+bc)^2$, see [Sums of Squares](number-theory.html#sums-of-squares).
+
+Complex numbers as coordinates in plane geometry are treated in [Complex Numbers](classical-geometry.html#complex-numbers).
+
 # Complex Functions and Differentiability
 
 Let

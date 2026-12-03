@@ -4,6 +4,11 @@
 Default behavior runs one sync pass. Use --watch to keep the process alive and
 resync when mapped Markdown notes or Obsidian Picture attachments change.
 
+Adding a note: add one NoteTarget line below (with an excerpt and tags) and
+run the sync. The card on the subject page is created automatically; its
+thumbnail is assets/covers/notes/<subject>/<page name>.svg when that file
+exists (see scripts/generate_thumbnails.py), otherwise the subject cover.
+
 Each pass also:
   * optimises embedded images: raster attachments >= 100 KB are published as
     ``<name>-optimized.webp`` (max 2400 px) and the page links the WebP;
@@ -48,6 +53,10 @@ class NoteTarget:
     vault_folder: Optional[str]
     vault_name: str
     aliases: Tuple[str, ...] = ()
+    # Used only to create the card on the subject page when it has none yet;
+    # an existing card is never rewritten, so it can be edited by hand.
+    excerpt: str = ""
+    tags: Tuple[str, ...] = ()
 
 
 NOTE_TARGETS: Tuple[NoteTarget, ...] = (
@@ -57,29 +66,67 @@ NOTE_TARGETS: Tuple[NoteTarget, ...] = (
     NoteTarget("math", "Mathematics", "Algebra", "algebra.html", "Mathematics", "Algebra.md"),
     NoteTarget("math", "Mathematics", "Number Theory", "number-theory.html", "Mathematics", "Number Theory.md", ("Algebra & Number Theory", "Algebra and Number Theory")),
     NoteTarget("math", "Mathematics", "Functional Analysis", "functional-analysis.html", "Mathematics", "Functional Analysis.md"),
-    NoteTarget("math", "Mathematics", "Geometry", "geometry.html", "Mathematics", "Geometry.md"),
-    NoteTarget("math", "Mathematics", "Probability and Statistics", "probability-and-statistics.html", "Mathematics", "Probability & Statistics.md", ("Probability & Statistics",)),
     NoteTarget("math", "Mathematics", "Topology", "topology.html", "Mathematics", "Topology.md"),
     NoteTarget("math", "Mathematics", "Numerical Analysis", "numerical_analysis.html", "Mathematics", "Numerical Analysis.md", ("Computational Method",)),
+    NoteTarget(
+        "math", "Mathematics", "Classical Geometry", "classical-geometry.html", "Mathematics", "Classical Geometry.md", ("Geometry",),
+        excerpt="Plane and solid geometry from the axioms up: triangle centers, circles and inversion, the classical theorems, geometric transformations, projective geometry, and conic sections...",
+        tags=("Triangles", "Circles", "Projective Geometry"),
+    ),
+    NoteTarget(
+        "math", "Mathematics", "Differential Geometry", "differential-geometry.html", "Mathematics", "Differential Geometry.md",
+        excerpt="Planned notes on curves and surfaces, curvature, geodesics, manifolds, and the geometric language used in mechanics and relativity...",
+        tags=("Curvature", "Geodesics", "Manifolds"),
+    ),
+    NoteTarget(
+        "math", "Mathematics", "Combinatorics", "combinatorics.html", "Mathematics", "Combinatorics.md",
+        excerpt="Counting principles, binomial identities, inclusion–exclusion, recurrences, and counting under symmetry, followed by graph theory, extremal set theory, the probabilistic method, and combinatorial games...",
+        tags=("Counting", "Graph Theory", "Probabilistic Method"),
+    ),
+    NoteTarget(
+        "math", "Mathematics", "Probability Theory", "probability-theory.html", "Mathematics", "Probability Theory.md", ("Probability",),
+        excerpt="Probability spaces, random variables and distributions, expectation and variance, the multivariate normal distribution, limit theorems, Markov chains, and queueing models...",
+        tags=("Random Variables", "Limit Theorems", "Markov Chains"),
+    ),
+    NoteTarget(
+        "math", "Mathematics", "Mathematical Statistics", "mathematical-statistics.html", "Mathematics", "Mathematical Statistics.md", ("Statistics",),
+        excerpt="Estimation and confidence intervals, principal component analysis, hypothesis testing, Bayesian inference and MCMC, resampling, generalized linear models, and spatial statistics...",
+        tags=("Estimation", "Hypothesis Testing", "Bayesian Inference"),
+    ),
     NoteTarget("physics", "Physics", "Mechanism", "mechanism.html", "Physics", "Mechanics.md", ("Mechanics",)),
     NoteTarget("physics", "Physics", "Electromagnetism", "electromagnetism.html", "Physics", "Electromagnetism.md"),
     NoteTarget("physics", "Physics", "Thermodynamics and Statistical Physics", "thermodynamics-and-statistical-physics.html", "Physics", "Thermodynamics and Statistical Physics.md"),
     NoteTarget("physics", "Physics", "Optics", "optics.html", "Physics", "Optics.md"),
     NoteTarget("physics", "Physics", "Quantum Physics", "quantum-physics.html", "Physics", "Quantum Mechanics.md", ("Quantum Mechanics",)),
-    NoteTarget("electronic_engineering", "Electronic Technology", "Signals and Systems", "signals_and_systems.html", "Electronic Engineering", "Signals & Systems.md", ("Signal & System", "Signals & Systems")),
+    NoteTarget(
+        "physics", "Physics", "Solid-state Physics", "solid-state-physics.html", "Physics", "Solid-state Physics.md", ("Solid State Physics",),
+        excerpt="Notes on crystal structure: crystals and amorphous solids, lattices, and unit cells, as the starting point for the physics of solids...",
+        tags=("Crystal Structure", "Lattices", "Unit Cells"),
+    ),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Signals and Systems", "signals_and_systems.html", "Electronic Engineering", "Signals and Systems.md", ("Signal & System", "Signals & Systems")),
     NoteTarget("electronic_engineering", "Electronic Technology", "Analog Circuits", "analog_circuits.html", "Electronic Engineering", "Analog Circuits.md"),
     NoteTarget("electronic_engineering", "Electronic Technology", "Digital Circuits", "digital_circuits.html", "Electronic Engineering", "Digital Circuits.md"),
-    NoteTarget("cs", "Computer Science", "Data Structure and Algorithm", "data_structure_and_algorithm.html", "Computer Science", "Data Structure & Algorithm.md", ("Data Structure & Algorithm",)),
-    NoteTarget("cs", "Computer Science", "Computer Organization and Design", "computer_organization_and_design.html", "Computer Science", "Computer Organization & Design.md", ("Computer Organization & Design",)),
+    NoteTarget("cs", "Computer Science", "Data Structure and Algorithm", "data_structure_and_algorithm.html", "Computer Science", "Data Structure and Algorithm.md", ("Data Structure & Algorithm",)),
+    NoteTarget("cs", "Computer Science", "Computer Organization and Design", "computer_organization_and_design.html", "Computer Science", "Computer Organization and Design.md", ("Computer Organization & Design",)),
     NoteTarget("cs", "Computer Science", "Operating System", "operating_system.html", "Computer Science", "Operating System.md"),
     NoteTarget("cs", "Computer Science", "Computer Network", "computer_network.html", "Computer Science", "Computer Network.md"),
     NoteTarget("cs", "Computer Science", "Artificial Intelligence", "artificial_intelligence.html", "Computer Science", "Artificial Intelligence.md"),
     NoteTarget("cs", "Computer Science", "Parallel Computing", "Parallel_Computing.html", "Computer Science", "Parallel Computing.md"),
     NoteTarget("geoscience", "Geoscience", "Astronomy", "astronomy.html", "Geophysics", "Astronomy.md"),
     NoteTarget("geoscience", "Geoscience", "Geology", "geology.html", "Geophysics", "Geology.md"),
-    NoteTarget("geoscience", "Geoscience", "Geomagnetism and Geoelectricity", "geomagnetism_and_geoelectricity.html", "Geophysics", "Geomagnetism & Geoelectricity.md", ("Geomagnetism & Geoelectricity",)),
+    NoteTarget("geoscience", "Geoscience", "Geomagnetism and Geoelectricity", "geomagnetism_and_geoelectricity.html", "Geophysics", "Geomagnetism and Geoelectricity.md", ("Geomagnetism & Geoelectricity",)),
     NoteTarget("geoscience", "Geoscience", "Seismology", "seismology.html", "Geophysics", "Seismology.md"),
-    NoteTarget("geoscience", "Geoscience", "The Gravity and The Tide of Earth", "The_Gravity_and_The_Tide_of_Earth.html", "Geophysics", "The Gravity & the Tide of Earth.md", ("The Gravity & the Tide of Earth",)),
+    NoteTarget("geoscience", "Geoscience", "The Gravity and The Tide of Earth", "The_Gravity_and_The_Tide_of_Earth.html", "Geophysics", "The Gravity and the Tide of Earth.md", ("The Gravity & the Tide of Earth",)),
+    NoteTarget(
+        "geoscience", "Geoscience", "Geodynamics", "geodynamics.html", "Geophysics", "Geodynamics.md",
+        excerpt="Stress and strain in the lithosphere, heat transfer in the Earth, rheology, lithospheric flexure, surface deformation from buried sources, viscous mantle flow, and mantle convection...",
+        tags=("Lithosphere", "Rheology", "Mantle Convection"),
+    ),
+    NoteTarget(
+        "geoscience", "Geoscience", "Remote Sensing", "remote-sensing.html", "Geophysics", "Remote Sensing.md",
+        excerpt="Radiometric quantities, thermal infrared and reflectance spectroscopy, radar and interferometry, neutron and gamma-ray spectroscopy, and how an instrument's footprint averages a mixed scene...",
+        tags=("Thermal Infrared", "Radar", "Spectroscopy"),
+    ),
 )
 
 SUBJECT_LABELS = {
@@ -96,6 +143,16 @@ SUBJECT_PAGES = {
     "electronic_engineering": Path("notes/electronic_engineering.html"),
     "cs": Path("notes/cs.html"),
     "geoscience": Path("notes/geoscience.html"),
+}
+
+# Sidebar cover of each subject, used as a card thumbnail until the note has
+# its own in assets/covers/notes/<subject>/.
+SUBJECT_COVERS = {
+    "math": "math.svg",
+    "physics": "physics.svg",
+    "electronic_engineering": "electronics.svg",
+    "cs": "cs.svg",
+    "geoscience": "geoscience.svg",
 }
 
 IMAGE_SUFFIXES = {
@@ -194,6 +251,104 @@ def extract_all_cards(root: Path) -> Dict[str, Dict[str, Dict[str, object]]]:
         page = root / rel_path
         result[subject] = extract_cards(page) if page.exists() else {}
     return result
+
+
+def card_cover(root: Path, target: NoteTarget) -> str:
+    name = Path(target.filename).stem.lower().replace("_", "-") + ".svg"
+    if (root / "assets" / "covers" / "notes" / target.subject / name).exists():
+        return f"../assets/covers/notes/{target.subject}/{name}"
+    return f"../assets/covers/{SUBJECT_COVERS[target.subject]}"
+
+
+def wrap_excerpt(text: str, indent: str, width: int = 66) -> str:
+    lines: List[str] = []
+    line = ""
+    for word in text.split():
+        if line and len(line) + 1 + len(word) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = f"{line} {word}".strip()
+    if line:
+        lines.append(line)
+    return "\n".join(indent + html.escape(item, quote=False) for item in lines)
+
+
+def card_html(root: Path, target: NoteTarget, number: int, time_text: str) -> str:
+    title = html.escape(target.title, quote=False)
+    tags = list(target.tags or (target.subject_title,))
+    tags_html = "\n\n".join(f"                            <span>{html.escape(tag, quote=False)}</span>" for tag in tags)
+    excerpt = wrap_excerpt(target.excerpt or f"Notes on {target.title}...", " " * 24)
+    return f'''
+
+            <!-- ================= Note {number} ================= -->
+
+            <a href="{target.subject}/{target.filename}"
+               class="article-card">
+
+                <div class="article-image">
+
+                    <img
+                        src="{card_cover(root, target)}"
+                        alt="{html.escape(target.title, quote=True)}" loading="lazy" decoding="async">
+
+                </div>
+
+
+                <div class="article-info">
+
+                    <h2>{title}</h2>
+
+                    <p class="article-excerpt">
+{excerpt}
+                    </p>
+
+
+                    <div class="article-meta">
+
+                        <div class="tags">
+
+{tags_html}
+
+                        </div>
+
+                        <time datetime="{datetime_attr(time_text)}">{time_text}</time>
+
+                    </div>
+
+                </div>
+
+            </a>
+'''
+
+
+def ensure_cards(root: Path, vault: Path, cards: Dict[str, Dict[str, Dict[str, object]]], dry_run: bool) -> List[str]:
+    '''Append a card to the subject page for every mapped vault note that has
+    none yet. ``cards`` is updated in place so the same pass syncs the note.'''
+    today = datetime.now()
+    time_text = f"{today.strftime('%b')} {today.day}, {today.year}"
+    created: List[str] = []
+    for subject, rel_path in SUBJECT_PAGES.items():
+        page = root / rel_path
+        if not page.exists():
+            continue
+        text = read_text(page)
+        original = text
+        for target in NOTE_TARGETS:
+            if target.subject != subject or target.title in cards[subject]:
+                continue
+            if not find_vault_file(vault, target):
+                continue
+            closing = re.search(r"\n\s*</section>\s*</main>", text)
+            if not closing:
+                raise SyncError(f"Could not find where to add the card for {target.title} in {page}")
+            number = len(re.findall(r'class="article-card"', text)) + 1
+            text = text[: closing.start()] + card_html(root, target, number, time_text) + text[closing.start():]
+            cards[subject][target.title] = {"tags": list(target.tags or (target.subject_title,)), "time": time_text}
+            created.append(f"{subject}/{target.title}")
+        if text != original and not dry_run:
+            page.write_text(text, encoding="utf-8")
+    return created
 
 
 def extract_detail_intro(page: Path) -> Optional[str]:
@@ -583,7 +738,7 @@ def update_subject_links(root: Path, targets: Sequence[NoteTarget], dry_run: boo
                 re.S,
             )
             text, count = pattern.subn(r"\1" + href + r"\3", text, count=1)
-            if count == 0:
+            if count == 0 and not dry_run:  # a dry run has not written new cards
                 raise SyncError(f"Could not update href for {target.title} in {page}")
         if text != original:
             if not dry_run:
@@ -661,8 +816,11 @@ def prune_attachments(attachments_dir: Path, keep: Set[str], dry_run: bool) -> L
     return removed
 
 
-def active_targets(root: Path, vault: Path) -> Tuple[List[NoteTarget], Dict[NoteTarget, Path], Dict[str, Dict[str, Dict[str, object]]], List[str]]:
+def active_targets(
+    root: Path, vault: Path, dry_run: bool = False
+) -> Tuple[List[NoteTarget], Dict[NoteTarget, Path], Dict[str, Dict[str, Dict[str, object]]], List[str], List[str]]:
     cards = extract_all_cards(root)
+    created = ensure_cards(root, vault, cards, dry_run)
     targets: List[NoteTarget] = []
     vault_paths: Dict[NoteTarget, Path] = {}
     skipped: List[str] = []
@@ -678,7 +836,7 @@ def active_targets(root: Path, vault: Path) -> Tuple[List[NoteTarget], Dict[Note
         targets.append(target)
         vault_paths[target] = vault_path
 
-    return targets, vault_paths, cards, skipped
+    return targets, vault_paths, cards, skipped, created
 
 
 def select_targets(
@@ -712,7 +870,7 @@ def sync_once(
     prune: bool = False,
 ) -> Dict[str, object]:
     attachments_dir = root / "notes" / "attachments"
-    all_targets, all_vault_paths, cards, skipped = active_targets(root, vault)
+    all_targets, all_vault_paths, cards, skipped, created_cards = active_targets(root, vault, dry_run)
     targets, vault_paths = select_targets(all_targets, all_vault_paths, only)
     picture_index = build_picture_index(vault)
     link_map = build_link_map(all_targets, all_vault_paths)
@@ -752,6 +910,7 @@ def sync_once(
         "used_images": len(used_images),
         "copied_images": publisher.copied,
         "optimized_images": publisher.optimized,
+        "created_cards": created_cards,
         "pruned_attachments": pruned,
         "missing_images": sorted(missing_images),
         "skipped": skipped,
@@ -762,6 +921,9 @@ def sync_once(
         print(f"{action} {result['targets']} notes.")
         print(f"pages changed: {result['written_pages']}")
         print(f"subject pages changed: {result['changed_subject_pages']}")
+        if created_cards:
+            verb = "would be added" if dry_run else "added"
+            print(f"new cards {verb}: {', '.join(created_cards)}")
         print(
             f"images used/copied/optimised: {result['used_images']}/"
             f"{result['copied_images']}/{result['optimized_images']}"
@@ -781,7 +943,7 @@ def sync_once(
 
 
 def iter_watch_paths(root: Path, vault: Path) -> Iterable[Path]:
-    _targets, vault_paths, _cards, _skipped = active_targets(root, vault)
+    _targets, vault_paths, _cards, _skipped, _created = active_targets(root, vault, dry_run=True)
     for path in vault_paths.values():
         if path.exists():
             yield path

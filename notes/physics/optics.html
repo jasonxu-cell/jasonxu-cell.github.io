@@ -51,7 +51,7 @@
                     <span>Diffraction</span>
                     <span>Polarization</span>
                 </div>
-                <time datetime="2026-07-30">Jul 30, 2026</time>
+                <time datetime="2026-12-03">Dec 3, 2026</time>
             </div>
         </header>
 
@@ -62,11 +62,306 @@
             </aside>
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
-<h2 id="photoelectric-effect">Photoelectric Effect</h2>
-<p>One photon + One atom -&gt; ion + free electron</p>
-<p>Einstein: $$\hbar \omega&gt;W$$ where $W$ is <span class="obsidian-red">work function</span>.</p>
+<h2 id="geometrical-optics">Geometrical Optics</h2>
+<p>Geometrical optics is the limit of wave optics in which the wavelength is negligible compared with every aperture and obstacle. Light is then described by rays, which obey three laws: a ray is straight in a homogeneous medium, rays that cross do not disturb one another, and at an interface a ray is reflected and refracted according to the laws below. Every ray path can be traversed in the opposite direction.</p>
+<p>The <span class="obsidian-red">refractive index</span> of a medium is $n=c/v$, where $v$ is the phase velocity of light in it. The frequency does not change when light enters a medium, so the wavelength becomes $\lambda=\lambda_0/n$, with $\lambda_0$ the wavelength in vacuum. Of two media, the one with the larger index is called optically denser.</p>
+<h3 id="fermat-s-principle">Fermat&#039;s Principle</h3>
+<p>The <span class="obsidian-red">optical path length</span> of a path is $$L=\int n\,\mathrm{d}s=c\,t,$$ the distance light would cover in vacuum in the time $t$ it needs for the path. Equal optical paths contain equal numbers of wavelengths.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Fermat&#039;s Principle</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The ray joining two points is a path whose optical path length is stationary, $\delta\displaystyle\int n\,\mathrm{d}s=0$.</p></div></div>
+<p>The proof from the wave equation is in <a href="../geoscience/seismology.html#eikonal-equation-and-fermat-s-principle">Eikonal Equation and Fermat&#039;s Principle</a>. The stationary value is usually a minimum, but it can be a maximum or a constant. The three laws follow from the principle:</p>
+<ul>
+<li>Homogeneous medium: the shortest path is a straight line.</li>
+<li>Reflection: for two points on the same side of a mirror, the path is stationary when the reflected ray lies in the plane of incidence and $i&#039;=i$.</li>
+<li>Refraction: let $A$ be at height $a$ above a plane interface and $B$ at depth $b$ below it, a horizontal distance $l$ apart, and let the ray cross the interface at $x$. Then</li>
+</ul>
+<p>$$L=n_1\sqrt{a^2+x^2}+n_2\sqrt{b^2+(l-x)^2},\qquad\frac{\mathrm{d}L}{\mathrm{d}x}=n_1\sin i_1-n_2\sin i_2=0,$$ which is <span class="obsidian-red">Snell&#039;s law</span> $$\boxed{n_1\sin i_1=n_2\sin i_2}$$</p>
+<p>When an optical system images a point $O$ sharply at a point $I$, a whole bundle of rays joins the two points, and by Fermat&#039;s principle all of them have the same optical path length. More generally, rays are perpendicular to wavefronts, and the optical path between two wavefronts is the same along every ray (Malus&#039;s theorem). The equality of optical paths fixes the surfaces that image one point perfectly:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Task</th><th>Surface</th></tr></thead><tbody><tr><td>Point to point by reflection</td><td>Ellipsoid of revolution with the two points as foci</td></tr><tr><td>Parallel beam to a point by reflection</td><td>Paraboloid with the point as focus</td></tr><tr><td>Point to a virtual point by reflection</td><td>Hyperboloid with the two points as foci</td></tr><tr><td>Parallel beam in glass of index $n$ to a point in air</td><td>Hyperboloid of eccentricity $n$</td></tr><tr><td>Parallel beam in air to a point in glass of index $n$</td><td>Ellipsoid of eccentricity $1/n$</td></tr><tr><td>Point in a glass ball of radius $R$, at $R/n$ from the centre, to a virtual point at $nR$</td><td>The sphere itself (aplanatic points)</td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A parallel beam travels along $+x$ in glass of index $n$ and is to be focused in air at $F=(f,0)$. Let the surface pass through the origin and meet the ray of height $y$ at $(x,y)$, $x\le0$. Equal optical paths from a plane wavefront to $F$ require $$nx+\sqrt{(f-x)^2+y^2}=f\quad\Rightarrow\quad y^2=(n^2-1)x^2-2(n-1)fx,$$ a hyperbola. A spherical surface satisfies this only near the axis.</p></div></div>
+<h3 id="reflection-refraction-and-total-internal-reflection">Reflection, Refraction and Total Internal Reflection</h3>
+<p>For a mirror with unit normal $\hat{n}$, the direction $\hat{k}$ of a ray becomes $$\hat{k}&#039;=\hat{k}-2(\hat{k}\cdot\hat{n})\,\hat{n}.$$</p>
+<ul>
+<li>A plane mirror forms a virtual image at the mirror-symmetric point, upright and of the same size. It is the only system that images every point perfectly.</li>
+<li>Turning a mirror through $\theta$ turns the reflected ray through $2\theta$, the principle of the optical lever.</li>
+<li>After reflection at two mirrors that make an angle $\alpha$, a ray in the plane normal to their edge is turned through $2\alpha$, whatever its angle of incidence. For $\alpha=90^\circ$ it is sent back antiparallel, and three mutually perpendicular mirrors (a corner cube) reverse every ray, since each reflection reverses one component of $\hat{k}$.</li>
+<li>An object between two mirrors at an angle $\alpha$ has images on the circle through the object centred on the edge. If $2\pi/\alpha$ is an even integer there are $\dfrac{2\pi}{\alpha}-1$ of them.</li>
+</ul>
+<p>Refraction at a plane surface does not give a sharp image, except for rays near the normal. An object at depth $h$ in a medium of index $n$, viewed from air along the normal, appears at the depth $$h&#039;=\frac hn.$$ Viewed obliquely, at the angle $\theta$ in air and $i$ in the medium, the image lies nearer the surface, at the depth $\dfrac hn\dfrac{\cos^3\theta}{\cos^3i}$ for rays in the plane of incidence. A plane-parallel plate of thickness $d$ and index $n$ leaves the direction of a ray unchanged and displaces it sideways by $$\Delta=d\sin i\left(1-\frac{\cos i}{\sqrt{n^2-\sin^2i}}\right);$$ for paraxial rays it shifts the image along the axis by $d\left(1-\dfrac1n\right)$ towards the plate.</p>
+<p>When light goes from a denser to a rarer medium, $n_1&gt;n_2$, Snell&#039;s law has no solution beyond the critical angle $$\boxed{\sin i_c=\frac{n_2}{n_1}}$$ and all of the light is reflected. This is <span class="obsidian-red">total internal reflection</span>. The critical angle is $48.6^\circ$ for water and $41.8^\circ$ for glass of index $1.5$ against air, so a $45^\circ$ glass prism reflects totally. In the rarer medium there remains an evanescent wave whose amplitude decays within about a wavelength; a second dense medium brought that close picks up part of the light (frustrated total reflection).</p>
+<ul>
+<li>A swimmer under water sees the whole sky compressed into a cone of half-angle $i_c$, a circle of radius $h\tan i_c=1.13\,h$ on the surface when the eye is at depth $h$.</li>
+<li>A step-index optical fibre has a core of index $n_1$ and a cladding of index $n_2&lt;n_1$. A ray entering the end face from a medium of index $n_0$ is guided if it meets the wall beyond the critical angle, that is, if its angle of entry satisfies</li>
+</ul>
+<p>$$n_0\sin\theta\le\sqrt{n_1^2-n_2^2},$$ the numerical aperture of the fibre. For $n_1=1.48$ and $n_2=1.46$ it is $0.242$, an acceptance half-angle of $14.0^\circ$ in air.</p>
+<ul>
+<li>The steepest guided ray travels the length $Ln_1/n_2$ for a fibre of length $L$, so a short pulse is spread by</li>
+</ul>
+<p>$$\Delta t=\frac{n_1L}{c}\left(\frac{n_1}{n_2}-1\right),$$ which is $68$ ns per kilometre for the fibre above.</p>
+<h3 id="prisms-and-dispersion">Prisms and Dispersion</h3>
+<p>A prism of apex angle $A$ and index $n$ in air refracts a ray twice, with $\sin i_1=n\sin r_1$, $\sin i_2=n\sin r_2$ and $r_1+r_2=A$. The deviation is $$\delta=i_1+i_2-A.$$ By reversibility $\delta$ is unchanged when $i_1$ and $i_2$ are exchanged, so its extremum is at the symmetric passage $i_1=i_2$, $r_1=r_2=A/2$. This is the <span class="obsidian-red">minimum deviation</span>, and it gives the standard way to measure an index: $$\boxed{n=\frac{\sin\dfrac{A+\delta_{\min}}{2}}{\sin\dfrac A2}}$$ For $A=60^\circ$ and $n=1.5$, $\delta_{\min}=37.2^\circ$. A thin prism at near-normal incidence deviates every ray by $\delta=(n-1)A$. No ray can pass through a prism with $A&gt;2i_c$.</p>
+<p>The index depends on the wavelength. In transparent media it decreases with increasing wavelength, approximately as $n=A+B/\lambda^2$ (<a href="electromagnetism.html#dispersion-in-linear-media">Dispersion in Linear Media</a>), so violet light is deviated more than red. At minimum deviation the angular dispersion is $$\frac{\mathrm{d}\delta}{\mathrm{d}\lambda}=\frac{2\sin(A/2)}{\sqrt{1-n^2\sin^2(A/2)}}\,\frac{\mathrm{d}n}{\mathrm{d}\lambda}.$$ The dispersion of a glass is specified by the Abbe number $\nu=\dfrac{n_D-1}{n_F-n_C}$, where $D$, $F$ and $C$ are the Fraunhofer lines at $589.3$, $486.1$ and $656.3$ nm. Two thin prisms of different glasses, set in opposition, can deviate without dispersing, $(n_F-n_C)_1A_1=(n_F-n_C)_2A_2$, or disperse without deviating, $(n_D-1)_1A_1=(n_D-1)_2A_2$.</p>
+<p>The rainbow is light refracted into a spherical drop, reflected $k$ times inside it and refracted out. The total deviation of a ray with angle of incidence $i$ and angle of refraction $r$ is $$D=2(i-r)+k(\pi-2r).$$ Rays crowd together where $D$ is stationary, and the bow is seen in that direction: $$\frac{\mathrm{d}D}{\mathrm{d}i}=0\quad\Rightarrow\quad\cos i=\sqrt{\frac{n^2-1}{(k+1)^2-1}}.$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Bow</th><th>$k$</th><th>$i$</th><th>$D$</th><th>Angle from the antisolar point</th><th>Colours</th></tr></thead><tbody><tr><td>Primary</td><td>$1$</td><td>$59.4^\circ$</td><td>$137.9^\circ$</td><td>$42.4^\circ$ (red) to $40.6^\circ$ (violet)</td><td>Red outside</td></tr><tr><td>Secondary</td><td>$2$</td><td>$71.8^\circ$</td><td>$230.9^\circ$</td><td>$50.4^\circ$ (red) to $53.5^\circ$ (violet)</td><td>Red inside</td></tr></tbody></table></div>
+<p>The values of $i$ and $D$ are for $n=1.333$. No light of either bow reaches the eye from the region between them, which appears dark.</p>
+<h3 id="imaging-by-spherical-surfaces">Imaging by Spherical Surfaces</h3>
+<p>Rays that stay close to the axis and make small angles with it are called paraxial. In the <span class="obsidian-red">paraxial approximation</span>, $\sin\theta\approx\tan\theta\approx\theta$, a spherical surface images every point sharply, and planes normal to the axis are imaged onto such planes.</p>
+<p>Sign convention, used throughout this chapter: the object distance $s$ is positive for a real object, the image distance $s&#039;$ is positive for a real image, and both are measured from the vertex. For a refracting surface the radius $R$ is positive when the centre of curvature lies on the side of the transmitted light. For a mirror $R$ is positive when it is concave. Heights above the axis are positive.</p>
+<p>A spherical surface between media of indices $n$ (object side) and $n&#039;$ obeys $$\boxed{\frac ns+\frac{n&#039;}{s&#039;}=\frac{n&#039;-n}{R}}$$</p>
+<p><em>Proof.</em> A ray from the axial point $O$ meets the surface at the height $h$. It makes the angle $u=h/s$ with the axis, the normal makes the angle $\phi=h/R$, and the refracted ray makes the angle $u&#039;=h/s&#039;$. The angles of incidence and refraction are $u+\phi$ and $\phi-u&#039;$, and Snell&#039;s law for small angles, $n(u+\phi)=n&#039;(\phi-u&#039;)$, gives the result after division by $h$. $\square$</p>
+<p>The quantity $\Phi=\dfrac{n&#039;-n}{R}$ is the power of the surface. Letting $s&#039;\to\infty$ and $s\to\infty$ in turn defines the two focal lengths $$f=\frac{nR}{n&#039;-n},\qquad f&#039;=\frac{n&#039;R}{n&#039;-n},\qquad\frac{f&#039;}{f}=\frac{n&#039;}{n},$$ in terms of which the imaging equation takes the Gaussian and Newtonian forms $$\frac fs+\frac{f&#039;}{s&#039;}=1,\qquad xx&#039;=ff&#039;,$$ where $x=s-f$ and $x&#039;=s&#039;-f&#039;$ are measured from the foci. The ray through the vertex gives the <span class="obsidian-red">lateral magnification</span> $$m=\frac{y&#039;}{y}=-\frac{ns&#039;}{n&#039;s}.$$ A negative $m$ means an inverted image. Combining $m$ with the slopes $u=h/s$ and $u&#039;=-h/s&#039;$ of a ray through the axial points gives the <span class="obsidian-red">Lagrange–Helmholtz invariant</span> $$\boxed{n\,y\,u=n&#039;\,y&#039;\,u&#039;}$$ It keeps its value through any sequence of surfaces: an image that is magnified laterally has a proportionally narrower cone of rays. Differentiating the imaging equation gives the longitudinal magnification $$\frac{\mathrm{d}s&#039;}{\mathrm{d}s}=-\frac{n&#039;}{n}\,m^2,$$ so for a refracting surface the image moves along the axis in the same direction as the object.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A fish is at the centre of a spherical bowl of water, $n=1.33$, of radius $R$. The centre of curvature is on the side of the incident light, so the radius is $-R$: $$\frac{1.33}{R}+\frac{1}{s&#039;}=\frac{1-1.33}{-R}\quad\Rightarrow\quad s&#039;=-R,\qquad m=-\frac{1.33\,(-R)}{R}=1.33.$$ The image is virtual, at the centre, upright and enlarged by the factor $n$.</p></div></div>
+<p>For a spherical mirror the same construction gives $$\boxed{\frac1s+\frac1{s&#039;}=\frac2R=\frac1f},\qquad m=-\frac{s&#039;}{s},$$ with $f=R/2&gt;0$ for a concave mirror and $f&lt;0$ for a convex one. A convex mirror always gives a virtual, upright, reduced image of a real object. A parallel ray at the height $h$ meets the axis of a concave mirror at the distance $\dfrac{R}{2\cos i}$ from the centre, where $\sin i=h/R$, so the marginal focus lies nearer the mirror than the paraxial one by about $\dfrac{h^2}{4R}$.</p>
+<h3 id="thin-lenses">Thin Lenses</h3>
+<p>A lens of index $n$ in air, with surface radii $R_1$ and $R_2$ and negligible thickness, is two refracting surfaces in succession; the image formed by the first is the object of the second, at the distance $-s_1&#039;$. Adding the two equations gives $$\boxed{\frac1s+\frac1{s&#039;}=\frac1f,\qquad\frac1f=(n-1)\left(\frac1{R_1}-\frac1{R_2}\right)}$$ the <span class="obsidian-red">lensmaker&#039;s equation</span>. A biconvex lens has $R_1&gt;0$ and $R_2&lt;0$. The lateral magnification is $m=-s&#039;/s$, the Newtonian form is $xx&#039;=f^2$, and the longitudinal magnification is $-m^2$. The power $\Phi=1/f$ is measured in dioptres, $1\ \mathrm{D}=1\ \mathrm{m^{-1}}$.</p>
+<ul>
+<li>In a medium of index $n_0$ the factor $n-1$ becomes $\dfrac{n}{n_0}-1$. A glass lens is weaker in water, and an air bubble in water is a diverging lens.</li>
+<li>With different media on the two sides,</li>
+</ul>
+<p>$$\frac{n_1}{s}+\frac{n_2}{s&#039;}=\frac{n-n_1}{R_1}+\frac{n_2-n}{R_2},\qquad\frac{f}{f&#039;}=\frac{n_1}{n_2}.$$</p>
+<ul>
+<li>Three rays locate an image graphically: the ray parallel to the axis passes through the image focus, the ray through the object focus leaves parallel to the axis, and the ray through the centre is undeviated. A parallel beam inclined to the axis converges to the point of the focal plane on the undeviated ray through the centre.</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Object distance</th><th>Image distance</th><th>Image of a converging lens</th></tr></thead><tbody><tr><td>$s&gt;2f$</td><td>$f&lt;s&#039;&lt;2f$</td><td>Real, inverted, reduced</td></tr><tr><td>$s=2f$</td><td>$s&#039;=2f$</td><td>Real, inverted, same size</td></tr><tr><td>$f&lt;s&lt;2f$</td><td>$s&#039;&gt;2f$</td><td>Real, inverted, enlarged</td></tr><tr><td>$s&lt;f$</td><td>$s&#039;&lt;0$</td><td>Virtual, upright, enlarged</td></tr></tbody></table></div>
+<p>A diverging lens always forms a virtual, upright, reduced image of a real object. The same table holds for a concave mirror.</p>
+<p>The distance between a real object and its real image is $s+s&#039;\ge4f$, with equality at $s=s&#039;=2f$. If an object and a screen are a distance $L&gt;4f$ apart, the lens gives a sharp image in two positions, a distance $d$ apart, which are obtained from each other by exchanging $s$ and $s&#039;$. Then $$f=\frac{L^2-d^2}{4L},\qquad m_1m_2=1,$$ so the size of the object is the geometric mean of the sizes of the two images (Bessel&#039;s method).</p>
+<h3 id="lens-combinations-and-ray-matrices">Lens Combinations and Ray Matrices</h3>
+<p>For a sequence of elements, the image formed by each one is the object of the next. An image that would form beyond the next element is a virtual object for it, with $s&lt;0$. The total lateral magnification is the product of the individual ones.</p>
+<ul>
+<li>Thin lenses in contact add their powers, $\Phi=\Phi_1+\Phi_2$.</li>
+<li>Two thin lenses a distance $d$ apart have</li>
+</ul>
+<p>$$\frac1f=\frac1{f_1}+\frac1{f_2}-\frac{d}{f_1f_2},$$ and a parallel beam is brought to a focus at the distance $\dfrac{f_2(f_1-d)}{f_1+f_2-d}$ behind the second lens. For $d=f_1+f_2$ the system is afocal: parallel beams leave parallel, as in a telescope.</p>
+<ul>
+<li>A lens with a mirror behind it acts as a single mirror. The light passes through the lens, is reflected, and passes through the lens again, so</li>
+</ul>
+<p>$$\frac{1}{f_{\text{eq}}}=\frac{2}{f_{\text{lens}}}+\frac{1}{f_{\text{mirror}}}.$$ For a lens silvered on its back surface, imagine an air gap of zero thickness between the lens and the mirror. A plano-convex lens of radius $R$ gives $f_{\text{eq}}=\dfrac{R}{2(n-1)}$ when the plane side is silvered and $f_{\text{eq}}=\dfrac{R}{2n}$ when the curved side is silvered.</p>
+<p>Any centred system is equivalent, in the paraxial approximation, to a single lens described by two principal planes and two foci. The principal planes are conjugate planes of unit magnification, and with $s$, $s&#039;$ and $f$ measured from them the thin-lens equation holds unchanged. A glass ball of radius $R$ has both principal planes at its centre and $$f=\frac{nR}{2(n-1)},$$ that is, $1.5R$ for $n=1.5$, with the focus $0.5R$ outside the surface. For $n=2$ the focus lies on the back surface, and a ball silvered there returns light towards its source.</p>
+<p>A paraxial ray is specified at each plane by its height $y$ and slope $\theta$, and every element acts on $(y,\theta)$ linearly:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Element</th><th>Matrix</th></tr></thead><tbody><tr><td>Translation through $d$</td><td>$\begin{pmatrix}1&amp;d\\0&amp;1\end{pmatrix}$</td></tr><tr><td>Thin lens of focal length $f$</td><td>$\begin{pmatrix}1&amp;0\\-1/f&amp;1\end{pmatrix}$</td></tr><tr><td>Spherical mirror of radius $R$</td><td>$\begin{pmatrix}1&amp;0\\-2/R&amp;1\end{pmatrix}$</td></tr><tr><td>Refraction at a spherical surface, $n\to n&#039;$</td><td>$\begin{pmatrix}1&amp;0\\-\dfrac{n&#039;-n}{n&#039;R}&amp;\dfrac{n}{n&#039;}\end{pmatrix}$</td></tr></tbody></table></div>
+<p>The matrix of a system is the product of the element matrices, the first element on the right. If $\begin{pmatrix}A&amp;B\\C&amp;D\end{pmatrix}$ is the matrix from one plane to another, the planes are conjugate when $B=0$, and then $A$ is the lateral magnification. For a system with the same medium on both sides, $C=-1/f$.</p>
+<h3 id="optical-instruments">Optical Instruments</h3>
+<p>The eye forms a real image on the retina, and focuses by changing the power of its lens. A normal eye sees sharply from infinity (the far point) to about $s_0=25$ cm (the near point, taken as the distance of distinct vision).</p>
+<ul>
+<li>A short-sighted eye has its far point at a finite distance $d_f$. It needs a diverging lens that images distant objects at the far point, $f=-d_f$. A far point at $0.5$ m requires $-2$ D.</li>
+<li>A long-sighted eye has its near point too far away, at $d_n$. It needs a converging lens that forms a virtual image at $d_n$ of an object at $s_0$, $\dfrac1f=\dfrac1{s_0}-\dfrac1{d_n}$. A near point at $1$ m requires $+3$ D.</li>
+</ul>
+<p>The apparent size of an object is fixed by the angle it subtends at the eye. The <span class="obsidian-red">angular magnification</span> of an instrument is $$M=\frac{\tan\omega&#039;}{\tan\omega},$$ where $\omega&#039;$ is the angle subtended by the image, and $\omega$ is the angle subtended by the object seen without the instrument, at the distance $s_0$ for a near object.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Instrument</th><th>Construction</th><th>Angular magnification</th></tr></thead><tbody><tr><td>Magnifier</td><td>Object at or just inside the focus of a converging lens</td><td>$\dfrac{s_0}{f}$ with the image at infinity, $\dfrac{s_0}{f}+1$ with the image at the near point</td></tr><tr><td>Microscope</td><td>The objective forms an enlarged real image, viewed through the eyepiece; $\Delta$ is the distance between the image focus of the objective and the object focus of the eyepiece</td><td>$-\dfrac{\Delta}{f_o}\cdot\dfrac{s_0}{f_e}$</td></tr><tr><td>Keplerian telescope</td><td>Two converging lenses a distance $f_o+f_e$ apart</td><td>$-\dfrac{f_o}{f_e}$, inverted</td></tr><tr><td>Galilean telescope</td><td>Converging objective and diverging eyepiece a distance $f_o-\lvert f_e\rvert$ apart</td><td>$\dfrac{f_o}{\lvert f_e\rvert}$, upright</td></tr></tbody></table></div>
+<p>A telescope of objective diameter $D$ compresses a parallel beam to the diameter $D/\lvert M\rvert$, the exit pupil, which should match the pupil of the eye. This is the Lagrange–Helmholtz invariant: the angles are multiplied by $M$ and the beam width is divided by it. Large telescopes use a concave mirror as objective, which has no chromatic aberration.</p>
+<p>A camera or projector lens of focal length $f$ and aperture diameter $D$ has the f-number $N=f/D$. The radiance $L$ of a beam is conserved through a lossless system (<a href="../geoscience/remote-sensing.html#radiometric-quantities">Radiometric Quantities</a>), so the irradiance of the image of an extended object depends only on the cone of rays that converges on it, $$E=\pi L\sin^2u&#039;\approx\frac{\pi L}{4N^2}$$ for a distant object. No optical system makes the image of an extended source brighter than the source itself. The image of a star is a point, and its flux increases as $D^2$ while the sky background does not, which is why a telescope shows stars in daylight. A point source of intensity $I$ gives the irradiance $E=\dfrac{I\cos\theta}{r^2}$ on a surface at the distance $r$ whose normal makes the angle $\theta$ with the rays.</p>
+<h3 id="aberrations">Aberrations</h3>
+<p>Outside the paraxial approximation a spherical system does not image points as points.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Aberration</th><th>Description</th></tr></thead><tbody><tr><td>Spherical aberration</td><td>Rays at different heights from an axial point focus at different points of the axis</td></tr><tr><td>Coma</td><td>An off-axis point is imaged as a comet-shaped patch</td></tr><tr><td>Astigmatism</td><td>An off-axis point is imaged as two perpendicular focal lines at different distances</td></tr><tr><td>Field curvature</td><td>The sharp image of a plane lies on a curved surface</td></tr><tr><td>Distortion</td><td>The magnification varies with the distance from the axis; straight lines are imaged as curves</td></tr><tr><td>Chromatic aberration</td><td>The focal length depends on the wavelength through $n(\lambda)$</td></tr></tbody></table></div>
+<p>For a thin lens $\Phi\propto n-1$, so between the $F$ and $C$ lines the power changes by $\Phi/\nu$, with $\nu$ the Abbe number of <a href="#prisms-and-dispersion">Prisms and Dispersion</a>. Two thin lenses in contact form an achromatic doublet when $$\frac{\Phi_1}{\nu_1}+\frac{\Phi_2}{\nu_2}=0,$$ which requires a converging lens of low-dispersion crown glass and a weaker diverging lens of flint glass. Two thin lenses of the same glass have a focal length independent of the wavelength when their separation is $d=\dfrac{f_1+f_2}{2}$, the design of the Huygens eyepiece.</p>
+<h3 id="rays-in-inhomogeneous-media">Rays in Inhomogeneous Media</h3>
+<p>In a medium whose index varies continuously, rays are curved. Fermat&#039;s principle gives the ray equation $$\frac{\mathrm{d}}{\mathrm{d}s}\left(n\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}s}\right)=\nabla n,$$ and its component along the principal normal $\hat{N}$ of the ray gives the curvature $$\frac1\rho=\frac1n\,\hat{N}\cdot\nabla n.$$ A ray bends towards the region of higher index.</p>
+<p>In a stratified medium $n=n(y)$, Snell&#039;s law applied to successive thin layers gives the invariant $$n(y)\cos\theta=C,$$ where $\theta$ is the angle between the ray and the layers. With $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\tan\theta$, $$\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2=\frac{n^2(y)}{C^2}-1,\qquad\boxed{\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{1}{2C^2}\frac{\mathrm{d}(n^2)}{\mathrm{d}y}}$$ This is the equation of motion of a particle of unit mass in the potential $-\dfrac{n^2}{2C^2}$, with $x$ in the role of time. A ray turns back at the level where $n(y)=C$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Index profile</th><th>Ray</th></tr></thead><tbody><tr><td>$n^2=n_0^2(1+2\beta y)$</td><td>Parabola, like a projectile</td></tr><tr><td>$n^2=n_0^2(1-\alpha^2y^2)$</td><td>$y=\dfrac{\sin\theta_0}{\alpha}\sin\dfrac{\alpha x}{\cos\theta_0}$ for a ray crossing the axis at the angle $\theta_0$</td></tr><tr><td>$n=n_0a/y$</td><td>Circular arc centred on the line $y=0$</td></tr></tbody></table></div>
+<ul>
+<li>In the parabolic profile all paraxial rays have the same period $2\pi/\alpha$, so a rod of such glass focuses like a lens, and a graded-index fibre spreads a pulse far less than the step-index fibre of <a href="#reflection-refraction-and-total-internal-reflection">Reflection, Refraction and Total Internal Reflection</a>.</li>
+<li>Over hot ground the air near the surface is less dense and has a lower index, so rays from the sky curve upwards and reach the eye from below: the inferior mirage. Over cold water the gradient is reversed and distant objects appear lifted above the horizon.</li>
+</ul>
+<p>In a spherically symmetric medium $n=n(r)$ the invariant is $$n(r)\,r\sin i=\text{const},$$ where $i$ is the angle between the ray and the radius; it is the analogue of the conservation of angular momentum in a central force. The atmosphere bends starlight towards the ground, so that stars appear higher than they are, by about $35&#039;$ at the horizon: the Sun is still visible when it is geometrically just below the horizon. A horizontal ray follows a circle around a planet if its curvature equals $1/r$, that is, if $\dfrac{\mathrm{d}n}{\mathrm{d}r}=-\dfrac nr$.</p>
+<h2 id="interference">Interference</h2>
+<p>Light is a transverse electromagnetic wave (<a href="electromagnetism.html#monochromatic-plane-waves">Monochromatic Plane Waves</a>). A detector responds to the intensity, the time average of the energy flux, $I\propto nA^2$ for a wave of amplitude $A$. When two waves of the same frequency and the same direction of vibration, with amplitudes $A_1$, $A_2$ and phases $\varphi_1$, $\varphi_2$, meet at a point, their phasors add as in <a href="mechanism.html#oscillations">Oscillations</a>: $$\boxed{I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi}$$ The last term is the interference term. Two waves are <span class="obsidian-red">coherent</span> if they have the same frequency, vibrations that are not perpendicular, and a phase difference that stays constant in time. An ordinary source emits wave trains lasting about $10^{-8}$ s from independent atoms, with random phases. For two such sources $\cos\Delta\varphi$ averages to zero and the intensities simply add. Coherent beams are therefore obtained by splitting the light of one source, either by dividing the wavefront or by dividing the amplitude.</p>
+<p>The phase difference at a point is fixed by the <span class="obsidian-red">optical path difference</span> $\Delta L$ of the two beams from the source: $$\Delta\varphi=\frac{2\pi}{\lambda}\Delta L,\qquad\Delta L=\begin{cases}k\lambda&amp;\text{bright}\\[1mm](k+\tfrac12)\lambda&amp;\text{dark}\end{cases}$$ Here and below $\lambda$ is the wavelength in vacuum, and $k$ is an integer, the order of interference. Two rules complete the calculation of $\Delta L$:</p>
+<ul>
+<li>A reflection at the surface of an optically denser medium, at near-normal or at grazing incidence, reverses the phase. This half-wave loss adds $\lambda/2$ to the optical path (<a href="electromagnetism.html#phase-analysis">Phase Analysis</a>).</li>
+<li>A lens adds no optical path difference between the rays that it brings to a focus, by the equality of optical paths of <a href="#fermat-s-principle">Fermat&#039;s Principle</a>.</li>
+</ul>
+<p>The contrast of the fringes is measured by the <span class="obsidian-red">visibility</span> $$V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{2\sqrt{I_1I_2}}{I_1+I_2}$$ for two fully coherent beams. It is $1$ for equal intensities, and still $0.8$ when one beam is four times as intense as the other.</p>
+<h3 id="young-s-doubleslit-experiment">Young&#039;s Double-Slit Experiment</h3>
+<p>A narrow source illuminates two slits a distance $d$ apart, and the fringes are observed on a screen at the distance $D\gg d$. At the height $x$ on the screen, $\Delta L=d\sin\theta\approx\dfrac{xd}{D}$, so the bright fringes and the intensity are $$x_k=k\frac{\lambda D}{d},\qquad\boxed{\Delta x=\frac{\lambda D}{d}},\qquad I=4I_0\cos^2\frac{\pi xd}{\lambda D}.$$ The energy is redistributed, not lost: the average of $I$ over the screen is $2I_0$. For $d=0.5$ mm, $D=1$ m and $\lambda=600$ nm the fringes are $1.2$ mm apart.</p>
+<ul>
+<li>A thin plate of thickness $t$ and index $n$ placed over one slit adds the optical path $(n-1)t$, and the whole pattern shifts towards that slit by $(n-1)t\,\dfrac Dd$, that is, by $(n-1)t/\lambda$ fringes.</li>
+<li>If the source, at the distance $R$ in front of the slits, is displaced sideways by $\delta s$, the pattern is displaced the other way by $\delta s\,\dfrac DR$.</li>
+<li>In a medium of index $n$ the fringe spacing is reduced to $\dfrac{\lambda D}{nd}$.</li>
+<li>In white light only the central fringe is white. The fringes of the first few orders are coloured, violet on the inside, and beyond them the colours overlap to a uniform white.</li>
+</ul>
+<p>Other arrangements that divide the wavefront reduce to two coherent point or line sources a distance $d$ apart:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Device</th><th>Coherent sources</th><th>Separation $d$</th></tr></thead><tbody><tr><td>Fresnel double mirror, mirrors inclined at the small angle $\varepsilon$, source at the distance $r$ from the edge</td><td>The two virtual images of the source</td><td>$2r\varepsilon$</td></tr><tr><td>Fresnel biprism of small angle $\alpha$ and index $n$, source at the distance $a$</td><td>The two virtual images of the source</td><td>$2a(n-1)\alpha$</td></tr><tr><td>Lloyd&#039;s mirror, source at the height $h$ above the mirror plane</td><td>The source and its mirror image</td><td>$2h$</td></tr><tr><td>Billet split lens, halves moved apart by $\delta$, source at the object distance $s$</td><td>The two real images of the source</td><td>$\delta\,\dfrac{s+s&#039;}{s}$</td></tr></tbody></table></div>
+<p>In Lloyd&#039;s mirror the reflected beam suffers the half-wave loss, so the fringe at the mirror surface is dark and the whole pattern is complementary to that of two slits. Two plane waves whose directions make the angle $\theta$ give straight fringes of spacing $$\Delta x=\frac{\lambda}{2\sin(\theta/2)}$$ on a screen normal to the bisector of their directions. For two point sources, the surfaces of constant path difference are hyperboloids of revolution about the line joining the sources.</p>
+<h3 id="coherence">Coherence</h3>
+<p>An extended source and a finite linewidth both reduce the visibility, because different points of the source and different wavelengths produce displaced fringe patterns that add in intensity.</p>
+<p>Spatial coherence. Let the source have the width $b$ and be at the distance $R$ from two slits a distance $d$ apart. The patterns from its two edges are displaced by $bd/R$ in optical path, and integrating over the source gives $$V=\left\lvert\frac{\sin u}{u}\right\rvert,\qquad u=\frac{\pi bd}{\lambda R}.$$ The fringes disappear when $b=\dfrac{\lambda R}{d}$. Read the other way, light from a source of angular size $\theta_s=b/R$ is coherent only across the width $$d_c=\frac{\lambda}{\theta_s}.$$ For sunlight, $\theta_s=0.0093$ rad, this is $0.06$ mm. For a uniform circular disc the fringes first disappear at $d=1.22\,\lambda/\theta_s$, the principle of Michelson&#039;s stellar interferometer: for Betelgeuse the fringes vanished at $d=3.07$ m with $\lambda=575$ nm, which gives $\theta_s=2.3\times10^{-7}$ rad, or $0.047&#039;&#039;$.</p>
+<p>Temporal coherence. Light with wavelengths between $\lambda$ and $\lambda+\Delta\lambda$ gives fringes of slightly different spacings. They are out of step by one whole fringe when $k(\lambda+\Delta\lambda)=(k+1)\lambda$, so the highest observable order and the corresponding path difference are $$k_{\max}=\frac{\lambda}{\Delta\lambda},\qquad\boxed{L_c=\frac{\lambda^2}{\Delta\lambda}}$$ $L_c$ is the <span class="obsidian-red">coherence length</span>, the length of a wave train, and $\tau_c=L_c/c=1/\Delta\nu$ is the coherence time. White light has $L_c\approx1\ \mu$m, a spectral line of width $0.001$ nm at $600$ nm has $L_c=0.36$ m, and a single-mode laser can reach kilometres.</p>
+<p>For a source that emits two close lines $\lambda$ and $\lambda+\Delta\lambda$, the two fringe systems alternately coincide and cancel, and the visibility varies periodically with the path difference, with the period $\lambda^2/\Delta\lambda$. For the sodium doublet, $\lambda=589.3$ nm and $\Delta\lambda=0.6$ nm, the period is $0.58$ mm.</p>
+<h3 id="thinfilm-interference">Thin-Film Interference</h3>
+<p>A film of index $n$ and thickness $d$ divides the amplitude: part of the light is reflected at the upper surface and part at the lower one. With $i$ the angle of incidence from a medium of index $n_1$, and $r$ the angle of refraction in the film, the optical path difference of the two reflected beams is $$\boxed{\Delta L=2nd\cos r=2d\sqrt{n^2-n_1^2\sin^2i}}$$ to which $\lambda/2$ is added when exactly one of the two reflections has a half-wave loss.</p>
+<p><em>Proof.</em> The beam reflected at the lower surface travels $2d/\cos r$ in the film. The two beams leave the upper surface a distance $2d\tan r$ apart, and the first has to travel a further $2d\tan r\sin i$ in the upper medium to reach their common wavefront. Hence $$\Delta L=\frac{2nd}{\cos r}-2n_1d\tan r\sin i=\frac{2nd}{\cos r}\,(1-\sin^2r)=2nd\cos r.\qquad\square$$</p>
+<p>The reflected and the transmitted patterns are complementary. Two kinds of fringes arise, according to which of $r$ and $d$ varies:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Fringes of equal inclination</th><th>Fringes of equal thickness</th></tr></thead><tbody><tr><td>Film</td><td>Uniform thickness</td><td>Variable thickness</td></tr><tr><td>Illumination</td><td>Extended source, all angles</td><td>Near-normal incidence</td></tr><tr><td>Each fringe</td><td>Locus of constant $r$</td><td>Locus of constant $d$</td></tr><tr><td>Location</td><td>At infinity, or in the focal plane of a lens</td><td>On the film</td></tr><tr><td>Shape</td><td>Concentric rings</td><td>Contour lines of the thickness</td></tr></tbody></table></div>
+<p>In the <span class="obsidian-red">fringes of equal inclination</span> the order is highest at the centre, where $\cos r=1$. As the film grows thicker, new rings emerge from the centre, one for every increase of $\lambda/2n$ in the thickness, and the rings become more closely spaced.</p>
+<p>In the <span class="obsidian-red">fringes of equal thickness</span> adjacent fringes mark thicknesses that differ by $\lambda/2n$.</p>
+<ul>
+<li>A wedge of small angle $\alpha$ gives straight fringes parallel to its edge, with the spacing</li>
+</ul>
+<p>$$\Delta x=\frac{\lambda}{2n\alpha}.$$ For an air wedge between two glass plates the edge of contact is dark. A hair or foil of thickness $D$ that props up one plate at the distance $l$ from the edge is measured by $D=\dfrac{\lambda l}{2\Delta x}$.</p>
+<ul>
+<li>When a surface is tested against an optical flat, a fringe that bends towards the edge of the air wedge marks a hollow in the surface, and one that bends away marks a ridge. A deviation by one fringe spacing corresponds to a depth of $\lambda/2$.</li>
+<li>A soap film or an oil slick shows colours in white light, since each thickness strengthens some wavelengths and suppresses others. A soap film much thinner than a wavelength appears black in reflection: only the half-wave loss remains.</li>
+</ul>
+<p><span class="obsidian-red">Newton&#039;s rings</span> are the fringes of equal thickness of the air gap between a flat plate and a convex lens surface of radius $R$. At the distance $\rho$ from the point of contact the gap is $d=\dfrac{\rho^2}{2R}$, so in reflected light $$\rho_k=\sqrt{k\lambda R}\quad\text{(dark)},\qquad\rho_k=\sqrt{\left(k-\tfrac12\right)\lambda R}\quad\text{(bright)},$$ with a dark centre. The radius of curvature follows from two ring diameters, independently of the uncertain contact at the centre: $$R=\frac{\rho_{k+m}^2-\rho_k^2}{m\lambda}.$$ Filling the gap with a liquid of index $n$ shrinks the rings by the factor $\sqrt n$.</p>
+<p>A coating of index $n_c$ on glass of index $n_s$, with $1&lt;n_c&lt;n_s$, gives a half-wave loss at both of its surfaces. The two reflected beams cancel when $$n_cd=\frac\lambda4,\qquad n_c=\sqrt{n_s},$$ the first condition making them opposite in phase and the second making them equal in amplitude. A quarter-wave layer reflects the fraction $\left(\dfrac{n_s-n_c^2}{n_s+n_c^2}\right)^2$ of the intensity at normal incidence: magnesium fluoride, $n_c=1.38$, on glass of $n_s=1.52$ reduces the reflectance from $4.3\%$ to $1.3\%$ at the design wavelength. A stack of quarter-wave layers of alternately high and low index makes all reflected beams add in phase and gives a mirror of reflectance above $99\%$.</p>
+<h3 id="interferometers">Interferometers</h3>
+<p>In the Michelson interferometer a half-silvered plate divides the beam into two arms that end at the mirrors $M_1$ and $M_2$, and recombines the returning beams. The instrument is equivalent to an air film between $M_1$ and the image $M_2&#039;$ of $M_2$ in the beam splitter. A compensating plate in one arm makes the paths in glass equal, which is needed for white-light fringes.</p>
+<ul>
+<li>With $M_1$ parallel to $M_2&#039;$, at the separation $d$, the fringes are rings of equal inclination, $2d\cos\theta=k\lambda$. With the mirrors slightly inclined they are straight fringes of equal thickness.</li>
+<li>Moving one mirror through $\Delta d$ makes $N$ fringes pass a fixed point:</li>
+</ul>
+<p>$$\boxed{\Delta d=N\frac\lambda2}$$</p>
+<ul>
+<li>A plate of thickness $t$ and index $n$ placed in one arm shifts the pattern by $N=\dfrac{2(n-1)t}{\lambda}$ fringes. An evacuated cell of length $l$ slowly filled with a gas gives $n-1=\dfrac{N\lambda}{2l}$: for air, $l=10$ cm and $\lambda=589.3$ nm give $N\approx99$, so $n-1=2.9\times10^{-4}$.</li>
+<li>With the sodium doublet, the fringes disappear periodically as a mirror moves, at intervals of $\dfrac{\lambda^2}{2\Delta\lambda}=0.29$ mm.</li>
+</ul>
+<p>In the Mach–Zehnder interferometer the two beams travel separate paths once, so a sample of length $l$ shifts the pattern by $(n-1)l/\lambda$ fringes. In the Sagnac interferometer the two beams travel the same loop of area $A$ in opposite directions; if the loop rotates with the angular velocity $\Omega$ about its normal, they return with the time and phase differences $$\Delta t=\frac{4A\Omega}{c^2},\qquad\Delta\varphi=\frac{8\pi A\Omega}{\lambda c},$$ the principle of the optical gyroscope.</p>
+<h3 id="multiplebeam-interference">Multiple-Beam Interference</h3>
+<p>When the surfaces of a plate reflect strongly, many beams contribute. Let each surface reflect the fraction $R$ of the intensity and absorb nothing, and let successive transmitted beams differ in phase by $$\delta=\frac{4\pi}{\lambda}nd\cos r.$$ Their amplitudes form a geometric series, $$\tilde A_t=A_0(1-R)\sum_{m=0}^{\infty}R^me^{im\delta}=\frac{A_0(1-R)}{1-Re^{i\delta}},$$ and the transmitted intensity is the Airy function $$\boxed{I_t=\frac{I_0}{1+F\sin^2(\delta/2)},\qquad F=\frac{4R}{(1-R)^2}}$$ with $I_r=I_0-I_t$. All of the light is transmitted at $\delta=2\pi k$, however high the reflectance, and between the peaks the transmission falls to $\dfrac{1}{1+F}$. The peaks have the full width $\dfrac{4}{\sqrt F}$ in $\delta$ at half maximum, and the ratio of their separation to their width is the <span class="obsidian-red">finesse</span> $$\mathcal F=\frac{\pi\sqrt R}{1-R}.$$ For $R=0.9$, $F=360$ and $\mathcal F=30$: the fringes are thirty times narrower than their spacing, against a factor of two for two-beam interference.</p>
+<p>The Fabry–Perot interferometer consists of two parallel, highly reflecting surfaces a distance $d$ apart. As a spectrometer it has, in the order $k=2nd/\lambda$, $$\frac{\lambda}{\delta\lambda}=k\mathcal F,\qquad\Delta\lambda_{\text{FSR}}=\frac{\lambda}{k}=\frac{\lambda^2}{2nd},$$ where $\delta\lambda$ is the smallest resolvable wavelength difference and $\Delta\lambda_{\text{FSR}}$ is the range of wavelengths that can be observed without overlap of adjacent orders. An air gap of $5$ mm with $R=0.9$ at $500$ nm has $k=2\times10^4$, a resolving power of $6\times10^5$ and a free spectral range of $0.025$ nm.</p>
+<h2 id="diffraction">Diffraction</h2>
+<p>Light bends into the geometric shadow of an obstacle, and the edge of the shadow shows fringes. The effect is described by the <span class="obsidian-red">Huygens–Fresnel principle</span>: every element of a wavefront is the source of a secondary spherical wave, the secondary waves are coherent, and the field at a point beyond the wavefront is their superposition, $$\tilde U(P)=\frac{-i}{\lambda}\iint\tilde U_0(Q)\,\frac{\cos\theta_0+\cos\theta}{2}\,\frac{e^{ikr}}{r}\,\mathrm{d}S.$$ Here $r$ is the distance from the element at $Q$ to $P$, and $\theta_0$, $\theta$ are the angles that the incident ray and the line $QP$ make with the normal to the surface. The integral is taken over the unobstructed part of the wavefront.</p>
+<p>An aperture of width $a$ spreads the light into angles of the order of $\lambda/a$. At the distance $L$ behind it, the character of the pattern depends on the Fresnel number $$N_F=\frac{a^2}{\lambda L}.$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Regime</th><th>Condition</th><th>Pattern</th></tr></thead><tbody><tr><td>Geometrical optics</td><td>$N_F\gg1$</td><td>Sharp shadow of the aperture</td></tr><tr><td>Fresnel diffraction</td><td>$N_F\sim1$</td><td>Depends on the distance; fringes inside and outside the shadow</td></tr><tr><td>Fraunhofer diffraction</td><td>$N_F\ll1$</td><td>Depends only on the direction</td></tr></tbody></table></div>
+<p>In <span class="obsidian-red">Fraunhofer diffraction</span> the source and the screen are effectively at infinity. It is observed in the focal plane of a lens, where each point corresponds to one direction of the diffracted light.</p>
+<h3 id="fresnel-zones">Fresnel Zones</h3>
+<p>Let a point source $S$ be at the distance $R$ from an aperture plane, and the point of observation $P$ at the distance $b$ behind it, on the axis. Divide the wavefront into rings such that the path $SQP$ through the outer edge of the $k$-th ring exceeds the direct path by $k\lambda/2$. These are the <span class="obsidian-red">Fresnel zones</span>. From $\dfrac{\rho^2}{2R}+\dfrac{\rho^2}{2b}=\dfrac{k\lambda}{2}$, their radii are $$\boxed{\rho_k=\sqrt{k\lambda\frac{Rb}{R+b}}}$$ and $\rho_k=\sqrt{k\lambda b}$ for an incident plane wave. All zones have the same area, and the contributions of adjacent zones are opposite in phase. Their magnitudes $A_k$ decrease slowly with $k$, because of the obliquity factor, so the amplitude at $P$ from $k$ open zones is $$A=A_1-A_2+A_3-\dots\pm A_k\approx\frac{A_1}{2}\pm\frac{A_k}{2}.$$ For the unobstructed wave $A_\infty=\dfrac{A_1}{2}$: the whole wavefront gives half the amplitude of the first zone alone. In the phasor diagram the contributions of one zone form a half turn of a slowly shrinking spiral, which converges to its centre.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Screen</th><th>Amplitude at $P$</th><th>Intensity</th></tr></thead><tbody><tr><td>None</td><td>$A_\infty$</td><td>$I_0$</td></tr><tr><td>Circular aperture exposing an odd number of zones</td><td>$\approx2A_\infty$</td><td>$4I_0$</td></tr><tr><td>Circular aperture exposing an even number of zones</td><td>$\approx0$</td><td>$\approx0$</td></tr><tr><td>Circular aperture exposing half of the first zone</td><td>$\sqrt2A_\infty$</td><td>$2I_0$</td></tr><tr><td>Opaque disc covering the first $k$ zones</td><td>$A_{k+1}/2\approx A_\infty$</td><td>$\approx I_0$</td></tr><tr><td>Straight edge, $P$ on the boundary of the geometric shadow</td><td>$A_\infty/2$</td><td>$I_0/4$</td></tr></tbody></table></div>
+<ul>
+<li>As $P$ moves along the axis of a circular aperture of radius $\rho$, the number of exposed zones $k=\dfrac{\rho^2}{\lambda}\left(\dfrac1R+\dfrac1b\right)$ changes, and the centre of the pattern is alternately bright and dark.</li>
+<li>The centre of the shadow of a small disc or ball is always bright. This is the Poisson spot, predicted by Poisson as an objection to Fresnel&#039;s theory and then observed by Arago.</li>
+</ul>
+<p>A <span class="obsidian-red">zone plate</span> is a screen that blocks every second zone, so that the remaining contributions add in phase, $A=A_1+A_3+A_5+\dots$ With $N$ open zones the amplitude is $2NA_\infty$ and the intensity $4N^2I_0$. Since $\rho_k^2\propto k$ for a given plate, the condition on $R$ and $b$ has the form of the lens equation, $$\frac1R+\frac1b=\frac1f,\qquad f=\frac{\rho_1^2}{\lambda}.$$ A plate with $\rho_1=1$ mm has $f=2$ m at $500$ nm. It also has weaker foci at $f/3,\ f/5,\dots$, where each ring contains an odd number of zones, and virtual foci at the same distances in front of it. Its focal length is proportional to $1/\lambda$, a chromatic aberration much stronger than that of a glass lens and of the opposite sign. A plate that reverses the phase of the alternate zones instead of blocking them gives four times the intensity.</p>
+<h3 id="fraunhofer-diffraction-by-a-single-slit">Fraunhofer Diffraction by a Single Slit</h3>
+<p>A plane wave falls normally on a slit of width $a$. In the direction $\theta$, the secondary wave from the point $x$ of the slit has the path difference $x\sin\theta$ with respect to the one from the centre, so $$\tilde A(\theta)\propto\int_{-a/2}^{a/2}e^{ikx\sin\theta}\,\mathrm{d}x=a\,\frac{\sin\beta}{\beta},\qquad\beta=\frac{\pi a\sin\theta}{\lambda},$$ $$\boxed{I=I_0\left(\frac{\sin\beta}{\beta}\right)^2}$$ In the phasor diagram the contributions of the strips of the slit form an arc of a circle of fixed length $A_0$ subtending the angle $2\beta$, and the resultant is its chord.</p>
+<ul>
+<li>Minima: $a\sin\theta=k\lambda$, $k=\pm1,\pm2,\dots$ In these directions the slit divides into an even number of strips whose contributions cancel in pairs.</li>
+<li>Central maximum: its angular half-width is $\dfrac\lambda a$ and its width in the focal plane of a lens is $\dfrac{2\lambda f}{a}$, twice the width of the other maxima. A narrower slit gives a wider pattern.</li>
+<li>Secondary maxima: at the roots of $\tan\beta=\beta$, that is $\beta=1.43\pi,\ 2.46\pi,\ 3.47\pi,\dots$, close to $a\sin\theta=\left(k+\tfrac12\right)\lambda$. Their intensities are $4.7\%$, $1.7\%$ and $0.8\%$ of $I_0$.</li>
+<li>The central intensity $I_0$ is proportional to $a^2$ and the total power to $a$.</li>
+</ul>
+<p>For oblique incidence at the angle $i$, $\sin\theta$ is replaced by $\sin\theta-\sin i$. A rectangular aperture gives the product of the patterns of two crossed slits.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Babinet&#039;s Principle</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Two complementary screens, in which the openings of one are the opaque parts of the other, give the same Fraunhofer intensity in every direction except that of the incident beam.</p></div></div>
+<p><em>Proof.</em> The diffracted amplitudes of the two screens add up to the amplitude of the unobstructed wave, $\tilde U_1+\tilde U_2=\tilde U_0$, and $\tilde U_0$ vanishes outside the direction of the incident beam. Hence $\tilde U_1=-\tilde U_2$ and $I_1=I_2$. $\square$</p>
+<p>A wire of diameter $a$ therefore gives the same pattern as a slit of width $a$, and its diameter follows from the spacing $\lambda f/a$ of the minima.</p>
+<h3 id="circular-aperture-and-resolving-power">Circular Aperture and Resolving Power</h3>
+<p>A circular aperture of diameter $D$ gives a central bright disc surrounded by faint rings, $$I=I_0\left(\frac{2J_1(x)}{x}\right)^2,\qquad x=\frac{\pi D\sin\theta}{\lambda},$$ where $J_1$ is the Bessel function of order one. The central <span class="obsidian-red">Airy disc</span> contains $84\%$ of the light, and its angular radius is $$\boxed{\theta_1=1.22\,\frac\lambda D}$$ The image of a point formed by a perfect lens of focal length $f$ is therefore a disc of radius $1.22\,\lambda f/D$, and two close points are imaged as two overlapping discs. By the <span class="obsidian-red">Rayleigh criterion</span>, two incoherent point sources of equal intensity are just resolved when the centre of one disc falls on the first minimum of the other, that is, when their angular separation is $\theta_1$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Instrument</th><th>Limit of resolution</th><th>Example</th></tr></thead><tbody><tr><td>Eye</td><td>$1.22\,\lambda/D$</td><td>Pupil of $3$ mm at $550$ nm: $2.2\times10^{-4}$ rad, about $0.8&#039;$, or $0.06$ mm at $25$ cm</td></tr><tr><td>Telescope</td><td>$1.22\,\lambda/D$</td><td>Objective of $10$ cm: $1.4&#039;&#039;$</td></tr><tr><td>Microscope</td><td>$\dfrac{0.61\,\lambda}{n\sin u}$</td><td>Oil immersion, $n\sin u=1.4$: $0.24\ \mu$m</td></tr></tbody></table></div>
+<p>For the microscope, $u$ is the half-angle of the cone of rays that the objective accepts from the object, and $n$ is the index of the medium in front of it; $n\sin u$ is the numerical aperture. An instrument needs only enough magnification to enlarge its limit of resolution to that of the eye. For a telescope this is $M\approx D/D_{\text{eye}}$, about $30$ for an objective of $10$ cm, and more magnification shows no further detail. Finer detail requires a shorter wavelength, as in the electron microscope.</p>
+<h3 id="diffraction-gratings">Diffraction Gratings</h3>
+<p>Consider $N$ parallel slits of width $a$ with the period $d$. In the direction $\theta$ each slit contributes the single-slit amplitude, and the contributions of adjacent slits differ in phase by $2\gamma$, where $\gamma=\dfrac{\pi d\sin\theta}{\lambda}$. Summing the geometric series, $$\boxed{I=I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin N\gamma}{\sin\gamma}\right)^2}$$ The first factor is the diffraction of one slit, and the second is the interference of the $N$ slits. $I_0$ is the intensity that one slit alone gives at the centre.</p>
+<ul>
+<li>Principal maxima lie where all slits are in phase, which is the <span class="obsidian-red">grating equation</span></li>
+</ul>
+<p>$$d\sin\theta=k\lambda,\qquad k=0,\pm1,\pm2,\dots$$ Their positions do not depend on $N$, and their intensity is $N^2$ times that of one slit.</p>
+<ul>
+<li>Between two adjacent principal maxima there are $N-1$ zeros, at $N\gamma=m\pi$, and $N-2$ weak secondary maxima.</li>
+<li>The angular half-width of a principal maximum, from its peak to the adjacent zero, is</li>
+</ul>
+<p>$$\Delta\theta=\frac{\lambda}{Nd\cos\theta}.$$ More slits give sharper lines.</p>
+<ul>
+<li>An order is missing when it falls on a zero of the single-slit factor, $k=\dfrac da\,k&#039;$ for an integer $k&#039;$. For $d=3a$ the orders $\pm3,\pm6,\dots$ are missing.</li>
+<li>For $N=2$ the result is Young&#039;s pattern modulated by the single-slit envelope, $I=4I_0\left(\dfrac{\sin\beta}{\beta}\right)^2\cos^2\gamma$.</li>
+</ul>
+<p>For light incident at the angle $i$, the grating equation becomes $d(\sin\theta\pm\sin i)=k\lambda$, with the plus sign when the incident and the diffracted beams are on the same side of the normal. The same equation holds for a reflection grating.</p>
+<p>As a spectrometer, a grating is characterized by three quantities:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Quantity</th><th>Expression</th><th>Meaning</th></tr></thead><tbody><tr><td>Angular dispersion</td><td>$\dfrac{\mathrm{d}\theta}{\mathrm{d}\lambda}=\dfrac{k}{d\cos\theta}$</td><td>Angular separation of two lines per unit wavelength difference</td></tr><tr><td><span class="obsidian-red">Resolving power</span></td><td>$\dfrac{\lambda}{\delta\lambda}=kN$</td><td>$\delta\lambda$ is the smallest resolvable difference</td></tr><tr><td>Free spectral range</td><td>$\Delta\lambda=\dfrac\lambda k$</td><td>Range without overlap of the orders $k$ and $k+1$</td></tr></tbody></table></div>
+<p><em>Proof of the resolving power.</em> By the Rayleigh criterion the maximum of order $k$ for $\lambda+\delta\lambda$ must fall on the zero next to the maximum of order $k$ for $\lambda$, so $k(\lambda+\delta\lambda)=\left(k+\dfrac1N\right)\lambda$. $\square$</p>
+<p>The resolving power is the number of wavelengths in the path difference between the beams from the two ends of the grating, $Nd\sin\theta/\lambda$. A prism has, correspondingly, $\dfrac{\lambda}{\delta\lambda}=b\left\lvert\dfrac{\mathrm{d}n}{\mathrm{d}\lambda}\right\rvert$, where $b$ is the length of its base.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A grating with $600$ lines per millimetre has $d=1667$ nm. For sodium light, $\lambda=589.3$ nm, the first and second orders are at $20.7^\circ$ and $45.0^\circ$, and there is no third order since $d/\lambda=2.83$. To resolve the doublet, $\delta\lambda=0.6$ nm, a resolving power of $982$ is needed, that is, $982$ illuminated lines in the first order, a width of $1.6$ mm.</p></div></div>
+<p>In white light the central maximum is white and every other order is a spectrum, with violet nearest the centre. The first-order visible spectrum, $400$ to $760$ nm, is free of overlap, but the second and third orders overlap, since $3\times400&lt;2\times760$. A blazed grating has grooves of sawtooth profile, inclined at the angle $\theta_b$, which shift the single-groove maximum from the useless zero order to the order that satisfies $2d\sin\theta_b=k\lambda$ in reflection.</p>
+<h3 id="diffraction-by-crystals">Diffraction by Crystals</h3>
+<p>A crystal is a three-dimensional grating whose period, a few tenths of a nanometre, matches the wavelengths of X-rays. Each lattice plane reflects weakly like a mirror, and the reflections from successive planes add in phase only under Bragg&#039;s law of <a href="quantum-physics.html#xray-spectra">X-Ray Spectra</a>. Unlike a plane grating, a crystal reflects a given wavelength only at particular glancing angles. The condition is met by rotating a single crystal in a monochromatic beam, by using a powder, in which grains of all orientations are present and the reflections form cones of half-angle $2\theta$ about the beam, or by using a continuous spectrum, from which each set of planes selects its own wavelength (the Laue method).</p>
+<p>The spacing of the planes follows from the density. In rock salt the ions occupy a simple cubic array of spacing $d$, with one ion per volume $d^3$, so $$d=\left(\frac{M}{2\rho N_A}\right)^{1/3}=0.282\ \text{nm}$$ for $M=58.44\ \mathrm{g\,mol^{-1}}$ and $\rho=2.165\ \mathrm{g\,cm^{-3}}$.</p>
+<h3 id="holography">Holography</h3>
+<p>A photograph records only the intensity of the light from an object. A hologram records the phase as well, by letting the object wave interfere with a coherent reference wave on the plate; the fringes store the amplitude of the object wave in their contrast and its phase in their position. When the developed plate is illuminated by the reference wave, it acts as a grating, and one of its first-order diffracted waves reproduces the object wave, so that a viewer sees a three-dimensional virtual image. The other first order forms a real image.</p>
+<ul>
+<li>A plane object wave inclined at the angle $\theta$ to a normally incident reference wave records a sinusoidal grating of period $d=\lambda/\sin\theta$. Illuminated normally, it gives the orders $0$ and $\pm1$ only, the order $+1$ in the direction $\theta$ of the original wave.</li>
+<li>A point object records a set of circular fringes with radii $\rho_k\propto\sqrt k$, a zone plate of <a href="#fresnel-zones">Fresnel Zones</a>, which on illumination gives a diverging wave from a virtual image of the point and a wave converging to a real image.</li>
+<li>Every part of the plate receives light from the whole object, so a fragment of a hologram reconstructs the whole image, with lower resolution.</li>
+<li>The path differences must be smaller than the coherence length of <a href="#coherence">Coherence</a>, and the plate must stay still to a fraction of a wavelength during the exposure.</li>
+</ul>
+<h2 id="polarization">Polarization</h2>
+<p>Light is a transverse wave: the electric vector $\mathbf{E}$ vibrates in the plane normal to the direction of propagation. Take that direction as $z$ and resolve the vibration along $x$ and $y$, $$E_x=A_x\cos\omega t,\qquad E_y=A_y\cos(\omega t+\delta).$$ Eliminating the time shows that the tip of $\mathbf{E}$ describes the ellipse $$\frac{E_x^2}{A_x^2}+\frac{E_y^2}{A_y^2}-\frac{2E_xE_y}{A_xA_y}\cos\delta=\sin^2\delta.$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>State</th><th>Condition</th><th>Description</th></tr></thead><tbody><tr><td><span class="obsidian-red">Linearly polarized light</span></td><td>$\delta=0$ or $\pi$</td><td>$\mathbf{E}$ vibrates along a fixed line, at the angle $\pm\arctan(A_y/A_x)$ to $x$</td></tr><tr><td>Circularly polarized light</td><td>$\delta=\pm\dfrac\pi2$, $A_x=A_y$</td><td>$\mathbf{E}$ rotates with constant magnitude</td></tr><tr><td>Elliptically polarized light</td><td>Otherwise</td><td>For $\delta=\pm\dfrac\pi2$ the axes of the ellipse lie along $x$ and $y$</td></tr><tr><td>Natural light</td><td>$\delta$ fluctuates at random</td><td>All directions of vibration equally represented; equivalent to two incoherent perpendicular vibrations of equal intensity</td></tr><tr><td>Partially polarized light</td><td></td><td>A mixture of natural and polarized light</td></tr></tbody></table></div>
+<p>Circular light is called right-handed if $\mathbf{E}$ rotates clockwise for an observer who faces the oncoming beam, and left-handed otherwise. A photon of circular light carries the angular momentum $\pm\hbar$ along its direction of motion, so a circular beam of power $P$ carries the angular momentum flux $P/\omega$. Linear light is a superposition of the two circular states with equal amplitudes.</p>
+<p>The <span class="obsidian-red">degree of polarization</span> of a beam is $$P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{I_{\text{pol}}}{I_{\text{total}}},$$ where $I_{\max}$ and $I_{\min}$ are the greatest and the least intensities transmitted by a rotating polarizer; the second form holds for a mixture of natural and linearly polarized light.</p>
+<h3 id="polarizers-and-malus-s-law">Polarizers and Malus&#039;s Law</h3>
+<p>A polarizer transmits the component of $\mathbf{E}$ along its transmission axis and removes the perpendicular one. Sheet polarizers do this by dichroism, the strong absorption of one direction of vibration by aligned long molecules. For linearly polarized light of intensity $I_0$ whose vibration makes the angle $\theta$ with the axis, the transmitted amplitude is $A\cos\theta$, which is <span class="obsidian-red">Malus&#039;s law</span> $$\boxed{I=I_0\cos^2\theta}$$</p>
+<ul>
+<li>Natural light of intensity $I_0$ is reduced to $\dfrac{I_0}{2}$ by an ideal polarizer, whatever its orientation.</li>
+<li>Two crossed polarizers transmit nothing. A third polarizer inserted between them at the angle $\theta$ to the first transmits $\dfrac{I_0}{8}\sin^22\theta$ of natural light, at most $\dfrac{I_0}{8}$.</li>
+<li>A stack of $N$ polarizers, each turned by $\dfrac{\pi}{2N}$ from the one before, rotates the plane of vibration through $90^\circ$ and transmits the fraction $\cos^{2N}\dfrac{\pi}{2N}$ of linearly polarized light: $25\%$ for $N=2$, $78\%$ for $N=10$ and $97\%$ for $N=90$.</li>
+<li>Partially polarized light, a mixture of natural light $I_n$ and linear light $I_p$, gives $I=\dfrac{I_n}{2}+I_p\cos^2\theta$.</li>
+</ul>
+<h3 id="polarization-by-reflection-and-scattering">Polarization by Reflection and Scattering</h3>
+<p>The reflectance of an interface depends on the polarization, as the Fresnel formulas of <a href="electromagnetism.html#reflection-and-refraction-fresnel">Reflection and Refraction (Fresnel)</a> show. For the vibration in the plane of incidence it vanishes at <span class="obsidian-red">Brewster&#039;s angle</span> $$\boxed{\tan i_B=\frac{n_2}{n_1}}$$ at which the reflected and the refracted rays are perpendicular. Natural light incident at $i_B$ is reflected as linearly polarized light vibrating normal to the plane of incidence. The dipoles of the second medium oscillate normal to the refracted ray and do not radiate along their own axis, which is the direction of the reflected ray.</p>
+<ul>
+<li>$i_B=56.3^\circ$ for glass of index $1.5$ and $53.1^\circ$ for water.</li>
+<li>At Brewster&#039;s angle on glass only $14.8\%$ of the perpendicular component is reflected, $7.4\%$ of the incident natural light, so the transmitted light is only slightly polarized. After a pile of plates the degree of polarization is $\dfrac{1-T^{2m}}{1+T^{2m}}$ with $T=0.852$ for $m$ plates, neglecting multiple reflections: $16\%$ for one plate and $92\%$ for ten.</li>
+<li>A window set at Brewster&#039;s angle transmits the vibration in the plane of incidence without any loss. Such windows close the tube of a gas laser and fix the polarization of its beam.</li>
+</ul>
+<p>Light scattered by molecules through $90^\circ$ is linearly polarized, normal to the plane of scattering, since a dipole driven by a transverse wave cannot radiate along its direction of oscillation (<a href="electromagnetism.html#scattering-and-radiation-damping">Scattering and Radiation Damping</a>). The light of the blue sky is strongly polarized at $90^\circ$ from the Sun.</p>
+<h3 id="birefringence">Birefringence</h3>
+<p>In an anisotropic crystal such as calcite or quartz, a refracted ray splits into two, linearly polarized at right angles. This is <span class="obsidian-red">birefringence</span>. In a uniaxial crystal there is one direction, the <span class="obsidian-red">optic axis</span>, along which the two rays travel with the same speed and do not separate. The plane that contains the optic axis and a ray is the principal plane of that ray.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Ordinary ray</th><th>Extraordinary ray</th></tr></thead><tbody><tr><td>Snell&#039;s law</td><td>Obeyed</td><td>Not obeyed in general; the ray may leave the plane of incidence</td></tr><tr><td>Vibration of $\mathbf{E}$</td><td>Normal to its principal plane</td><td>In its principal plane</td></tr><tr><td>Speed</td><td>$c/n_o$ in every direction</td><td>From $c/n_o$ along the axis to $c/n_e$ normal to it</td></tr><tr><td>Huygens wavelet</td><td>Sphere</td><td>Ellipsoid of revolution about the optic axis</td></tr></tbody></table></div>
+<p>The two wavelets touch along the optic axis. The crystal is called negative if $n_e&lt;n_o$, like calcite ($n_o=1.658$, $n_e=1.486$ at $589.3$ nm), and positive if $n_e&gt;n_o$, like quartz ($n_o=1.544$, $n_e=1.553$). For a wave whose normal makes the angle $\theta$ with the optic axis, the index of the extraordinary wave is given by $$\frac{1}{n^2(\theta)}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2},$$ and its ray, the direction of energy flow, makes with the axis the angle $\theta_s$ given by $\tan\theta_s=\dfrac{n_o^2}{n_e^2}\tan\theta$. The ray and the wave normal coincide only along the axis and normal to it. In calcite they differ by up to $6.3^\circ$.</p>
+<p>The refracted rays are found by Huygens&#039; construction, drawing the plane tangent to each wavelet. Three cases of normal incidence on a plate are simple:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Optic axis</th><th>Result</th></tr></thead><tbody><tr><td>Normal to the surface</td><td>No double refraction; one speed $c/n_o$</td></tr><tr><td>Parallel to the surface</td><td>The two rays do not separate, but travel with the speeds $c/n_o$ and $c/n_e$</td></tr><tr><td>Oblique</td><td>The ordinary ray goes straight on, and the extraordinary ray is deviated, although the incidence is normal</td></tr></tbody></table></div>
+<p>Polarizing prisms separate the two rays. In the Nicol prism a calcite rhomb is cut and cemented with Canada balsam, of index $1.55$; the ordinary ray meets the layer beyond its critical angle of $69.2^\circ$ and is totally reflected, and the extraordinary ray passes. The Wollaston prism is made of two calcite wedges of angle $A$ with perpendicular optic axes, so that the ray that is ordinary in the first is extraordinary in the second; the two rays leave on opposite sides of the axis, with the angular separation $2\lvert n_o-n_e\rvert\tan A$ for a small $A$.</p>
+<h3 id="wave-plates">Wave Plates</h3>
+<p>A <span class="obsidian-red">wave plate</span> is a plate of a uniaxial crystal cut parallel to its optic axis. At normal incidence the two vibrations, along the axis and normal to it, travel in the same direction with different speeds and leave with the phase difference $$\boxed{\delta=\frac{2\pi}{\lambda}\,(n_o-n_e)\,d}$$ The direction of the faster vibration is called the fast axis; in calcite it is the optic axis.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Plate</th><th>Path difference $\lvert n_o-n_e\rvert d$</th><th>$\lvert\delta\rvert$</th></tr></thead><tbody><tr><td>Quarter-wave plate</td><td>$(2k+1)\dfrac\lambda4$</td><td>$\dfrac\pi2$</td></tr><tr><td>Half-wave plate</td><td>$(2k+1)\dfrac\lambda2$</td><td>$\pi$</td></tr><tr><td>Full-wave plate</td><td>$k\lambda$</td><td>$0$</td></tr></tbody></table></div>
+<p>At $589.3$ nm the thinnest quarter-wave plate is $16.2\ \mu$m thick in quartz and $0.86\ \mu$m in calcite. A plate has its nominal retardation at one wavelength only.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Incident light</th><th>After a quarter-wave plate</th><th>After a half-wave plate</th></tr></thead><tbody><tr><td>Linear, along an axis of the plate</td><td>Unchanged</td><td>Unchanged</td></tr><tr><td>Linear, at $45^\circ$ to the axes</td><td>Circular</td><td>Linear, turned through $90^\circ$</td></tr><tr><td>Linear, at the angle $\alpha$ to an axis</td><td>Elliptical, with its axes along the axes of the plate</td><td>Linear, at $-\alpha$: turned through $2\alpha$</td></tr><tr><td>Circular</td><td>Linear, at $45^\circ$ to the axes</td><td>Circular, of the opposite sense</td></tr><tr><td>Natural</td><td>Natural</td><td>Natural</td></tr></tbody></table></div>
+<p>A polarizer followed by a quarter-wave plate at $45^\circ$ is a circular polarizer. A half-wave plate that reverses the sense of a circular beam of power $P$ takes up the angular momentum $2\hbar$ per photon, and so experiences the torque $2P/\omega$.</p>
+<p>A polarizer alone cannot distinguish natural from circular light, or partially polarized from elliptical light. A quarter-wave plate placed in front of the polarizer completes the analysis:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Rotating the polarizer alone</th><th>With a quarter-wave plate in front</th><th>Conclusion</th></tr></thead><tbody><tr><td>Intensity varies, with extinction</td><td></td><td>Linear</td></tr><tr><td>Intensity constant</td><td>Still constant</td><td>Natural</td></tr><tr><td>Intensity constant</td><td>Extinction</td><td>Circular</td></tr><tr><td>Intensity constant</td><td>Varies, without extinction</td><td>Natural and circular mixed</td></tr><tr><td>Intensity varies, without extinction</td><td>Extinction</td><td>Elliptical</td></tr><tr><td>Intensity varies, without extinction</td><td>No extinction</td><td>Partially polarized</td></tr></tbody></table></div>
+<p>In the last two rows the plate is set with an axis along the direction of maximum intensity, so that it turns elliptical light into linear light.</p>
+<h3 id="interference-of-polarized-light">Interference of Polarized Light</h3>
+<p>Two perpendicular vibrations do not interfere. They do when a polarizer projects them on a common direction, provided that they came from the same polarized beam. Place a wave plate of retardation $\delta$ between a polarizer and an analyser, whose transmission axes make the angles $\alpha$ and $\beta$ with an axis of the plate, and let $I_0$ be the intensity behind the polarizer. The components $A\cos\alpha$ and $A\sin\alpha$ along the axes of the plate are projected on the analyser with the relative phase $\delta$: $$\tilde A=A\cos\alpha\cos\beta+A\sin\alpha\sin\beta\,e^{i\delta},$$ $$\boxed{I=I_0\left[\cos^2(\alpha-\beta)-\sin2\alpha\,\sin2\beta\,\sin^2\frac\delta2\right]}$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Arrangement</th><th>Intensity</th></tr></thead><tbody><tr><td>Crossed, $\beta=\alpha+\dfrac\pi2$</td><td>$I_\perp=I_0\sin^22\alpha\,\sin^2\dfrac\delta2$</td></tr><tr><td>Parallel, $\beta=\alpha$</td><td>$I_\parallel=I_0\left(1-\sin^22\alpha\,\sin^2\dfrac\delta2\right)$</td></tr></tbody></table></div>
+<p>The two patterns are complementary, $I_\perp+I_\parallel=I_0$. Between crossed polarizers the plate is dark when one of its axes lies along the polarizer and brightest at $45^\circ$.</p>
+<ul>
+<li>In white light $\delta$ depends on the wavelength, and the plate appears coloured; the colours for crossed and for parallel polarizers are complementary. A plate of variable thickness shows coloured fringes of equal thickness.</li>
+<li>A wedge of angle $\alpha_w$ between crossed polarizers shows straight fringes of spacing $\dfrac{\lambda}{\lvert n_o-n_e\rvert\,\alpha_w}$.</li>
+<li>Glass and transparent plastics become birefringent under stress, with $n_o-n_e$ proportional to the difference of the principal stresses. Between crossed polarizers a loaded model shows fringes that map the stress, the basis of photoelasticity.</li>
+</ul>
+<h3 id="optical-activity">Optical Activity</h3>
+<p>Some substances rotate the plane of vibration of linearly polarized light that passes through them. This is <span class="obsidian-red">optical activity</span>. The rotation is proportional to the path length, $$\psi=\alpha d\quad\text{(crystals)},\qquad\psi=[\alpha]\,c\,l\quad\text{(solutions of concentration }c).$$ Quartz rotates sodium light by $21.7^\circ$ per millimetre along its optic axis, and the rotation increases towards the violet, roughly as $1/\lambda^2$. Substances occur in right-handed and left-handed forms that are mirror images of each other. A saccharimeter measures the concentration of a sugar solution by its rotation.</p>
+<p>Fresnel&#039;s explanation: in an active medium the two circular states travel with different indices $n_L$ and $n_R$. Linear light is the sum of the two, and after the thickness $d$ their phases differ by $\dfrac{2\pi}{\lambda}(n_L-n_R)d$, which turns the plane of vibration through $$\psi=\frac{\pi d}{\lambda}\,(n_L-n_R).$$ For quartz $\lvert n_L-n_R\rvert=7.1\times10^{-5}$.</p>
+<p>A magnetic field along the beam makes any transparent medium active. This is the Faraday effect, $$\psi=VBl,$$ where $V$ is the Verdet constant of the medium. The sense of the rotation is fixed by the direction of $\mathbf{B}$ and not by that of the light, so a beam reflected back through the medium has its rotation doubled, whereas in a naturally active medium the rotation is undone. A Faraday rotator of $45^\circ$ between two polarizers at $45^\circ$ to each other passes light in one direction and blocks the returning light, an optical isolator.</p>
+<p>An electric field makes an isotropic medium birefringent, with the optic axis along the field. In the Kerr effect $$n_\parallel-n_\perp=\lambda KE^2,\qquad\delta=2\pi KlE^2,$$ with $K=2.4\times10^{-12}\ \mathrm{m\,V^{-2}}$ for nitrobenzene. A Kerr cell between crossed polarizers is a shutter that follows the field within about $10^{-9}$ s. In crystals without a centre of symmetry the birefringence is linear in the field, the Pockels effect.</p>
+<h2 id="propagation-of-light">Propagation of Light</h2>
+<h3 id="speed-of-light">Speed of Light</h3>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Method</th><th>Principle</th><th>Result</th></tr></thead><tbody><tr><td>Rømer, 1676</td><td>The eclipses of Jupiter&#039;s moon Io are late when the Earth is far from Jupiter; light takes $998$ s to cross the diameter of the Earth&#039;s orbit</td><td>Finite speed</td></tr><tr><td>Bradley, 1728</td><td>Aberration of starlight, $\tan\alpha=v/c$ with $\alpha=20.5&#039;&#039;$</td><td>$3.0\times10^8\ \mathrm{m\,s^{-1}}$</td></tr><tr><td>Fizeau, 1849</td><td>Toothed wheel with $N$ teeth; the returning light is first blocked at the rotation rate $f$, $c=4LNf$</td><td>$3.13\times10^8\ \mathrm{m\,s^{-1}}$ for $L=8633$ m, $N=720$, $f=12.6\ \mathrm{s^{-1}}$</td></tr><tr><td>Foucault, 1862</td><td>Rotating mirror; the image at the distance $r$ is displaced by $\dfrac{4\omega Lr}{c}$</td><td>$2.98\times10^8\ \mathrm{m\,s^{-1}}$</td></tr><tr><td>Michelson, 1926</td><td>Rotating prism with $N$ faces; steady image when $c=2LNf$</td><td>$2.99796\times10^8\ \mathrm{m\,s^{-1}}$ for $L=35.4$ km, $N=8$, $f=529\ \mathrm{s^{-1}}$</td></tr></tbody></table></div>
+<p>Foucault also found that light travels more slowly in water than in air, as the wave theory requires and the corpuscular theory denies. Since 1983 the metre has been defined by fixing $c=299\,792\,458\ \mathrm{m\,s^{-1}}$.</p>
+<p>The <span class="obsidian-red">aberration of light</span> is the change in the apparent direction of a source with the motion of the observer. For an observer moving with the speed $v=\beta c$, a source that lies at the angle $\theta$ from the direction of motion in its own rest frame is seen at the angle $\theta&#039;$ with $$\cos\theta&#039;=\frac{\cos\theta+\beta}{1+\beta\cos\theta},$$ which follows from <a href="mechanism.html#velocity-transformation">Velocity Transformation</a> and reduces to a displacement $\beta\sin\theta$ towards the direction of motion for $\beta\ll1$. The Earth&#039;s orbital speed of $29.8\ \mathrm{km\,s^{-1}}$ makes each star describe a small ellipse of semi-major axis $20.5&#039;&#039;$ in a year.</p>
+<h3 id="phase-velocity-and-group-velocity">Phase Velocity and Group Velocity</h3>
+<p>A monochromatic wave advances with the phase velocity $v_p=\omega/k=c/n$. A pulse is a group of waves of neighbouring frequencies, and its envelope, which carries the energy and the signal, moves with the <span class="obsidian-red">group velocity</span> of <a href="electromagnetism.html#monochromatic-plane-waves">Monochromatic Plane Waves</a>: $$v_g=\frac{\mathrm{d}\omega}{\mathrm{d}k}=v_p-\lambda\frac{\mathrm{d}v_p}{\mathrm{d}\lambda},\qquad\boxed{v_g=\frac{c}{n_g},\quad n_g=n-\lambda_0\frac{\mathrm{d}n}{\mathrm{d}\lambda_0}}$$ where $\lambda$ is the wavelength in the medium and $\lambda_0$ that in vacuum. Measurements of the speed of light by timing, as in the table above, give $v_g$.</p>
+<ul>
+<li>In the regions of normal dispersion, $\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}&lt;0$, the group travels more slowly than the phase. Crown glass with $n=1.517$ and $\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}=-0.041\ \mu\mathrm{m}^{-1}$ at $589$ nm has $n_g=1.541$.</li>
+<li>Within an absorption line $n$ decreases with the frequency (anomalous dispersion), and $v_g$ can exceed $c$ or be negative. It then no longer describes the motion of a signal, because the pulse is strongly distorted and absorbed.</li>
+<li>A phase velocity above $c$, as for X-rays in glass or radio waves in a plasma (<a href="electromagnetism.html#plasmas">Plasmas</a>), carries no signal.</li>
+<li>Because $n_g$ depends on the wavelength, a pulse of spectral width $\Delta\lambda$ spreads over a length $L$ of the medium by</li>
+</ul>
+<p>$$\Delta t=\frac{L}{c}\left\lvert\frac{\mathrm{d}n_g}{\mathrm{d}\lambda_0}\right\rvert\Delta\lambda=\frac{L\lambda_0}{c}\left\lvert\frac{\mathrm{d}^2n}{\mathrm{d}\lambda_0^2}\right\rvert\Delta\lambda.$$</p>
+<h3 id="absorption-and-scattering">Absorption and Scattering</h3>
+<p>A thin layer of a medium removes from a beam a fraction of the intensity proportional to its thickness, $\mathrm{d}I=-\alpha I\,\mathrm{d}x$, which gives the <span class="obsidian-red">Lambert–Beer law</span> $$\boxed{I=I_0e^{-\alpha x}}$$ The absorption coefficient is related to the imaginary part of the refractive index of <a href="electromagnetism.html#dispersion-in-linear-media">Dispersion in Linear Media</a> by $\alpha=\dfrac{4\pi n_i}{\lambda_0}$. For a dilute solution $\alpha$ is proportional to the concentration. A medium absorbs strongly at its resonance frequencies, which appear as dark lines when white light has passed through it, and its index varies rapidly near them.</p>
+<p>Scattering also removes light from the beam. For $N$ scatterers per unit volume, each of cross-section $\sigma$, $$\alpha_s=N\sigma,$$ and $1/\alpha_s$ is the mean free path of a photon.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Scatterers</th><th>Law</th><th>Phenomena</th></tr></thead><tbody><tr><td>Much smaller than $\lambda$</td><td><span class="obsidian-red">Rayleigh scattering</span>, $\sigma\propto\lambda^{-4}$</td><td>Blue sky, red Sun at the horizon</td></tr><tr><td>Comparable with or larger than $\lambda$</td><td>Mie scattering, nearly independent of $\lambda$</td><td>White clouds, fog, milk</td></tr><tr><td>Molecules, with a change of frequency</td><td>Raman scattering, $\nu=\nu_0\pm\nu_{\text{vib}}$</td><td>Identification of molecules</td></tr></tbody></table></div>
+<p>The $\lambda^{-4}$ law is derived in <a href="electromagnetism.html#scattering-and-radiation-damping">Scattering and Radiation Damping</a>. Violet light of $400$ nm is scattered $9.4$ times as strongly as red light of $700$ nm. In a perfectly uniform medium the scattered waves cancel in every direction but the forward one; the sky scatters because of the random fluctuations of the density of the air.</p>
+<h3 id="light-and-moving-bodies">Light and Moving Bodies</h3>
+<p>The frequency of light depends on the relative motion of source and observer, as shown for motion along the line of sight in <a href="mechanism.html#doppler-effect">Doppler Effect</a>. In general, if the source moves with the speed $u=\beta c$ at the angle $\theta$ to the line from the source to the observer, measured in the frame of the observer, $$\boxed{f=f_0\,\frac{\sqrt{1-\beta^2}}{1-\beta\cos\theta}}$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Motion</th><th>Frequency</th><th>First order</th></tr></thead><tbody><tr><td>Approach, $\theta=0$</td><td>$f_0\sqrt{\dfrac{1+\beta}{1-\beta}}$</td><td>$f_0(1+\beta)$</td></tr><tr><td>Recession, $\theta=\pi$</td><td>$f_0\sqrt{\dfrac{1-\beta}{1+\beta}}$</td><td>$f_0(1-\beta)$</td></tr><tr><td>Transverse, $\theta=\dfrac\pi2$</td><td>$f_0\sqrt{1-\beta^2}$</td><td>$f_0$</td></tr></tbody></table></div>
+<p>The transverse shift is of second order and is due to time dilation alone. The redshift of a receding source is $z=\dfrac{\Delta\lambda}{\lambda_0}\approx\beta$.</p>
+<ul>
+<li>Light reflected at normal incidence from a mirror approaching at the speed $u$ returns with $f&#039;=f\,\dfrac{1+\beta}{1-\beta}\approx f(1+2\beta)$. Mixed with the incident light it gives beats of frequency $\dfrac{2u}{\lambda}$, which is equivalent to counting the fringes of a Michelson interferometer whose mirror moves.</li>
+<li>The thermal motion of atoms broadens spectral lines (<a href="quantum-physics.html#width-of-spectral-lines">Width of Spectral Lines</a>), and the rotation of a star or galaxy shifts the lines from its two limbs in opposite directions.</li>
+</ul>
+<p>In a medium that moves with the speed $u$ along the beam, the speed of light in the laboratory follows from the relativistic addition of $c/n$ and $u$: $$v=\frac{c/n+u}{1+\dfrac{u}{nc}}\approx\frac cn+u\left(1-\frac{1}{n^2}\right).$$ The factor $1-\dfrac{1}{n^2}$ is the <span class="obsidian-red">Fresnel drag coefficient</span>: the medium carries the light along only partially. Fizeau confirmed it in 1851 with two beams sent in opposite directions through water flowing in two tubes of length $l$. The fringe shift is $$\Delta N=\frac{4ln^2u}{\lambda c}\left(1-\frac{1}{n^2}\right),$$ about $0.2$ fringe for $l=1.49$ m, $u=7.07\ \mathrm{m\,s^{-1}}$ and $\lambda=526$ nm.</p>
+<p>A charged particle that moves through a medium faster than the phase velocity of light in it, $v&gt;c/n$, emits <span class="obsidian-red">Cherenkov radiation</span>. The wavelets emitted along its path build up a conical wavefront, like the Mach cone of <a href="mechanism.html#doppler-effect">Doppler Effect</a>, and the light travels at the angle $\theta$ to the path with $$\cos\theta=\frac{c}{nv}=\frac{1}{n\beta}.$$ In water the angle is at most $41.4^\circ$, and the threshold $\beta&gt;0.75$ corresponds to a kinetic energy of $0.26$ MeV for an electron. The angle measures the speed of a particle, and the threshold separates particles of the same momentum and different masses.</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"photoelectric-effect","level":1,"text":"Photoelectric Effect"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"geometrical-optics","level":1,"text":"Geometrical Optics"},{"id":"fermat-s-principle","level":2,"text":"Fermat's Principle"},{"id":"reflection-refraction-and-total-internal-reflection","level":2,"text":"Reflection, Refraction and Total Internal Reflection"},{"id":"prisms-and-dispersion","level":2,"text":"Prisms and Dispersion"},{"id":"imaging-by-spherical-surfaces","level":2,"text":"Imaging by Spherical Surfaces"},{"id":"thin-lenses","level":2,"text":"Thin Lenses"},{"id":"lens-combinations-and-ray-matrices","level":2,"text":"Lens Combinations and Ray Matrices"},{"id":"optical-instruments","level":2,"text":"Optical Instruments"},{"id":"aberrations","level":2,"text":"Aberrations"},{"id":"rays-in-inhomogeneous-media","level":2,"text":"Rays in Inhomogeneous Media"},{"id":"interference","level":1,"text":"Interference"},{"id":"young-s-doubleslit-experiment","level":2,"text":"Young's Double-Slit Experiment"},{"id":"coherence","level":2,"text":"Coherence"},{"id":"thinfilm-interference","level":2,"text":"Thin-Film Interference"},{"id":"interferometers","level":2,"text":"Interferometers"},{"id":"multiplebeam-interference","level":2,"text":"Multiple-Beam Interference"},{"id":"diffraction","level":1,"text":"Diffraction"},{"id":"fresnel-zones","level":2,"text":"Fresnel Zones"},{"id":"fraunhofer-diffraction-by-a-single-slit","level":2,"text":"Fraunhofer Diffraction by a Single Slit"},{"id":"circular-aperture-and-resolving-power","level":2,"text":"Circular Aperture and Resolving Power"},{"id":"diffraction-gratings","level":2,"text":"Diffraction Gratings"},{"id":"diffraction-by-crystals","level":2,"text":"Diffraction by Crystals"},{"id":"holography","level":2,"text":"Holography"},{"id":"polarization","level":1,"text":"Polarization"},{"id":"polarizers-and-malus-s-law","level":2,"text":"Polarizers and Malus's Law"},{"id":"polarization-by-reflection-and-scattering","level":2,"text":"Polarization by Reflection and Scattering"},{"id":"birefringence","level":2,"text":"Birefringence"},{"id":"wave-plates","level":2,"text":"Wave Plates"},{"id":"interference-of-polarized-light","level":2,"text":"Interference of Polarized Light"},{"id":"optical-activity","level":2,"text":"Optical Activity"},{"id":"propagation-of-light","level":1,"text":"Propagation of Light"},{"id":"speed-of-light","level":2,"text":"Speed of Light"},{"id":"phase-velocity-and-group-velocity","level":2,"text":"Phase Velocity and Group Velocity"},{"id":"absorption-and-scattering","level":2,"text":"Absorption and Scattering"},{"id":"light-and-moving-bodies","level":2,"text":"Light and Moving Bodies"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -80,13 +375,718 @@
         </section>
 
         <script type="text/plain" id="article-markdown">
-# Photoelectric Effect
+# Geometrical Optics
 
-One photon + One atom -> ion + free electron
+Geometrical optics is the limit of wave optics in which the wavelength is negligible compared with every aperture and obstacle. Light is then described by rays, which obey three laws: a ray is straight in a homogeneous medium, rays that cross do not disturb one another, and at an interface a ray is reflected and refracted according to the laws below. Every ray path can be traversed in the opposite direction.
 
-Einstein:
-$$\hbar \omega>W$$
-where $W$ is <span style="color: red;">work function</span>.
+The <span style="color: red;">refractive index</span> of a medium is $n=c/v$, where $v$ is the phase velocity of light in it. The frequency does not change when light enters a medium, so the wavelength becomes $\lambda=\lambda_0/n$, with $\lambda_0$ the wavelength in vacuum. Of two media, the one with the larger index is called optically denser.
+
+## Fermat's Principle
+
+The <span style="color: red;">optical path length</span> of a path is
+$$L=\int n\,\mathrm{d}s=c\,t,$$
+the distance light would cover in vacuum in the time $t$ it needs for the path. Equal optical paths contain equal numbers of wavelengths.
+
+>[!THEOREM] Fermat's Principle
+>The ray joining two points is a path whose optical path length is stationary, $\delta\displaystyle\int n\,\mathrm{d}s=0$.
+
+The proof from the wave equation is in [Eikonal Equation and Fermat's Principle](../geoscience/seismology.html#eikonal-equation-and-fermat-s-principle). The stationary value is usually a minimum, but it can be a maximum or a constant. The three laws follow from the principle:
+
+- Homogeneous medium: the shortest path is a straight line.
+- Reflection: for two points on the same side of a mirror, the path is stationary when the reflected ray lies in the plane of incidence and $i'=i$.
+- Refraction: let $A$ be at height $a$ above a plane interface and $B$ at depth $b$ below it, a horizontal distance $l$ apart, and let the ray cross the interface at $x$. Then
+$$L=n_1\sqrt{a^2+x^2}+n_2\sqrt{b^2+(l-x)^2},\qquad\frac{\mathrm{d}L}{\mathrm{d}x}=n_1\sin i_1-n_2\sin i_2=0,$$
+which is <span style="color: red;">Snell's law</span>
+$$\boxed{n_1\sin i_1=n_2\sin i_2}$$
+
+When an optical system images a point $O$ sharply at a point $I$, a whole bundle of rays joins the two points, and by Fermat's principle all of them have the same optical path length. More generally, rays are perpendicular to wavefronts, and the optical path between two wavefronts is the same along every ray (Malus's theorem). The equality of optical paths fixes the surfaces that image one point perfectly:
+
+| Task | Surface |
+| --- | --- |
+| Point to point by reflection | Ellipsoid of revolution with the two points as foci |
+| Parallel beam to a point by reflection | Paraboloid with the point as focus |
+| Point to a virtual point by reflection | Hyperboloid with the two points as foci |
+| Parallel beam in glass of index $n$ to a point in air | Hyperboloid of eccentricity $n$ |
+| Parallel beam in air to a point in glass of index $n$ | Ellipsoid of eccentricity $1/n$ |
+| Point in a glass ball of radius $R$, at $R/n$ from the centre, to a virtual point at $nR$ | The sphere itself (aplanatic points) |
+
+>[!EXAMPLE]
+>A parallel beam travels along $+x$ in glass of index $n$ and is to be focused in air at $F=(f,0)$. Let the surface pass through the origin and meet the ray of height $y$ at $(x,y)$, $x\le0$. Equal optical paths from a plane wavefront to $F$ require
+>$$nx+\sqrt{(f-x)^2+y^2}=f\quad\Rightarrow\quad y^2=(n^2-1)x^2-2(n-1)fx,$$
+>a hyperbola. A spherical surface satisfies this only near the axis.
+
+## Reflection, Refraction and Total Internal Reflection
+
+For a mirror with unit normal $\hat{n}$, the direction $\hat{k}$ of a ray becomes
+$$\hat{k}'=\hat{k}-2(\hat{k}\cdot\hat{n})\,\hat{n}.$$
+
+- A plane mirror forms a virtual image at the mirror-symmetric point, upright and of the same size. It is the only system that images every point perfectly.
+- Turning a mirror through $\theta$ turns the reflected ray through $2\theta$, the principle of the optical lever.
+- After reflection at two mirrors that make an angle $\alpha$, a ray in the plane normal to their edge is turned through $2\alpha$, whatever its angle of incidence. For $\alpha=90^\circ$ it is sent back antiparallel, and three mutually perpendicular mirrors (a corner cube) reverse every ray, since each reflection reverses one component of $\hat{k}$.
+- An object between two mirrors at an angle $\alpha$ has images on the circle through the object centred on the edge. If $2\pi/\alpha$ is an even integer there are $\dfrac{2\pi}{\alpha}-1$ of them.
+
+Refraction at a plane surface does not give a sharp image, except for rays near the normal. An object at depth $h$ in a medium of index $n$, viewed from air along the normal, appears at the depth
+$$h'=\frac hn.$$
+Viewed obliquely, at the angle $\theta$ in air and $i$ in the medium, the image lies nearer the surface, at the depth $\dfrac hn\dfrac{\cos^3\theta}{\cos^3i}$ for rays in the plane of incidence. A plane-parallel plate of thickness $d$ and index $n$ leaves the direction of a ray unchanged and displaces it sideways by
+$$\Delta=d\sin i\left(1-\frac{\cos i}{\sqrt{n^2-\sin^2i}}\right);$$
+for paraxial rays it shifts the image along the axis by $d\left(1-\dfrac1n\right)$ towards the plate.
+
+When light goes from a denser to a rarer medium, $n_1>n_2$, Snell's law has no solution beyond the critical angle
+$$\boxed{\sin i_c=\frac{n_2}{n_1}}$$
+and all of the light is reflected. This is <span style="color: red;">total internal reflection</span>. The critical angle is $48.6^\circ$ for water and $41.8^\circ$ for glass of index $1.5$ against air, so a $45^\circ$ glass prism reflects totally. In the rarer medium there remains an evanescent wave whose amplitude decays within about a wavelength; a second dense medium brought that close picks up part of the light (frustrated total reflection).
+
+- A swimmer under water sees the whole sky compressed into a cone of half-angle $i_c$, a circle of radius $h\tan i_c=1.13\,h$ on the surface when the eye is at depth $h$.
+- A step-index optical fibre has a core of index $n_1$ and a cladding of index $n_2<n_1$. A ray entering the end face from a medium of index $n_0$ is guided if it meets the wall beyond the critical angle, that is, if its angle of entry satisfies
+$$n_0\sin\theta\le\sqrt{n_1^2-n_2^2},$$
+the numerical aperture of the fibre. For $n_1=1.48$ and $n_2=1.46$ it is $0.242$, an acceptance half-angle of $14.0^\circ$ in air.
+- The steepest guided ray travels the length $Ln_1/n_2$ for a fibre of length $L$, so a short pulse is spread by
+$$\Delta t=\frac{n_1L}{c}\left(\frac{n_1}{n_2}-1\right),$$
+which is $68$ ns per kilometre for the fibre above.
+
+## Prisms and Dispersion
+
+A prism of apex angle $A$ and index $n$ in air refracts a ray twice, with $\sin i_1=n\sin r_1$, $\sin i_2=n\sin r_2$ and $r_1+r_2=A$. The deviation is
+$$\delta=i_1+i_2-A.$$
+By reversibility $\delta$ is unchanged when $i_1$ and $i_2$ are exchanged, so its extremum is at the symmetric passage $i_1=i_2$, $r_1=r_2=A/2$. This is the <span style="color: red;">minimum deviation</span>, and it gives the standard way to measure an index:
+$$\boxed{n=\frac{\sin\dfrac{A+\delta_{\min}}{2}}{\sin\dfrac A2}}$$
+For $A=60^\circ$ and $n=1.5$, $\delta_{\min}=37.2^\circ$. A thin prism at near-normal incidence deviates every ray by $\delta=(n-1)A$. No ray can pass through a prism with $A>2i_c$.
+
+The index depends on the wavelength. In transparent media it decreases with increasing wavelength, approximately as $n=A+B/\lambda^2$ ([Dispersion in Linear Media](electromagnetism.html#dispersion-in-linear-media)), so violet light is deviated more than red. At minimum deviation the angular dispersion is
+$$\frac{\mathrm{d}\delta}{\mathrm{d}\lambda}=\frac{2\sin(A/2)}{\sqrt{1-n^2\sin^2(A/2)}}\,\frac{\mathrm{d}n}{\mathrm{d}\lambda}.$$
+The dispersion of a glass is specified by the Abbe number $\nu=\dfrac{n_D-1}{n_F-n_C}$, where $D$, $F$ and $C$ are the Fraunhofer lines at $589.3$, $486.1$ and $656.3$ nm. Two thin prisms of different glasses, set in opposition, can deviate without dispersing, $(n_F-n_C)_1A_1=(n_F-n_C)_2A_2$, or disperse without deviating, $(n_D-1)_1A_1=(n_D-1)_2A_2$.
+
+The rainbow is light refracted into a spherical drop, reflected $k$ times inside it and refracted out. The total deviation of a ray with angle of incidence $i$ and angle of refraction $r$ is
+$$D=2(i-r)+k(\pi-2r).$$
+Rays crowd together where $D$ is stationary, and the bow is seen in that direction:
+$$\frac{\mathrm{d}D}{\mathrm{d}i}=0\quad\Rightarrow\quad\cos i=\sqrt{\frac{n^2-1}{(k+1)^2-1}}.$$
+
+| Bow | $k$ | $i$ | $D$ | Angle from the antisolar point | Colours |
+| --- | --- | --- | --- | --- | --- |
+| Primary | $1$ | $59.4^\circ$ | $137.9^\circ$ | $42.4^\circ$ (red) to $40.6^\circ$ (violet) | Red outside |
+| Secondary | $2$ | $71.8^\circ$ | $230.9^\circ$ | $50.4^\circ$ (red) to $53.5^\circ$ (violet) | Red inside |
+
+The values of $i$ and $D$ are for $n=1.333$. No light of either bow reaches the eye from the region between them, which appears dark.
+
+## Imaging by Spherical Surfaces
+
+Rays that stay close to the axis and make small angles with it are called paraxial. In the <span style="color: red;">paraxial approximation</span>, $\sin\theta\approx\tan\theta\approx\theta$, a spherical surface images every point sharply, and planes normal to the axis are imaged onto such planes.
+
+Sign convention, used throughout this chapter: the object distance $s$ is positive for a real object, the image distance $s'$ is positive for a real image, and both are measured from the vertex. For a refracting surface the radius $R$ is positive when the centre of curvature lies on the side of the transmitted light. For a mirror $R$ is positive when it is concave. Heights above the axis are positive.
+
+A spherical surface between media of indices $n$ (object side) and $n'$ obeys
+$$\boxed{\frac ns+\frac{n'}{s'}=\frac{n'-n}{R}}$$
+
+*Proof.* A ray from the axial point $O$ meets the surface at the height $h$. It makes the angle $u=h/s$ with the axis, the normal makes the angle $\phi=h/R$, and the refracted ray makes the angle $u'=h/s'$. The angles of incidence and refraction are $u+\phi$ and $\phi-u'$, and Snell's law for small angles, $n(u+\phi)=n'(\phi-u')$, gives the result after division by $h$. $\square$
+
+The quantity $\Phi=\dfrac{n'-n}{R}$ is the power of the surface. Letting $s'\to\infty$ and $s\to\infty$ in turn defines the two focal lengths
+$$f=\frac{nR}{n'-n},\qquad f'=\frac{n'R}{n'-n},\qquad\frac{f'}{f}=\frac{n'}{n},$$
+in terms of which the imaging equation takes the Gaussian and Newtonian forms
+$$\frac fs+\frac{f'}{s'}=1,\qquad xx'=ff',$$
+where $x=s-f$ and $x'=s'-f'$ are measured from the foci. The ray through the vertex gives the <span style="color: red;">lateral magnification</span>
+$$m=\frac{y'}{y}=-\frac{ns'}{n's}.$$
+A negative $m$ means an inverted image. Combining $m$ with the slopes $u=h/s$ and $u'=-h/s'$ of a ray through the axial points gives the <span style="color: red;">Lagrange–Helmholtz invariant</span>
+$$\boxed{n\,y\,u=n'\,y'\,u'}$$
+It keeps its value through any sequence of surfaces: an image that is magnified laterally has a proportionally narrower cone of rays. Differentiating the imaging equation gives the longitudinal magnification
+$$\frac{\mathrm{d}s'}{\mathrm{d}s}=-\frac{n'}{n}\,m^2,$$
+so for a refracting surface the image moves along the axis in the same direction as the object.
+
+>[!EXAMPLE]
+>A fish is at the centre of a spherical bowl of water, $n=1.33$, of radius $R$. The centre of curvature is on the side of the incident light, so the radius is $-R$:
+>$$\frac{1.33}{R}+\frac{1}{s'}=\frac{1-1.33}{-R}\quad\Rightarrow\quad s'=-R,\qquad m=-\frac{1.33\,(-R)}{R}=1.33.$$
+>The image is virtual, at the centre, upright and enlarged by the factor $n$.
+
+For a spherical mirror the same construction gives
+$$\boxed{\frac1s+\frac1{s'}=\frac2R=\frac1f},\qquad m=-\frac{s'}{s},$$
+with $f=R/2>0$ for a concave mirror and $f<0$ for a convex one. A convex mirror always gives a virtual, upright, reduced image of a real object. A parallel ray at the height $h$ meets the axis of a concave mirror at the distance $\dfrac{R}{2\cos i}$ from the centre, where $\sin i=h/R$, so the marginal focus lies nearer the mirror than the paraxial one by about $\dfrac{h^2}{4R}$.
+
+## Thin Lenses
+
+A lens of index $n$ in air, with surface radii $R_1$ and $R_2$ and negligible thickness, is two refracting surfaces in succession; the image formed by the first is the object of the second, at the distance $-s_1'$. Adding the two equations gives
+$$\boxed{\frac1s+\frac1{s'}=\frac1f,\qquad\frac1f=(n-1)\left(\frac1{R_1}-\frac1{R_2}\right)}$$
+the <span style="color: red;">lensmaker's equation</span>. A biconvex lens has $R_1>0$ and $R_2<0$. The lateral magnification is $m=-s'/s$, the Newtonian form is $xx'=f^2$, and the longitudinal magnification is $-m^2$. The power $\Phi=1/f$ is measured in dioptres, $1\ \mathrm{D}=1\ \mathrm{m^{-1}}$.
+
+- In a medium of index $n_0$ the factor $n-1$ becomes $\dfrac{n}{n_0}-1$. A glass lens is weaker in water, and an air bubble in water is a diverging lens.
+- With different media on the two sides,
+$$\frac{n_1}{s}+\frac{n_2}{s'}=\frac{n-n_1}{R_1}+\frac{n_2-n}{R_2},\qquad\frac{f}{f'}=\frac{n_1}{n_2}.$$
+- Three rays locate an image graphically: the ray parallel to the axis passes through the image focus, the ray through the object focus leaves parallel to the axis, and the ray through the centre is undeviated. A parallel beam inclined to the axis converges to the point of the focal plane on the undeviated ray through the centre.
+
+| Object distance | Image distance | Image of a converging lens |
+| --- | --- | --- |
+| $s>2f$ | $f<s'<2f$ | Real, inverted, reduced |
+| $s=2f$ | $s'=2f$ | Real, inverted, same size |
+| $f<s<2f$ | $s'>2f$ | Real, inverted, enlarged |
+| $s<f$ | $s'<0$ | Virtual, upright, enlarged |
+
+A diverging lens always forms a virtual, upright, reduced image of a real object. The same table holds for a concave mirror.
+
+The distance between a real object and its real image is $s+s'\ge4f$, with equality at $s=s'=2f$. If an object and a screen are a distance $L>4f$ apart, the lens gives a sharp image in two positions, a distance $d$ apart, which are obtained from each other by exchanging $s$ and $s'$. Then
+$$f=\frac{L^2-d^2}{4L},\qquad m_1m_2=1,$$
+so the size of the object is the geometric mean of the sizes of the two images (Bessel's method).
+
+## Lens Combinations and Ray Matrices
+
+For a sequence of elements, the image formed by each one is the object of the next. An image that would form beyond the next element is a virtual object for it, with $s<0$. The total lateral magnification is the product of the individual ones.
+
+- Thin lenses in contact add their powers, $\Phi=\Phi_1+\Phi_2$.
+- Two thin lenses a distance $d$ apart have
+$$\frac1f=\frac1{f_1}+\frac1{f_2}-\frac{d}{f_1f_2},$$
+and a parallel beam is brought to a focus at the distance $\dfrac{f_2(f_1-d)}{f_1+f_2-d}$ behind the second lens. For $d=f_1+f_2$ the system is afocal: parallel beams leave parallel, as in a telescope.
+- A lens with a mirror behind it acts as a single mirror. The light passes through the lens, is reflected, and passes through the lens again, so
+$$\frac{1}{f_{\text{eq}}}=\frac{2}{f_{\text{lens}}}+\frac{1}{f_{\text{mirror}}}.$$
+For a lens silvered on its back surface, imagine an air gap of zero thickness between the lens and the mirror. A plano-convex lens of radius $R$ gives $f_{\text{eq}}=\dfrac{R}{2(n-1)}$ when the plane side is silvered and $f_{\text{eq}}=\dfrac{R}{2n}$ when the curved side is silvered.
+
+Any centred system is equivalent, in the paraxial approximation, to a single lens described by two principal planes and two foci. The principal planes are conjugate planes of unit magnification, and with $s$, $s'$ and $f$ measured from them the thin-lens equation holds unchanged. A glass ball of radius $R$ has both principal planes at its centre and
+$$f=\frac{nR}{2(n-1)},$$
+that is, $1.5R$ for $n=1.5$, with the focus $0.5R$ outside the surface. For $n=2$ the focus lies on the back surface, and a ball silvered there returns light towards its source.
+
+A paraxial ray is specified at each plane by its height $y$ and slope $\theta$, and every element acts on $(y,\theta)$ linearly:
+
+| Element | Matrix |
+| --- | --- |
+| Translation through $d$ | $\begin{pmatrix}1&d\\0&1\end{pmatrix}$ |
+| Thin lens of focal length $f$ | $\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}$ |
+| Spherical mirror of radius $R$ | $\begin{pmatrix}1&0\\-2/R&1\end{pmatrix}$ |
+| Refraction at a spherical surface, $n\to n'$ | $\begin{pmatrix}1&0\\-\dfrac{n'-n}{n'R}&\dfrac{n}{n'}\end{pmatrix}$ |
+
+The matrix of a system is the product of the element matrices, the first element on the right. If $\begin{pmatrix}A&B\\C&D\end{pmatrix}$ is the matrix from one plane to another, the planes are conjugate when $B=0$, and then $A$ is the lateral magnification. For a system with the same medium on both sides, $C=-1/f$.
+
+## Optical Instruments
+
+The eye forms a real image on the retina, and focuses by changing the power of its lens. A normal eye sees sharply from infinity (the far point) to about $s_0=25$ cm (the near point, taken as the distance of distinct vision).
+
+- A short-sighted eye has its far point at a finite distance $d_f$. It needs a diverging lens that images distant objects at the far point, $f=-d_f$. A far point at $0.5$ m requires $-2$ D.
+- A long-sighted eye has its near point too far away, at $d_n$. It needs a converging lens that forms a virtual image at $d_n$ of an object at $s_0$, $\dfrac1f=\dfrac1{s_0}-\dfrac1{d_n}$. A near point at $1$ m requires $+3$ D.
+
+The apparent size of an object is fixed by the angle it subtends at the eye. The <span style="color: red;">angular magnification</span> of an instrument is
+$$M=\frac{\tan\omega'}{\tan\omega},$$
+where $\omega'$ is the angle subtended by the image, and $\omega$ is the angle subtended by the object seen without the instrument, at the distance $s_0$ for a near object.
+
+| Instrument | Construction | Angular magnification |
+| --- | --- | --- |
+| Magnifier | Object at or just inside the focus of a converging lens | $\dfrac{s_0}{f}$ with the image at infinity, $\dfrac{s_0}{f}+1$ with the image at the near point |
+| Microscope | The objective forms an enlarged real image, viewed through the eyepiece; $\Delta$ is the distance between the image focus of the objective and the object focus of the eyepiece | $-\dfrac{\Delta}{f_o}\cdot\dfrac{s_0}{f_e}$ |
+| Keplerian telescope | Two converging lenses a distance $f_o+f_e$ apart | $-\dfrac{f_o}{f_e}$, inverted |
+| Galilean telescope | Converging objective and diverging eyepiece a distance $f_o-\lvert f_e\rvert$ apart | $\dfrac{f_o}{\lvert f_e\rvert}$, upright |
+
+A telescope of objective diameter $D$ compresses a parallel beam to the diameter $D/\lvert M\rvert$, the exit pupil, which should match the pupil of the eye. This is the Lagrange–Helmholtz invariant: the angles are multiplied by $M$ and the beam width is divided by it. Large telescopes use a concave mirror as objective, which has no chromatic aberration.
+
+A camera or projector lens of focal length $f$ and aperture diameter $D$ has the f-number $N=f/D$. The radiance $L$ of a beam is conserved through a lossless system ([Radiometric Quantities](../geoscience/remote-sensing.html#radiometric-quantities)), so the irradiance of the image of an extended object depends only on the cone of rays that converges on it,
+$$E=\pi L\sin^2u'\approx\frac{\pi L}{4N^2}$$
+for a distant object. No optical system makes the image of an extended source brighter than the source itself. The image of a star is a point, and its flux increases as $D^2$ while the sky background does not, which is why a telescope shows stars in daylight. A point source of intensity $I$ gives the irradiance $E=\dfrac{I\cos\theta}{r^2}$ on a surface at the distance $r$ whose normal makes the angle $\theta$ with the rays.
+
+## Aberrations
+
+Outside the paraxial approximation a spherical system does not image points as points.
+
+| Aberration | Description |
+| --- | --- |
+| Spherical aberration | Rays at different heights from an axial point focus at different points of the axis |
+| Coma | An off-axis point is imaged as a comet-shaped patch |
+| Astigmatism | An off-axis point is imaged as two perpendicular focal lines at different distances |
+| Field curvature | The sharp image of a plane lies on a curved surface |
+| Distortion | The magnification varies with the distance from the axis; straight lines are imaged as curves |
+| Chromatic aberration | The focal length depends on the wavelength through $n(\lambda)$ |
+
+For a thin lens $\Phi\propto n-1$, so between the $F$ and $C$ lines the power changes by $\Phi/\nu$, with $\nu$ the Abbe number of [Prisms and Dispersion](#prisms-and-dispersion). Two thin lenses in contact form an achromatic doublet when
+$$\frac{\Phi_1}{\nu_1}+\frac{\Phi_2}{\nu_2}=0,$$
+which requires a converging lens of low-dispersion crown glass and a weaker diverging lens of flint glass. Two thin lenses of the same glass have a focal length independent of the wavelength when their separation is $d=\dfrac{f_1+f_2}{2}$, the design of the Huygens eyepiece.
+
+## Rays in Inhomogeneous Media
+
+In a medium whose index varies continuously, rays are curved. Fermat's principle gives the ray equation
+$$\frac{\mathrm{d}}{\mathrm{d}s}\left(n\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}s}\right)=\nabla n,$$
+and its component along the principal normal $\hat{N}$ of the ray gives the curvature
+$$\frac1\rho=\frac1n\,\hat{N}\cdot\nabla n.$$
+A ray bends towards the region of higher index.
+
+In a stratified medium $n=n(y)$, Snell's law applied to successive thin layers gives the invariant
+$$n(y)\cos\theta=C,$$
+where $\theta$ is the angle between the ray and the layers. With $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\tan\theta$,
+$$\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2=\frac{n^2(y)}{C^2}-1,\qquad\boxed{\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{1}{2C^2}\frac{\mathrm{d}(n^2)}{\mathrm{d}y}}$$
+This is the equation of motion of a particle of unit mass in the potential $-\dfrac{n^2}{2C^2}$, with $x$ in the role of time. A ray turns back at the level where $n(y)=C$.
+
+| Index profile | Ray |
+| --- | --- |
+| $n^2=n_0^2(1+2\beta y)$ | Parabola, like a projectile |
+| $n^2=n_0^2(1-\alpha^2y^2)$ | $y=\dfrac{\sin\theta_0}{\alpha}\sin\dfrac{\alpha x}{\cos\theta_0}$ for a ray crossing the axis at the angle $\theta_0$ |
+| $n=n_0a/y$ | Circular arc centred on the line $y=0$ |
+
+- In the parabolic profile all paraxial rays have the same period $2\pi/\alpha$, so a rod of such glass focuses like a lens, and a graded-index fibre spreads a pulse far less than the step-index fibre of [Reflection, Refraction and Total Internal Reflection](#reflection-refraction-and-total-internal-reflection).
+- Over hot ground the air near the surface is less dense and has a lower index, so rays from the sky curve upwards and reach the eye from below: the inferior mirage. Over cold water the gradient is reversed and distant objects appear lifted above the horizon.
+
+In a spherically symmetric medium $n=n(r)$ the invariant is
+$$n(r)\,r\sin i=\text{const},$$
+where $i$ is the angle between the ray and the radius; it is the analogue of the conservation of angular momentum in a central force. The atmosphere bends starlight towards the ground, so that stars appear higher than they are, by about $35'$ at the horizon: the Sun is still visible when it is geometrically just below the horizon. A horizontal ray follows a circle around a planet if its curvature equals $1/r$, that is, if $\dfrac{\mathrm{d}n}{\mathrm{d}r}=-\dfrac nr$.
+
+# Interference
+
+Light is a transverse electromagnetic wave ([Monochromatic Plane Waves](electromagnetism.html#monochromatic-plane-waves)). A detector responds to the intensity, the time average of the energy flux, $I\propto nA^2$ for a wave of amplitude $A$. When two waves of the same frequency and the same direction of vibration, with amplitudes $A_1$, $A_2$ and phases $\varphi_1$, $\varphi_2$, meet at a point, their phasors add as in [Oscillations](mechanism.html#oscillations):
+$$\boxed{I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi}$$
+The last term is the interference term. Two waves are <span style="color: red;">coherent</span> if they have the same frequency, vibrations that are not perpendicular, and a phase difference that stays constant in time. An ordinary source emits wave trains lasting about $10^{-8}$ s from independent atoms, with random phases. For two such sources $\cos\Delta\varphi$ averages to zero and the intensities simply add. Coherent beams are therefore obtained by splitting the light of one source, either by dividing the wavefront or by dividing the amplitude.
+
+The phase difference at a point is fixed by the <span style="color: red;">optical path difference</span> $\Delta L$ of the two beams from the source:
+$$\Delta\varphi=\frac{2\pi}{\lambda}\Delta L,\qquad\Delta L=\begin{cases}k\lambda&\text{bright}\\[1mm](k+\tfrac12)\lambda&\text{dark}\end{cases}$$
+Here and below $\lambda$ is the wavelength in vacuum, and $k$ is an integer, the order of interference. Two rules complete the calculation of $\Delta L$:
+
+- A reflection at the surface of an optically denser medium, at near-normal or at grazing incidence, reverses the phase. This half-wave loss adds $\lambda/2$ to the optical path ([Phase Analysis](electromagnetism.html#phase-analysis)).
+- A lens adds no optical path difference between the rays that it brings to a focus, by the equality of optical paths of [Fermat's Principle](#fermat-s-principle).
+
+The contrast of the fringes is measured by the <span style="color: red;">visibility</span>
+$$V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{2\sqrt{I_1I_2}}{I_1+I_2}$$
+for two fully coherent beams. It is $1$ for equal intensities, and still $0.8$ when one beam is four times as intense as the other.
+
+## Young's Double-Slit Experiment
+
+A narrow source illuminates two slits a distance $d$ apart, and the fringes are observed on a screen at the distance $D\gg d$. At the height $x$ on the screen, $\Delta L=d\sin\theta\approx\dfrac{xd}{D}$, so the bright fringes and the intensity are
+$$x_k=k\frac{\lambda D}{d},\qquad\boxed{\Delta x=\frac{\lambda D}{d}},\qquad I=4I_0\cos^2\frac{\pi xd}{\lambda D}.$$
+The energy is redistributed, not lost: the average of $I$ over the screen is $2I_0$. For $d=0.5$ mm, $D=1$ m and $\lambda=600$ nm the fringes are $1.2$ mm apart.
+
+- A thin plate of thickness $t$ and index $n$ placed over one slit adds the optical path $(n-1)t$, and the whole pattern shifts towards that slit by $(n-1)t\,\dfrac Dd$, that is, by $(n-1)t/\lambda$ fringes.
+- If the source, at the distance $R$ in front of the slits, is displaced sideways by $\delta s$, the pattern is displaced the other way by $\delta s\,\dfrac DR$.
+- In a medium of index $n$ the fringe spacing is reduced to $\dfrac{\lambda D}{nd}$.
+- In white light only the central fringe is white. The fringes of the first few orders are coloured, violet on the inside, and beyond them the colours overlap to a uniform white.
+
+Other arrangements that divide the wavefront reduce to two coherent point or line sources a distance $d$ apart:
+
+| Device | Coherent sources | Separation $d$ |
+| --- | --- | --- |
+| Fresnel double mirror, mirrors inclined at the small angle $\varepsilon$, source at the distance $r$ from the edge | The two virtual images of the source | $2r\varepsilon$ |
+| Fresnel biprism of small angle $\alpha$ and index $n$, source at the distance $a$ | The two virtual images of the source | $2a(n-1)\alpha$ |
+| Lloyd's mirror, source at the height $h$ above the mirror plane | The source and its mirror image | $2h$ |
+| Billet split lens, halves moved apart by $\delta$, source at the object distance $s$ | The two real images of the source | $\delta\,\dfrac{s+s'}{s}$ |
+
+In Lloyd's mirror the reflected beam suffers the half-wave loss, so the fringe at the mirror surface is dark and the whole pattern is complementary to that of two slits. Two plane waves whose directions make the angle $\theta$ give straight fringes of spacing
+$$\Delta x=\frac{\lambda}{2\sin(\theta/2)}$$
+on a screen normal to the bisector of their directions. For two point sources, the surfaces of constant path difference are hyperboloids of revolution about the line joining the sources.
+
+## Coherence
+
+An extended source and a finite linewidth both reduce the visibility, because different points of the source and different wavelengths produce displaced fringe patterns that add in intensity.
+
+Spatial coherence. Let the source have the width $b$ and be at the distance $R$ from two slits a distance $d$ apart. The patterns from its two edges are displaced by $bd/R$ in optical path, and integrating over the source gives
+$$V=\left\lvert\frac{\sin u}{u}\right\rvert,\qquad u=\frac{\pi bd}{\lambda R}.$$
+The fringes disappear when $b=\dfrac{\lambda R}{d}$. Read the other way, light from a source of angular size $\theta_s=b/R$ is coherent only across the width
+$$d_c=\frac{\lambda}{\theta_s}.$$
+For sunlight, $\theta_s=0.0093$ rad, this is $0.06$ mm. For a uniform circular disc the fringes first disappear at $d=1.22\,\lambda/\theta_s$, the principle of Michelson's stellar interferometer: for Betelgeuse the fringes vanished at $d=3.07$ m with $\lambda=575$ nm, which gives $\theta_s=2.3\times10^{-7}$ rad, or $0.047''$.
+
+Temporal coherence. Light with wavelengths between $\lambda$ and $\lambda+\Delta\lambda$ gives fringes of slightly different spacings. They are out of step by one whole fringe when $k(\lambda+\Delta\lambda)=(k+1)\lambda$, so the highest observable order and the corresponding path difference are
+$$k_{\max}=\frac{\lambda}{\Delta\lambda},\qquad\boxed{L_c=\frac{\lambda^2}{\Delta\lambda}}$$
+$L_c$ is the <span style="color: red;">coherence length</span>, the length of a wave train, and $\tau_c=L_c/c=1/\Delta\nu$ is the coherence time. White light has $L_c\approx1\ \mu$m, a spectral line of width $0.001$ nm at $600$ nm has $L_c=0.36$ m, and a single-mode laser can reach kilometres.
+
+For a source that emits two close lines $\lambda$ and $\lambda+\Delta\lambda$, the two fringe systems alternately coincide and cancel, and the visibility varies periodically with the path difference, with the period $\lambda^2/\Delta\lambda$. For the sodium doublet, $\lambda=589.3$ nm and $\Delta\lambda=0.6$ nm, the period is $0.58$ mm.
+
+## Thin-Film Interference
+
+A film of index $n$ and thickness $d$ divides the amplitude: part of the light is reflected at the upper surface and part at the lower one. With $i$ the angle of incidence from a medium of index $n_1$, and $r$ the angle of refraction in the film, the optical path difference of the two reflected beams is
+$$\boxed{\Delta L=2nd\cos r=2d\sqrt{n^2-n_1^2\sin^2i}}$$
+to which $\lambda/2$ is added when exactly one of the two reflections has a half-wave loss.
+
+*Proof.* The beam reflected at the lower surface travels $2d/\cos r$ in the film. The two beams leave the upper surface a distance $2d\tan r$ apart, and the first has to travel a further $2d\tan r\sin i$ in the upper medium to reach their common wavefront. Hence
+$$\Delta L=\frac{2nd}{\cos r}-2n_1d\tan r\sin i=\frac{2nd}{\cos r}\,(1-\sin^2r)=2nd\cos r.\qquad\square$$
+
+The reflected and the transmitted patterns are complementary. Two kinds of fringes arise, according to which of $r$ and $d$ varies:
+
+| | Fringes of equal inclination | Fringes of equal thickness |
+| --- | --- | --- |
+| Film | Uniform thickness | Variable thickness |
+| Illumination | Extended source, all angles | Near-normal incidence |
+| Each fringe | Locus of constant $r$ | Locus of constant $d$ |
+| Location | At infinity, or in the focal plane of a lens | On the film |
+| Shape | Concentric rings | Contour lines of the thickness |
+
+In the <span style="color: red;">fringes of equal inclination</span> the order is highest at the centre, where $\cos r=1$. As the film grows thicker, new rings emerge from the centre, one for every increase of $\lambda/2n$ in the thickness, and the rings become more closely spaced.
+
+In the <span style="color: red;">fringes of equal thickness</span> adjacent fringes mark thicknesses that differ by $\lambda/2n$.
+
+- A wedge of small angle $\alpha$ gives straight fringes parallel to its edge, with the spacing
+$$\Delta x=\frac{\lambda}{2n\alpha}.$$
+For an air wedge between two glass plates the edge of contact is dark. A hair or foil of thickness $D$ that props up one plate at the distance $l$ from the edge is measured by $D=\dfrac{\lambda l}{2\Delta x}$.
+- When a surface is tested against an optical flat, a fringe that bends towards the edge of the air wedge marks a hollow in the surface, and one that bends away marks a ridge. A deviation by one fringe spacing corresponds to a depth of $\lambda/2$.
+- A soap film or an oil slick shows colours in white light, since each thickness strengthens some wavelengths and suppresses others. A soap film much thinner than a wavelength appears black in reflection: only the half-wave loss remains.
+
+<span style="color: red;">Newton's rings</span> are the fringes of equal thickness of the air gap between a flat plate and a convex lens surface of radius $R$. At the distance $\rho$ from the point of contact the gap is $d=\dfrac{\rho^2}{2R}$, so in reflected light
+$$\rho_k=\sqrt{k\lambda R}\quad\text{(dark)},\qquad\rho_k=\sqrt{\left(k-\tfrac12\right)\lambda R}\quad\text{(bright)},$$
+with a dark centre. The radius of curvature follows from two ring diameters, independently of the uncertain contact at the centre:
+$$R=\frac{\rho_{k+m}^2-\rho_k^2}{m\lambda}.$$
+Filling the gap with a liquid of index $n$ shrinks the rings by the factor $\sqrt n$.
+
+A coating of index $n_c$ on glass of index $n_s$, with $1<n_c<n_s$, gives a half-wave loss at both of its surfaces. The two reflected beams cancel when
+$$n_cd=\frac\lambda4,\qquad n_c=\sqrt{n_s},$$
+the first condition making them opposite in phase and the second making them equal in amplitude. A quarter-wave layer reflects the fraction $\left(\dfrac{n_s-n_c^2}{n_s+n_c^2}\right)^2$ of the intensity at normal incidence: magnesium fluoride, $n_c=1.38$, on glass of $n_s=1.52$ reduces the reflectance from $4.3\%$ to $1.3\%$ at the design wavelength. A stack of quarter-wave layers of alternately high and low index makes all reflected beams add in phase and gives a mirror of reflectance above $99\%$.
+
+## Interferometers
+
+In the Michelson interferometer a half-silvered plate divides the beam into two arms that end at the mirrors $M_1$ and $M_2$, and recombines the returning beams. The instrument is equivalent to an air film between $M_1$ and the image $M_2'$ of $M_2$ in the beam splitter. A compensating plate in one arm makes the paths in glass equal, which is needed for white-light fringes.
+
+- With $M_1$ parallel to $M_2'$, at the separation $d$, the fringes are rings of equal inclination, $2d\cos\theta=k\lambda$. With the mirrors slightly inclined they are straight fringes of equal thickness.
+- Moving one mirror through $\Delta d$ makes $N$ fringes pass a fixed point:
+$$\boxed{\Delta d=N\frac\lambda2}$$
+- A plate of thickness $t$ and index $n$ placed in one arm shifts the pattern by $N=\dfrac{2(n-1)t}{\lambda}$ fringes. An evacuated cell of length $l$ slowly filled with a gas gives $n-1=\dfrac{N\lambda}{2l}$: for air, $l=10$ cm and $\lambda=589.3$ nm give $N\approx99$, so $n-1=2.9\times10^{-4}$.
+- With the sodium doublet, the fringes disappear periodically as a mirror moves, at intervals of $\dfrac{\lambda^2}{2\Delta\lambda}=0.29$ mm.
+
+In the Mach–Zehnder interferometer the two beams travel separate paths once, so a sample of length $l$ shifts the pattern by $(n-1)l/\lambda$ fringes. In the Sagnac interferometer the two beams travel the same loop of area $A$ in opposite directions; if the loop rotates with the angular velocity $\Omega$ about its normal, they return with the time and phase differences
+$$\Delta t=\frac{4A\Omega}{c^2},\qquad\Delta\varphi=\frac{8\pi A\Omega}{\lambda c},$$
+the principle of the optical gyroscope.
+
+## Multiple-Beam Interference
+
+When the surfaces of a plate reflect strongly, many beams contribute. Let each surface reflect the fraction $R$ of the intensity and absorb nothing, and let successive transmitted beams differ in phase by
+$$\delta=\frac{4\pi}{\lambda}nd\cos r.$$
+Their amplitudes form a geometric series,
+$$\tilde A_t=A_0(1-R)\sum_{m=0}^{\infty}R^me^{im\delta}=\frac{A_0(1-R)}{1-Re^{i\delta}},$$
+and the transmitted intensity is the Airy function
+$$\boxed{I_t=\frac{I_0}{1+F\sin^2(\delta/2)},\qquad F=\frac{4R}{(1-R)^2}}$$
+with $I_r=I_0-I_t$. All of the light is transmitted at $\delta=2\pi k$, however high the reflectance, and between the peaks the transmission falls to $\dfrac{1}{1+F}$. The peaks have the full width $\dfrac{4}{\sqrt F}$ in $\delta$ at half maximum, and the ratio of their separation to their width is the <span style="color: red;">finesse</span>
+$$\mathcal F=\frac{\pi\sqrt R}{1-R}.$$
+For $R=0.9$, $F=360$ and $\mathcal F=30$: the fringes are thirty times narrower than their spacing, against a factor of two for two-beam interference.
+
+The Fabry–Perot interferometer consists of two parallel, highly reflecting surfaces a distance $d$ apart. As a spectrometer it has, in the order $k=2nd/\lambda$,
+$$\frac{\lambda}{\delta\lambda}=k\mathcal F,\qquad\Delta\lambda_{\text{FSR}}=\frac{\lambda}{k}=\frac{\lambda^2}{2nd},$$
+where $\delta\lambda$ is the smallest resolvable wavelength difference and $\Delta\lambda_{\text{FSR}}$ is the range of wavelengths that can be observed without overlap of adjacent orders. An air gap of $5$ mm with $R=0.9$ at $500$ nm has $k=2\times10^4$, a resolving power of $6\times10^5$ and a free spectral range of $0.025$ nm.
+
+# Diffraction
+
+Light bends into the geometric shadow of an obstacle, and the edge of the shadow shows fringes. The effect is described by the <span style="color: red;">Huygens–Fresnel principle</span>: every element of a wavefront is the source of a secondary spherical wave, the secondary waves are coherent, and the field at a point beyond the wavefront is their superposition,
+$$\tilde U(P)=\frac{-i}{\lambda}\iint\tilde U_0(Q)\,\frac{\cos\theta_0+\cos\theta}{2}\,\frac{e^{ikr}}{r}\,\mathrm{d}S.$$
+Here $r$ is the distance from the element at $Q$ to $P$, and $\theta_0$, $\theta$ are the angles that the incident ray and the line $QP$ make with the normal to the surface. The integral is taken over the unobstructed part of the wavefront.
+
+An aperture of width $a$ spreads the light into angles of the order of $\lambda/a$. At the distance $L$ behind it, the character of the pattern depends on the Fresnel number
+$$N_F=\frac{a^2}{\lambda L}.$$
+
+| Regime | Condition | Pattern |
+| --- | --- | --- |
+| Geometrical optics | $N_F\gg1$ | Sharp shadow of the aperture |
+| Fresnel diffraction | $N_F\sim1$ | Depends on the distance; fringes inside and outside the shadow |
+| Fraunhofer diffraction | $N_F\ll1$ | Depends only on the direction |
+
+In <span style="color: red;">Fraunhofer diffraction</span> the source and the screen are effectively at infinity. It is observed in the focal plane of a lens, where each point corresponds to one direction of the diffracted light.
+
+## Fresnel Zones
+
+Let a point source $S$ be at the distance $R$ from an aperture plane, and the point of observation $P$ at the distance $b$ behind it, on the axis. Divide the wavefront into rings such that the path $SQP$ through the outer edge of the $k$-th ring exceeds the direct path by $k\lambda/2$. These are the <span style="color: red;">Fresnel zones</span>. From $\dfrac{\rho^2}{2R}+\dfrac{\rho^2}{2b}=\dfrac{k\lambda}{2}$, their radii are
+$$\boxed{\rho_k=\sqrt{k\lambda\frac{Rb}{R+b}}}$$
+and $\rho_k=\sqrt{k\lambda b}$ for an incident plane wave. All zones have the same area, and the contributions of adjacent zones are opposite in phase. Their magnitudes $A_k$ decrease slowly with $k$, because of the obliquity factor, so the amplitude at $P$ from $k$ open zones is
+$$A=A_1-A_2+A_3-\dots\pm A_k\approx\frac{A_1}{2}\pm\frac{A_k}{2}.$$
+For the unobstructed wave $A_\infty=\dfrac{A_1}{2}$: the whole wavefront gives half the amplitude of the first zone alone. In the phasor diagram the contributions of one zone form a half turn of a slowly shrinking spiral, which converges to its centre.
+
+| Screen | Amplitude at $P$ | Intensity |
+| --- | --- | --- |
+| None | $A_\infty$ | $I_0$ |
+| Circular aperture exposing an odd number of zones | $\approx2A_\infty$ | $4I_0$ |
+| Circular aperture exposing an even number of zones | $\approx0$ | $\approx0$ |
+| Circular aperture exposing half of the first zone | $\sqrt2A_\infty$ | $2I_0$ |
+| Opaque disc covering the first $k$ zones | $A_{k+1}/2\approx A_\infty$ | $\approx I_0$ |
+| Straight edge, $P$ on the boundary of the geometric shadow | $A_\infty/2$ | $I_0/4$ |
+
+- As $P$ moves along the axis of a circular aperture of radius $\rho$, the number of exposed zones $k=\dfrac{\rho^2}{\lambda}\left(\dfrac1R+\dfrac1b\right)$ changes, and the centre of the pattern is alternately bright and dark.
+- The centre of the shadow of a small disc or ball is always bright. This is the Poisson spot, predicted by Poisson as an objection to Fresnel's theory and then observed by Arago.
+
+A <span style="color: red;">zone plate</span> is a screen that blocks every second zone, so that the remaining contributions add in phase, $A=A_1+A_3+A_5+\dots$ With $N$ open zones the amplitude is $2NA_\infty$ and the intensity $4N^2I_0$. Since $\rho_k^2\propto k$ for a given plate, the condition on $R$ and $b$ has the form of the lens equation,
+$$\frac1R+\frac1b=\frac1f,\qquad f=\frac{\rho_1^2}{\lambda}.$$
+A plate with $\rho_1=1$ mm has $f=2$ m at $500$ nm. It also has weaker foci at $f/3,\ f/5,\dots$, where each ring contains an odd number of zones, and virtual foci at the same distances in front of it. Its focal length is proportional to $1/\lambda$, a chromatic aberration much stronger than that of a glass lens and of the opposite sign. A plate that reverses the phase of the alternate zones instead of blocking them gives four times the intensity.
+
+## Fraunhofer Diffraction by a Single Slit
+
+A plane wave falls normally on a slit of width $a$. In the direction $\theta$, the secondary wave from the point $x$ of the slit has the path difference $x\sin\theta$ with respect to the one from the centre, so
+$$\tilde A(\theta)\propto\int_{-a/2}^{a/2}e^{ikx\sin\theta}\,\mathrm{d}x=a\,\frac{\sin\beta}{\beta},\qquad\beta=\frac{\pi a\sin\theta}{\lambda},$$
+$$\boxed{I=I_0\left(\frac{\sin\beta}{\beta}\right)^2}$$
+In the phasor diagram the contributions of the strips of the slit form an arc of a circle of fixed length $A_0$ subtending the angle $2\beta$, and the resultant is its chord.
+
+- Minima: $a\sin\theta=k\lambda$, $k=\pm1,\pm2,\dots$ In these directions the slit divides into an even number of strips whose contributions cancel in pairs.
+- Central maximum: its angular half-width is $\dfrac\lambda a$ and its width in the focal plane of a lens is $\dfrac{2\lambda f}{a}$, twice the width of the other maxima. A narrower slit gives a wider pattern.
+- Secondary maxima: at the roots of $\tan\beta=\beta$, that is $\beta=1.43\pi,\ 2.46\pi,\ 3.47\pi,\dots$, close to $a\sin\theta=\left(k+\tfrac12\right)\lambda$. Their intensities are $4.7\%$, $1.7\%$ and $0.8\%$ of $I_0$.
+- The central intensity $I_0$ is proportional to $a^2$ and the total power to $a$.
+
+For oblique incidence at the angle $i$, $\sin\theta$ is replaced by $\sin\theta-\sin i$. A rectangular aperture gives the product of the patterns of two crossed slits.
+
+>[!THEOREM] Babinet's Principle
+>Two complementary screens, in which the openings of one are the opaque parts of the other, give the same Fraunhofer intensity in every direction except that of the incident beam.
+
+*Proof.* The diffracted amplitudes of the two screens add up to the amplitude of the unobstructed wave, $\tilde U_1+\tilde U_2=\tilde U_0$, and $\tilde U_0$ vanishes outside the direction of the incident beam. Hence $\tilde U_1=-\tilde U_2$ and $I_1=I_2$. $\square$
+
+A wire of diameter $a$ therefore gives the same pattern as a slit of width $a$, and its diameter follows from the spacing $\lambda f/a$ of the minima.
+
+## Circular Aperture and Resolving Power
+
+A circular aperture of diameter $D$ gives a central bright disc surrounded by faint rings,
+$$I=I_0\left(\frac{2J_1(x)}{x}\right)^2,\qquad x=\frac{\pi D\sin\theta}{\lambda},$$
+where $J_1$ is the Bessel function of order one. The central <span style="color: red;">Airy disc</span> contains $84\%$ of the light, and its angular radius is
+$$\boxed{\theta_1=1.22\,\frac\lambda D}$$
+The image of a point formed by a perfect lens of focal length $f$ is therefore a disc of radius $1.22\,\lambda f/D$, and two close points are imaged as two overlapping discs. By the <span style="color: red;">Rayleigh criterion</span>, two incoherent point sources of equal intensity are just resolved when the centre of one disc falls on the first minimum of the other, that is, when their angular separation is $\theta_1$.
+
+| Instrument | Limit of resolution | Example |
+| --- | --- | --- |
+| Eye | $1.22\,\lambda/D$ | Pupil of $3$ mm at $550$ nm: $2.2\times10^{-4}$ rad, about $0.8'$, or $0.06$ mm at $25$ cm |
+| Telescope | $1.22\,\lambda/D$ | Objective of $10$ cm: $1.4''$ |
+| Microscope | $\dfrac{0.61\,\lambda}{n\sin u}$ | Oil immersion, $n\sin u=1.4$: $0.24\ \mu$m |
+
+For the microscope, $u$ is the half-angle of the cone of rays that the objective accepts from the object, and $n$ is the index of the medium in front of it; $n\sin u$ is the numerical aperture. An instrument needs only enough magnification to enlarge its limit of resolution to that of the eye. For a telescope this is $M\approx D/D_{\text{eye}}$, about $30$ for an objective of $10$ cm, and more magnification shows no further detail. Finer detail requires a shorter wavelength, as in the electron microscope.
+
+## Diffraction Gratings
+
+Consider $N$ parallel slits of width $a$ with the period $d$. In the direction $\theta$ each slit contributes the single-slit amplitude, and the contributions of adjacent slits differ in phase by $2\gamma$, where $\gamma=\dfrac{\pi d\sin\theta}{\lambda}$. Summing the geometric series,
+$$\boxed{I=I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin N\gamma}{\sin\gamma}\right)^2}$$
+The first factor is the diffraction of one slit, and the second is the interference of the $N$ slits. $I_0$ is the intensity that one slit alone gives at the centre.
+
+- Principal maxima lie where all slits are in phase, which is the <span style="color: red;">grating equation</span>
+$$d\sin\theta=k\lambda,\qquad k=0,\pm1,\pm2,\dots$$
+Their positions do not depend on $N$, and their intensity is $N^2$ times that of one slit.
+- Between two adjacent principal maxima there are $N-1$ zeros, at $N\gamma=m\pi$, and $N-2$ weak secondary maxima.
+- The angular half-width of a principal maximum, from its peak to the adjacent zero, is
+$$\Delta\theta=\frac{\lambda}{Nd\cos\theta}.$$
+More slits give sharper lines.
+- An order is missing when it falls on a zero of the single-slit factor, $k=\dfrac da\,k'$ for an integer $k'$. For $d=3a$ the orders $\pm3,\pm6,\dots$ are missing.
+- For $N=2$ the result is Young's pattern modulated by the single-slit envelope, $I=4I_0\left(\dfrac{\sin\beta}{\beta}\right)^2\cos^2\gamma$.
+
+For light incident at the angle $i$, the grating equation becomes $d(\sin\theta\pm\sin i)=k\lambda$, with the plus sign when the incident and the diffracted beams are on the same side of the normal. The same equation holds for a reflection grating.
+
+As a spectrometer, a grating is characterized by three quantities:
+
+| Quantity | Expression | Meaning |
+| --- | --- | --- |
+| Angular dispersion | $\dfrac{\mathrm{d}\theta}{\mathrm{d}\lambda}=\dfrac{k}{d\cos\theta}$ | Angular separation of two lines per unit wavelength difference |
+| <span style="color: red;">Resolving power</span> | $\dfrac{\lambda}{\delta\lambda}=kN$ | $\delta\lambda$ is the smallest resolvable difference |
+| Free spectral range | $\Delta\lambda=\dfrac\lambda k$ | Range without overlap of the orders $k$ and $k+1$ |
+
+*Proof of the resolving power.* By the Rayleigh criterion the maximum of order $k$ for $\lambda+\delta\lambda$ must fall on the zero next to the maximum of order $k$ for $\lambda$, so $k(\lambda+\delta\lambda)=\left(k+\dfrac1N\right)\lambda$. $\square$
+
+The resolving power is the number of wavelengths in the path difference between the beams from the two ends of the grating, $Nd\sin\theta/\lambda$. A prism has, correspondingly, $\dfrac{\lambda}{\delta\lambda}=b\left\lvert\dfrac{\mathrm{d}n}{\mathrm{d}\lambda}\right\rvert$, where $b$ is the length of its base.
+
+>[!EXAMPLE]
+>A grating with $600$ lines per millimetre has $d=1667$ nm. For sodium light, $\lambda=589.3$ nm, the first and second orders are at $20.7^\circ$ and $45.0^\circ$, and there is no third order since $d/\lambda=2.83$. To resolve the doublet, $\delta\lambda=0.6$ nm, a resolving power of $982$ is needed, that is, $982$ illuminated lines in the first order, a width of $1.6$ mm.
+
+In white light the central maximum is white and every other order is a spectrum, with violet nearest the centre. The first-order visible spectrum, $400$ to $760$ nm, is free of overlap, but the second and third orders overlap, since $3\times400<2\times760$. A blazed grating has grooves of sawtooth profile, inclined at the angle $\theta_b$, which shift the single-groove maximum from the useless zero order to the order that satisfies $2d\sin\theta_b=k\lambda$ in reflection.
+
+## Diffraction by Crystals
+
+A crystal is a three-dimensional grating whose period, a few tenths of a nanometre, matches the wavelengths of X-rays. Each lattice plane reflects weakly like a mirror, and the reflections from successive planes add in phase only under Bragg's law of [X-Ray Spectra](quantum-physics.html#xray-spectra). Unlike a plane grating, a crystal reflects a given wavelength only at particular glancing angles. The condition is met by rotating a single crystal in a monochromatic beam, by using a powder, in which grains of all orientations are present and the reflections form cones of half-angle $2\theta$ about the beam, or by using a continuous spectrum, from which each set of planes selects its own wavelength (the Laue method).
+
+The spacing of the planes follows from the density. In rock salt the ions occupy a simple cubic array of spacing $d$, with one ion per volume $d^3$, so
+$$d=\left(\frac{M}{2\rho N_A}\right)^{1/3}=0.282\ \text{nm}$$
+for $M=58.44\ \mathrm{g\,mol^{-1}}$ and $\rho=2.165\ \mathrm{g\,cm^{-3}}$.
+
+## Holography
+
+A photograph records only the intensity of the light from an object. A hologram records the phase as well, by letting the object wave interfere with a coherent reference wave on the plate; the fringes store the amplitude of the object wave in their contrast and its phase in their position. When the developed plate is illuminated by the reference wave, it acts as a grating, and one of its first-order diffracted waves reproduces the object wave, so that a viewer sees a three-dimensional virtual image. The other first order forms a real image.
+
+- A plane object wave inclined at the angle $\theta$ to a normally incident reference wave records a sinusoidal grating of period $d=\lambda/\sin\theta$. Illuminated normally, it gives the orders $0$ and $\pm1$ only, the order $+1$ in the direction $\theta$ of the original wave.
+- A point object records a set of circular fringes with radii $\rho_k\propto\sqrt k$, a zone plate of [Fresnel Zones](#fresnel-zones), which on illumination gives a diverging wave from a virtual image of the point and a wave converging to a real image.
+- Every part of the plate receives light from the whole object, so a fragment of a hologram reconstructs the whole image, with lower resolution.
+- The path differences must be smaller than the coherence length of [Coherence](#coherence), and the plate must stay still to a fraction of a wavelength during the exposure.
+
+# Polarization
+
+Light is a transverse wave: the electric vector $\mathbf{E}$ vibrates in the plane normal to the direction of propagation. Take that direction as $z$ and resolve the vibration along $x$ and $y$,
+$$E_x=A_x\cos\omega t,\qquad E_y=A_y\cos(\omega t+\delta).$$
+Eliminating the time shows that the tip of $\mathbf{E}$ describes the ellipse
+$$\frac{E_x^2}{A_x^2}+\frac{E_y^2}{A_y^2}-\frac{2E_xE_y}{A_xA_y}\cos\delta=\sin^2\delta.$$
+
+| State | Condition | Description |
+| --- | --- | --- |
+| <span style="color: red;">Linearly polarized light</span> | $\delta=0$ or $\pi$ | $\mathbf{E}$ vibrates along a fixed line, at the angle $\pm\arctan(A_y/A_x)$ to $x$ |
+| Circularly polarized light | $\delta=\pm\dfrac\pi2$, $A_x=A_y$ | $\mathbf{E}$ rotates with constant magnitude |
+| Elliptically polarized light | Otherwise | For $\delta=\pm\dfrac\pi2$ the axes of the ellipse lie along $x$ and $y$ |
+| Natural light | $\delta$ fluctuates at random | All directions of vibration equally represented; equivalent to two incoherent perpendicular vibrations of equal intensity |
+| Partially polarized light | | A mixture of natural and polarized light |
+
+Circular light is called right-handed if $\mathbf{E}$ rotates clockwise for an observer who faces the oncoming beam, and left-handed otherwise. A photon of circular light carries the angular momentum $\pm\hbar$ along its direction of motion, so a circular beam of power $P$ carries the angular momentum flux $P/\omega$. Linear light is a superposition of the two circular states with equal amplitudes.
+
+The <span style="color: red;">degree of polarization</span> of a beam is
+$$P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{I_{\text{pol}}}{I_{\text{total}}},$$
+where $I_{\max}$ and $I_{\min}$ are the greatest and the least intensities transmitted by a rotating polarizer; the second form holds for a mixture of natural and linearly polarized light.
+
+## Polarizers and Malus's Law
+
+A polarizer transmits the component of $\mathbf{E}$ along its transmission axis and removes the perpendicular one. Sheet polarizers do this by dichroism, the strong absorption of one direction of vibration by aligned long molecules. For linearly polarized light of intensity $I_0$ whose vibration makes the angle $\theta$ with the axis, the transmitted amplitude is $A\cos\theta$, which is <span style="color: red;">Malus's law</span>
+$$\boxed{I=I_0\cos^2\theta}$$
+
+- Natural light of intensity $I_0$ is reduced to $\dfrac{I_0}{2}$ by an ideal polarizer, whatever its orientation.
+- Two crossed polarizers transmit nothing. A third polarizer inserted between them at the angle $\theta$ to the first transmits $\dfrac{I_0}{8}\sin^22\theta$ of natural light, at most $\dfrac{I_0}{8}$.
+- A stack of $N$ polarizers, each turned by $\dfrac{\pi}{2N}$ from the one before, rotates the plane of vibration through $90^\circ$ and transmits the fraction $\cos^{2N}\dfrac{\pi}{2N}$ of linearly polarized light: $25\%$ for $N=2$, $78\%$ for $N=10$ and $97\%$ for $N=90$.
+- Partially polarized light, a mixture of natural light $I_n$ and linear light $I_p$, gives $I=\dfrac{I_n}{2}+I_p\cos^2\theta$.
+
+## Polarization by Reflection and Scattering
+
+The reflectance of an interface depends on the polarization, as the Fresnel formulas of [Reflection and Refraction (Fresnel)](electromagnetism.html#reflection-and-refraction-fresnel) show. For the vibration in the plane of incidence it vanishes at <span style="color: red;">Brewster's angle</span>
+$$\boxed{\tan i_B=\frac{n_2}{n_1}}$$
+at which the reflected and the refracted rays are perpendicular. Natural light incident at $i_B$ is reflected as linearly polarized light vibrating normal to the plane of incidence. The dipoles of the second medium oscillate normal to the refracted ray and do not radiate along their own axis, which is the direction of the reflected ray.
+
+- $i_B=56.3^\circ$ for glass of index $1.5$ and $53.1^\circ$ for water.
+- At Brewster's angle on glass only $14.8\%$ of the perpendicular component is reflected, $7.4\%$ of the incident natural light, so the transmitted light is only slightly polarized. After a pile of plates the degree of polarization is $\dfrac{1-T^{2m}}{1+T^{2m}}$ with $T=0.852$ for $m$ plates, neglecting multiple reflections: $16\%$ for one plate and $92\%$ for ten.
+- A window set at Brewster's angle transmits the vibration in the plane of incidence without any loss. Such windows close the tube of a gas laser and fix the polarization of its beam.
+
+Light scattered by molecules through $90^\circ$ is linearly polarized, normal to the plane of scattering, since a dipole driven by a transverse wave cannot radiate along its direction of oscillation ([Scattering and Radiation Damping](electromagnetism.html#scattering-and-radiation-damping)). The light of the blue sky is strongly polarized at $90^\circ$ from the Sun.
+
+## Birefringence
+
+In an anisotropic crystal such as calcite or quartz, a refracted ray splits into two, linearly polarized at right angles. This is <span style="color: red;">birefringence</span>. In a uniaxial crystal there is one direction, the <span style="color: red;">optic axis</span>, along which the two rays travel with the same speed and do not separate. The plane that contains the optic axis and a ray is the principal plane of that ray.
+
+| | Ordinary ray | Extraordinary ray |
+| --- | --- | --- |
+| Snell's law | Obeyed | Not obeyed in general; the ray may leave the plane of incidence |
+| Vibration of $\mathbf{E}$ | Normal to its principal plane | In its principal plane |
+| Speed | $c/n_o$ in every direction | From $c/n_o$ along the axis to $c/n_e$ normal to it |
+| Huygens wavelet | Sphere | Ellipsoid of revolution about the optic axis |
+
+The two wavelets touch along the optic axis. The crystal is called negative if $n_e<n_o$, like calcite ($n_o=1.658$, $n_e=1.486$ at $589.3$ nm), and positive if $n_e>n_o$, like quartz ($n_o=1.544$, $n_e=1.553$). For a wave whose normal makes the angle $\theta$ with the optic axis, the index of the extraordinary wave is given by
+$$\frac{1}{n^2(\theta)}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2},$$
+and its ray, the direction of energy flow, makes with the axis the angle $\theta_s$ given by $\tan\theta_s=\dfrac{n_o^2}{n_e^2}\tan\theta$. The ray and the wave normal coincide only along the axis and normal to it. In calcite they differ by up to $6.3^\circ$.
+
+The refracted rays are found by Huygens' construction, drawing the plane tangent to each wavelet. Three cases of normal incidence on a plate are simple:
+
+| Optic axis | Result |
+| --- | --- |
+| Normal to the surface | No double refraction; one speed $c/n_o$ |
+| Parallel to the surface | The two rays do not separate, but travel with the speeds $c/n_o$ and $c/n_e$ |
+| Oblique | The ordinary ray goes straight on, and the extraordinary ray is deviated, although the incidence is normal |
+
+Polarizing prisms separate the two rays. In the Nicol prism a calcite rhomb is cut and cemented with Canada balsam, of index $1.55$; the ordinary ray meets the layer beyond its critical angle of $69.2^\circ$ and is totally reflected, and the extraordinary ray passes. The Wollaston prism is made of two calcite wedges of angle $A$ with perpendicular optic axes, so that the ray that is ordinary in the first is extraordinary in the second; the two rays leave on opposite sides of the axis, with the angular separation $2\lvert n_o-n_e\rvert\tan A$ for a small $A$.
+
+## Wave Plates
+
+A <span style="color: red;">wave plate</span> is a plate of a uniaxial crystal cut parallel to its optic axis. At normal incidence the two vibrations, along the axis and normal to it, travel in the same direction with different speeds and leave with the phase difference
+$$\boxed{\delta=\frac{2\pi}{\lambda}\,(n_o-n_e)\,d}$$
+The direction of the faster vibration is called the fast axis; in calcite it is the optic axis.
+
+| Plate | Path difference $\lvert n_o-n_e\rvert d$ | $\lvert\delta\rvert$ |
+| --- | --- | --- |
+| Quarter-wave plate | $(2k+1)\dfrac\lambda4$ | $\dfrac\pi2$ |
+| Half-wave plate | $(2k+1)\dfrac\lambda2$ | $\pi$ |
+| Full-wave plate | $k\lambda$ | $0$ |
+
+At $589.3$ nm the thinnest quarter-wave plate is $16.2\ \mu$m thick in quartz and $0.86\ \mu$m in calcite. A plate has its nominal retardation at one wavelength only.
+
+| Incident light | After a quarter-wave plate | After a half-wave plate |
+| --- | --- | --- |
+| Linear, along an axis of the plate | Unchanged | Unchanged |
+| Linear, at $45^\circ$ to the axes | Circular | Linear, turned through $90^\circ$ |
+| Linear, at the angle $\alpha$ to an axis | Elliptical, with its axes along the axes of the plate | Linear, at $-\alpha$: turned through $2\alpha$ |
+| Circular | Linear, at $45^\circ$ to the axes | Circular, of the opposite sense |
+| Natural | Natural | Natural |
+
+A polarizer followed by a quarter-wave plate at $45^\circ$ is a circular polarizer. A half-wave plate that reverses the sense of a circular beam of power $P$ takes up the angular momentum $2\hbar$ per photon, and so experiences the torque $2P/\omega$.
+
+A polarizer alone cannot distinguish natural from circular light, or partially polarized from elliptical light. A quarter-wave plate placed in front of the polarizer completes the analysis:
+
+| Rotating the polarizer alone | With a quarter-wave plate in front | Conclusion |
+| --- | --- | --- |
+| Intensity varies, with extinction | | Linear |
+| Intensity constant | Still constant | Natural |
+| Intensity constant | Extinction | Circular |
+| Intensity constant | Varies, without extinction | Natural and circular mixed |
+| Intensity varies, without extinction | Extinction | Elliptical |
+| Intensity varies, without extinction | No extinction | Partially polarized |
+
+In the last two rows the plate is set with an axis along the direction of maximum intensity, so that it turns elliptical light into linear light.
+
+## Interference of Polarized Light
+
+Two perpendicular vibrations do not interfere. They do when a polarizer projects them on a common direction, provided that they came from the same polarized beam. Place a wave plate of retardation $\delta$ between a polarizer and an analyser, whose transmission axes make the angles $\alpha$ and $\beta$ with an axis of the plate, and let $I_0$ be the intensity behind the polarizer. The components $A\cos\alpha$ and $A\sin\alpha$ along the axes of the plate are projected on the analyser with the relative phase $\delta$:
+$$\tilde A=A\cos\alpha\cos\beta+A\sin\alpha\sin\beta\,e^{i\delta},$$
+$$\boxed{I=I_0\left[\cos^2(\alpha-\beta)-\sin2\alpha\,\sin2\beta\,\sin^2\frac\delta2\right]}$$
+
+| Arrangement | Intensity |
+| --- | --- |
+| Crossed, $\beta=\alpha+\dfrac\pi2$ | $I_\perp=I_0\sin^22\alpha\,\sin^2\dfrac\delta2$ |
+| Parallel, $\beta=\alpha$ | $I_\parallel=I_0\left(1-\sin^22\alpha\,\sin^2\dfrac\delta2\right)$ |
+
+The two patterns are complementary, $I_\perp+I_\parallel=I_0$. Between crossed polarizers the plate is dark when one of its axes lies along the polarizer and brightest at $45^\circ$.
+
+- In white light $\delta$ depends on the wavelength, and the plate appears coloured; the colours for crossed and for parallel polarizers are complementary. A plate of variable thickness shows coloured fringes of equal thickness.
+- A wedge of angle $\alpha_w$ between crossed polarizers shows straight fringes of spacing $\dfrac{\lambda}{\lvert n_o-n_e\rvert\,\alpha_w}$.
+- Glass and transparent plastics become birefringent under stress, with $n_o-n_e$ proportional to the difference of the principal stresses. Between crossed polarizers a loaded model shows fringes that map the stress, the basis of photoelasticity.
+
+## Optical Activity
+
+Some substances rotate the plane of vibration of linearly polarized light that passes through them. This is <span style="color: red;">optical activity</span>. The rotation is proportional to the path length,
+$$\psi=\alpha d\quad\text{(crystals)},\qquad\psi=[\alpha]\,c\,l\quad\text{(solutions of concentration }c).$$
+Quartz rotates sodium light by $21.7^\circ$ per millimetre along its optic axis, and the rotation increases towards the violet, roughly as $1/\lambda^2$. Substances occur in right-handed and left-handed forms that are mirror images of each other. A saccharimeter measures the concentration of a sugar solution by its rotation.
+
+Fresnel's explanation: in an active medium the two circular states travel with different indices $n_L$ and $n_R$. Linear light is the sum of the two, and after the thickness $d$ their phases differ by $\dfrac{2\pi}{\lambda}(n_L-n_R)d$, which turns the plane of vibration through
+$$\psi=\frac{\pi d}{\lambda}\,(n_L-n_R).$$
+For quartz $\lvert n_L-n_R\rvert=7.1\times10^{-5}$.
+
+A magnetic field along the beam makes any transparent medium active. This is the Faraday effect,
+$$\psi=VBl,$$
+where $V$ is the Verdet constant of the medium. The sense of the rotation is fixed by the direction of $\mathbf{B}$ and not by that of the light, so a beam reflected back through the medium has its rotation doubled, whereas in a naturally active medium the rotation is undone. A Faraday rotator of $45^\circ$ between two polarizers at $45^\circ$ to each other passes light in one direction and blocks the returning light, an optical isolator.
+
+An electric field makes an isotropic medium birefringent, with the optic axis along the field. In the Kerr effect
+$$n_\parallel-n_\perp=\lambda KE^2,\qquad\delta=2\pi KlE^2,$$
+with $K=2.4\times10^{-12}\ \mathrm{m\,V^{-2}}$ for nitrobenzene. A Kerr cell between crossed polarizers is a shutter that follows the field within about $10^{-9}$ s. In crystals without a centre of symmetry the birefringence is linear in the field, the Pockels effect.
+
+# Propagation of Light
+
+## Speed of Light
+
+| Method | Principle | Result |
+| --- | --- | --- |
+| Rømer, 1676 | The eclipses of Jupiter's moon Io are late when the Earth is far from Jupiter; light takes $998$ s to cross the diameter of the Earth's orbit | Finite speed |
+| Bradley, 1728 | Aberration of starlight, $\tan\alpha=v/c$ with $\alpha=20.5''$ | $3.0\times10^8\ \mathrm{m\,s^{-1}}$ |
+| Fizeau, 1849 | Toothed wheel with $N$ teeth; the returning light is first blocked at the rotation rate $f$, $c=4LNf$ | $3.13\times10^8\ \mathrm{m\,s^{-1}}$ for $L=8633$ m, $N=720$, $f=12.6\ \mathrm{s^{-1}}$ |
+| Foucault, 1862 | Rotating mirror; the image at the distance $r$ is displaced by $\dfrac{4\omega Lr}{c}$ | $2.98\times10^8\ \mathrm{m\,s^{-1}}$ |
+| Michelson, 1926 | Rotating prism with $N$ faces; steady image when $c=2LNf$ | $2.99796\times10^8\ \mathrm{m\,s^{-1}}$ for $L=35.4$ km, $N=8$, $f=529\ \mathrm{s^{-1}}$ |
+
+Foucault also found that light travels more slowly in water than in air, as the wave theory requires and the corpuscular theory denies. Since 1983 the metre has been defined by fixing $c=299\,792\,458\ \mathrm{m\,s^{-1}}$.
+
+The <span style="color: red;">aberration of light</span> is the change in the apparent direction of a source with the motion of the observer. For an observer moving with the speed $v=\beta c$, a source that lies at the angle $\theta$ from the direction of motion in its own rest frame is seen at the angle $\theta'$ with
+$$\cos\theta'=\frac{\cos\theta+\beta}{1+\beta\cos\theta},$$
+which follows from [Velocity Transformation](mechanism.html#velocity-transformation) and reduces to a displacement $\beta\sin\theta$ towards the direction of motion for $\beta\ll1$. The Earth's orbital speed of $29.8\ \mathrm{km\,s^{-1}}$ makes each star describe a small ellipse of semi-major axis $20.5''$ in a year.
+
+## Phase Velocity and Group Velocity
+
+A monochromatic wave advances with the phase velocity $v_p=\omega/k=c/n$. A pulse is a group of waves of neighbouring frequencies, and its envelope, which carries the energy and the signal, moves with the <span style="color: red;">group velocity</span> of [Monochromatic Plane Waves](electromagnetism.html#monochromatic-plane-waves):
+$$v_g=\frac{\mathrm{d}\omega}{\mathrm{d}k}=v_p-\lambda\frac{\mathrm{d}v_p}{\mathrm{d}\lambda},\qquad\boxed{v_g=\frac{c}{n_g},\quad n_g=n-\lambda_0\frac{\mathrm{d}n}{\mathrm{d}\lambda_0}}$$
+where $\lambda$ is the wavelength in the medium and $\lambda_0$ that in vacuum. Measurements of the speed of light by timing, as in the table above, give $v_g$.
+
+- In the regions of normal dispersion, $\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}<0$, the group travels more slowly than the phase. Crown glass with $n=1.517$ and $\dfrac{\mathrm{d}n}{\mathrm{d}\lambda_0}=-0.041\ \mu\mathrm{m}^{-1}$ at $589$ nm has $n_g=1.541$.
+- Within an absorption line $n$ decreases with the frequency (anomalous dispersion), and $v_g$ can exceed $c$ or be negative. It then no longer describes the motion of a signal, because the pulse is strongly distorted and absorbed.
+- A phase velocity above $c$, as for X-rays in glass or radio waves in a plasma ([Plasmas](electromagnetism.html#plasmas)), carries no signal.
+- Because $n_g$ depends on the wavelength, a pulse of spectral width $\Delta\lambda$ spreads over a length $L$ of the medium by
+$$\Delta t=\frac{L}{c}\left\lvert\frac{\mathrm{d}n_g}{\mathrm{d}\lambda_0}\right\rvert\Delta\lambda=\frac{L\lambda_0}{c}\left\lvert\frac{\mathrm{d}^2n}{\mathrm{d}\lambda_0^2}\right\rvert\Delta\lambda.$$
+
+## Absorption and Scattering
+
+A thin layer of a medium removes from a beam a fraction of the intensity proportional to its thickness, $\mathrm{d}I=-\alpha I\,\mathrm{d}x$, which gives the <span style="color: red;">Lambert–Beer law</span>
+$$\boxed{I=I_0e^{-\alpha x}}$$
+The absorption coefficient is related to the imaginary part of the refractive index of [Dispersion in Linear Media](electromagnetism.html#dispersion-in-linear-media) by $\alpha=\dfrac{4\pi n_i}{\lambda_0}$. For a dilute solution $\alpha$ is proportional to the concentration. A medium absorbs strongly at its resonance frequencies, which appear as dark lines when white light has passed through it, and its index varies rapidly near them.
+
+Scattering also removes light from the beam. For $N$ scatterers per unit volume, each of cross-section $\sigma$,
+$$\alpha_s=N\sigma,$$
+and $1/\alpha_s$ is the mean free path of a photon.
+
+| Scatterers | Law | Phenomena |
+| --- | --- | --- |
+| Much smaller than $\lambda$ | <span style="color: red;">Rayleigh scattering</span>, $\sigma\propto\lambda^{-4}$ | Blue sky, red Sun at the horizon |
+| Comparable with or larger than $\lambda$ | Mie scattering, nearly independent of $\lambda$ | White clouds, fog, milk |
+| Molecules, with a change of frequency | Raman scattering, $\nu=\nu_0\pm\nu_{\text{vib}}$ | Identification of molecules |
+
+The $\lambda^{-4}$ law is derived in [Scattering and Radiation Damping](electromagnetism.html#scattering-and-radiation-damping). Violet light of $400$ nm is scattered $9.4$ times as strongly as red light of $700$ nm. In a perfectly uniform medium the scattered waves cancel in every direction but the forward one; the sky scatters because of the random fluctuations of the density of the air.
+
+## Light and Moving Bodies
+
+The frequency of light depends on the relative motion of source and observer, as shown for motion along the line of sight in [Doppler Effect](mechanism.html#doppler-effect). In general, if the source moves with the speed $u=\beta c$ at the angle $\theta$ to the line from the source to the observer, measured in the frame of the observer,
+$$\boxed{f=f_0\,\frac{\sqrt{1-\beta^2}}{1-\beta\cos\theta}}$$
+
+| Motion | Frequency | First order |
+| --- | --- | --- |
+| Approach, $\theta=0$ | $f_0\sqrt{\dfrac{1+\beta}{1-\beta}}$ | $f_0(1+\beta)$ |
+| Recession, $\theta=\pi$ | $f_0\sqrt{\dfrac{1-\beta}{1+\beta}}$ | $f_0(1-\beta)$ |
+| Transverse, $\theta=\dfrac\pi2$ | $f_0\sqrt{1-\beta^2}$ | $f_0$ |
+
+The transverse shift is of second order and is due to time dilation alone. The redshift of a receding source is $z=\dfrac{\Delta\lambda}{\lambda_0}\approx\beta$.
+
+- Light reflected at normal incidence from a mirror approaching at the speed $u$ returns with $f'=f\,\dfrac{1+\beta}{1-\beta}\approx f(1+2\beta)$. Mixed with the incident light it gives beats of frequency $\dfrac{2u}{\lambda}$, which is equivalent to counting the fringes of a Michelson interferometer whose mirror moves.
+- The thermal motion of atoms broadens spectral lines ([Width of Spectral Lines](quantum-physics.html#width-of-spectral-lines)), and the rotation of a star or galaxy shifts the lines from its two limbs in opposite directions.
+
+In a medium that moves with the speed $u$ along the beam, the speed of light in the laboratory follows from the relativistic addition of $c/n$ and $u$:
+$$v=\frac{c/n+u}{1+\dfrac{u}{nc}}\approx\frac cn+u\left(1-\frac{1}{n^2}\right).$$
+The factor $1-\dfrac{1}{n^2}$ is the <span style="color: red;">Fresnel drag coefficient</span>: the medium carries the light along only partially. Fizeau confirmed it in 1851 with two beams sent in opposite directions through water flowing in two tubes of length $l$. The fringe shift is
+$$\Delta N=\frac{4ln^2u}{\lambda c}\left(1-\frac{1}{n^2}\right),$$
+about $0.2$ fringe for $l=1.49$ m, $u=7.07\ \mathrm{m\,s^{-1}}$ and $\lambda=526$ nm.
+
+A charged particle that moves through a medium faster than the phase velocity of light in it, $v>c/n$, emits <span style="color: red;">Cherenkov radiation</span>. The wavelets emitted along its path build up a conical wavefront, like the Mach cone of [Doppler Effect](mechanism.html#doppler-effect), and the light travels at the angle $\theta$ to the path with
+$$\cos\theta=\frac{c}{nv}=\frac{1}{n\beta}.$$
+In water the angle is at most $41.4^\circ$, and the threshold $\beta>0.75$ corresponds to a kinetic energy of $0.26$ MeV for an electron. The angle measures the speed of a particle, and the threshold separates particles of the same momentum and different masses.
         </script>
     </main>
 
