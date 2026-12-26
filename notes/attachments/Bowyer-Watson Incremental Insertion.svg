@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="396" viewBox="0 0 1080 396">
+  <rect width="1080" height="396" fill="#ffffff"/>
+  <line x1="360" y1="24" x2="360" y2="374" stroke="#dce4ec" stroke-width="1.2"/>
+  <line x1="720" y1="24" x2="720" y2="374" stroke="#dce4ec" stroke-width="1.2"/>
+  <text x="180.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(a) Find bad triangles (<tspan font-style="italic">p</tspan> inside circumcircle)</text>
+  <polygon points="77.87,241.45 130.12,277.07 146.75,217.70" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="282.12,220.07 234.62,148.82 213.25,210.58" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="225.12,274.70 282.12,220.07 213.25,210.58" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="130.12,151.20 77.87,241.45 146.75,217.70" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="130.12,277.07 225.12,274.70 146.75,217.70" fill="#fdedec" fill-opacity="0.88" stroke="#c0392b" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="234.62,148.82 130.12,151.20 213.25,210.58" fill="#fdedec" fill-opacity="0.88" stroke="#c0392b" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="130.12,151.20 146.75,217.70 213.25,210.58" fill="#fdedec" fill-opacity="0.88" stroke="#c0392b" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="146.75,217.70 225.12,274.70 213.25,210.58" fill="#fdedec" fill-opacity="0.88" stroke="#c0392b" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="177.18" cy="258.24" r="50.69" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+  <circle cx="182.73" cy="165.43" r="54.49" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+  <circle cx="175.82" cy="175.10" r="51.57" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+  <circle cx="183.76" cy="249.20" r="48.60" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+  <circle cx="77.87" cy="241.45" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="130.12" cy="277.07" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="225.12" cy="274.70" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="282.12" cy="220.07" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="234.62" cy="148.82" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="130.12" cy="151.20" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="146.75" cy="217.70" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="213.25" cy="210.58" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="180.00" cy="212.95" r="6.8" fill="#c0392b" fill-opacity="0.18" stroke="none"/>
+  <circle cx="180.00" cy="212.95" r="4.4" fill="#c0392b" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="187.50" y="206.45" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#c0392b" text-anchor="start" font-style="italic" paint-order="stroke" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round">p</text>
+  <text x="180.0" y="370.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.5" fill="#5e6e7e" text-anchor="middle">4 bad triangles shaded red; all 4 circles contain <tspan font-style="italic">p</tspan></text>
+  <text x="540.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(b) Dig cavity and extract boundary</text>
+  <polygon points="437.88,241.45 490.12,277.07 506.75,217.70" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="642.12,220.07 594.62,148.82 573.25,210.58" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="585.12,274.70 642.12,220.07 573.25,210.58" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="490.12,151.20 437.88,241.45 506.75,217.70" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <line x1="506.75" y1="217.70" x2="573.25" y2="210.58" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3,3" stroke-opacity="0.45"/>
+  <line x1="585.12" y1="274.70" x2="506.75" y2="217.70" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3,3" stroke-opacity="0.45"/>
+  <line x1="490.12" y1="151.20" x2="573.25" y2="210.58" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3,3" stroke-opacity="0.45"/>
+  <line x1="573.25" y1="210.58" x2="594.62" y2="148.82" stroke="#2471a3" stroke-width="2.35" stroke-linecap="round"/>
+  <polygon points="585.25,175.92 585.82,184.05 579.77,181.96" fill="#2471a3"/>
+  <line x1="490.12" y1="277.07" x2="585.12" y2="274.70" stroke="#2471a3" stroke-width="2.35" stroke-linecap="round"/>
+  <polygon points="541.62,275.79 534.21,279.17 534.05,272.78" fill="#2471a3"/>
+  <line x1="585.12" y1="274.70" x2="573.25" y2="210.58" stroke="#2471a3" stroke-width="2.35" stroke-linecap="round"/>
+  <polygon points="578.46,238.70 582.97,245.50 576.68,246.66" fill="#2471a3"/>
+  <line x1="506.75" y1="217.70" x2="490.12" y2="277.07" stroke="#2471a3" stroke-width="2.35" stroke-linecap="round"/>
+  <polygon points="497.36,251.24 496.30,243.15 502.46,244.88" fill="#2471a3"/>
+  <line x1="594.62" y1="148.82" x2="490.12" y2="151.20" stroke="#2471a3" stroke-width="2.35" stroke-linecap="round"/>
+  <polygon points="538.38,150.10 545.80,146.73 545.95,153.13" fill="#2471a3"/>
+  <line x1="490.12" y1="151.20" x2="506.75" y2="217.70" stroke="#2471a3" stroke-width="2.35" stroke-linecap="round"/>
+  <polygon points="499.41,188.33 494.48,181.83 500.69,180.28" fill="#2471a3"/>
+  <circle cx="437.88" cy="241.45" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="490.12" cy="277.07" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="585.12" cy="274.70" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="642.12" cy="220.07" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="594.62" cy="148.82" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="490.12" cy="151.20" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="506.75" cy="217.70" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="573.25" cy="210.58" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="540.00" cy="212.95" r="6.8" fill="#2471a3" fill-opacity="0.18" stroke="none"/>
+  <circle cx="540.00" cy="212.95" r="4.4" fill="#2471a3" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="547.50" y="206.45" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#2471a3" text-anchor="start" font-style="italic" paint-order="stroke" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round">p</text>
+  <text x="540.0" y="370.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.5" fill="#5e6e7e" text-anchor="middle">3 shared edges canceled; 6 CCW boundary edges kept</text>
+  <text x="900.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(c) Join <tspan font-style="italic">p</tspan> to each boundary edge</text>
+  <polygon points="797.88,241.45 850.12,277.07 866.75,217.70" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="1002.12,220.07 954.62,148.82 933.25,210.58" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="945.12,274.70 1002.12,220.07 933.25,210.58" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="850.12,151.20 797.88,241.45 866.75,217.70" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="933.25,210.58 954.62,148.82 900.00,212.95" fill="#d5f5e3" fill-opacity="0.78" stroke="#1a8a5a" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="850.12,277.07 945.12,274.70 900.00,212.95" fill="#d5f5e3" fill-opacity="0.78" stroke="#1a8a5a" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="945.12,274.70 933.25,210.58 900.00,212.95" fill="#d5f5e3" fill-opacity="0.78" stroke="#1a8a5a" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="866.75,217.70 850.12,277.07 900.00,212.95" fill="#d5f5e3" fill-opacity="0.78" stroke="#1a8a5a" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="954.62,148.82 850.12,151.20 900.00,212.95" fill="#d5f5e3" fill-opacity="0.78" stroke="#1a8a5a" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="850.12,151.20 866.75,217.70 900.00,212.95" fill="#d5f5e3" fill-opacity="0.78" stroke="#1a8a5a" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="933.25" y1="210.58" x2="954.62" y2="148.82" stroke="#2471a3" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="850.12" y1="277.07" x2="945.12" y2="274.70" stroke="#2471a3" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="945.12" y1="274.70" x2="933.25" y2="210.58" stroke="#2471a3" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="866.75" y1="217.70" x2="850.12" y2="277.07" stroke="#2471a3" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="954.62" y1="148.82" x2="850.12" y2="151.20" stroke="#2471a3" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="850.12" y1="151.20" x2="866.75" y2="217.70" stroke="#2471a3" stroke-width="2.0" stroke-linecap="round"/>
+  <circle cx="797.88" cy="241.45" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="850.12" cy="277.07" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="945.12" cy="274.70" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="1002.12" cy="220.07" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="954.62" cy="148.82" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="850.12" cy="151.20" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="866.75" cy="217.70" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="933.25" cy="210.58" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="900.00" cy="212.95" r="6.8" fill="#1a8a5a" fill-opacity="0.18" stroke="none"/>
+  <circle cx="900.00" cy="212.95" r="4.4" fill="#1a8a5a" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="907.50" y="206.45" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1a8a5a" text-anchor="start" font-style="italic" paint-order="stroke" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round">p</text>
+  <text x="900.0" y="370.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.5" fill="#5e6e7e" text-anchor="middle">6 new triangles (<tspan font-style="italic">u</tspan>, <tspan font-style="italic">v</tspan>, <tspan font-style="italic">p</tspan>); Delaunay restored</text>
+</svg>

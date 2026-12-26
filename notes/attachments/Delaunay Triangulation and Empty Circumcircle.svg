@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="448" viewBox="0 0 1040 448">
+  <rect width="1040" height="448" fill="#ffffff"/>
+  <line x1="518" y1="24" x2="518" y2="424" stroke="#dce4ec" stroke-width="1.2"/>
+  <text x="260.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.5" fill="#1a2536" text-anchor="middle">(a) Delaunay triangulation and empty circumcircle</text>
+  <polygon points="224.00,236.80 310.40,344.80 288.80,251.20" fill="#f4f7fa" fill-opacity="0.75" stroke="none"/>
+  <polygon points="404.00,222.40 303.20,107.20 288.80,251.20" fill="#f4f7fa" fill-opacity="0.75" stroke="none"/>
+  <polygon points="310.40,344.80 404.00,222.40 288.80,251.20" fill="#f4f7fa" fill-opacity="0.75" stroke="none"/>
+  <polygon points="303.20,107.20 224.00,236.80 288.80,251.20" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="303.20,107.20 137.60,143.20 224.00,236.80" fill="#f4f7fa" fill-opacity="0.75" stroke="none"/>
+  <polygon points="116.00,316.00 310.40,344.80 224.00,236.80" fill="#f4f7fa" fill-opacity="0.75" stroke="none"/>
+  <polygon points="137.60,143.20 116.00,316.00 224.00,236.80" fill="#f4f7fa" fill-opacity="0.75" stroke="none"/>
+  <circle cx="241.42" cy="311.43" r="76.63" fill="#eaf2f8" fill-opacity="0.22" stroke="#2471a3" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <circle cx="271.35" cy="176.73" r="76.48" fill="#e8f8f5" fill-opacity="0.30" stroke="#1a8a5a" stroke-width="2.0" stroke-dasharray="6,4"/>
+  <line x1="310.40" y1="344.80" x2="224.00" y2="236.80" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="310.40" y1="344.80" x2="288.80" y2="251.20" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="224.00" y1="236.80" x2="288.80" y2="251.20" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="303.20" y1="107.20" x2="288.80" y2="251.20" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="404.00" y1="222.40" x2="288.80" y2="251.20" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="303.20" y1="107.20" x2="224.00" y2="236.80" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="137.60" y1="143.20" x2="224.00" y2="236.80" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="116.00" y1="316.00" x2="224.00" y2="236.80" stroke="#5e6e7e" stroke-width="1.45"/>
+  <line x1="404.00" y1="222.40" x2="303.20" y2="107.20" stroke="#1a2536" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="310.40" y1="344.80" x2="404.00" y2="222.40" stroke="#1a2536" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="303.20" y1="107.20" x2="137.60" y2="143.20" stroke="#1a2536" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="116.00" y1="316.00" x2="310.40" y2="344.80" stroke="#1a2536" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="116.00" y1="316.00" x2="137.60" y2="143.20" stroke="#1a2536" stroke-width="2.3" stroke-linecap="round"/>
+  <line x1="303.20" y1="107.20" x2="224.00" y2="236.80" stroke="#1a8a5a" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="224.00" y1="236.80" x2="288.80" y2="251.20" stroke="#1a8a5a" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="288.80" y1="251.20" x2="303.20" y2="107.20" stroke="#1a8a5a" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="271.35" cy="176.73" r="2.8" fill="#1a8a5a"/>
+  <text x="277.35" y="171.73" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">O</tspan></text>
+  <circle cx="116.00" cy="316.00" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="310.40" cy="344.80" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="404.00" cy="222.40" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="303.20" cy="107.20" r="4.6" fill="#1a8a5a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="312.20" y="98.20" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a8a5a" text-anchor="middle" font-style="italic">A</text>
+  <circle cx="137.60" cy="143.20" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="224.00" cy="236.80" r="4.6" fill="#1a8a5a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="211.00" y="229.80" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a8a5a" text-anchor="middle" font-style="italic">B</text>
+  <circle cx="288.80" cy="251.20" r="4.6" fill="#1a8a5a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="301.80" y="259.20" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a8a5a" text-anchor="middle" font-style="italic">C</text>
+  <line x1="331.62" y1="129.65" x2="357.62" y2="109.65" stroke="#1a8a5a" stroke-width="1.05"/>
+  <text x="361.62" y="107.65" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a8a5a" text-anchor="start">empty circumcircle</text>
+  <text x="361.62" y="121.65" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a8a5a" text-anchor="start">of &#9651;<tspan font-style="italic">ABC</tspan></text>
+  <text x="260.0" y="422.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#5e6e7e" text-anchor="middle"><tspan font-style="italic">n</tspan> = 7, <tspan font-style="italic">k</tspan> = 5 on convex hull  &#8658;  7 triangles, 13 edges</text>
+  <text x="778.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.5" fill="#1a2536" text-anchor="middle">(b) Edge flip and max&#8211;min angle property</text>
+  <text x="645.00" y="76.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#c0392b" text-anchor="middle">Not Delaunay (illegal edge AC)</text>
+  <circle cx="645.00" cy="203.49" r="87.95" fill="#fdedec" fill-opacity="0.32" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <polygon points="573.00,254.00 645.00,291.44 717.00,254.00 645.00,210.80" fill="#f8fafc" fill-opacity="0.72" stroke="#1a2536" stroke-width="2.0" stroke-linejoin="round"/>
+  <polygon points="573.00,254.00 645.00,291.44 717.00,254.00" fill="#fdedec" fill-opacity="0.52" stroke="none"/>
+  <line x1="573.00" y1="254.00" x2="717.00" y2="254.00" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="573.00" cy="254.00" r="4.5" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="560.00" y="258.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">A</text>
+  <circle cx="645.00" cy="291.44" r="4.5" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="645.00" y="308.44" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">B</text>
+  <circle cx="717.00" cy="254.00" r="4.5" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="730.00" y="258.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">C</text>
+  <circle cx="645.00" cy="210.80" r="8.0" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+  <circle cx="645.00" cy="210.80" r="4.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="645.00" y="199.80" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">D</text>
+  <text x="645.00" y="388.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#c0392b" text-anchor="middle">D lies inside circle(ABC)</text>
+  <text x="645.00" y="422.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#5e6e7e" text-anchor="middle">min angle = 27.5&#176;</text>
+  <line x1="750" y1="254" x2="798" y2="254" stroke="#475569" stroke-width="1.9" stroke-linecap="round"/>
+  <polygon points="805,254 796.5,258 798.5,254 796.5,250" fill="#475569"/>
+  <text x="777" y="242" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#475569" text-anchor="middle">edge flip</text>
+  <text x="912.00" y="76.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1a8a5a" text-anchor="middle">Delaunay (legal edge BD)</text>
+  <circle cx="887.23" cy="251.12" r="47.32" fill="#d5f5e3" fill-opacity="0.32" stroke="#1a8a5a" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <polygon points="840.00,254.00 912.00,291.44 984.00,254.00 912.00,210.80" fill="#f8fafc" fill-opacity="0.72" stroke="#1a2536" stroke-width="2.0" stroke-linejoin="round"/>
+  <polygon points="840.00,254.00 912.00,291.44 912.00,210.80" fill="#d5f5e3" fill-opacity="0.52" stroke="none"/>
+  <line x1="912.00" y1="291.44" x2="912.00" y2="210.80" stroke="#1a8a5a" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="840.00" cy="254.00" r="4.5" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="827.00" y="258.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">A</text>
+  <circle cx="912.00" cy="291.44" r="4.5" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="912.00" y="308.44" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">B</text>
+  <circle cx="984.00" cy="254.00" r="4.5" fill="#1a8a5a" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="997.00" y="258.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">C</text>
+  <circle cx="912.00" cy="210.80" r="4.5" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="912.00" y="199.80" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" fill="#1a2536" text-anchor="middle" font-style="italic">D</text>
+  <text x="912.00" y="388.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#1a8a5a" text-anchor="middle">C lies outside circle(ABD)</text>
+  <text x="912.00" y="422.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#5e6e7e" text-anchor="middle">min angle = 58.4&#176;</text>
+</svg>

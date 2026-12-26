@@ -52,7 +52,7 @@
                     <span>Fields</span>
                     <span>Waves</span>
                 </div>
-                <time datetime="2026-12-03">Dec 3, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -83,7 +83,7 @@
 <p>$$E_\perp = \frac{\lambda}{4\pi\varepsilon_0 d}(\sin\theta_2-\sin\theta_1),\qquad E_\parallel = \frac{\lambda}{4\pi\varepsilon_0 d}(\cos\theta_2-\cos\theta_1).$$</p>
 <p>Each element of the segment contributes $\mathrm{d}E = \dfrac{\lambda\,\mathrm{d}\theta}{4\pi\varepsilon_0 d}$, exactly the field of the element of a circular arc of radius $d$ centred on the field point that subtends the same $\mathrm{d}\theta$ and carries the same $\lambda$. A segment can therefore be replaced by this arc, and its field points along the bisector of the angle it subtends.</p>
 <p>Superposition handles cavities and overlapping distributions. Since $\mathbf{E} = \dfrac{\rho\,\mathbf{r}}{3\varepsilon_0}$ inside a uniform ball, a ball of density $\rho$ containing a spherical cavity whose centre is displaced by $\mathbf{a}$ from the centre of the ball equals the full ball plus a ball of density $-\rho$, and the field in the cavity is uniform: $$\mathbf{E}_{\text{cavity}} = \frac{\rho}{3\varepsilon_0}\big[\mathbf{r}-(\mathbf{r}-\mathbf{a})\big] = \frac{\rho\,\mathbf{a}}{3\varepsilon_0}.$$</p>
-<p>Two balls of densities $\pm\rho$ whose centres differ by a small displacement $\mathbf{\delta}$ (from the negative to the positive one) leave a surface layer $\sigma = \rho\delta\cos\theta = \sigma_0\cos\theta$. Hence a sphere of radius $R$ carrying $\sigma = \sigma_0\cos\theta$ produces $$\mathbf{E}_{\text{in}} = -\frac{\sigma_0}{3\varepsilon_0}\,\hat{z},\qquad \mathbf{E}_{\text{out}} = \text{field of a point dipole } \mathbf{p} = \frac{4\pi}{3}R^3\sigma_0\,\hat{z}\text{ at the centre}.$$</p>
+<p>Two balls of densities $\pm\rho$ whose centres differ by a small displacement $\mathbf{\delta}$ (from the negative to the positive one) leave a surface layer $\sigma = \rho s\cos\theta = \sigma_0\cos\theta$. Hence a sphere of radius $R$ carrying $\sigma = \sigma_0\cos\theta$ produces $$\mathbf{E}_{\text{in}} = -\frac{\sigma_0}{3\varepsilon_0}\,\hat{z},\qquad \mathbf{E}_{\text{out}} = \text{field of a point dipole } \mathbf{p} = \frac{4\pi}{3}R^3\sigma_0\,\hat{z}\text{ at the centre}.$$</p>
 <hr>
 <h3 id="multipole-expansion">Multipole Expansion</h3>
 <p>Taylor-expand the kernel: $$f(\mathbf{r}-\mathbf{r}\,&#039;) = f(\mathbf{r}) - x_i&#039;\,\partial_i f(\mathbf{r}) + \tfrac{1}{2}x_i&#039; x_j&#039;\,\partial_i\partial_j f(\mathbf{r}) + \cdots$$</p>
@@ -136,10 +136,11 @@
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Green&#039;s Reciprocity</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If charges $q_i$ on a set of conductors (or at a set of points) produce potentials $\phi_i$ there, and charges $q_i&#039;$ on the same set produce $\phi_i&#039;$, then $$\sum_i q_i\,\phi_i&#039; = \sum_i q_i&#039;\,\phi_i.$$</p></div></div>
 <div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Both sides equal $\displaystyle\sum_{i\neq j}\frac{q_iq_j&#039;}{4\pi\varepsilon_0 r_{ij}}$ for point charges; a conductor is a set of point charges sharing one potential.</p></div></div>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Charge Induced on a Grounded Sphere</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A point charge $q$ sits at distance $d$ from the centre of a grounded conducting sphere of radius $R&lt;d$. State 1: charge $q$ at the point and induced charge $Q&#039;$ on the sphere, with $\phi_{\text{sphere}} = 0$. State 2: no charge at the point and charge $Q$ on the sphere, so $\phi_{\text{sphere}}&#039; = \dfrac{Q}{4\pi\varepsilon_0 R}$ and $\phi_{\text{point}}&#039; = \dfrac{Q}{4\pi\varepsilon_0 d}$. Reciprocity gives $q\,\phi_{\text{point}}&#039; + Q&#039;\phi_{\text{sphere}}&#039; = 0$, so $$Q&#039; = -\frac{R}{d}\,q.$$ For an isolated uncharged sphere the same argument gives its potential $\phi = \dfrac{q}{4\pi\varepsilon_0 d}$, the value the point charge alone would produce at the centre.</p></div></div>
-<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Two Halves of a Charged Conducting Sphere</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A conducting sphere of radius $R$ and charge $Q$ is cut into hemispheres. The pressure $\dfrac{\sigma^2}{2\varepsilon_0}$ with $\sigma = \dfrac{Q}{4\pi R^2}$ acts on the projected area $\pi R^2$, so the halves repel with $$F = \pi R^2\,\frac{\sigma^2}{2\varepsilon_0} = \frac{Q^2}{32\pi\varepsilon_0 R^2}.$$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Two Halves of a Charged Spherical Shell</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A spherical shell of radius $R$ carrying the charge $Q$ uniformly, $\sigma = \dfrac{Q}{4\pi R^2}$, is cut into hemispheres. The field is zero inside and $\dfrac{\sigma}{\varepsilon_0}$ just outside, so the field acting on the surface charge is the mean $\dfrac{\sigma}{2\varepsilon_0}$, and every element $\mathrm{d}S$ is pushed outward with the force $\dfrac{\sigma^2}{2\varepsilon_0}\,\mathrm{d}S$. Let $\theta$ be the angle from the axis of one hemisphere. By symmetry only the component along the axis survives, and $\cos\theta\,\mathrm{d}S$ is the projection of $\mathrm{d}S$ on the plane of the cut: $$F = \int\frac{\sigma^2}{2\varepsilon_0}\cos\theta\,\mathrm{d}S = \frac{\sigma^2}{2\varepsilon_0}\int_0^{\pi/2}\cos\theta\cdot2\pi R^2\sin\theta\,\mathrm{d}\theta = \pi R^2\,\frac{\sigma^2}{2\varepsilon_0},$$ $$\boxed{F = \frac{Q^2}{32\pi\varepsilon_0 R^2}}$$ The pressure acts in effect on the projected area $\pi R^2$. The forces that the parts of one hemisphere exert on each other cancel in pairs, so this total is the force exerted by the other hemisphere: the halves repel. It is the force between two point charges $\dfrac Q2$ at the distance $\sqrt2R$.</p>
+<p>A charged conducting sphere carries the same uniform surface layer, so its halves repel with the same force. For a ball charged uniformly through its volume the field inside is $\dfrac{Qr}{4\pi\varepsilon_0R^3}$, and integrating $\rho E\cos\theta$ over a half ball gives $\dfrac{3Q^2}{64\pi\varepsilon_0R^2}$, larger by the factor $\dfrac32$.</p></div></div>
 <hr>
 <h3 id="uniqueness-theorems-and-method-of-images">Uniqueness Theorems and Method of Images</h3>
-<p>From the properties of Poisson&#039;s equation (it is introduced in <a href="../math/equations-of-mathematical-physics.html#uniqueness-for-the-laplace-poisson-equation-todo">Uniqueness for the Laplace / Poisson Equation (TODO)</a>):</p>
+<p>From the properties of Poisson&#039;s equation (proved in <a href="../math/equations-of-mathematical-physics.html#uniqueness-via-the-energy-method">Uniqueness via the Energy Method</a>):</p>
 <ul>
 <li>First uniqueness theorem: given the potential $\phi$ on the boundary of a region and the charge distribution inside, the potential is uniquely determined.</li>
 <li>Second uniqueness theorem: (with the total charge on each conductor specified, the field is uniquely determined).</li>
@@ -157,6 +158,24 @@
 <li>Line charge $\lambda$ parallel to a conducting cylinder of radius $R$ at distance $d$ from its axis: image $-\lambda$ at $b = \dfrac{R^2}{d}$. With $r_\pm$ the distances to $\pm\lambda$, $\phi = \dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac{r_-}{r_+}$, and $\dfrac{r_-}{r_+} = \dfrac{R}{d}$ on the cylinder.</li>
 <li>Dipole $\mathbf{p}$ at height $d$ above a grounded plane: the image dipole has the same normal component and the opposite tangential component. The attraction is $\dfrac{3p^2}{32\pi\varepsilon_0d^4}$ for $\mathbf{p}$ normal to the plane and $\dfrac{3p^2}{64\pi\varepsilon_0d^4}$ for $\mathbf{p}$ parallel to it.</li>
 <li>Conducting sphere in a uniform field $\mathbf{E}_0$: the images of two distant charges $\mp Q$ form a dipole $\mathbf{p} = 4\pi\varepsilon_0R^3\mathbf{E}_0$ at the centre, giving $\sigma = 3\varepsilon_0E_0\cos\theta$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Neutral Conducting Sphere in a Uniform Field</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A neutral conducting sphere of radius $R$ is placed in a uniform field $\mathbf{E}_0$. Outside the sphere, the field of its induced charge is exactly that of a point dipole at the centre, $$\boxed{\mathbf{p} = 4\pi\varepsilon_0R^3\,\mathbf{E}_0}$$ and the induced charge density is $\sigma = 3\varepsilon_0E_0\cos\theta$, with $\theta$ measured from the direction of $\mathbf{E}_0$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Take the origin at the centre and the $z$ axis along $\mathbf{E}_0$, and try the potential of the uniform field plus that of a dipole $p$ at the origin (<a href="#multipole-expansion">Multipole Expansion</a>) for $r\ge R$: $$\phi = \phi_0-E_0r\cos\theta+\frac{p\cos\theta}{4\pi\varepsilon_0r^2}.$$ It satisfies the conditions of the problem:</p>
+<ul>
+<li>Each term satisfies Laplace&#039;s equation for $r&gt;R$, where there is no charge.</li>
+<li>As $r\to\infty$ the dipole term vanishes and $\phi\to\phi_0-E_0z$, the applied field.</li>
+<li>On the surface $\phi = \phi_0+\left(\dfrac{p}{4\pi\varepsilon_0R^2}-E_0R\right)\cos\theta$, which is constant if and only if $p = 4\pi\varepsilon_0R^3E_0$.</li>
+<li>There is no term in $\dfrac1r$, so by Gauss&#039;s law the total charge on the sphere is zero.</li>
+</ul>
+<p>By the second uniqueness theorem the field with these properties is the only one, so it is the solution, and together with $\phi = \phi_0$ for $r&lt;R$ it gives the field everywhere. The surface charge follows from the normal field, $$\sigma = -\varepsilon_0\frac{\partial\phi}{\partial r}\bigg|_{r=R} = \varepsilon_0E_0\cos\theta+\frac{2p\cos\theta}{4\pi R^3} = 3\varepsilon_0E_0\cos\theta,$$ and its dipole moment is the $p$ assumed: $$\int\sigma z\,\mathrm{d}S = \int_0^\pi3\varepsilon_0E_0\cos\theta\cdot R\cos\theta\cdot2\pi R^2\sin\theta\,\mathrm{d}\theta = 4\pi\varepsilon_0R^3E_0.$$</p></div></div>
+<p>The dipole can also be constructed. Two balls of radius $R$ with uniform charge densities $\pm\rho$, their centres displaced by a small $\mathbf{s}$, cancel in the overlap and leave a surface layer $\sigma = \rho s\cos\theta$. Inside a uniform ball the field is $\dfrac{\rho\,\mathbf{r}}{3\varepsilon_0}$, so in the overlap the pair gives the uniform field $-\dfrac{\rho\mathbf{s}}{3\varepsilon_0}$; outside, each ball acts as a point charge at its centre, and the pair is a dipole $\dfrac43\pi R^3\rho\mathbf{s}$. A layer $\sigma_0\cos\theta$ on a sphere therefore produces the uniform field $-\dfrac{\sigma_0}{3\varepsilon_0}$ inside and an exact dipole field outside. The conductor needs zero field inside, so $\sigma_0 = 3\varepsilon_0E_0$ and $p = \dfrac43\pi R^3\sigma_0 = 4\pi\varepsilon_0R^3E_0$.</p>
+<p>In the image construction, charges $+Q$ at $z=-L$ and $-Q$ at $z=+L$ give $E_0 = \dfrac{2Q}{4\pi\varepsilon_0L^2}$ near the origin. Their images are $\mp\dfrac{QR}{L}$ at $z=\mp\dfrac{R^2}{L}$, with moment $\dfrac{QR}{L}\cdot\dfrac{2R^2}{L} = 4\pi\varepsilon_0R^3E_0$; as $L\to\infty$ at fixed $E_0$ their separation shrinks to zero and they become a point dipole.</p>
+<p>Some consequences:</p>
+<ul>
+<li>The sphere has the polarizability $\alpha = \dfrac p{E_0} = 4\pi\varepsilon_0R^3 = 3\varepsilon_0V$, with $V$ its volume.</li>
+<li>The field at the surface is $3E_0\cos\theta$ along the normal: three times the applied field at the poles and zero on the equator.</li>
+<li>The potential of the sphere is $\phi_0$, the value the applied field alone has at its centre.</li>
+<li>A sphere carrying a net charge $Q$ adds $\dfrac{Q}{4\pi\varepsilon_0r}$ to $\phi$ and $\dfrac{Q}{4\pi R^2}$ to $\sigma$; the dipole moment is unchanged.</li>
 </ul>
 <hr>
 <h3 id="boundary-conditions-and-electrostatic-energy">Boundary Conditions and Electrostatic Energy</h3>
@@ -192,6 +211,8 @@
 </ul>
 <p>$$\Delta W = \frac{C_1C_2}{2(C_1+C_2)}(U_1-U_2)^2.$$</p>
 <p>For a system of $n$ conductors the potentials are linear in the charges, $$\phi_i = \sum_jp_{ij}Q_j,\qquad Q_i = \sum_jC_{ij}\phi_j,\qquad W = \frac12\sum_{i,j}p_{ij}Q_iQ_j,$$ with coefficients of potential $p_{ij}$ and coefficients of capacitance $C_{ij} = (p^{-1})_{ij}$. Green&#039;s reciprocity (<a href="#conductors-in-electrostatic-equilibrium">Conductors in Electrostatic Equilibrium</a>) gives $p_{ij} = p_{ji}$. For two conductors carrying $\pm Q$, $$C = \frac{1}{p_{11}+p_{22}-2p_{12}}.$$ For instance, two spheres of radii $a$ and $b$ at a large distance $d$ have $p_{11} = \dfrac{1}{4\pi\varepsilon_0a}$, $p_{22} = \dfrac{1}{4\pi\varepsilon_0b}$, $p_{12}\approx\dfrac{1}{4\pi\varepsilon_0d}$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Two Equal Conducting Spheres in Contact</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Two conducting spheres of radius $a$ touch at a point and form one conductor at the potential $V$; its capacitance is $C = \dfrac QV$ with $Q$ the total charge. The field outside is built from images on the line of centres (<a href="#uniqueness-theorems-and-method-of-images">Uniqueness Theorems and Method of Images</a>). Measure the position of each image by its distance $x$ from the point of contact. A charge $q$ inside one sphere at $x$ lies at the distance $a+x$ from the centre of the other, so its image there is $q&#039; = -\dfrac{a}{a+x}\,q$ at the distance $\dfrac{a^2}{a+x}$ from that centre, that is at $x&#039; = \dfrac{ax}{a+x}$ from the point of contact: $$\frac1{x&#039;} = \frac1x+\frac1a,\qquad\frac{q&#039;}{x&#039;} = -\frac qx.$$ Each reflection adds $\dfrac1a$ to $\dfrac1x$, and $\dfrac qx$ only changes sign.</p>
+<p>Start with $q_1 = 4\pi\varepsilon_0aV$ at the centre of each sphere, $x = a$. Each alone puts its own sphere at the potential $V$, but it disturbs the other sphere; the disturbance is removed by its image in the other sphere, which in turn needs an image in the first, and so on. In each sphere the $n$-th charge is $$q_n = (-1)^{n+1}\frac{q_1}{n}\quad\text{at}\quad x_n = \frac an,\qquad n = 1,2,3,\dots$$ On the surface of either sphere its own centre charge gives $V$, and every other charge is cancelled by its image. The charge on one sphere is the sum of the images inside it, and $1-\dfrac12+\dfrac13-\dots=\ln2$: $$Q_1 = 4\pi\varepsilon_0aV\ln2,\qquad\boxed{C = \frac{2Q_1}{V} = 8\pi\varepsilon_0a\ln2}$$ This is $1.386$ times the capacitance of one sphere, and $\ln2 = 0.693$ of that of the two spheres far apart and joined by a wire: each lowers the charge the other can hold at a given potential. For $a = 10$ cm, $C = 15.4$ pF. The images crowd toward the point of contact with alternating signs, and the surface charge density vanishes there.</p></div></div>
 <hr>
 <h3 id="forces-from-virtual-work">Forces from Virtual Work</h3>
 <p>Let a conductor or dielectric move by $\mathrm{d}x$. With the charges held fixed no source does work, and the mechanical work is paid by the field energy; with the voltages held fixed the battery supplies $U\,\mathrm{d}Q = 2\,\mathrm{d}W$, half of which goes into the field. Both give the same force: $$\boxed{F_x = -\left(\frac{\partial W}{\partial x}\right)_{Q} = +\left(\frac{\partial W}{\partial x}\right)_{U} = \frac{U^2}{2}\frac{\mathrm{d}C}{\mathrm{d}x}}.$$</p>
@@ -222,11 +243,12 @@
 <ul>
 <li><span class="obsidian-red">Superposition principle</span>: each current is the sum of the currents produced by each source acting alone, the other voltage sources replaced by their internal resistances and the other current sources opened.</li>
 <li><span class="obsidian-red">Thévenin&#039;s theorem</span>: any two-terminal network of sources and resistors is equivalent to a single source $\mathcal{E}_{\text{eq}}$ in series with $r_{\text{eq}}$, where $\mathcal{E}_{\text{eq}}$ is the open-circuit voltage and $r_{\text{eq}}$ the resistance between the terminals with all sources set to zero.</li>
-<li>Norton&#039;s theorem: equivalently, a current source $I_{\text{eq}} = \mathcal{E}_{\text{eq}}/r_{\text{eq}}$ (the short-circuit current) in parallel with $r_{\text{eq}}$.</li>
+<li><span class="obsidian-red">Norton&#039;s theorem</span>: equivalently, a current source $I_{\text{eq}} = \mathcal{E}_{\text{eq}}/r_{\text{eq}}$ (the short-circuit current) in parallel with $r_{\text{eq}}$.</li>
 <li>Sources $(\mathcal{E}_i, r_i)$ in parallel are equivalent to</li>
 </ul>
 <p>$$\mathcal{E}_{\text{eq}} = \frac{\sum\mathcal{E}_i/r_i}{\sum1/r_i},\qquad \frac{1}{r_{\text{eq}}} = \sum\frac{1}{r_i}.$$</p>
 <p><span class="obsidian-red">Y–Δ transformation</span>: a star with resistances $R_1,R_2,R_3$ to nodes 1, 2, 3 is equivalent to a triangle with $R_{12},R_{23},R_{31}$ if $$R_1 = \frac{R_{12}R_{31}}{R_{12}+R_{23}+R_{31}},\qquad R_{12} = \frac{R_1R_2+R_2R_3+R_3R_1}{R_3},$$ and cyclic permutations. For equal resistances $R_\Delta = 3R_Y$.</p>
+<p><img src="../attachments/b59e90b8-e6c3-473e-9da8-0e614313af66.webp" alt="b59e90b8-e6c3-473e-9da8-0e614313af66" loading="lazy" decoding="async"></p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Wheatstone Bridge</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Arms $R_1$ (from $A$ to $C$), $R_2$ (from $C$ to $B$), $R_3$ (from $A$ to $D$), $R_4$ (from $D$ to $B$), an ideal source $\mathcal{E}$ across $AB$, and a galvanometer $R_g$ across $CD$. Removing the galvanometer, Thévenin&#039;s theorem gives $$\mathcal{E}_{\text{eq}} = \mathcal{E}\!\left(\frac{R_2}{R_1+R_2}-\frac{R_4}{R_3+R_4}\right),\qquad r_{\text{eq}} = \frac{R_1R_2}{R_1+R_2}+\frac{R_3R_4}{R_3+R_4},\qquad I_g = \frac{\mathcal{E}_{\text{eq}}}{r_{\text{eq}}+R_g}.$$ The bridge is balanced, $I_g = 0$, when $R_1R_4 = R_2R_3$. A balanced bridge arm can be removed or shorted without changing anything.</p></div></div>
 <hr>
 <h3 id="symmetric-and-infinite-networks">Symmetric and Infinite Networks</h3>
@@ -246,6 +268,28 @@
 <li>Voltmeter: the galvanometer with a series multiplier $R_m = \dfrac{U}{I_g}-R_g$ for range $U$.</li>
 <li>Potentiometer: an unknown emf is balanced against the drop along a uniform wire, $\dfrac{\mathcal{E}_x}{\mathcal{E}_s} = \dfrac{l_x}{l_s}$; no current is drawn at balance, so the internal resistance does not matter.</li>
 </ul>
+<hr>
+<h3 id="twopoint-resistance-of-an-infinite-lattice">Two-Point Resistance of an Infinite Lattice</h3>
+<p>The superposition trick of <a href="#symmetric-and-infinite-networks">Symmetric and Infinite Networks</a> only reaches adjacent nodes. For two arbitrary nodes, take a Bravais lattice (one node per cell) with nodes at $\mathbf{r} = \sum_i n_i\mathbf{a}_i$, each joined by a resistor $R$ to its $z$ neighbours $\mathbf{r}+\mathbf{\delta}$, and let an external current $I(\mathbf{r})$ enter node $\mathbf{r}$. Kirchhoff&#039;s node law is a discrete Poisson equation for the node potential $V(\mathbf{r})$: $$\sum_{\mathbf{\delta}}\frac{V(\mathbf{r})-V(\mathbf{r}+\mathbf{\delta})}{R} = I(\mathbf{r}).$$</p>
+<p>Define the <span class="obsidian-red">lattice Green&#039;s function</span> $G(\mathbf{r})$ as the response to a unit source at the origin, $$\sum_{\mathbf{\delta}}\big[G(\mathbf{r})-G(\mathbf{r}+\mathbf{\delta})\big] = \delta_{\mathbf{r},\mathbf{0}}.$$ Injecting $I$ at the origin and extracting it at $\mathbf{r}_0$, linearity gives $V(\mathbf{r}) = IR\,[G(\mathbf{r})-G(\mathbf{r}-\mathbf{r}_0)]$, and with $G(-\mathbf{r}) = G(\mathbf{r})$ $$R(\mathbf{r}_0) = \frac{V(\mathbf{0})-V(\mathbf{r}_0)}{I} = 2R\,[G(\mathbf{0})-G(\mathbf{r}_0)].$$</p>
+<p>Translation invariance makes the equation for $G$ diagonal in Fourier space. With $\theta_i = \mathbf{k}\cdot\mathbf{a}_i\in(-\pi,\pi]$, so that $\mathbf{k}\cdot\mathbf{r} = \mathbf{n}\cdot\mathbf{\theta}$ in $d$ dimensions, $$G(\mathbf{r}) = \int_{-\pi}^{\pi}\frac{\mathrm{d}^d\theta}{(2\pi)^d}\,\tilde{G}(\mathbf{\theta})\,e^{i\mathbf{n}\cdot\mathbf{\theta}},\qquad \delta_{\mathbf{r},\mathbf{0}} = \int_{-\pi}^{\pi}\frac{\mathrm{d}^d\theta}{(2\pi)^d}\,e^{i\mathbf{n}\cdot\mathbf{\theta}}.$$ Substituting, and using that the neighbours come in pairs $\pm\mathbf{\delta}$, $$\tilde{G}(\mathbf{\theta}) = \frac{1}{\varepsilon(\mathbf{\theta})},\qquad \varepsilon(\mathbf{\theta}) = \sum_{\mathbf{\delta}}\big(1-e^{i\mathbf{k}\cdot\mathbf{\delta}}\big) = \sum_{\mathbf{\delta}}\big(1-\cos\mathbf{k}\cdot\mathbf{\delta}\big),$$ hence the resistance between the origin and the node $\mathbf{n} = (n_1,\dots,n_d)$: $$\boxed{R(\mathbf{n}) = 2R\int_{-\pi}^{\pi}\frac{\mathrm{d}^d\theta}{(2\pi)^d}\,\frac{1-\cos(\mathbf{n}\cdot\mathbf{\theta})}{\varepsilon(\mathbf{\theta})}}$$ that is, $R(\mathbf{n}) = 2R\,a(\mathbf{n})$ with $a$ the potential kernel of <a href="../math/mathematical-analysis.html#discrete-laplacian-and-potential-kernel">Discrete Laplacian and Potential Kernel</a>. For $d\le2$ the integral for $G(\mathbf{0})$ alone diverges at $\mathbf{\theta}\to\mathbf{0}$, where $\varepsilon\propto\theta^2$, but the difference $G(\mathbf{0})-G(\mathbf{r})$ is finite; the convergence of the integral and the uniqueness of the bounded solution are proved there.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Lattice</th><th>$\varepsilon(\mathbf{\theta})$</th></tr></thead><tbody><tr><td>Chain</td><td>$2(1-\cos\theta)$</td></tr><tr><td>Square</td><td>$2(2-\cos\theta_1-\cos\theta_2)$</td></tr><tr><td>Triangular, neighbours $\pm\mathbf{a}_1,\pm\mathbf{a}_2,\pm(\mathbf{a}_1-\mathbf{a}_2)$</td><td>$2\big(3-\cos\theta_1-\cos\theta_2-\cos(\theta_1-\theta_2)\big)$</td></tr><tr><td>Simple cubic</td><td>$2(3-\cos\theta_1-\cos\theta_2-\cos\theta_3)$</td></tr></tbody></table></div>
+<p>Two properties follow without evaluating any integral. Since $G$ satisfies the source-free node equation away from the origin, $R(\mathbf{r})$ is a discrete harmonic function there, and summing the boxed formula over the neighbours of the origin cancels $\varepsilon$: $$zR(\mathbf{r}) = \sum_{\mathbf{\delta}}R(\mathbf{r}+\mathbf{\delta})\quad(\mathbf{r}\ne\mathbf{0}),\qquad \sum_{\mathbf{\delta}}R(\mathbf{\delta}) = 2R.$$ When all neighbours are equivalent the second relation is $R_{AB} = 2R/z$ again. For the chain the integral gives $R(n) = |n|R$, as it must for $|n|$ resistors in series.</p>
+<p>Square lattice, node $(m,n)$: $$R(m,n) = R\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}\frac{\mathrm{d}\theta_1\,\mathrm{d}\theta_2}{(2\pi)^2}\,\frac{1-\cos(m\theta_1+n\theta_2)}{2-\cos\theta_1-\cos\theta_2}.$$ One integration is done with the Fourier coefficients of the Poisson kernel, <a href="../math/mathematical-analysis.html#poisson-kernel-series">Poisson Kernel Series</a>, leaving $$R(m,n) = \frac{R}{\pi}\int_0^{\pi}\frac{1-e^{-|n|s}\cos m\theta}{\sinh s}\,\mathrm{d}\theta,\qquad \cosh s = 2-\cos\theta.$$ Along the diagonal the integral is elementary (<a href="../math/mathematical-analysis.html#square-lattice">Square Lattice</a>): $$\boxed{R(n,n) = \frac{2R}{\pi}\left(1+\frac13+\frac15+\cdots+\frac{1}{2n-1}\right)}$$</p>
+<p>Every other node follows from the diagonal values, the symmetry $R(m,n) = R(n,m) = R(|m|,|n|)$, and the harmonic relation $4R(m,n) = R(m+1,n)+R(m-1,n)+R(m,n+1)+R(m,n-1)$. For instance, at $(1,0)$ it gives $R(2,0) = 4R(1,0)-2R(1,1)$, and at $(1,1)$ it gives $R(2,1) = 2R(1,1)-R(1,0)$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Node $(m,n)$</th><th>$R(m,n)/R$</th><th>Value</th></tr></thead><tbody><tr><td>$(1,0)$</td><td>$\dfrac12$</td><td>$0.5000$</td></tr><tr><td>$(1,1)$</td><td>$\dfrac{2}{\pi}$</td><td>$0.6366$</td></tr><tr><td>$(2,0)$</td><td>$2-\dfrac{4}{\pi}$</td><td>$0.7268$</td></tr><tr><td>$(2,1)$</td><td>$\dfrac{4}{\pi}-\dfrac12$</td><td>$0.7732$</td></tr><tr><td>$(2,2)$</td><td>$\dfrac{8}{3\pi}$</td><td>$0.8488$</td></tr><tr><td>$(3,0)$</td><td>$\dfrac{17}{2}-\dfrac{24}{\pi}$</td><td>$0.8606$</td></tr></tbody></table></div>
+<p>Far from the origin only small $\mathbf{\theta}$ matters and the lattice behaves as a continuous sheet of sheet resistance $R_s$ (equal to $R$ for the square lattice), in which a point source $I$ produces $\phi = -\dfrac{IR_s}{2\pi}\ln r$. The resistance therefore grows logarithmically without bound, $R(\mathbf{r})\approx\dfrac{R_s}{\pi}\ln r+\text{const}$; the constant is found in <a href="../math/mathematical-analysis.html#asymptotics-at-large-distance">Asymptotics at Large Distance</a>. With Euler&#039;s constant $\gamma = 0.5772$, $$R(m,n)\approx\frac{R}{\pi}\left(\ln\sqrt{m^2+n^2}+\gamma+\frac32\ln2\right),$$ already accurate to $0.4\%$ at $(2,2)$.</p>
+<p>Triangular lattice, node $n_1\mathbf{a}_1+n_2\mathbf{a}_2$ with $|\mathbf{a}_1| = |\mathbf{a}_2| = a$ at $60^\circ$, at distance $r = a\sqrt{n_1^2+n_1n_2+n_2^2}$: $$R_T(n_1,n_2) = R\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}\frac{\mathrm{d}\theta_1\,\mathrm{d}\theta_2}{(2\pi)^2}\,\frac{1-\cos(n_1\theta_1+n_2\theta_2)}{3-\cos\theta_1-\cos\theta_2-\cos(\theta_1-\theta_2)}.$$ The value at $(1,1)$ is computed in <a href="../math/mathematical-analysis.html#triangular-lattice">Triangular Lattice</a>; the harmonic relation gives the rest. Here $R_s = R/\sqrt3$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Distance</th><th>$R_T/R$</th><th>Value</th></tr></thead><tbody><tr><td>$a$</td><td>$\dfrac13$</td><td>$0.3333$</td></tr><tr><td>$\sqrt3\,a$</td><td>$\dfrac{2\sqrt3}{\pi}-\dfrac23$</td><td>$0.4360$</td></tr><tr><td>$2a$</td><td>$\dfrac83-\dfrac{4\sqrt3}{\pi}$</td><td>$0.4614$</td></tr><tr><td>$\sqrt7\,a$</td><td>$\dfrac{10\sqrt3}{\pi}-5$</td><td>$0.5133$</td></tr><tr><td>$r\gg a$</td><td>$\dfrac{1}{\sqrt3\,\pi}\left(\ln\dfrac ra+\gamma+\dfrac12\ln12\right)$</td><td></td></tr></tbody></table></div>
+<p>Simple cubic lattice, node $(l,m,n)$: $$R(l,m,n) = R\int_{-\pi}^{\pi}\frac{\mathrm{d}^3\theta}{(2\pi)^3}\,\frac{1-\cos(l\theta_1+m\theta_2+n\theta_3)}{3-\cos\theta_1-\cos\theta_2-\cos\theta_3},$$ with $R(1,0,0) = \dfrac{R}{3}$, $R(1,1,0) = 0.3951R$, $R(1,1,1) = 0.4183R$. In three dimensions $G(\mathbf{0})$ converges (<a href="../math/mathematical-analysis.html#three-dimensions">Three Dimensions</a>), so the resistance saturates instead of growing: the continuum limit is a medium of conductivity $\sigma = 1/(Ra)$, whose point-source potential $\dfrac{I}{4\pi\sigma r}$ gives $$R(\mathbf{r})\approx R_\infty-\frac{R}{2\pi\,|\mathbf{r}|/a},\qquad R_\infty = 2R\,G(\mathbf{0}) = 0.5055R.$$</p>
+<hr>
+<h3 id="honeycomb-lattice">Honeycomb Lattice</h3>
+<p>The honeycomb lattice of bond length $b$ is not a Bravais lattice: its nodes form two sublattices $A$ and $B$, each a triangular lattice of constant $a = \sqrt3\,b$, and every $A$ node is joined by resistors $R$ to three $B$ nodes and conversely. With two nodes per cell, $\tilde G$ becomes the inverse of a $2\times2$ matrix, <a href="../math/mathematical-analysis.html#lattices-with-a-basis">Lattices with a Basis</a>. The same result follows from network reductions alone.</p>
+<p>Both nodes on the same sublattice. Each $B$ node, with its three resistors, is a star joining three $A$ nodes. By the Y–Δ transformation of <a href="#kirchhoff-s-laws-and-network-theorems">Kirchhoff&#039;s Laws and Network Theorems</a> it may be replaced by a triangle of resistors $3R$. These triangles are the upward triangles of the $A$ lattice, and every bond of that lattice belongs to exactly one of them, so the network seen from the $A$ nodes is a triangular lattice of resistors $3R$: $$R_{AA}(\mathbf{r}) = 3R_T(\mathbf{r}).$$</p>
+<p>Nodes on different sublattices. Inject $I$ at the $A$ node at the origin and extract it at a $B$ node whose neighbours are $A_1,A_2,A_3$ at $\mathbf{r}_1,\mathbf{r}_2,\mathbf{r}_3$. The node law at $B$, $$\sum_{j=1}^{3}\frac{V_B-V_{A_j}}{R} = -I\;\Rightarrow\;V_B = \frac13\sum_jV_{A_j}-\frac{IR}{3},$$ shows that $B$ draws $I/3$ from each neighbour, since the three currents $(V_{A_j}-V_B)/R$ differ from $I/3$ by terms that sum to zero and are the currents of the triangle $3R$ joining the $A_j$. On the $A$ lattice the problem is therefore a source $I$ at the origin and three sinks $I/3$ at the $\mathbf{r}_j$, in the triangular lattice of resistors $3R$, whose Green&#039;s function $G_T$ gives $$V_A(\mathbf{r}) = 3IR\Big[G_T(\mathbf{r})-\frac13\sum_jG_T(\mathbf{r}-\mathbf{r}_j)\Big].$$ With $G_T(\mathbf{0})-G_T(\mathbf{r}) = \dfrac{R_T(\mathbf{r})}{2R}$, $$V_A(\mathbf{0})-\frac13\sum_iV_{A_i} = \frac{I}{2}\Big[2\sum_jR_T(\mathbf{r}_j)-\frac13\sum_{i,j}R_T(\mathbf{r}_i-\mathbf{r}_j)\Big] = I\sum_jR_T(\mathbf{r}_j)-\frac{IR}{3},$$ because the six differences $\mathbf{r}_i-\mathbf{r}_j$ with $i\ne j$ are nearest-neighbour vectors of the $A$ lattice, each with $R_T = R/3$. Adding the drop $IR/3$ between the neighbours and $B$: $$\boxed{R_{AA}(\mathbf{r}) = 3R_T(\mathbf{r}),\qquad R_{AB} = R_T(\mathbf{r}_1)+R_T(\mathbf{r}_2)+R_T(\mathbf{r}_3)}$$ where $R_T$ is the two-point resistance of the triangular lattice of constant $\sqrt3\,b$ built from the same resistors $R$ (<a href="#twopoint-resistance-of-an-infinite-lattice">Two-Point Resistance of an Infinite Lattice</a>), and $R_T(\mathbf{0}) = 0$. For adjacent nodes $R_{AB} = 0+\dfrac R3+\dfrac R3 = \dfrac{2R}{3}$, in agreement with $2R/z$.</p>
+<p>In integral form, labelling the cells so that $B(\mathbf{n})$ is joined to $A(\mathbf{n})$, $A(\mathbf{n}+\mathbf{e}_1)$ and $A(\mathbf{n}+\mathbf{e}_2)$, the resistance between $A(\mathbf{0})$ and $B(\mathbf{n})$ is $$R_{AB}(\mathbf{n}) = R\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}\frac{\mathrm{d}\theta_1\,\mathrm{d}\theta_2}{(2\pi)^2}\,\frac{3-\cos\mathbf{n}\cdot\mathbf{\theta}-\cos(\mathbf{n}+\mathbf{e}_1)\cdot\mathbf{\theta}-\cos(\mathbf{n}+\mathbf{e}_2)\cdot\mathbf{\theta}}{3-\cos\theta_1-\cos\theta_2-\cos(\theta_1-\theta_2)}.$$</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Distance</th><th>Pair</th><th>Distances of $A_1,A_2,A_3$</th><th>Resistance$/R$</th><th>Value</th></tr></thead><tbody><tr><td>$b$</td><td>$AB$</td><td>$0,\ a,\ a$</td><td>$\dfrac23$</td><td>$0.6667$</td></tr><tr><td>$\sqrt3\,b$</td><td>$AA$</td><td></td><td>$1$</td><td>$1.0000$</td></tr><tr><td>$2b$</td><td>$AB$</td><td>$a,\ a,\ \sqrt3\,a$</td><td>$\dfrac{2\sqrt3}{\pi}$</td><td>$1.1027$</td></tr><tr><td>$\sqrt7\,b$</td><td>$AB$</td><td>$a,\ \sqrt3\,a,\ 2a$</td><td>$\dfrac73-\dfrac{2\sqrt3}{\pi}$</td><td>$1.2307$</td></tr><tr><td>$3b$</td><td>$AA$</td><td></td><td>$\dfrac{6\sqrt3}{\pi}-2$</td><td>$1.3080$</td></tr><tr><td>$2\sqrt3\,b$</td><td>$AA$</td><td></td><td>$8-\dfrac{12\sqrt3}{\pi}$</td><td>$1.3841$</td></tr></tbody></table></div>
+<p>At large distance both formulas reduce to the sheet result with $R_s = \sqrt3\,R$: $$R(\mathbf{r})\approx\frac{\sqrt3\,R}{\pi}\left(\ln\frac rb+\gamma+\ln2\right).$$</p>
 <hr>
 <h2 id="magnetostatics">Magnetostatics</h2>
 <p>Biot–Savart law: $$\mathbf{B} = \frac{\mu_0}{4\pi}\int_V\frac{\mathbf{J}\times\hat{r}}{r^2}\,\mathrm{d}V&#039; = \frac{\mu_0}{4\pi}\oint_L\frac{I\,\mathrm{d}\mathbf{l}\times\hat{r}}{r^2}.$$</p>
@@ -438,16 +482,83 @@
 <hr>
 <h3 id="ac-power">AC Power</h3>
 <p>Effective (rms) values: $U = \dfrac{U_0}{\sqrt2}$ and $I = \dfrac{I_0}{\sqrt2}$ for sinusoids. With the voltage leading the current by $\varphi$, $$p(t) = ui = UI\cos\varphi+UI\cos(2\omega t+\varphi),\qquad \boxed{P = UI\cos\varphi = I^2\,\mathrm{Re}\,Z},$$ where $\cos\varphi$ is the <span class="obsidian-red">power factor</span>. Ideal inductors and capacitors absorb no average power: they exchange energy with the source twice per cycle.</p>
-<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Power</th><th>Expression</th></tr></thead><tbody><tr><td>Active</td><td>$P = UI\cos\varphi$</td></tr><tr><td>Reactive</td><td>$Q = UI\sin\varphi$</td></tr><tr><td>Apparent</td><td>$S = UI = \sqrt{P^2+Q^2}$</td></tr><tr><td>Complex</td><td>$\tfrac12\hat{U}\hat{I}^* = P+iQ$</td></tr></tbody></table></div>
-<p>A low power factor means a large line current for the same $P$, and so larger line losses $I^2R_{\text{line}}$. An inductive load is corrected by a parallel capacitor; full correction of a load drawing $P$ at $\tan\varphi$ needs $C = \dfrac{P\tan\varphi}{\omega U^2}$.</p>
+<p>Taking the current as the phase reference, $i = \sqrt2\,I\cos\omega t$ and $u = \sqrt2\,U\cos(\omega t+\varphi)$, the instantaneous power separates into two parts: $$p(t) = P\,(1+\cos2\omega t)-Q\sin2\omega t,\qquad P = UI\cos\varphi,\qquad Q = UI\sin\varphi.$$ The first part never changes sign and has the mean value $P$: it is the power dissipated in the resistive part of the load. The second part has zero mean and the amplitude $Q$: it is energy that the reactive part of the load takes from the source in one quarter of a period and returns in the next. $Q$ is the <span class="obsidian-red">reactive power</span>. It does no net work, but its current loads the generator and the line.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Power</th><th>Expression</th><th>In terms of $Z = R+iX$</th><th>Unit</th></tr></thead><tbody><tr><td>Active</td><td>$P = UI\cos\varphi$</td><td>$I^2R$</td><td>watt (W)</td></tr><tr><td>Reactive</td><td>$Q = UI\sin\varphi$</td><td>$I^2X$</td><td>volt-ampere reactive (var)</td></tr><tr><td>Apparent</td><td>$S = UI = \sqrt{P^2+Q^2}$</td><td>$I^2\lvert Z\rvert$</td><td>volt-ampere (VA)</td></tr><tr><td>Complex</td><td>$\tilde{S} = \tfrac12\hat{U}\hat{I}^* = P+iQ$</td><td>$I^2Z$</td><td>volt-ampere (VA)</td></tr></tbody></table></div>
+<p>The three units have the same dimension and are kept distinct to show which quantity is meant. The <span class="obsidian-red">apparent power</span> $S$ is the product of the rms voltage and current without regard to phase. It determines the size of generators, transformers, and cables, which are therefore rated in VA: the insulation limits $U$ and the heating of the windings limits $I$, whatever the phase angle of the load.</p>
+<p>$P$, $Q$, and $S$ form a right triangle, the power triangle, similar to the impedance triangle of $R$, $X$, and $\lvert Z\rvert$: $$S^2 = P^2+Q^2,\qquad \cos\varphi = \frac PS,\qquad \tan\varphi = \frac QP = \frac XR.$$ With $\varphi$ the angle by which the voltage leads the current, $Q&gt;0$ for an inductive load (the current lags) and $Q&lt;0$ for a capacitive load (the current leads). An inductor is said to absorb reactive power and a capacitor to supply it. A power factor is quoted as lagging or leading, since $\cos\varphi$ does not show the sign of $\varphi$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Element</th><th>$P$</th><th>$Q$</th></tr></thead><tbody><tr><td>Resistor</td><td>$I^2R = \dfrac{U^2}{R}$</td><td>$0$</td></tr><tr><td>Inductor</td><td>$0$</td><td>$+I^2\omega L = +\dfrac{U^2}{\omega L}$</td></tr><tr><td>Capacitor</td><td>$0$</td><td>$-\dfrac{I^2}{\omega C} = -\omega CU^2$</td></tr></tbody></table></div>
+<p>Here $U$ and $I$ are the rms voltage across the element and the rms current through it. In a series circuit the current is common and the forms with $I^2$ apply; in a parallel circuit the voltage is common, and with the admittance $Y = G+iB$ the complex power is $\tilde{S} = U^2Y^*$, so $P = U^2G$ and $Q = -U^2B$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Reactive Power and Stored Energy</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For a network of resistors, inductors, and capacitors in the sinusoidal steady state, with $\bar W_m = \sum\tfrac12LI_L^2$ and $\bar W_e = \sum\tfrac12CU_C^2$ the time averages of the magnetic and electric energies (rms values in each element), $$\boxed{P = \sum I_R^2R,\qquad Q = 2\omega\big(\bar W_m-\bar W_e\big)}.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The complex power absorbed by the network is the sum over its elements, by the conservation theorem below. Each inductor contributes $iI_L^2\omega L = 2i\omega\cdot\tfrac12LI_L^2$, each capacitor $-i\omega CU_C^2 = -2i\omega\cdot\tfrac12CU_C^2$, and each resistor $I_R^2R$. With rms values, $\tfrac12LI_L^2$ is the time average of $\tfrac12Li^2$ and $\tfrac12CU_C^2$ that of $\tfrac12Cu_C^2$. $\square$</p></div></div>
+<p>The reactive power is therefore a measure of the imbalance between the two kinds of stored energy. At the resonance of <a href="#resonance">Resonance</a> the two averages are equal: the energy passes back and forth between $L$ and $C$ inside the circuit, $Q = 0$, and the source supplies only the losses.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Conservation of Complex Power</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In any network the complex powers of all branches, with the voltage and current of each branch taken in the same sense, add to zero: $\sum_k\hat{U}_k\hat{I}_k^* = 0$. The active powers and the reactive powers are therefore conserved separately, $$\boxed{P_{\text{source}} = \sum_kP_k,\qquad Q_{\text{source}} = \sum_kQ_k}.$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Write the voltage of the branch from node $a$ to node $b$ as $\hat\phi_a-\hat\phi_b$. Then $\sum_k\hat{U}_k\hat{I}_k^* = \sum_a\hat\phi_a\big(\sum\hat{I}^*\text{ leaving }a\big)$, and each inner sum vanishes because the complex conjugates of the currents satisfy Kirchhoff&#039;s current law of <a href="#kirchhoff-s-laws-and-network-theorems">Kirchhoff&#039;s Laws and Network Theorems</a> as the currents do. $\square$</p></div></div>
+<p>Apparent powers do not add: for loads connected to the same source $S = \sqrt{\big(\sum P_k\big)^2+\big(\sum Q_k\big)^2}\le\sum S_k$, with equality only if all the loads have the same power factor. Reactive powers of opposite sign cancel, which is the basis of power-factor correction.</p>
+<p>A low power factor means a large line current for the same $P$, and so larger line losses $I^2R_{\text{line}}$: at a fixed voltage $I = \dfrac{P}{U\cos\varphi}$, and the loss varies as $\dfrac{1}{\cos^2\varphi}$. An inductive load is corrected by a parallel capacitor; full correction of a load drawing $P$ at $\tan\varphi$ needs $C = \dfrac{P\tan\varphi}{\omega U^2}$. Raising the power factor from $\cos\varphi_1$ to $\cos\varphi_2$ needs $$C = \frac{P\,(\tan\varphi_1-\tan\varphi_2)}{\omega U^2}.$$ The capacitor is connected in parallel so that the voltage across the load, and with it the power $P$ of the load, is unchanged; a series capacitor would change both.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A coil with $R = 30\ \Omega$ and $L = 0.127$ H is connected to a $220$ V, $50$ Hz supply.</p>
+<ol>
+<li>$X = \omega L = 39.9\ \Omega$, $\lvert Z\rvert = 49.9\ \Omega$, $I = 4.41$ A, and $\varphi = 53.1^\circ$, so the power factor is $0.60$ lagging.</li>
+<li>$P = I^2R = 583$ W, $Q = I^2X = 775$ var, and $S = UI = 970$ VA; indeed $\sqrt{583^2+775^2} = 970$.</li>
+<li>The mean magnetic energy is $\bar W_m = \tfrac12LI^2 = 1.23$ J, and $2\omega\bar W_m = 775$ var, equal to $Q$.</li>
+<li>Full correction needs $C = \dfrac{Q}{\omega U^2} = 51\ \mu$F in parallel. The line current falls from $4.41$ A to $\dfrac PU = 2.65$ A and the line loss to $36\%$ of its former value, while the current in the coil itself is still $4.41$ A.</li>
+<li>Correction to $\cos\varphi_2 = 0.95$ leaves $Q_2 = P\tan\varphi_2 = 192$ var and needs only $C = \dfrac{775-192}{\omega U^2} = 38\ \mu$F; the line current is then $2.79$ A. The last few percent of the power factor cost a quarter of the capacitance and save little current.</li>
+</ol></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Two loads $Z_1 = 30+40i\ \Omega$ and $Z_2 = 60-80i\ \Omega$ are connected in parallel to $200$ V.</p>
+<ol>
+<li>$I_1 = 4$ A and $I_2 = 2$ A, so $\tilde{S}_1 = 480+640i$ VA and $\tilde{S}_2 = 240-320i$ VA.</li>
+<li>The total is $\tilde{S} = 720+320i$ VA: $P = 720$ W, $Q = 320$ var, $S = 788$ VA, and the power factor is $0.914$ lagging.</li>
+<li>The apparent powers of the loads are $800$ VA and $400$ VA; their sum, $1200$ VA, exceeds $S$ because part of the reactive power circulates between the two loads. The line current is $\dfrac SU = 3.94$ A, less than the current in the first load alone.</li>
+</ol></div></div>
 <p>A source of internal impedance $Z_s = R_s+iX_s$ delivers the greatest power, $P_{\max} = \dfrac{U^2}{4R_s}$, to the conjugate load $Z_L = Z_s^*$.</p>
 <hr>
-<h3 id="transformers-and-threephase-systems">Transformers and Three-Phase Systems</h3>
+<h3 id="transformers">Transformers</h3>
 <p>Two windings with resistances $R_1$, $R_2$ and a load $Z$ on the secondary: $$\hat{U}_1 = (R_1+i\omega L_1)\hat{I}_1+i\omega M\hat{I}_2,\qquad 0 = i\omega M\hat{I}_1+(R_2+i\omega L_2+Z)\hat{I}_2.$$ Eliminating $\hat{I}_2$, the primary sees $$Z_{\text{in}} = R_1+i\omega L_1+\frac{\omega^2M^2}{R_2+i\omega L_2+Z}.$$</p>
 <p>The ideal <span class="obsidian-red">transformer</span> has no losses, perfect coupling $M^2 = L_1L_2$, and $\omega L\gg|Z|$. With $L_1:L_2:M = N_1^2:N_2^2:N_1N_2$, $$\frac{U_1}{U_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1},\qquad U_1I_1 = U_2I_2,\qquad Z_{\text{in}} = \left(\frac{N_1}{N_2}\right)^2Z.$$ The last relation is used for impedance matching. Transmitting a power $P$ at voltage $U$ over a line of resistance $R$ loses $\left(\dfrac{P}{U}\right)^2R$, hence high-voltage transmission.</p>
-<p>Three-phase systems: three emfs of equal amplitude and phases $0$, $-\dfrac{2\pi}{3}$, $-\dfrac{4\pi}{3}$.</p>
+<hr>
+<h3 id="threephase-circuits">Three-Phase Circuits</h3>
+<p>A <span class="obsidian-red">three-phase system</span> has three sinusoidal emfs of the same frequency and amplitude whose phases differ by $\dfrac{2\pi}{3}$. They are induced in three identical windings set $120^\circ$ apart around the stator of one generator, inside which a magnet or an electromagnet rotates (<a href="#faraday-s-law-and-lenz-s-law">Faraday&#039;s Law and Lenz&#039;s Law</a>). With rms phase voltage $U_p$ and the phase operator $a = e^{2\pi i/3}$, $$\hat{U}_A = U_p,\qquad \hat{U}_B = a^2U_p = U_pe^{-2\pi i/3},\qquad \hat{U}_C = aU_p = U_pe^{+2\pi i/3},\qquad 1+a+a^2 = 0,$$ so the three voltages sum to zero at every instant. Here and below the phasors of power circuits are rms values. The order in which the voltages reach their maxima, $A\to B\to C$, is the phase sequence; interchanging any two of the three line conductors reverses it.</p>
+<p>The windings of a source, and the three branches of a load, are joined in one of two ways.</p>
+<ul>
+<li>Star (Y): one end of each winding is joined to a common neutral point $N$, and the other ends go to the three line conductors. A fourth conductor, the neutral, may connect the neutral points of source and load.</li>
+<li>Delta (Δ): the windings are joined end to end in a closed triangle whose corners go to the line conductors. No current circulates in the closed triangle of a source, because the three emfs sum to zero. There is no neutral point.</li>
+</ul>
+<p>The <span class="obsidian-red">phase voltage</span> and phase current are those of one winding or one branch of the load. The <span class="obsidian-red">line voltage</span> is the voltage between two line conductors and the line current is the current in one of them.</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Connection</th><th>Voltages</th><th>Currents</th></tr></thead><tbody><tr><td>Star (Y)</td><td>$U_{\text{line}} = \sqrt3\,U_{\text{phase}}$</td><td>$I_{\text{line}} = I_{\text{phase}}$</td></tr><tr><td>Delta (Δ)</td><td>$U_{\text{line}} = U_{\text{phase}}$</td><td>$I_{\text{line}} = \sqrt3\,I_{\text{phase}}$</td></tr></tbody></table></div>
-<p>For a balanced load the neutral current vanishes, the total instantaneous power is constant, and $$P = 3U_{\text{phase}}I_{\text{phase}}\cos\varphi = \sqrt3\,U_{\text{line}}I_{\text{line}}\cos\varphi.$$ Three coils whose axes are $120^\circ$ apart, fed by the three phases with amplitude $B_0$ each, produce a field of constant magnitude $\tfrac32B_0$ rotating at $\omega$, the principle of the induction motor.</p>
+<p>In the star connection $\hat{U}_{AB} = \hat{U}_A-\hat{U}_B = (1-a^2)\,U_p = \sqrt3\,U_pe^{i\pi/6}$: each line voltage is $\sqrt3$ times a phase voltage and leads it by $30^\circ$. In the delta connection with a balanced load each line current is the difference of two phase currents, $\hat{I}_A = \hat{I}_{AB}-\hat{I}_{CA} = \sqrt3\,\hat{I}_{AB}e^{-i\pi/6}$, which is $\sqrt3$ times a phase current and lags it by $30^\circ$. A distribution system with $U_{\text{phase}} = 220$ V thus offers $220$ V between a line and the neutral and $380$ V between two lines.</p>
+<p>A load is balanced if its three branches have the same impedance $Z = \lvert Z\rvert e^{i\varphi}$. The three currents then have equal magnitudes and phases $120^\circ$ apart, and by $1+a+a^2 = 0$ they sum to zero: the neutral carries no current and can be omitted. The neutral points of source and load remain at the same potential even without it, so each phase behaves as a single-phase circuit with the phase voltage across $Z$, and the problem reduces to that of one phase. A balanced delta load is first replaced by the equivalent star with $Z_Y = \dfrac{Z_\Delta}{3}$, by the Y–Δ transformation of <a href="#kirchhoff-s-laws-and-network-theorems">Kirchhoff&#039;s Laws and Network Theorems</a>.</p>
+<p>For a balanced load in either connection, $$\boxed{P = 3U_{\text{phase}}I_{\text{phase}}\cos\varphi = \sqrt3\,U_{\text{line}}I_{\text{line}}\cos\varphi},\qquad Q = \sqrt3\,U_{\text{line}}I_{\text{line}}\sin\varphi,\qquad S = \sqrt3\,U_{\text{line}}I_{\text{line}},$$ where $\varphi$ is the phase angle of the load impedance, that is the angle between a phase voltage and the corresponding phase current, not the angle between a line voltage and a line current. The same three impedances connected to the same lines draw three times the line current and three times the power in delta as in star, since each then carries the line voltage in place of the phase voltage.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Constant Power of a Balanced Three-Phase System</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The total instantaneous power delivered to a balanced three-phase load is independent of time and equal to $P = 3U_{\text{phase}}I_{\text{phase}}\cos\varphi$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>By the expression for $p(t)$ in <a href="#ac-power">AC Power</a>, phase $k = 0,1,2$ receives $p_k = U_pI_p\cos\varphi+U_pI_p\cos\!\big(2\omega t+\varphi-\tfrac{4\pi k}{3}\big)$. The three oscillating terms have phases $\tfrac{2\pi}{3}$ apart and sum to zero. $\square$</p></div></div>
+<p>A single-phase machine receives power pulsating at $2\omega$ and its torque pulsates with it; a three-phase motor or generator has a steady torque.</p>
+<p>If the load is unbalanced, the outcome depends on the neutral conductor.</p>
+<ul>
+<li>Four-wire system (star with neutral): the neutral holds the neutral point of the load at the potential of the source neutral, so each branch keeps its phase voltage whatever the other branches do. The neutral carries $\hat{I}_N = \hat{I}_A+\hat{I}_B+\hat{I}_C\ne0$.</li>
+<li>Three-wire system (star without neutral): the currents must sum to zero, and the neutral point of the load shifts to the potential</li>
+</ul>
+<p>$$\hat{U}_{N&#039;} = \frac{Y_A\hat{U}_A+Y_B\hat{U}_B+Y_C\hat{U}_C}{Y_A+Y_B+Y_C},\qquad Y_k = \frac{1}{Z_k},$$ which follows from $\sum_kY_k\big(\hat{U}_k-\hat{U}_{N&#039;}\big) = 0$. The branch voltages $\hat{U}_k-\hat{U}_{N&#039;}$ are then unequal: the branch of largest impedance receives more than its rated voltage. For this reason the neutral conductor of a distribution network contains no fuse or switch.</p>
+<ul>
+<li>Delta load: each branch is connected directly across a line voltage and is unaffected by the others; only the line currents become unequal.</li>
+</ul>
+<p>Power is measured with wattmeters, each of which reads the mean of the product of the voltage across its voltage coil and the current through its current coil. A four-wire system needs three, one per phase. A three-wire system, balanced or not, needs only two: since $i_A+i_B+i_C = 0$, $$p = u_Ai_A+u_Bi_B+u_Ci_C = u_{AC}\,i_A+u_{BC}\,i_B,$$ so wattmeters carrying $i_A$ and $i_B$, with their voltage coils connected from those lines to line $C$, read $W_1$ and $W_2$ with $P = W_1+W_2$. For a balanced load $$W_1 = U_{\text{line}}I_{\text{line}}\cos\!\big(\varphi-\tfrac{\pi}{6}\big),\qquad W_2 = U_{\text{line}}I_{\text{line}}\cos\!\big(\varphi+\tfrac{\pi}{6}\big),\qquad \tan\varphi = \sqrt3\,\frac{W_1-W_2}{W_1+W_2}.$$ The two readings are equal for a resistive load; one of them vanishes at $\cos\varphi = 0.5$ and is negative for a lower power factor.</p>
+<p>Compared with a single-phase line carrying the same power at the same voltage between conductors, with the same loss, length, and power factor, the line current is smaller by $\sqrt3$. Three conductors, each with half the cross-section of one of the two single-phase conductors, then give the same loss, so the three-phase line needs $\dfrac34$ of the conductor material.</p>
+<p>Three coils whose axes are $120^\circ$ apart, fed by the three phases with amplitude $B_0$ each, produce at the centre the field $$\mathbf{B} = \sum_{k=0}^{2}B_0\cos\!\Big(\omega t-\frac{2\pi k}{3}\Big)\hat{n}_k = \frac32B_0\,(\hat{x}\cos\omega t+\hat{y}\sin\omega t),\qquad \hat{n}_k = \hat{x}\cos\frac{2\pi k}{3}+\hat{y}\sin\frac{2\pi k}{3},$$ of constant magnitude $\tfrac32B_0$, rotating at $\omega$. The counter-rotating parts of the three alternating fields cancel. A stator winding with $p$ pole pairs gives a field rotating at the synchronous speed $$n_s = \frac{60f}{p}\ \text{revolutions per minute},$$ that is $3000$, $1500$, and $1000$ rpm at $50$ Hz for $p = 1,2,3$. Interchanging two line conductors reverses the phase sequence and the direction of rotation.</p>
+<ul>
+<li>Synchronous motor: a rotor carrying a magnet or a dc winding locks to the rotating field and turns at exactly $n_s$.</li>
+<li>Induction motor: the rotating field induces currents in a short-circuited rotor, and the force on these currents drags the rotor after the field (<a href="#induction-in-moving-conductors">Induction in Moving Conductors</a>). The rotor must turn more slowly than the field, at $n = (1-s)\,n_s$ with the slip $s = \dfrac{n_s-n}{n_s}$, typically a few percent at full load, since at $n = n_s$ no emf would be induced. The rotor currents have the frequency $sf$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Three coils, each of impedance $Z = 8+6i\ \Omega$ ($\lvert Z\rvert = 10\ \Omega$, $\cos\varphi = 0.8$ lagging), are connected to a $380$ V, $50$ Hz three-phase supply.</p>
+<ol>
+<li>In star the phase voltage is $\dfrac{380}{\sqrt3} = 219$ V, and $I_{\text{line}} = I_{\text{phase}} = 21.9$ A. Then $P = 3I^2R = 11.6$ kW, $Q = 3I^2X = 8.66$ kvar, and $S = \sqrt3\times380\times21.9 = 14.4$ kVA.</li>
+<li>In delta each coil carries $380$ V: $I_{\text{phase}} = 38.0$ A, $I_{\text{line}} = 65.8$ A, and $P = 34.7$ kW, three times the value in star. Large motors are started in star and switched to delta when up to speed, which limits the starting current to a third.</li>
+<li>Full correction of the star-connected load needs $2.89$ kvar per phase. Capacitors connected in delta carry the line voltage and need $C = \dfrac{2888}{\omega\times380^2} = 64\ \mu$F each; in star they would carry the phase voltage and need three times as much, $191\ \mu$F.</li>
+<li>With the two-wattmeter method in the star connection, $W_1 = 380\times21.9\times\cos(36.9^\circ-30^\circ) = 8.28$ kW and $W_2 = 380\times21.9\times\cos(36.9^\circ+30^\circ) = 3.27$ kW, which add up to $11.6$ kW.</li>
+</ol></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A star-connected lighting load on a $220/380$ V supply has resistances $R_A = 22\ \Omega$ and $R_B = R_C = 44\ \Omega$.</p>
+<ol>
+<li>With the neutral, each branch has $220$ V: the currents are $10$ A, $5$ A, and $5$ A, and the neutral carries $\hat{I}_N = 10+5a^2+5a = 5$ A, in phase with $\hat{I}_A$.</li>
+<li>If the neutral breaks, the neutral point of the load moves to $\hat{U}_{N&#039;} = \dfrac{220\,(2+a^2+a)}{4} = 55$ V, in phase with $\hat{U}_A$. Branch $A$ now has $220-55 = 165$ V, and branches $B$ and $C$ have $\lvert220a^2-55\rvert = 252$ V each: the lightly loaded phases are overvolted.</li>
+<li>If branch $A$ is also disconnected, $R_B$ and $R_C$ are in series across the line voltage and each receives $190$ V.</li>
+</ol></div></div>
 <hr>
 <h3 id="transmission-lines">Transmission Lines</h3>
 <p>A line with inductance $L&#039;$ and capacitance $C&#039;$ per unit length (<a href="#self-and-mutual-inductance">Self- and Mutual Inductance</a>) is a ladder of infinitesimal cells: $$\frac{\partial u}{\partial x} = -L&#039;\frac{\partial i}{\partial t},\qquad \frac{\partial i}{\partial x} = -C&#039;\frac{\partial u}{\partial t}\;\Rightarrow\;\frac{\partial^2u}{\partial x^2} = L&#039;C&#039;\frac{\partial^2u}{\partial t^2}$$ (the telegrapher&#039;s equations). Waves travel at $v = \dfrac{1}{\sqrt{L&#039;C&#039;}}$ with voltage and current in the fixed ratio $$Z_0 = \sqrt{\frac{L&#039;}{C&#039;}},$$ the <span class="obsidian-red">characteristic impedance</span>, which is also the input resistance of the infinite line. For a coaxial cable $Z_0 = \dfrac{1}{2\pi}\sqrt{\dfrac{\mu}{\varepsilon}}\ln\dfrac{b}{a}$ and $v = \dfrac{1}{\sqrt{\mu\varepsilon}}$.</p>
@@ -665,11 +776,17 @@
 <p>$$\gamma = \frac{\mu_0e^2\omega_0^2}{6\pi mc} = \omega_0^2\tau,$$ $\tau$ being the time of the radiation reaction. This is the natural linewidth, $\Delta\lambda = \dfrac{2\pi c}{\omega_0^2}\gamma = \dfrac{4\pi}{3}r_0$ for every line.</p>
 <ul>
 <li>Electron in a magnetic field: $a = \dfrac{eBv}{m}$ gives $P = \dfrac{\mu_0e^4B^2}{3\pi cm^3}E_k$, so the kinetic energy decays with time constant $\dfrac{3\pi\varepsilon_0m^3c^3}{e^4B^2}$, about $2.6\,\text{s}$ at $1\,\text{T}$.</li>
-<li>Classical atom: an electron on a circular orbit of radius $r$ about a proton has $E = -\dfrac{e^2}{8\pi\varepsilon_0r}$ and $a = \dfrac{e^2}{4\pi\varepsilon_0mr^2}$, so</li>
 </ul>
-<p>$$\frac{\mathrm{d}r}{\mathrm{d}t} = -\frac43\frac{r_0^2c}{r^2},\qquad t = \frac{a_0^3}{4r_0^2c}\approx1.6\times10^{-11}\,\text{s}$$ for a start at the Bohr radius $a_0$. The instability of the classical atom is one origin of the <a href="quantum-physics.html#bohr-atomic-model">Bohr Atomic Model</a>.</p>
+<h4 id="radiative-collapse-of-the-classical-atom">Radiative Collapse of the Classical Atom</h4>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Classical Radiative Collapse Time</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>According to classical electrodynamics, an electron starting on a circular orbit of radius $a_0$ around a stationary nucleus of charge $Ze$ continuously radiates away its mechanical energy and spirals into the nucleus in a finite time $$\boxed{t = \frac{a_0^3}{4Zr_0^2c}}$$ where $r_0 = \dfrac{e^2}{4\pi\varepsilon_0mc^2} = 2.818\times10^{-15}\ \mathrm{m}$ is the classical electron radius of <a href="#field-energy-self-and-interaction-energy">Field Energy: Self- and Interaction Energy</a>. For hydrogen ($Z=1$) starting from the Bohr radius $a_0 = 5.292\times10^{-11}\ \mathrm{m}$, this gives $t \approx 1.56\times10^{-11}\ \mathrm{s}$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>On an instantaneous circular orbit of radius $r$, Coulomb attraction provides the centripetal acceleration $a = v^2/r$: $$ma = \frac{mv^2}{r} = \frac{Ze^2}{4\pi\varepsilon_0 r^2}\;\Longrightarrow\; a = \frac{Ze^2}{4\pi\varepsilon_0 m r^2} = \frac{Zc^2r_0}{r^2},\qquad v = c\sqrt{\frac{Zr_0}{r}}.$$ Its total mechanical energy is $$E = \frac12mv^2 - \frac{Ze^2}{4\pi\varepsilon_0 r} = -\frac{Ze^2}{8\pi\varepsilon_0 r} = -\frac{Zmc^2r_0}{2r}.$$</p>
+<p>Because the orbiting electron has nonzero centripetal acceleration $a\ne0$, its $1/R$ radiation field in <a href="#li-nard-wiechert-potentials-and-radiation">Liénard–Wiechert Potentials and Radiation</a> carries strictly positive Poynting flux to infinity. In the nonrelativistic regime ($v\ll c$), the Larmor formula (with $\mu_0 = 1/(\varepsilon_0 c^2)$ and $\dfrac{e^2}{6\pi\varepsilon_0c^3} = \dfrac{2mr_0}{3c}$) gives the radiated power $$P = \frac{\mu_0e^2a^2}{6\pi c} = \frac{e^2a^2}{6\pi\varepsilon_0 c^3} = \frac{2mr_0}{3c}\left(\frac{Zc^2r_0}{r^2}\right)^2 = \frac{2Z^2mc^3r_0^3}{3r^4}.$$</p>
+<p>Equating the rate of mechanical energy loss to the radiated power, $\dfrac{\mathrm{d}E}{\mathrm{d}t} = -P$, with $\dfrac{\mathrm{d}E}{\mathrm{d}t} = \dfrac{Zmc^2r_0}{2r^2}\dfrac{\mathrm{d}r}{\mathrm{d}t}$, yields $$\frac{Zmc^2r_0}{2r^2}\frac{\mathrm{d}r}{\mathrm{d}t} = -\frac{2Z^2mc^3r_0^3}{3r^4}\;\Longrightarrow\;\boxed{\frac{\mathrm{d}r}{\mathrm{d}t} = -\frac43\frac{Zr_0^2c}{r^2}}.$$</p>
+<p>To verify the quasi-circular (adiabatic) and nonrelativistic approximations, compare the inward radial speed $|\dot r|$ to the orbital speed $v$: $$\frac{|\dot r|}{v} = \frac43\left(\frac{Zr_0}{r}\right)^{3/2} = \frac43\left(\frac{v}{c}\right)^3.$$ For hydrogen at $r = a_0$, $v/c = \alpha \approx 1/137 \ll 1$ and $|\dot r|/v \approx 5.2\times10^{-7} \ll 1$: the electron loses only a tiny fraction $\sim 10^{-6}$ of its energy per revolution and executes $\sim 2\times10^5$ tightly wound quasi-circular turns before collapsing. Both approximations fail only when $r$ shrinks to $r \sim Zr_0 \sim 10^{-15}\ \mathrm{m}$, which alters the total collapse time by a negligible fraction $(r_0/a_0)^3 \sim 10^{-13}$.</p>
+<p>Separating variables and integrating $r^2\,\mathrm{d}r = -\dfrac43Zr_0^2c\,\mathrm{d}t$ from $r(0)=a_0$ to $r(t)=0$, $$\int_{a_0}^0 r^2\,\mathrm{d}r = -\frac43Zr_0^2c\int_0^t\mathrm{d}t&#039;\;\Longrightarrow\;-\frac{a_0^3}{3} = -\frac43Zr_0^2c\,t\;\Longrightarrow\; t = \frac{a_0^3}{4Zr_0^2c}.$$ For hydrogen ($Z=1$), $r_0 = 2.818\times10^{-15}\ \mathrm{m}$ and $a_0 = 5.292\times10^{-11}\ \mathrm{m}$ give $t = 1.56\times10^{-11}\ \mathrm{s}$. $\square$</p></div></div>
+<p>As $r(t)$ decreases toward zero, the orbital frequency $\omega(r) = c\sqrt{Zr_0/r^3}$—and hence the frequency of the emitted dipole radiation—sweeps continuously upward rather than producing discrete lines. Both this instability and the continuous spectrum are direct classical failures that motivated <a href="quantum-physics.html#bohr-atomic-model">Bohr Atomic Model</a>.</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"electrostatics","level":1,"text":"Electrostatics"},{"id":"standard-electrostatic-fields","level":2,"text":"Standard Electrostatic Fields"},{"id":"multipole-expansion","level":2,"text":"Multipole Expansion"},{"id":"polarization-of-media","level":2,"text":"Polarization of Media"},{"id":"local-field-and-the-clausius-mossotti-relation","level":2,"text":"Local Field and the Clausius–Mossotti Relation"},{"id":"conductors-in-electrostatic-equilibrium","level":2,"text":"Conductors in Electrostatic Equilibrium"},{"id":"uniqueness-theorems-and-method-of-images","level":2,"text":"Uniqueness Theorems and Method of Images"},{"id":"boundary-conditions-and-electrostatic-energy","level":2,"text":"Boundary Conditions and Electrostatic Energy"},{"id":"field-energy-self-and-interaction-energy","level":2,"text":"Field Energy: Self- and Interaction Energy"},{"id":"capacitance","level":2,"text":"Capacitance"},{"id":"forces-from-virtual-work","level":2,"text":"Forces from Virtual Work"},{"id":"steady-currents","level":1,"text":"Steady Currents"},{"id":"current-fields-in-conductors","level":2,"text":"Current Fields in Conductors"},{"id":"kirchhoff-s-laws-and-network-theorems","level":2,"text":"Kirchhoff's Laws and Network Theorems"},{"id":"symmetric-and-infinite-networks","level":2,"text":"Symmetric and Infinite Networks"},{"id":"magnetostatics","level":1,"text":"Magnetostatics"},{"id":"standard-magnetic-fields","level":2,"text":"Standard Magnetic Fields"},{"id":"magnetic-forces","level":2,"text":"Magnetic Forces"},{"id":"magnetic-multipoles-and-dipole","level":2,"text":"Magnetic Multipoles and Dipole"},{"id":"magnetization-of-media","level":2,"text":"Magnetization of Media"},{"id":"magnetic-circuits-and-permanent-magnets","level":2,"text":"Magnetic Circuits and Permanent Magnets"},{"id":"motion-of-charged-particles-in-fields","level":1,"text":"Motion of Charged Particles in Fields"},{"id":"motion-in-uniform-fields","level":2,"text":"Motion in Uniform Fields"},{"id":"crossed-fields-and-drifts","level":2,"text":"Crossed Fields and Drifts"},{"id":"magnetic-mirror-and-adiabatic-invariant","level":2,"text":"Magnetic Mirror and Adiabatic Invariant"},{"id":"axisymmetric-fields-and-canonical-angular-momentum","level":2,"text":"Axisymmetric Fields and Canonical Angular Momentum"},{"id":"instruments-and-applications","level":2,"text":"Instruments and Applications"},{"id":"electromagnetic-induction","level":1,"text":"Electromagnetic Induction"},{"id":"faraday-s-law-and-lenz-s-law","level":2,"text":"Faraday's Law and Lenz's Law"},{"id":"induced-electric-field","level":2,"text":"Induced Electric Field"},{"id":"self-and-mutual-inductance","level":2,"text":"Self- and Mutual Inductance"},{"id":"magnetic-energy","level":2,"text":"Magnetic Energy"},{"id":"induction-in-moving-conductors","level":2,"text":"Induction in Moving Conductors"},{"id":"transient-and-ac-circuits","level":1,"text":"Transient and AC Circuits"},{"id":"transients-in-rc-and-rl-circuits","level":2,"text":"Transients in RC and RL Circuits"},{"id":"lc-and-rlc-oscillations","level":2,"text":"LC and RLC Oscillations"},{"id":"phasors-and-impedance","level":2,"text":"Phasors and Impedance"},{"id":"resonance","level":2,"text":"Resonance"},{"id":"ac-power","level":2,"text":"AC Power"},{"id":"transformers-and-threephase-systems","level":2,"text":"Transformers and Three-Phase Systems"},{"id":"transmission-lines","level":2,"text":"Transmission Lines"},{"id":"maxwell-s-equations","level":1,"text":"Maxwell's Equations"},{"id":"field-energy-and-momentum","level":1,"text":"Field Energy and Momentum"},{"id":"energy-flow-in-circuits","level":2,"text":"Energy Flow in Circuits"},{"id":"field-momentum-and-angular-momentum","level":2,"text":"Field Momentum and Angular Momentum"},{"id":"monochromatic-plane-waves","level":1,"text":"Monochromatic Plane Waves"},{"id":"energy-analysis","level":2,"text":"Energy Analysis"},{"id":"reflection-and-refraction-fresnel","level":2,"text":"Reflection and Refraction (Fresnel)"},{"id":"phase-analysis","level":2,"text":"Phase Analysis"},{"id":"dispersion-in-linear-media","level":2,"text":"Dispersion in Linear Media"},{"id":"waveguides","level":2,"text":"Waveguides"},{"id":"waves-in-good-conductors","level":2,"text":"Waves in Good Conductors"},{"id":"plasmas","level":2,"text":"Plasmas"},{"id":"superconductivity","level":1,"text":"Superconductivity"},{"id":"london-equations","level":2,"text":"London Equations"},{"id":"superconductors-in-magnetic-fields","level":2,"text":"Superconductors in Magnetic Fields"},{"id":"flux-quantization","level":2,"text":"Flux Quantization"},{"id":"charged-particle-in-an-em-field-lagrangian","level":1,"text":"Charged Particle in an EM Field (Lagrangian)"},{"id":"canonical-momentum-and-the-hamiltonian","level":2,"text":"Canonical Momentum and the Hamiltonian"},{"id":"the-field-tensor","level":2,"text":"The Field Tensor"},{"id":"lorentz-transformation-of-the-fields","level":2,"text":"Lorentz Transformation of the Fields"},{"id":"lagrangian-field-theory-of-the-em-field","level":2,"text":"Lagrangian Field Theory of the EM Field"},{"id":"energy-momentum-tensor","level":2,"text":"Energy–Momentum Tensor"},{"id":"green-s-function-and-retarded-potentials","level":1,"text":"Green's Function and Retarded Potentials"},{"id":"li-nard-wiechert-potentials-and-radiation","level":2,"text":"Liénard–Wiechert Potentials and Radiation"},{"id":"field-of-a-uniformly-moving-charge","level":2,"text":"Field of a Uniformly Moving Charge"},{"id":"electric-dipole-radiation","level":2,"text":"Electric Dipole Radiation"},{"id":"magnetic-dipole-radiation","level":2,"text":"Magnetic Dipole Radiation"},{"id":"scattering-and-radiation-damping","level":2,"text":"Scattering and Radiation Damping"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"electrostatics","level":1,"text":"Electrostatics"},{"id":"standard-electrostatic-fields","level":2,"text":"Standard Electrostatic Fields"},{"id":"multipole-expansion","level":2,"text":"Multipole Expansion"},{"id":"polarization-of-media","level":2,"text":"Polarization of Media"},{"id":"local-field-and-the-clausius-mossotti-relation","level":2,"text":"Local Field and the Clausius–Mossotti Relation"},{"id":"conductors-in-electrostatic-equilibrium","level":2,"text":"Conductors in Electrostatic Equilibrium"},{"id":"uniqueness-theorems-and-method-of-images","level":2,"text":"Uniqueness Theorems and Method of Images"},{"id":"boundary-conditions-and-electrostatic-energy","level":2,"text":"Boundary Conditions and Electrostatic Energy"},{"id":"field-energy-self-and-interaction-energy","level":2,"text":"Field Energy: Self- and Interaction Energy"},{"id":"capacitance","level":2,"text":"Capacitance"},{"id":"forces-from-virtual-work","level":2,"text":"Forces from Virtual Work"},{"id":"steady-currents","level":1,"text":"Steady Currents"},{"id":"current-fields-in-conductors","level":2,"text":"Current Fields in Conductors"},{"id":"kirchhoff-s-laws-and-network-theorems","level":2,"text":"Kirchhoff's Laws and Network Theorems"},{"id":"symmetric-and-infinite-networks","level":2,"text":"Symmetric and Infinite Networks"},{"id":"twopoint-resistance-of-an-infinite-lattice","level":2,"text":"Two-Point Resistance of an Infinite Lattice"},{"id":"honeycomb-lattice","level":2,"text":"Honeycomb Lattice"},{"id":"magnetostatics","level":1,"text":"Magnetostatics"},{"id":"standard-magnetic-fields","level":2,"text":"Standard Magnetic Fields"},{"id":"magnetic-forces","level":2,"text":"Magnetic Forces"},{"id":"magnetic-multipoles-and-dipole","level":2,"text":"Magnetic Multipoles and Dipole"},{"id":"magnetization-of-media","level":2,"text":"Magnetization of Media"},{"id":"magnetic-circuits-and-permanent-magnets","level":2,"text":"Magnetic Circuits and Permanent Magnets"},{"id":"motion-of-charged-particles-in-fields","level":1,"text":"Motion of Charged Particles in Fields"},{"id":"motion-in-uniform-fields","level":2,"text":"Motion in Uniform Fields"},{"id":"crossed-fields-and-drifts","level":2,"text":"Crossed Fields and Drifts"},{"id":"magnetic-mirror-and-adiabatic-invariant","level":2,"text":"Magnetic Mirror and Adiabatic Invariant"},{"id":"axisymmetric-fields-and-canonical-angular-momentum","level":2,"text":"Axisymmetric Fields and Canonical Angular Momentum"},{"id":"instruments-and-applications","level":2,"text":"Instruments and Applications"},{"id":"electromagnetic-induction","level":1,"text":"Electromagnetic Induction"},{"id":"faraday-s-law-and-lenz-s-law","level":2,"text":"Faraday's Law and Lenz's Law"},{"id":"induced-electric-field","level":2,"text":"Induced Electric Field"},{"id":"self-and-mutual-inductance","level":2,"text":"Self- and Mutual Inductance"},{"id":"magnetic-energy","level":2,"text":"Magnetic Energy"},{"id":"induction-in-moving-conductors","level":2,"text":"Induction in Moving Conductors"},{"id":"transient-and-ac-circuits","level":1,"text":"Transient and AC Circuits"},{"id":"transients-in-rc-and-rl-circuits","level":2,"text":"Transients in RC and RL Circuits"},{"id":"lc-and-rlc-oscillations","level":2,"text":"LC and RLC Oscillations"},{"id":"phasors-and-impedance","level":2,"text":"Phasors and Impedance"},{"id":"resonance","level":2,"text":"Resonance"},{"id":"ac-power","level":2,"text":"AC Power"},{"id":"transformers","level":2,"text":"Transformers"},{"id":"threephase-circuits","level":2,"text":"Three-Phase Circuits"},{"id":"transmission-lines","level":2,"text":"Transmission Lines"},{"id":"maxwell-s-equations","level":1,"text":"Maxwell's Equations"},{"id":"field-energy-and-momentum","level":1,"text":"Field Energy and Momentum"},{"id":"energy-flow-in-circuits","level":2,"text":"Energy Flow in Circuits"},{"id":"field-momentum-and-angular-momentum","level":2,"text":"Field Momentum and Angular Momentum"},{"id":"monochromatic-plane-waves","level":1,"text":"Monochromatic Plane Waves"},{"id":"energy-analysis","level":2,"text":"Energy Analysis"},{"id":"reflection-and-refraction-fresnel","level":2,"text":"Reflection and Refraction (Fresnel)"},{"id":"phase-analysis","level":2,"text":"Phase Analysis"},{"id":"dispersion-in-linear-media","level":2,"text":"Dispersion in Linear Media"},{"id":"waveguides","level":2,"text":"Waveguides"},{"id":"waves-in-good-conductors","level":2,"text":"Waves in Good Conductors"},{"id":"plasmas","level":2,"text":"Plasmas"},{"id":"superconductivity","level":1,"text":"Superconductivity"},{"id":"london-equations","level":2,"text":"London Equations"},{"id":"superconductors-in-magnetic-fields","level":2,"text":"Superconductors in Magnetic Fields"},{"id":"flux-quantization","level":2,"text":"Flux Quantization"},{"id":"charged-particle-in-an-em-field-lagrangian","level":1,"text":"Charged Particle in an EM Field (Lagrangian)"},{"id":"canonical-momentum-and-the-hamiltonian","level":2,"text":"Canonical Momentum and the Hamiltonian"},{"id":"the-field-tensor","level":2,"text":"The Field Tensor"},{"id":"lorentz-transformation-of-the-fields","level":2,"text":"Lorentz Transformation of the Fields"},{"id":"lagrangian-field-theory-of-the-em-field","level":2,"text":"Lagrangian Field Theory of the EM Field"},{"id":"energy-momentum-tensor","level":2,"text":"Energy–Momentum Tensor"},{"id":"green-s-function-and-retarded-potentials","level":1,"text":"Green's Function and Retarded Potentials"},{"id":"li-nard-wiechert-potentials-and-radiation","level":2,"text":"Liénard–Wiechert Potentials and Radiation"},{"id":"field-of-a-uniformly-moving-charge","level":2,"text":"Field of a Uniformly Moving Charge"},{"id":"electric-dipole-radiation","level":2,"text":"Electric Dipole Radiation"},{"id":"magnetic-dipole-radiation","level":2,"text":"Magnetic Dipole Radiation"},{"id":"scattering-and-radiation-damping","level":2,"text":"Scattering and Radiation Damping"},{"id":"radiative-collapse-of-the-classical-atom","level":3,"text":"Radiative Collapse of the Classical Atom"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -732,7 +849,7 @@ Each element of the segment contributes $\mathrm{d}E = \dfrac{\lambda\,\mathrm{d
 Superposition handles cavities and overlapping distributions. Since $\mathbf{E} = \dfrac{\rho\,\mathbf{r}}{3\varepsilon_0}$ inside a uniform ball, a ball of density $\rho$ containing a spherical cavity whose centre is displaced by $\mathbf{a}$ from the centre of the ball equals the full ball plus a ball of density $-\rho$, and the field in the cavity is uniform:
 $$\mathbf{E}_{\text{cavity}} = \frac{\rho}{3\varepsilon_0}\big[\mathbf{r}-(\mathbf{r}-\mathbf{a})\big] = \frac{\rho\,\mathbf{a}}{3\varepsilon_0}.$$
 
-Two balls of densities $\pm\rho$ whose centres differ by a small displacement $\mathbf{\delta}$ (from the negative to the positive one) leave a surface layer $\sigma = \rho\delta\cos\theta = \sigma_0\cos\theta$. Hence a sphere of radius $R$ carrying $\sigma = \sigma_0\cos\theta$ produces
+Two balls of densities $\pm\rho$ whose centres differ by a small displacement $\mathbf{\delta}$ (from the negative to the positive one) leave a surface layer $\sigma = \rho s\cos\theta = \sigma_0\cos\theta$. Hence a sphere of radius $R$ carrying $\sigma = \sigma_0\cos\theta$ produces
 $$\mathbf{E}_{\text{in}} = -\frac{\sigma_0}{3\varepsilon_0}\,\hat{z},\qquad \mathbf{E}_{\text{out}} = \text{field of a point dipole } \mathbf{p} = \frac{4\pi}{3}R^3\sigma_0\,\hat{z}\text{ at the centre}.$$
 
 ---
@@ -873,15 +990,19 @@ Two distant conducting spheres joined by a thin wire share one potential, $\dfra
 >$$Q' = -\frac{R}{d}\,q.$$
 >For an isolated uncharged sphere the same argument gives its potential $\phi = \dfrac{q}{4\pi\varepsilon_0 d}$, the value the point charge alone would produce at the centre.
 
->[!EXAMPLE] Two Halves of a Charged Conducting Sphere
->A conducting sphere of radius $R$ and charge $Q$ is cut into hemispheres. The pressure $\dfrac{\sigma^2}{2\varepsilon_0}$ with $\sigma = \dfrac{Q}{4\pi R^2}$ acts on the projected area $\pi R^2$, so the halves repel with
->$$F = \pi R^2\,\frac{\sigma^2}{2\varepsilon_0} = \frac{Q^2}{32\pi\varepsilon_0 R^2}.$$
+>[!EXAMPLE] Two Halves of a Charged Spherical Shell
+>A spherical shell of radius $R$ carrying the charge $Q$ uniformly, $\sigma = \dfrac{Q}{4\pi R^2}$, is cut into hemispheres. The field is zero inside and $\dfrac{\sigma}{\varepsilon_0}$ just outside, so the field acting on the surface charge is the mean $\dfrac{\sigma}{2\varepsilon_0}$, and every element $\mathrm{d}S$ is pushed outward with the force $\dfrac{\sigma^2}{2\varepsilon_0}\,\mathrm{d}S$. Let $\theta$ be the angle from the axis of one hemisphere. By symmetry only the component along the axis survives, and $\cos\theta\,\mathrm{d}S$ is the projection of $\mathrm{d}S$ on the plane of the cut:
+>$$F = \int\frac{\sigma^2}{2\varepsilon_0}\cos\theta\,\mathrm{d}S = \frac{\sigma^2}{2\varepsilon_0}\int_0^{\pi/2}\cos\theta\cdot2\pi R^2\sin\theta\,\mathrm{d}\theta = \pi R^2\,\frac{\sigma^2}{2\varepsilon_0},$$
+>$$\boxed{F = \frac{Q^2}{32\pi\varepsilon_0 R^2}}$$
+>The pressure acts in effect on the projected area $\pi R^2$. The forces that the parts of one hemisphere exert on each other cancel in pairs, so this total is the force exerted by the other hemisphere: the halves repel. It is the force between two point charges $\dfrac Q2$ at the distance $\sqrt2R$.
+>
+>A charged conducting sphere carries the same uniform surface layer, so its halves repel with the same force. For a ball charged uniformly through its volume the field inside is $\dfrac{Qr}{4\pi\varepsilon_0R^3}$, and integrating $\rho E\cos\theta$ over a half ball gives $\dfrac{3Q^2}{64\pi\varepsilon_0R^2}$, larger by the factor $\dfrac32$.
 
 ---
 
 ## Uniqueness Theorems and Method of Images
 
-From the properties of Poisson's equation (it is introduced in [Uniqueness for the Laplace / Poisson Equation (TODO)](../math/equations-of-mathematical-physics.html#uniqueness-for-the-laplace-poisson-equation-todo)):
+From the properties of Poisson's equation (proved in [Uniqueness via the Energy Method](../math/equations-of-mathematical-physics.html#uniqueness-via-the-energy-method)):
 
 - First uniqueness theorem: given the potential $\phi$ on the boundary of a region and the charge distribution inside, the potential is uniquely determined.
 - Second uniqueness theorem: (with the total charge on each conductor specified, the field is uniquely determined).
@@ -917,6 +1038,36 @@ Other configurations:
 - Line charge $\lambda$ parallel to a conducting cylinder of radius $R$ at distance $d$ from its axis: image $-\lambda$ at $b = \dfrac{R^2}{d}$. With $r_\pm$ the distances to $\pm\lambda$, $\phi = \dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac{r_-}{r_+}$, and $\dfrac{r_-}{r_+} = \dfrac{R}{d}$ on the cylinder.
 - Dipole $\mathbf{p}$ at height $d$ above a grounded plane: the image dipole has the same normal component and the opposite tangential component. The attraction is $\dfrac{3p^2}{32\pi\varepsilon_0d^4}$ for $\mathbf{p}$ normal to the plane and $\dfrac{3p^2}{64\pi\varepsilon_0d^4}$ for $\mathbf{p}$ parallel to it.
 - Conducting sphere in a uniform field $\mathbf{E}_0$: the images of two distant charges $\mp Q$ form a dipole $\mathbf{p} = 4\pi\varepsilon_0R^3\mathbf{E}_0$ at the centre, giving $\sigma = 3\varepsilon_0E_0\cos\theta$.
+
+>[!THEOREM] Neutral Conducting Sphere in a Uniform Field
+>A neutral conducting sphere of radius $R$ is placed in a uniform field $\mathbf{E}_0$. Outside the sphere, the field of its induced charge is exactly that of a point dipole at the centre,
+>$$\boxed{\mathbf{p} = 4\pi\varepsilon_0R^3\,\mathbf{E}_0}$$
+>and the induced charge density is $\sigma = 3\varepsilon_0E_0\cos\theta$, with $\theta$ measured from the direction of $\mathbf{E}_0$.
+
+>[!PROOF]
+>Take the origin at the centre and the $z$ axis along $\mathbf{E}_0$, and try the potential of the uniform field plus that of a dipole $p$ at the origin ([Multipole Expansion](#multipole-expansion)) for $r\ge R$:
+>$$\phi = \phi_0-E_0r\cos\theta+\frac{p\cos\theta}{4\pi\varepsilon_0r^2}.$$
+>It satisfies the conditions of the problem:
+>- Each term satisfies Laplace's equation for $r>R$, where there is no charge.
+>- As $r\to\infty$ the dipole term vanishes and $\phi\to\phi_0-E_0z$, the applied field.
+>- On the surface $\phi = \phi_0+\left(\dfrac{p}{4\pi\varepsilon_0R^2}-E_0R\right)\cos\theta$, which is constant if and only if $p = 4\pi\varepsilon_0R^3E_0$.
+>- There is no term in $\dfrac1r$, so by Gauss's law the total charge on the sphere is zero.
+>
+>By the second uniqueness theorem the field with these properties is the only one, so it is the solution, and together with $\phi = \phi_0$ for $r<R$ it gives the field everywhere. The surface charge follows from the normal field,
+>$$\sigma = -\varepsilon_0\frac{\partial\phi}{\partial r}\bigg|_{r=R} = \varepsilon_0E_0\cos\theta+\frac{2p\cos\theta}{4\pi R^3} = 3\varepsilon_0E_0\cos\theta,$$
+>and its dipole moment is the $p$ assumed:
+>$$\int\sigma z\,\mathrm{d}S = \int_0^\pi3\varepsilon_0E_0\cos\theta\cdot R\cos\theta\cdot2\pi R^2\sin\theta\,\mathrm{d}\theta = 4\pi\varepsilon_0R^3E_0.$$
+
+The dipole can also be constructed. Two balls of radius $R$ with uniform charge densities $\pm\rho$, their centres displaced by a small $\mathbf{s}$, cancel in the overlap and leave a surface layer $\sigma = \rho s\cos\theta$. Inside a uniform ball the field is $\dfrac{\rho\,\mathbf{r}}{3\varepsilon_0}$, so in the overlap the pair gives the uniform field $-\dfrac{\rho\mathbf{s}}{3\varepsilon_0}$; outside, each ball acts as a point charge at its centre, and the pair is a dipole $\dfrac43\pi R^3\rho\mathbf{s}$. A layer $\sigma_0\cos\theta$ on a sphere therefore produces the uniform field $-\dfrac{\sigma_0}{3\varepsilon_0}$ inside and an exact dipole field outside. The conductor needs zero field inside, so $\sigma_0 = 3\varepsilon_0E_0$ and $p = \dfrac43\pi R^3\sigma_0 = 4\pi\varepsilon_0R^3E_0$.
+
+In the image construction, charges $+Q$ at $z=-L$ and $-Q$ at $z=+L$ give $E_0 = \dfrac{2Q}{4\pi\varepsilon_0L^2}$ near the origin. Their images are $\mp\dfrac{QR}{L}$ at $z=\mp\dfrac{R^2}{L}$, with moment $\dfrac{QR}{L}\cdot\dfrac{2R^2}{L} = 4\pi\varepsilon_0R^3E_0$; as $L\to\infty$ at fixed $E_0$ their separation shrinks to zero and they become a point dipole.
+
+Some consequences:
+
+- The sphere has the polarizability $\alpha = \dfrac p{E_0} = 4\pi\varepsilon_0R^3 = 3\varepsilon_0V$, with $V$ its volume.
+- The field at the surface is $3E_0\cos\theta$ along the normal: three times the applied field at the poles and zero on the equator.
+- The potential of the sphere is $\phi_0$, the value the applied field alone has at its centre.
+- A sphere carrying a net charge $Q$ adds $\dfrac{Q}{4\pi\varepsilon_0r}$ to $\phi$ and $\dfrac{Q}{4\pi R^2}$ to $\sigma$; the dipole moment is unchanged.
 
 ---
 
@@ -1009,6 +1160,17 @@ with coefficients of potential $p_{ij}$ and coefficients of capacitance $C_{ij} 
 $$C = \frac{1}{p_{11}+p_{22}-2p_{12}}.$$
 For instance, two spheres of radii $a$ and $b$ at a large distance $d$ have $p_{11} = \dfrac{1}{4\pi\varepsilon_0a}$, $p_{22} = \dfrac{1}{4\pi\varepsilon_0b}$, $p_{12}\approx\dfrac{1}{4\pi\varepsilon_0d}$.
 
+>[!EXAMPLE] Two Equal Conducting Spheres in Contact
+>Two conducting spheres of radius $a$ touch at a point and form one conductor at the potential $V$; its capacitance is $C = \dfrac QV$ with $Q$ the total charge. The field outside is built from images on the line of centres ([Uniqueness Theorems and Method of Images](#uniqueness-theorems-and-method-of-images)). Measure the position of each image by its distance $x$ from the point of contact. A charge $q$ inside one sphere at $x$ lies at the distance $a+x$ from the centre of the other, so its image there is $q' = -\dfrac{a}{a+x}\,q$ at the distance $\dfrac{a^2}{a+x}$ from that centre, that is at $x' = \dfrac{ax}{a+x}$ from the point of contact:
+>$$\frac1{x'} = \frac1x+\frac1a,\qquad\frac{q'}{x'} = -\frac qx.$$
+>Each reflection adds $\dfrac1a$ to $\dfrac1x$, and $\dfrac qx$ only changes sign.
+>
+>Start with $q_1 = 4\pi\varepsilon_0aV$ at the centre of each sphere, $x = a$. Each alone puts its own sphere at the potential $V$, but it disturbs the other sphere; the disturbance is removed by its image in the other sphere, which in turn needs an image in the first, and so on. In each sphere the $n$-th charge is
+>$$q_n = (-1)^{n+1}\frac{q_1}{n}\quad\text{at}\quad x_n = \frac an,\qquad n = 1,2,3,\dots$$
+>On the surface of either sphere its own centre charge gives $V$, and every other charge is cancelled by its image. The charge on one sphere is the sum of the images inside it, and $1-\dfrac12+\dfrac13-\dots=\ln2$:
+>$$Q_1 = 4\pi\varepsilon_0aV\ln2,\qquad\boxed{C = \frac{2Q_1}{V} = 8\pi\varepsilon_0a\ln2}$$
+>This is $1.386$ times the capacitance of one sphere, and $\ln2 = 0.693$ of that of the two spheres far apart and joined by a wire: each lowers the charge the other can hold at a given potential. For $a = 10$ cm, $C = 15.4$ pF. The images crowd toward the point of contact with alternating signs, and the surface charge density vanishes there.
+
 ---
 
 ## Forces from Virtual Work
@@ -1100,13 +1262,15 @@ Since the equations are linear:
 
 - <span style="color: red;">Superposition principle</span>: each current is the sum of the currents produced by each source acting alone, the other voltage sources replaced by their internal resistances and the other current sources opened.
 - <span style="color: red;">Thévenin's theorem</span>: any two-terminal network of sources and resistors is equivalent to a single source $\mathcal{E}_{\text{eq}}$ in series with $r_{\text{eq}}$, where $\mathcal{E}_{\text{eq}}$ is the open-circuit voltage and $r_{\text{eq}}$ the resistance between the terminals with all sources set to zero.
-- Norton's theorem: equivalently, a current source $I_{\text{eq}} = \mathcal{E}_{\text{eq}}/r_{\text{eq}}$ (the short-circuit current) in parallel with $r_{\text{eq}}$.
+- <span style="color: red;">Norton's theorem</span>: equivalently, a current source $I_{\text{eq}} = \mathcal{E}_{\text{eq}}/r_{\text{eq}}$ (the short-circuit current) in parallel with $r_{\text{eq}}$.
 - Sources $(\mathcal{E}_i, r_i)$ in parallel are equivalent to
 $$\mathcal{E}_{\text{eq}} = \frac{\sum\mathcal{E}_i/r_i}{\sum1/r_i},\qquad \frac{1}{r_{\text{eq}}} = \sum\frac{1}{r_i}.$$
 
 <span style="color: red;">Y–Δ transformation</span>: a star with resistances $R_1,R_2,R_3$ to nodes 1, 2, 3 is equivalent to a triangle with $R_{12},R_{23},R_{31}$ if
 $$R_1 = \frac{R_{12}R_{31}}{R_{12}+R_{23}+R_{31}},\qquad R_{12} = \frac{R_1R_2+R_2R_3+R_3R_1}{R_3},$$
 and cyclic permutations. For equal resistances $R_\Delta = 3R_Y$.
+
+![b59e90b8-e6c3-473e-9da8-0e614313af66](../attachments/b59e90b8-e6c3-473e-9da8-0e614313af66.webp)
 
 >[!EXAMPLE] Wheatstone Bridge
 >Arms $R_1$ (from $A$ to $C$), $R_2$ (from $C$ to $B$), $R_3$ (from $A$ to $D$), $R_4$ (from $D$ to $B$), an ideal source $\mathcal{E}$ across $AB$, and a galvanometer $R_g$ across $CD$. Removing the galvanometer, Thévenin's theorem gives
@@ -1139,6 +1303,110 @@ Meters and measurement:
 - Ammeter: a galvanometer (full-scale current $I_g$, resistance $R_g$) with a parallel shunt $R_s = \dfrac{I_gR_g}{I-I_g}$ for range $I$.
 - Voltmeter: the galvanometer with a series multiplier $R_m = \dfrac{U}{I_g}-R_g$ for range $U$.
 - Potentiometer: an unknown emf is balanced against the drop along a uniform wire, $\dfrac{\mathcal{E}_x}{\mathcal{E}_s} = \dfrac{l_x}{l_s}$; no current is drawn at balance, so the internal resistance does not matter.
+
+---
+
+## Two-Point Resistance of an Infinite Lattice
+
+The superposition trick of [Symmetric and Infinite Networks](#symmetric-and-infinite-networks) only reaches adjacent nodes. For two arbitrary nodes, take a Bravais lattice (one node per cell) with nodes at $\mathbf{r} = \sum_i n_i\mathbf{a}_i$, each joined by a resistor $R$ to its $z$ neighbours $\mathbf{r}+\mathbf{\delta}$, and let an external current $I(\mathbf{r})$ enter node $\mathbf{r}$. Kirchhoff's node law is a discrete Poisson equation for the node potential $V(\mathbf{r})$:
+$$\sum_{\mathbf{\delta}}\frac{V(\mathbf{r})-V(\mathbf{r}+\mathbf{\delta})}{R} = I(\mathbf{r}).$$
+
+Define the <span style="color: red;">lattice Green's function</span> $G(\mathbf{r})$ as the response to a unit source at the origin,
+$$\sum_{\mathbf{\delta}}\big[G(\mathbf{r})-G(\mathbf{r}+\mathbf{\delta})\big] = \delta_{\mathbf{r},\mathbf{0}}.$$
+Injecting $I$ at the origin and extracting it at $\mathbf{r}_0$, linearity gives $V(\mathbf{r}) = IR\,[G(\mathbf{r})-G(\mathbf{r}-\mathbf{r}_0)]$, and with $G(-\mathbf{r}) = G(\mathbf{r})$
+$$R(\mathbf{r}_0) = \frac{V(\mathbf{0})-V(\mathbf{r}_0)}{I} = 2R\,[G(\mathbf{0})-G(\mathbf{r}_0)].$$
+
+Translation invariance makes the equation for $G$ diagonal in Fourier space. With $\theta_i = \mathbf{k}\cdot\mathbf{a}_i\in(-\pi,\pi]$, so that $\mathbf{k}\cdot\mathbf{r} = \mathbf{n}\cdot\mathbf{\theta}$ in $d$ dimensions,
+$$G(\mathbf{r}) = \int_{-\pi}^{\pi}\frac{\mathrm{d}^d\theta}{(2\pi)^d}\,\tilde{G}(\mathbf{\theta})\,e^{i\mathbf{n}\cdot\mathbf{\theta}},\qquad \delta_{\mathbf{r},\mathbf{0}} = \int_{-\pi}^{\pi}\frac{\mathrm{d}^d\theta}{(2\pi)^d}\,e^{i\mathbf{n}\cdot\mathbf{\theta}}.$$
+Substituting, and using that the neighbours come in pairs $\pm\mathbf{\delta}$,
+$$\tilde{G}(\mathbf{\theta}) = \frac{1}{\varepsilon(\mathbf{\theta})},\qquad \varepsilon(\mathbf{\theta}) = \sum_{\mathbf{\delta}}\big(1-e^{i\mathbf{k}\cdot\mathbf{\delta}}\big) = \sum_{\mathbf{\delta}}\big(1-\cos\mathbf{k}\cdot\mathbf{\delta}\big),$$
+hence the resistance between the origin and the node $\mathbf{n} = (n_1,\dots,n_d)$:
+$$\boxed{R(\mathbf{n}) = 2R\int_{-\pi}^{\pi}\frac{\mathrm{d}^d\theta}{(2\pi)^d}\,\frac{1-\cos(\mathbf{n}\cdot\mathbf{\theta})}{\varepsilon(\mathbf{\theta})}}$$
+that is, $R(\mathbf{n}) = 2R\,a(\mathbf{n})$ with $a$ the potential kernel of [Discrete Laplacian and Potential Kernel](../math/mathematical-analysis.html#discrete-laplacian-and-potential-kernel). For $d\le2$ the integral for $G(\mathbf{0})$ alone diverges at $\mathbf{\theta}\to\mathbf{0}$, where $\varepsilon\propto\theta^2$, but the difference $G(\mathbf{0})-G(\mathbf{r})$ is finite; the convergence of the integral and the uniqueness of the bounded solution are proved there.
+
+| Lattice | $\varepsilon(\mathbf{\theta})$ |
+|---|---|
+| Chain | $2(1-\cos\theta)$ |
+| Square | $2(2-\cos\theta_1-\cos\theta_2)$ |
+| Triangular, neighbours $\pm\mathbf{a}_1,\pm\mathbf{a}_2,\pm(\mathbf{a}_1-\mathbf{a}_2)$ | $2\big(3-\cos\theta_1-\cos\theta_2-\cos(\theta_1-\theta_2)\big)$ |
+| Simple cubic | $2(3-\cos\theta_1-\cos\theta_2-\cos\theta_3)$ |
+
+Two properties follow without evaluating any integral. Since $G$ satisfies the source-free node equation away from the origin, $R(\mathbf{r})$ is a discrete harmonic function there, and summing the boxed formula over the neighbours of the origin cancels $\varepsilon$:
+$$zR(\mathbf{r}) = \sum_{\mathbf{\delta}}R(\mathbf{r}+\mathbf{\delta})\quad(\mathbf{r}\ne\mathbf{0}),\qquad \sum_{\mathbf{\delta}}R(\mathbf{\delta}) = 2R.$$
+When all neighbours are equivalent the second relation is $R_{AB} = 2R/z$ again. For the chain the integral gives $R(n) = |n|R$, as it must for $|n|$ resistors in series.
+
+Square lattice, node $(m,n)$:
+$$R(m,n) = R\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}\frac{\mathrm{d}\theta_1\,\mathrm{d}\theta_2}{(2\pi)^2}\,\frac{1-\cos(m\theta_1+n\theta_2)}{2-\cos\theta_1-\cos\theta_2}.$$
+One integration is done with the Fourier coefficients of the Poisson kernel, [Poisson Kernel Series](../math/mathematical-analysis.html#poisson-kernel-series), leaving
+$$R(m,n) = \frac{R}{\pi}\int_0^{\pi}\frac{1-e^{-|n|s}\cos m\theta}{\sinh s}\,\mathrm{d}\theta,\qquad \cosh s = 2-\cos\theta.$$
+Along the diagonal the integral is elementary ([Square Lattice](../math/mathematical-analysis.html#square-lattice)):
+$$\boxed{R(n,n) = \frac{2R}{\pi}\left(1+\frac13+\frac15+\cdots+\frac{1}{2n-1}\right)}$$
+
+Every other node follows from the diagonal values, the symmetry $R(m,n) = R(n,m) = R(|m|,|n|)$, and the harmonic relation $4R(m,n) = R(m+1,n)+R(m-1,n)+R(m,n+1)+R(m,n-1)$. For instance, at $(1,0)$ it gives $R(2,0) = 4R(1,0)-2R(1,1)$, and at $(1,1)$ it gives $R(2,1) = 2R(1,1)-R(1,0)$.
+
+| Node $(m,n)$ | $R(m,n)/R$ | Value |
+|---|---|---|
+| $(1,0)$ | $\dfrac12$ | $0.5000$ |
+| $(1,1)$ | $\dfrac{2}{\pi}$ | $0.6366$ |
+| $(2,0)$ | $2-\dfrac{4}{\pi}$ | $0.7268$ |
+| $(2,1)$ | $\dfrac{4}{\pi}-\dfrac12$ | $0.7732$ |
+| $(2,2)$ | $\dfrac{8}{3\pi}$ | $0.8488$ |
+| $(3,0)$ | $\dfrac{17}{2}-\dfrac{24}{\pi}$ | $0.8606$ |
+
+Far from the origin only small $\mathbf{\theta}$ matters and the lattice behaves as a continuous sheet of sheet resistance $R_s$ (equal to $R$ for the square lattice), in which a point source $I$ produces $\phi = -\dfrac{IR_s}{2\pi}\ln r$. The resistance therefore grows logarithmically without bound, $R(\mathbf{r})\approx\dfrac{R_s}{\pi}\ln r+\text{const}$; the constant is found in [Asymptotics at Large Distance](../math/mathematical-analysis.html#asymptotics-at-large-distance). With Euler's constant $\gamma = 0.5772$,
+$$R(m,n)\approx\frac{R}{\pi}\left(\ln\sqrt{m^2+n^2}+\gamma+\frac32\ln2\right),$$
+already accurate to $0.4\%$ at $(2,2)$.
+
+Triangular lattice, node $n_1\mathbf{a}_1+n_2\mathbf{a}_2$ with $|\mathbf{a}_1| = |\mathbf{a}_2| = a$ at $60^\circ$, at distance $r = a\sqrt{n_1^2+n_1n_2+n_2^2}$:
+$$R_T(n_1,n_2) = R\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}\frac{\mathrm{d}\theta_1\,\mathrm{d}\theta_2}{(2\pi)^2}\,\frac{1-\cos(n_1\theta_1+n_2\theta_2)}{3-\cos\theta_1-\cos\theta_2-\cos(\theta_1-\theta_2)}.$$
+The value at $(1,1)$ is computed in [Triangular Lattice](../math/mathematical-analysis.html#triangular-lattice); the harmonic relation gives the rest. Here $R_s = R/\sqrt3$.
+
+| Distance | $R_T/R$ | Value |
+|---|---|---|
+| $a$ | $\dfrac13$ | $0.3333$ |
+| $\sqrt3\,a$ | $\dfrac{2\sqrt3}{\pi}-\dfrac23$ | $0.4360$ |
+| $2a$ | $\dfrac83-\dfrac{4\sqrt3}{\pi}$ | $0.4614$ |
+| $\sqrt7\,a$ | $\dfrac{10\sqrt3}{\pi}-5$ | $0.5133$ |
+| $r\gg a$ | $\dfrac{1}{\sqrt3\,\pi}\left(\ln\dfrac ra+\gamma+\dfrac12\ln12\right)$ | |
+
+Simple cubic lattice, node $(l,m,n)$:
+$$R(l,m,n) = R\int_{-\pi}^{\pi}\frac{\mathrm{d}^3\theta}{(2\pi)^3}\,\frac{1-\cos(l\theta_1+m\theta_2+n\theta_3)}{3-\cos\theta_1-\cos\theta_2-\cos\theta_3},$$
+with $R(1,0,0) = \dfrac{R}{3}$, $R(1,1,0) = 0.3951R$, $R(1,1,1) = 0.4183R$. In three dimensions $G(\mathbf{0})$ converges ([Three Dimensions](../math/mathematical-analysis.html#three-dimensions)), so the resistance saturates instead of growing: the continuum limit is a medium of conductivity $\sigma = 1/(Ra)$, whose point-source potential $\dfrac{I}{4\pi\sigma r}$ gives
+$$R(\mathbf{r})\approx R_\infty-\frac{R}{2\pi\,|\mathbf{r}|/a},\qquad R_\infty = 2R\,G(\mathbf{0}) = 0.5055R.$$
+
+---
+
+## Honeycomb Lattice
+
+The honeycomb lattice of bond length $b$ is not a Bravais lattice: its nodes form two sublattices $A$ and $B$, each a triangular lattice of constant $a = \sqrt3\,b$, and every $A$ node is joined by resistors $R$ to three $B$ nodes and conversely. With two nodes per cell, $\tilde G$ becomes the inverse of a $2\times2$ matrix, [Lattices with a Basis](../math/mathematical-analysis.html#lattices-with-a-basis). The same result follows from network reductions alone.
+
+Both nodes on the same sublattice. Each $B$ node, with its three resistors, is a star joining three $A$ nodes. By the Y–Δ transformation of [Kirchhoff's Laws and Network Theorems](#kirchhoff-s-laws-and-network-theorems) it may be replaced by a triangle of resistors $3R$. These triangles are the upward triangles of the $A$ lattice, and every bond of that lattice belongs to exactly one of them, so the network seen from the $A$ nodes is a triangular lattice of resistors $3R$:
+$$R_{AA}(\mathbf{r}) = 3R_T(\mathbf{r}).$$
+
+Nodes on different sublattices. Inject $I$ at the $A$ node at the origin and extract it at a $B$ node whose neighbours are $A_1,A_2,A_3$ at $\mathbf{r}_1,\mathbf{r}_2,\mathbf{r}_3$. The node law at $B$,
+$$\sum_{j=1}^{3}\frac{V_B-V_{A_j}}{R} = -I\;\Rightarrow\;V_B = \frac13\sum_jV_{A_j}-\frac{IR}{3},$$
+shows that $B$ draws $I/3$ from each neighbour, since the three currents $(V_{A_j}-V_B)/R$ differ from $I/3$ by terms that sum to zero and are the currents of the triangle $3R$ joining the $A_j$. On the $A$ lattice the problem is therefore a source $I$ at the origin and three sinks $I/3$ at the $\mathbf{r}_j$, in the triangular lattice of resistors $3R$, whose Green's function $G_T$ gives
+$$V_A(\mathbf{r}) = 3IR\Big[G_T(\mathbf{r})-\frac13\sum_jG_T(\mathbf{r}-\mathbf{r}_j)\Big].$$
+With $G_T(\mathbf{0})-G_T(\mathbf{r}) = \dfrac{R_T(\mathbf{r})}{2R}$,
+$$V_A(\mathbf{0})-\frac13\sum_iV_{A_i} = \frac{I}{2}\Big[2\sum_jR_T(\mathbf{r}_j)-\frac13\sum_{i,j}R_T(\mathbf{r}_i-\mathbf{r}_j)\Big] = I\sum_jR_T(\mathbf{r}_j)-\frac{IR}{3},$$
+because the six differences $\mathbf{r}_i-\mathbf{r}_j$ with $i\ne j$ are nearest-neighbour vectors of the $A$ lattice, each with $R_T = R/3$. Adding the drop $IR/3$ between the neighbours and $B$:
+$$\boxed{R_{AA}(\mathbf{r}) = 3R_T(\mathbf{r}),\qquad R_{AB} = R_T(\mathbf{r}_1)+R_T(\mathbf{r}_2)+R_T(\mathbf{r}_3)}$$
+where $R_T$ is the two-point resistance of the triangular lattice of constant $\sqrt3\,b$ built from the same resistors $R$ ([Two-Point Resistance of an Infinite Lattice](#twopoint-resistance-of-an-infinite-lattice)), and $R_T(\mathbf{0}) = 0$. For adjacent nodes $R_{AB} = 0+\dfrac R3+\dfrac R3 = \dfrac{2R}{3}$, in agreement with $2R/z$.
+
+In integral form, labelling the cells so that $B(\mathbf{n})$ is joined to $A(\mathbf{n})$, $A(\mathbf{n}+\mathbf{e}_1)$ and $A(\mathbf{n}+\mathbf{e}_2)$, the resistance between $A(\mathbf{0})$ and $B(\mathbf{n})$ is
+$$R_{AB}(\mathbf{n}) = R\int_{-\pi}^{\pi}\!\!\int_{-\pi}^{\pi}\frac{\mathrm{d}\theta_1\,\mathrm{d}\theta_2}{(2\pi)^2}\,\frac{3-\cos\mathbf{n}\cdot\mathbf{\theta}-\cos(\mathbf{n}+\mathbf{e}_1)\cdot\mathbf{\theta}-\cos(\mathbf{n}+\mathbf{e}_2)\cdot\mathbf{\theta}}{3-\cos\theta_1-\cos\theta_2-\cos(\theta_1-\theta_2)}.$$
+
+| Distance | Pair | Distances of $A_1,A_2,A_3$ | Resistance$/R$ | Value |
+|---|---|---|---|---|
+| $b$ | $AB$ | $0,\ a,\ a$ | $\dfrac23$ | $0.6667$ |
+| $\sqrt3\,b$ | $AA$ | | $1$ | $1.0000$ |
+| $2b$ | $AB$ | $a,\ a,\ \sqrt3\,a$ | $\dfrac{2\sqrt3}{\pi}$ | $1.1027$ |
+| $\sqrt7\,b$ | $AB$ | $a,\ \sqrt3\,a,\ 2a$ | $\dfrac73-\dfrac{2\sqrt3}{\pi}$ | $1.2307$ |
+| $3b$ | $AA$ | | $\dfrac{6\sqrt3}{\pi}-2$ | $1.3080$ |
+| $2\sqrt3\,b$ | $AA$ | | $8-\dfrac{12\sqrt3}{\pi}$ | $1.3841$ |
+
+At large distance both formulas reduce to the sheet result with $R_s = \sqrt3\,R$:
+$$R(\mathbf{r})\approx\frac{\sqrt3\,R}{\pi}\left(\ln\frac rb+\gamma+\ln2\right).$$
 
 ---
 
@@ -1650,20 +1918,72 @@ Effective (rms) values: $U = \dfrac{U_0}{\sqrt2}$ and $I = \dfrac{I_0}{\sqrt2}$ 
 $$p(t) = ui = UI\cos\varphi+UI\cos(2\omega t+\varphi),\qquad \boxed{P = UI\cos\varphi = I^2\,\mathrm{Re}\,Z},$$
 where $\cos\varphi$ is the <span style="color: red;">power factor</span>. Ideal inductors and capacitors absorb no average power: they exchange energy with the source twice per cycle.
 
-| Power | Expression |
-|---|---|
-| Active | $P = UI\cos\varphi$ |
-| Reactive | $Q = UI\sin\varphi$ |
-| Apparent | $S = UI = \sqrt{P^2+Q^2}$ |
-| Complex | $\tfrac12\hat{U}\hat{I}^* = P+iQ$ |
+Taking the current as the phase reference, $i = \sqrt2\,I\cos\omega t$ and $u = \sqrt2\,U\cos(\omega t+\varphi)$, the instantaneous power separates into two parts:
+$$p(t) = P\,(1+\cos2\omega t)-Q\sin2\omega t,\qquad P = UI\cos\varphi,\qquad Q = UI\sin\varphi.$$
+The first part never changes sign and has the mean value $P$: it is the power dissipated in the resistive part of the load. The second part has zero mean and the amplitude $Q$: it is energy that the reactive part of the load takes from the source in one quarter of a period and returns in the next. $Q$ is the <span style="color: red;">reactive power</span>. It does no net work, but its current loads the generator and the line.
 
-A low power factor means a large line current for the same $P$, and so larger line losses $I^2R_{\text{line}}$. An inductive load is corrected by a parallel capacitor; full correction of a load drawing $P$ at $\tan\varphi$ needs $C = \dfrac{P\tan\varphi}{\omega U^2}$.
+| Power | Expression | In terms of $Z = R+iX$ | Unit |
+|---|---|---|---|
+| Active | $P = UI\cos\varphi$ | $I^2R$ | watt (W) |
+| Reactive | $Q = UI\sin\varphi$ | $I^2X$ | volt-ampere reactive (var) |
+| Apparent | $S = UI = \sqrt{P^2+Q^2}$ | $I^2\lvert Z\rvert$ | volt-ampere (VA) |
+| Complex | $\tilde{S} = \tfrac12\hat{U}\hat{I}^* = P+iQ$ | $I^2Z$ | volt-ampere (VA) |
+
+The three units have the same dimension and are kept distinct to show which quantity is meant. The <span style="color: red;">apparent power</span> $S$ is the product of the rms voltage and current without regard to phase. It determines the size of generators, transformers, and cables, which are therefore rated in VA: the insulation limits $U$ and the heating of the windings limits $I$, whatever the phase angle of the load.
+
+$P$, $Q$, and $S$ form a right triangle, the power triangle, similar to the impedance triangle of $R$, $X$, and $\lvert Z\rvert$:
+$$S^2 = P^2+Q^2,\qquad \cos\varphi = \frac PS,\qquad \tan\varphi = \frac QP = \frac XR.$$
+With $\varphi$ the angle by which the voltage leads the current, $Q>0$ for an inductive load (the current lags) and $Q<0$ for a capacitive load (the current leads). An inductor is said to absorb reactive power and a capacitor to supply it. A power factor is quoted as lagging or leading, since $\cos\varphi$ does not show the sign of $\varphi$.
+
+| Element | $P$ | $Q$ |
+|---|---|---|
+| Resistor | $I^2R = \dfrac{U^2}{R}$ | $0$ |
+| Inductor | $0$ | $+I^2\omega L = +\dfrac{U^2}{\omega L}$ |
+| Capacitor | $0$ | $-\dfrac{I^2}{\omega C} = -\omega CU^2$ |
+
+Here $U$ and $I$ are the rms voltage across the element and the rms current through it. In a series circuit the current is common and the forms with $I^2$ apply; in a parallel circuit the voltage is common, and with the admittance $Y = G+iB$ the complex power is $\tilde{S} = U^2Y^*$, so $P = U^2G$ and $Q = -U^2B$.
+
+>[!THEOREM] Reactive Power and Stored Energy
+>For a network of resistors, inductors, and capacitors in the sinusoidal steady state, with $\bar W_m = \sum\tfrac12LI_L^2$ and $\bar W_e = \sum\tfrac12CU_C^2$ the time averages of the magnetic and electric energies (rms values in each element),
+>$$\boxed{P = \sum I_R^2R,\qquad Q = 2\omega\big(\bar W_m-\bar W_e\big)}.$$
+
+>[!PROOF]
+>The complex power absorbed by the network is the sum over its elements, by the conservation theorem below. Each inductor contributes $iI_L^2\omega L = 2i\omega\cdot\tfrac12LI_L^2$, each capacitor $-i\omega CU_C^2 = -2i\omega\cdot\tfrac12CU_C^2$, and each resistor $I_R^2R$. With rms values, $\tfrac12LI_L^2$ is the time average of $\tfrac12Li^2$ and $\tfrac12CU_C^2$ that of $\tfrac12Cu_C^2$. $\square$
+
+The reactive power is therefore a measure of the imbalance between the two kinds of stored energy. At the resonance of [Resonance](#resonance) the two averages are equal: the energy passes back and forth between $L$ and $C$ inside the circuit, $Q = 0$, and the source supplies only the losses.
+
+>[!THEOREM] Conservation of Complex Power
+>In any network the complex powers of all branches, with the voltage and current of each branch taken in the same sense, add to zero: $\sum_k\hat{U}_k\hat{I}_k^* = 0$. The active powers and the reactive powers are therefore conserved separately,
+>$$\boxed{P_{\text{source}} = \sum_kP_k,\qquad Q_{\text{source}} = \sum_kQ_k}.$$
+
+>[!PROOF]
+>Write the voltage of the branch from node $a$ to node $b$ as $\hat\phi_a-\hat\phi_b$. Then $\sum_k\hat{U}_k\hat{I}_k^* = \sum_a\hat\phi_a\big(\sum\hat{I}^*\text{ leaving }a\big)$, and each inner sum vanishes because the complex conjugates of the currents satisfy Kirchhoff's current law of [Kirchhoff's Laws and Network Theorems](#kirchhoff-s-laws-and-network-theorems) as the currents do. $\square$
+
+Apparent powers do not add: for loads connected to the same source $S = \sqrt{\big(\sum P_k\big)^2+\big(\sum Q_k\big)^2}\le\sum S_k$, with equality only if all the loads have the same power factor. Reactive powers of opposite sign cancel, which is the basis of power-factor correction.
+
+A low power factor means a large line current for the same $P$, and so larger line losses $I^2R_{\text{line}}$: at a fixed voltage $I = \dfrac{P}{U\cos\varphi}$, and the loss varies as $\dfrac{1}{\cos^2\varphi}$. An inductive load is corrected by a parallel capacitor; full correction of a load drawing $P$ at $\tan\varphi$ needs $C = \dfrac{P\tan\varphi}{\omega U^2}$. Raising the power factor from $\cos\varphi_1$ to $\cos\varphi_2$ needs
+$$C = \frac{P\,(\tan\varphi_1-\tan\varphi_2)}{\omega U^2}.$$
+The capacitor is connected in parallel so that the voltage across the load, and with it the power $P$ of the load, is unchanged; a series capacitor would change both.
+
+>[!EXAMPLE]
+>A coil with $R = 30\ \Omega$ and $L = 0.127$ H is connected to a $220$ V, $50$ Hz supply.
+>1. $X = \omega L = 39.9\ \Omega$, $\lvert Z\rvert = 49.9\ \Omega$, $I = 4.41$ A, and $\varphi = 53.1^\circ$, so the power factor is $0.60$ lagging.
+>2. $P = I^2R = 583$ W, $Q = I^2X = 775$ var, and $S = UI = 970$ VA; indeed $\sqrt{583^2+775^2} = 970$.
+>3. The mean magnetic energy is $\bar W_m = \tfrac12LI^2 = 1.23$ J, and $2\omega\bar W_m = 775$ var, equal to $Q$.
+>4. Full correction needs $C = \dfrac{Q}{\omega U^2} = 51\ \mu$F in parallel. The line current falls from $4.41$ A to $\dfrac PU = 2.65$ A and the line loss to $36\%$ of its former value, while the current in the coil itself is still $4.41$ A.
+>5. Correction to $\cos\varphi_2 = 0.95$ leaves $Q_2 = P\tan\varphi_2 = 192$ var and needs only $C = \dfrac{775-192}{\omega U^2} = 38\ \mu$F; the line current is then $2.79$ A. The last few percent of the power factor cost a quarter of the capacitance and save little current.
+
+>[!EXAMPLE]
+>Two loads $Z_1 = 30+40i\ \Omega$ and $Z_2 = 60-80i\ \Omega$ are connected in parallel to $200$ V.
+>1. $I_1 = 4$ A and $I_2 = 2$ A, so $\tilde{S}_1 = 480+640i$ VA and $\tilde{S}_2 = 240-320i$ VA.
+>2. The total is $\tilde{S} = 720+320i$ VA: $P = 720$ W, $Q = 320$ var, $S = 788$ VA, and the power factor is $0.914$ lagging.
+>3. The apparent powers of the loads are $800$ VA and $400$ VA; their sum, $1200$ VA, exceeds $S$ because part of the reactive power circulates between the two loads. The line current is $\dfrac SU = 3.94$ A, less than the current in the first load alone.
 
 A source of internal impedance $Z_s = R_s+iX_s$ delivers the greatest power, $P_{\max} = \dfrac{U^2}{4R_s}$, to the conjugate load $Z_L = Z_s^*$.
 
 ---
 
-## Transformers and Three-Phase Systems
+## Transformers
 
 Two windings with resistances $R_1$, $R_2$ and a load $Z$ on the secondary:
 $$\hat{U}_1 = (R_1+i\omega L_1)\hat{I}_1+i\omega M\hat{I}_2,\qquad 0 = i\omega M\hat{I}_1+(R_2+i\omega L_2+Z)\hat{I}_2.$$
@@ -1674,16 +1994,79 @@ The ideal <span style="color: red;">transformer</span> has no losses, perfect co
 $$\frac{U_1}{U_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1},\qquad U_1I_1 = U_2I_2,\qquad Z_{\text{in}} = \left(\frac{N_1}{N_2}\right)^2Z.$$
 The last relation is used for impedance matching. Transmitting a power $P$ at voltage $U$ over a line of resistance $R$ loses $\left(\dfrac{P}{U}\right)^2R$, hence high-voltage transmission.
 
-Three-phase systems: three emfs of equal amplitude and phases $0$, $-\dfrac{2\pi}{3}$, $-\dfrac{4\pi}{3}$.
+---
+
+## Three-Phase Circuits
+
+A <span style="color: red;">three-phase system</span> has three sinusoidal emfs of the same frequency and amplitude whose phases differ by $\dfrac{2\pi}{3}$. They are induced in three identical windings set $120^\circ$ apart around the stator of one generator, inside which a magnet or an electromagnet rotates ([Faraday's Law and Lenz's Law](#faraday-s-law-and-lenz-s-law)). With rms phase voltage $U_p$ and the phase operator $a = e^{2\pi i/3}$,
+$$\hat{U}_A = U_p,\qquad \hat{U}_B = a^2U_p = U_pe^{-2\pi i/3},\qquad \hat{U}_C = aU_p = U_pe^{+2\pi i/3},\qquad 1+a+a^2 = 0,$$
+so the three voltages sum to zero at every instant. Here and below the phasors of power circuits are rms values. The order in which the voltages reach their maxima, $A\to B\to C$, is the phase sequence; interchanging any two of the three line conductors reverses it.
+
+The windings of a source, and the three branches of a load, are joined in one of two ways.
+
+- Star (Y): one end of each winding is joined to a common neutral point $N$, and the other ends go to the three line conductors. A fourth conductor, the neutral, may connect the neutral points of source and load.
+- Delta (Δ): the windings are joined end to end in a closed triangle whose corners go to the line conductors. No current circulates in the closed triangle of a source, because the three emfs sum to zero. There is no neutral point.
+
+The <span style="color: red;">phase voltage</span> and phase current are those of one winding or one branch of the load. The <span style="color: red;">line voltage</span> is the voltage between two line conductors and the line current is the current in one of them.
 
 | Connection | Voltages | Currents |
 |---|---|---|
 | Star (Y) | $U_{\text{line}} = \sqrt3\,U_{\text{phase}}$ | $I_{\text{line}} = I_{\text{phase}}$ |
 | Delta (Δ) | $U_{\text{line}} = U_{\text{phase}}$ | $I_{\text{line}} = \sqrt3\,I_{\text{phase}}$ |
 
-For a balanced load the neutral current vanishes, the total instantaneous power is constant, and
-$$P = 3U_{\text{phase}}I_{\text{phase}}\cos\varphi = \sqrt3\,U_{\text{line}}I_{\text{line}}\cos\varphi.$$
-Three coils whose axes are $120^\circ$ apart, fed by the three phases with amplitude $B_0$ each, produce a field of constant magnitude $\tfrac32B_0$ rotating at $\omega$, the principle of the induction motor.
+In the star connection $\hat{U}_{AB} = \hat{U}_A-\hat{U}_B = (1-a^2)\,U_p = \sqrt3\,U_pe^{i\pi/6}$: each line voltage is $\sqrt3$ times a phase voltage and leads it by $30^\circ$. In the delta connection with a balanced load each line current is the difference of two phase currents, $\hat{I}_A = \hat{I}_{AB}-\hat{I}_{CA} = \sqrt3\,\hat{I}_{AB}e^{-i\pi/6}$, which is $\sqrt3$ times a phase current and lags it by $30^\circ$. A distribution system with $U_{\text{phase}} = 220$ V thus offers $220$ V between a line and the neutral and $380$ V between two lines.
+
+A load is balanced if its three branches have the same impedance $Z = \lvert Z\rvert e^{i\varphi}$. The three currents then have equal magnitudes and phases $120^\circ$ apart, and by $1+a+a^2 = 0$ they sum to zero: the neutral carries no current and can be omitted. The neutral points of source and load remain at the same potential even without it, so each phase behaves as a single-phase circuit with the phase voltage across $Z$, and the problem reduces to that of one phase. A balanced delta load is first replaced by the equivalent star with $Z_Y = \dfrac{Z_\Delta}{3}$, by the Y–Δ transformation of [Kirchhoff's Laws and Network Theorems](#kirchhoff-s-laws-and-network-theorems).
+
+For a balanced load in either connection,
+$$\boxed{P = 3U_{\text{phase}}I_{\text{phase}}\cos\varphi = \sqrt3\,U_{\text{line}}I_{\text{line}}\cos\varphi},\qquad Q = \sqrt3\,U_{\text{line}}I_{\text{line}}\sin\varphi,\qquad S = \sqrt3\,U_{\text{line}}I_{\text{line}},$$
+where $\varphi$ is the phase angle of the load impedance, that is the angle between a phase voltage and the corresponding phase current, not the angle between a line voltage and a line current. The same three impedances connected to the same lines draw three times the line current and three times the power in delta as in star, since each then carries the line voltage in place of the phase voltage.
+
+>[!THEOREM] Constant Power of a Balanced Three-Phase System
+>The total instantaneous power delivered to a balanced three-phase load is independent of time and equal to $P = 3U_{\text{phase}}I_{\text{phase}}\cos\varphi$.
+
+>[!PROOF]
+>By the expression for $p(t)$ in [AC Power](#ac-power), phase $k = 0,1,2$ receives $p_k = U_pI_p\cos\varphi+U_pI_p\cos\!\big(2\omega t+\varphi-\tfrac{4\pi k}{3}\big)$. The three oscillating terms have phases $\tfrac{2\pi}{3}$ apart and sum to zero. $\square$
+
+A single-phase machine receives power pulsating at $2\omega$ and its torque pulsates with it; a three-phase motor or generator has a steady torque.
+
+If the load is unbalanced, the outcome depends on the neutral conductor.
+
+- Four-wire system (star with neutral): the neutral holds the neutral point of the load at the potential of the source neutral, so each branch keeps its phase voltage whatever the other branches do. The neutral carries $\hat{I}_N = \hat{I}_A+\hat{I}_B+\hat{I}_C\ne0$.
+- Three-wire system (star without neutral): the currents must sum to zero, and the neutral point of the load shifts to the potential
+  $$\hat{U}_{N'} = \frac{Y_A\hat{U}_A+Y_B\hat{U}_B+Y_C\hat{U}_C}{Y_A+Y_B+Y_C},\qquad Y_k = \frac{1}{Z_k},$$
+  which follows from $\sum_kY_k\big(\hat{U}_k-\hat{U}_{N'}\big) = 0$. The branch voltages $\hat{U}_k-\hat{U}_{N'}$ are then unequal: the branch of largest impedance receives more than its rated voltage. For this reason the neutral conductor of a distribution network contains no fuse or switch.
+- Delta load: each branch is connected directly across a line voltage and is unaffected by the others; only the line currents become unequal.
+
+Power is measured with wattmeters, each of which reads the mean of the product of the voltage across its voltage coil and the current through its current coil. A four-wire system needs three, one per phase. A three-wire system, balanced or not, needs only two: since $i_A+i_B+i_C = 0$,
+$$p = u_Ai_A+u_Bi_B+u_Ci_C = u_{AC}\,i_A+u_{BC}\,i_B,$$
+so wattmeters carrying $i_A$ and $i_B$, with their voltage coils connected from those lines to line $C$, read $W_1$ and $W_2$ with $P = W_1+W_2$. For a balanced load
+$$W_1 = U_{\text{line}}I_{\text{line}}\cos\!\big(\varphi-\tfrac{\pi}{6}\big),\qquad W_2 = U_{\text{line}}I_{\text{line}}\cos\!\big(\varphi+\tfrac{\pi}{6}\big),\qquad \tan\varphi = \sqrt3\,\frac{W_1-W_2}{W_1+W_2}.$$
+The two readings are equal for a resistive load; one of them vanishes at $\cos\varphi = 0.5$ and is negative for a lower power factor.
+
+Compared with a single-phase line carrying the same power at the same voltage between conductors, with the same loss, length, and power factor, the line current is smaller by $\sqrt3$. Three conductors, each with half the cross-section of one of the two single-phase conductors, then give the same loss, so the three-phase line needs $\dfrac34$ of the conductor material.
+
+Three coils whose axes are $120^\circ$ apart, fed by the three phases with amplitude $B_0$ each, produce at the centre the field
+$$\mathbf{B} = \sum_{k=0}^{2}B_0\cos\!\Big(\omega t-\frac{2\pi k}{3}\Big)\hat{n}_k = \frac32B_0\,(\hat{x}\cos\omega t+\hat{y}\sin\omega t),\qquad \hat{n}_k = \hat{x}\cos\frac{2\pi k}{3}+\hat{y}\sin\frac{2\pi k}{3},$$
+of constant magnitude $\tfrac32B_0$, rotating at $\omega$. The counter-rotating parts of the three alternating fields cancel. A stator winding with $p$ pole pairs gives a field rotating at the synchronous speed
+$$n_s = \frac{60f}{p}\ \text{revolutions per minute},$$
+that is $3000$, $1500$, and $1000$ rpm at $50$ Hz for $p = 1,2,3$. Interchanging two line conductors reverses the phase sequence and the direction of rotation.
+
+- Synchronous motor: a rotor carrying a magnet or a dc winding locks to the rotating field and turns at exactly $n_s$.
+- Induction motor: the rotating field induces currents in a short-circuited rotor, and the force on these currents drags the rotor after the field ([Induction in Moving Conductors](#induction-in-moving-conductors)). The rotor must turn more slowly than the field, at $n = (1-s)\,n_s$ with the slip $s = \dfrac{n_s-n}{n_s}$, typically a few percent at full load, since at $n = n_s$ no emf would be induced. The rotor currents have the frequency $sf$.
+
+>[!EXAMPLE]
+>Three coils, each of impedance $Z = 8+6i\ \Omega$ ($\lvert Z\rvert = 10\ \Omega$, $\cos\varphi = 0.8$ lagging), are connected to a $380$ V, $50$ Hz three-phase supply.
+>1. In star the phase voltage is $\dfrac{380}{\sqrt3} = 219$ V, and $I_{\text{line}} = I_{\text{phase}} = 21.9$ A. Then $P = 3I^2R = 11.6$ kW, $Q = 3I^2X = 8.66$ kvar, and $S = \sqrt3\times380\times21.9 = 14.4$ kVA.
+>2. In delta each coil carries $380$ V: $I_{\text{phase}} = 38.0$ A, $I_{\text{line}} = 65.8$ A, and $P = 34.7$ kW, three times the value in star. Large motors are started in star and switched to delta when up to speed, which limits the starting current to a third.
+>3. Full correction of the star-connected load needs $2.89$ kvar per phase. Capacitors connected in delta carry the line voltage and need $C = \dfrac{2888}{\omega\times380^2} = 64\ \mu$F each; in star they would carry the phase voltage and need three times as much, $191\ \mu$F.
+>4. With the two-wattmeter method in the star connection, $W_1 = 380\times21.9\times\cos(36.9^\circ-30^\circ) = 8.28$ kW and $W_2 = 380\times21.9\times\cos(36.9^\circ+30^\circ) = 3.27$ kW, which add up to $11.6$ kW.
+
+>[!EXAMPLE]
+>A star-connected lighting load on a $220/380$ V supply has resistances $R_A = 22\ \Omega$ and $R_B = R_C = 44\ \Omega$.
+>1. With the neutral, each branch has $220$ V: the currents are $10$ A, $5$ A, and $5$ A, and the neutral carries $\hat{I}_N = 10+5a^2+5a = 5$ A, in phase with $\hat{I}_A$.
+>2. If the neutral breaks, the neutral point of the load moves to $\hat{U}_{N'} = \dfrac{220\,(2+a^2+a)}{4} = 55$ V, in phase with $\hat{U}_A$. Branch $A$ now has $220-55 = 165$ V, and branches $B$ and $C$ have $\lvert220a^2-55\rvert = 252$ V each: the lightly loaded phases are overvolted.
+>3. If branch $A$ is also disconnected, $R_B$ and $R_C$ are in series across the line voltage and each receives $190$ V.
 
 ---
 
@@ -2318,9 +2701,35 @@ Radiation damping of classical motions, from the Larmor formula:
 $$\gamma = \frac{\mu_0e^2\omega_0^2}{6\pi mc} = \omega_0^2\tau,$$
 $\tau$ being the time of the radiation reaction. This is the natural linewidth, $\Delta\lambda = \dfrac{2\pi c}{\omega_0^2}\gamma = \dfrac{4\pi}{3}r_0$ for every line.
 - Electron in a magnetic field: $a = \dfrac{eBv}{m}$ gives $P = \dfrac{\mu_0e^4B^2}{3\pi cm^3}E_k$, so the kinetic energy decays with time constant $\dfrac{3\pi\varepsilon_0m^3c^3}{e^4B^2}$, about $2.6\,\text{s}$ at $1\,\text{T}$.
-- Classical atom: an electron on a circular orbit of radius $r$ about a proton has $E = -\dfrac{e^2}{8\pi\varepsilon_0r}$ and $a = \dfrac{e^2}{4\pi\varepsilon_0mr^2}$, so
-$$\frac{\mathrm{d}r}{\mathrm{d}t} = -\frac43\frac{r_0^2c}{r^2},\qquad t = \frac{a_0^3}{4r_0^2c}\approx1.6\times10^{-11}\,\text{s}$$
-for a start at the Bohr radius $a_0$. The instability of the classical atom is one origin of the [Bohr Atomic Model](quantum-physics.html#bohr-atomic-model).
+
+### Radiative Collapse of the Classical Atom
+
+>[!THEOREM] Classical Radiative Collapse Time
+>According to classical electrodynamics, an electron starting on a circular orbit of radius $a_0$ around a stationary nucleus of charge $Ze$ continuously radiates away its mechanical energy and spirals into the nucleus in a finite time
+>$$\boxed{t = \frac{a_0^3}{4Zr_0^2c}}$$
+>where $r_0 = \dfrac{e^2}{4\pi\varepsilon_0mc^2} = 2.818\times10^{-15}\ \mathrm{m}$ is the classical electron radius of [Field Energy: Self- and Interaction Energy](#field-energy-self-and-interaction-energy). For hydrogen ($Z=1$) starting from the Bohr radius $a_0 = 5.292\times10^{-11}\ \mathrm{m}$, this gives $t \approx 1.56\times10^{-11}\ \mathrm{s}$.
+
+>[!PROOF]
+>On an instantaneous circular orbit of radius $r$, Coulomb attraction provides the centripetal acceleration $a = v^2/r$:
+>$$ma = \frac{mv^2}{r} = \frac{Ze^2}{4\pi\varepsilon_0 r^2}\;\Longrightarrow\; a = \frac{Ze^2}{4\pi\varepsilon_0 m r^2} = \frac{Zc^2r_0}{r^2},\qquad v = c\sqrt{\frac{Zr_0}{r}}.$$
+>Its total mechanical energy is
+>$$E = \frac12mv^2 - \frac{Ze^2}{4\pi\varepsilon_0 r} = -\frac{Ze^2}{8\pi\varepsilon_0 r} = -\frac{Zmc^2r_0}{2r}.$$
+>
+>Because the orbiting electron has nonzero centripetal acceleration $a\ne0$, its $1/R$ radiation field in [Liénard–Wiechert Potentials and Radiation](#li-nard-wiechert-potentials-and-radiation) carries strictly positive Poynting flux to infinity. In the nonrelativistic regime ($v\ll c$), the Larmor formula (with $\mu_0 = 1/(\varepsilon_0 c^2)$ and $\dfrac{e^2}{6\pi\varepsilon_0c^3} = \dfrac{2mr_0}{3c}$) gives the radiated power
+>$$P = \frac{\mu_0e^2a^2}{6\pi c} = \frac{e^2a^2}{6\pi\varepsilon_0 c^3} = \frac{2mr_0}{3c}\left(\frac{Zc^2r_0}{r^2}\right)^2 = \frac{2Z^2mc^3r_0^3}{3r^4}.$$
+>
+>Equating the rate of mechanical energy loss to the radiated power, $\dfrac{\mathrm{d}E}{\mathrm{d}t} = -P$, with $\dfrac{\mathrm{d}E}{\mathrm{d}t} = \dfrac{Zmc^2r_0}{2r^2}\dfrac{\mathrm{d}r}{\mathrm{d}t}$, yields
+>$$\frac{Zmc^2r_0}{2r^2}\frac{\mathrm{d}r}{\mathrm{d}t} = -\frac{2Z^2mc^3r_0^3}{3r^4}\;\Longrightarrow\;\boxed{\frac{\mathrm{d}r}{\mathrm{d}t} = -\frac43\frac{Zr_0^2c}{r^2}}.$$
+>
+>To verify the quasi-circular (adiabatic) and nonrelativistic approximations, compare the inward radial speed $|\dot r|$ to the orbital speed $v$:
+>$$\frac{|\dot r|}{v} = \frac43\left(\frac{Zr_0}{r}\right)^{3/2} = \frac43\left(\frac{v}{c}\right)^3.$$
+>For hydrogen at $r = a_0$, $v/c = \alpha \approx 1/137 \ll 1$ and $|\dot r|/v \approx 5.2\times10^{-7} \ll 1$: the electron loses only a tiny fraction $\sim 10^{-6}$ of its energy per revolution and executes $\sim 2\times10^5$ tightly wound quasi-circular turns before collapsing. Both approximations fail only when $r$ shrinks to $r \sim Zr_0 \sim 10^{-15}\ \mathrm{m}$, which alters the total collapse time by a negligible fraction $(r_0/a_0)^3 \sim 10^{-13}$.
+>
+>Separating variables and integrating $r^2\,\mathrm{d}r = -\dfrac43Zr_0^2c\,\mathrm{d}t$ from $r(0)=a_0$ to $r(t)=0$,
+>$$\int_{a_0}^0 r^2\,\mathrm{d}r = -\frac43Zr_0^2c\int_0^t\mathrm{d}t'\;\Longrightarrow\;-\frac{a_0^3}{3} = -\frac43Zr_0^2c\,t\;\Longrightarrow\; t = \frac{a_0^3}{4Zr_0^2c}.$$
+>For hydrogen ($Z=1$), $r_0 = 2.818\times10^{-15}\ \mathrm{m}$ and $a_0 = 5.292\times10^{-11}\ \mathrm{m}$ give $t = 1.56\times10^{-11}\ \mathrm{s}$. $\square$
+
+As $r(t)$ decreases toward zero, the orbital frequency $\omega(r) = c\sqrt{Zr_0/r^3}$—and hence the frequency of the emitted dipole radiation—sweeps continuously upward rather than producing discrete lines. Both this instability and the continuous spectrum are direct classical failures that motivated [Bohr Atomic Model](quantum-physics.html#bohr-atomic-model).
         </script>
     </main>
 

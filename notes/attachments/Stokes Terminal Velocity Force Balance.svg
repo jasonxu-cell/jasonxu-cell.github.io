@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Force Balance on a Sphere at Terminal Velocity</title>
+  <desc id="desc">A falling sphere subject to downward weight and upward buoyancy and Stokes drag.</desc>
+  <defs>
+    <marker id="arrow-red" markerWidth="11" markerHeight="11" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="11" markerHeight="11" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="11" markerHeight="11" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="11" markerHeight="11" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+    <radialGradient id="sphere-fill" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#bfdbfe"/>
+      <stop offset="70%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </radialGradient>
+    <style>
+      .label { font-family: Arial, sans-serif; font-size: 24px; fill: #1e293b; }
+      .small { font-family: Arial, sans-serif; font-size: 20px; fill: #64748b; }
+      .force { font-family: Arial, sans-serif; font-size: 25px; }
+      .weight { stroke: #dc2626; stroke-width: 4; marker-end: url(#arrow-red); }
+      .buoyancy { stroke: #059669; stroke-width: 4; marker-end: url(#arrow-green); }
+      .drag { stroke: #d97706; stroke-width: 4; marker-end: url(#arrow-orange); }
+      .velocity { stroke: #2563eb; stroke-width: 3; stroke-dasharray: 10 7; marker-end: url(#arrow-blue); }
+    </style>
+  </defs>
+
+  <rect width="900" height="700" fill="#ffffff"/>
+  <text x="450" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="30px" font-weight="700" fill="#172033">Terminal Settling of a Sphere</text>
+  <text x="450" y="80" text-anchor="middle" class="small">Constant velocity: zero net force</text>
+
+  <circle cx="450" cy="300" r="88" fill="url(#sphere-fill)" stroke="#2563eb" stroke-width="3"/>
+  <text x="450" y="310" text-anchor="middle" class="label" fill="#ffffff">Sphere</text>
+
+  <path d="M340 270 V105" class="buoyancy"/>
+  <text x="315" y="180" text-anchor="end" class="force" fill="#059669">F_b = ρVg</text>
+  <text x="315" y="210" text-anchor="end" class="small">Buoyancy</text>
+
+  <path d="M560 270 V105" class="drag"/>
+  <text x="590" y="180" class="force" fill="#d97706">F_d = 6πμav_t</text>
+  <text x="590" y="210" class="small">Stokes drag</text>
+
+  <path d="M450 335 V555" class="weight"/>
+  <text x="475" y="455" class="force" fill="#dc2626">W = ρ_sVg</text>
+  <text x="475" y="485" class="small">Weight</text>
+
+  <path d="M660 330 V510" class="velocity"/>
+  <text x="685" y="425" class="force" fill="#2563eb">v_t</text>
+  <text x="685" y="455" class="small">Terminal velocity</text>
+
+  <rect x="185" y="595" width="530" height="66" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="450" y="638" text-anchor="middle" font-family="Arial, sans-serif" font-size="28px" fill="#172033">ρ_sVg = ρVg + 6πμav_t</text>
+</svg>

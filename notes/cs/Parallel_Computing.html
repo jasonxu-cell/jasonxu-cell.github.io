@@ -63,9 +63,167 @@
             </aside>
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
-<h2 id="parallel-computing-todo">Parallel Computing (TODO)</h2>
+<h2 id="parallel-computing">Parallel Computing</h2>
+<p>并行计算把一个问题分成多个可同时执行的部分，再组合各部分的结果。Lab 15 使用 MPI，通过通信开销测量、环形传值、Beale 函数计算和订单处理，练习进程间通信、任务划分与性能分析。</p>
+<h3 id="并行模型与-mpi">并行模型与 MPI</h3>
+<p><strong>并发（concurrency）</strong>强调多个任务在同一时间段内推进；<strong>并行（parallelism）</strong>强调多个任务同时执行。启动多个进程提供了并行执行的条件，实际运行还受 CPU 核数和操作系统调度影响。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>模型</th><th>数据与协作方式</th><th>典型工具</th></tr></thead><tbody><tr><td>共享内存</td><td>多个执行单元访问共享数据，需要处理同步与竞争</td><td>线程、OpenMP</td></tr><tr><td>消息传递</td><td>各进程管理自己的数据，通过消息交换信息</td><td>MPI</td></tr></tbody></table></div>
+<p>MPI（Message Passing Interface）是一套消息传递接口标准，Open MPI 是其实现之一。它既能用于单机多进程，也能用于多节点集群。MPI 还提供共享内存等机制，本实验采用各进程拥有独立地址空间的消息传递用法。</p>
+<p>本实验采用 <strong>SPMD（Single Program, Multiple Data）</strong>：所有进程运行同一个程序，通过自己的 rank 选择数据和分支。它是一种程序组织方式；硬件的指令流、数据流分类见 <a href="computer_organization_and_design.html#computer-hardware">Flynn 分类</a>。</p>
+<h4 id="rank-size-与-communicator">rank、size 与 communicator</h4>
+<ul>
+<li><code>rank</code>：进程在某个通信器中的编号，从 0 开始。</li>
+<li><code>size</code>：该通信器中的进程总数，以下记为 $P$。</li>
+<li><code>communicator</code>：描述进程组及其通信上下文；本实验使用 <code>MPI_COMM_WORLD</code>。</li>
+<li>rank 0 是普通进程，可以被程序指定为任务分发者或结果收集者；本实验中它也参与计算。</li>
+</ul>
+<p>不同进程中同名的 C 变量并不自动共享。例如 rank 0 修改 <code>value</code>，其他 rank 的 <code>value</code> 不会随之改变，必须通过通信传递。</p>
+<h4 id="c-程序的基本结构">C 程序的基本结构</h4>
+<div class="code-block" data-code-block="0"><div class="code-toolbar"><span class="code-language">C</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-c" data-highlighted="local"><span class="hljs-meta">#include &lt;mpi.h&gt;</span>
+<span class="hljs-meta">#include &lt;stdio.h&gt;</span>
+
+<span class="hljs-type">int</span> main(<span class="hljs-type">int</span> argc, <span class="hljs-type">char</span> **argv) {
+    MPI_Init(&amp;argc, &amp;argv);
+
+    <span class="hljs-type">int</span> rank, <span class="hljs-built_in">size</span>;
+    MPI_Comm_rank(MPI_COMM_WORLD, &amp;rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &amp;<span class="hljs-built_in">size</span>);
+
+    printf(<span class="hljs-string">&quot;rank %d of %d\n&quot;</span>, rank, <span class="hljs-built_in">size</span>);
+
+    MPI_Finalize();
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}</code></pre></div>
+<div class="code-block" data-code-block="1"><div class="code-toolbar"><span class="code-language">BASH</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-bash" data-highlighted="local">mpicc <span class="hljs-meta">-O2</span> -std=c11 <span class="hljs-meta">-Wall</span> <span class="hljs-meta">-Wextra</span> program.c <span class="hljs-meta">-o</span> program
+mpiexec <span class="hljs-meta">-n</span> <span class="hljs-number">4</span> ./program</code></pre></div>
+<p><code>mpicc</code> 是编译器包装器，负责补充 MPI 所需的头文件、库等选项；<code>mpiexec -n 4</code> 启动 4 个进程。多个进程同时输出时，终端中的行顺序不一定按 rank 排列。</p>
+<h3 id="点对点通信">点对点通信</h3>
+<div class="code-block" data-code-block="2"><div class="code-toolbar"><span class="code-language">C</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-c" data-highlighted="local">MPI_Send(buffer, count, datatype, destination, tag, communicator);
+MPI_Recv(buffer, count, datatype, source, tag, communicator,
+         MPI_STATUS_IGNORE);</code></pre></div>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>参数</th><th>含义与注意点</th></tr></thead><tbody><tr><td><code>buffer</code></td><td>发送数据或接收数据的内存地址</td></tr><tr><td><code>count</code></td><td>数据类型元素的个数；使用 <code>MPI_BYTE</code> 时可直接按字节计</td></tr><tr><td><code>datatype</code></td><td>与实际缓冲区匹配，如 <code>MPI_INT</code>、<code>MPI_DOUBLE</code>、<code>MPI_INT64_T</code></td></tr><tr><td><code>source</code> / <code>destination</code></td><td>消息来源或目标的 rank</td></tr><tr><td><code>tag</code></td><td>区分消息用途，例如任务长度、任务数据、计算结果</td></tr><tr><td><code>communicator</code></td><td>限定消息匹配的进程组和通信上下文</td></tr></tbody></table></div>
+<p>接收操作要匹配通信器、来源和标签。发送与接收的数据类型签名需要兼容；接收方的 <code>count</code> 是缓冲区容量，可以大于实际接收元素数，不能小于消息所需容量。需要查询实际长度时，可保留 <code>MPI_Status</code> 并使用 <code>MPI_Get_count</code>。</p>
+<p>本实验的金额使用 C 的 <code>int64_t</code>，传输时对应 <code>MPI_INT64_T</code>。不能仅凭某个平台上两个类型大小相同，就随意替换 MPI 数据类型。<code>count=0</code> 的消息合法，适合空分块；它仍然是一次需要正确匹配的通信。</p>
+<h4 id="阻塞通信与死锁">阻塞通信与死锁</h4>
+<p><code>MPI_Send</code> 是阻塞的标准模式发送。它返回时，发送缓冲区可以安全重用，但不能由此断定接收进程已完成 <code>MPI_Recv</code>。实现可能使用内部缓冲，程序不能依赖一定存在缓冲来保证正确性。<code>MPI_Recv</code> 返回时，收到的数据已写入接收缓冲区。<a href="https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node67.htm" target="_blank" rel="noopener noreferrer">MPI 通信模式标准</a></p>
+<p>如果两个进程都先执行阻塞发送，再执行接收，消息较大或无法缓冲时就可能互相等待。Lab 15 的 ping-pong 使用互补顺序：</p>
+<div class="code-block" data-code-block="3"><div class="code-toolbar"><span class="code-language">MERMAID</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-mermaid">sequenceDiagram
+    participant R0 as rank 0
+    participant R1 as rank 1
+    loop R 次往返
+        R0-&gt;&gt;R1: MPI_Send / MPI_Recv
+        R1-&gt;&gt;R0: MPI_Send / MPI_Recv
+    end</code></pre></div>
+<p>rank 0 先发送后接收，rank 1 先接收后发送，因此双方可以依次推进。一般的双向交换也可考虑 <code>MPI_Sendrecv</code>。单进程配置应单独处理，避免没有匹配接收的阻塞式自发送。</p>
+<h3 id="环形传值与计算依赖">环形传值与计算依赖</h3>
+<p>Lab 15 第 2 题的路径为：</p>
+<div class="code-block" data-code-block="4"><div class="code-toolbar"><span class="code-language">TEXT</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-plaintext" data-highlighted="local">rank 0 → rank 1 → … → rank P−1 → rank 0</code></pre></div>
+<p>rank 0 生成初始数 $a_0$；每个非零 rank 接收后加 10，再发给下一个进程。因此：</p>
+<p>$$ a_{\mathrm{final}}=a_0+10(P-1). $$</p>
+<p>rank 0 只负责初始发送和最终接收，不再额外加 10。$P=1$ 时没有非零 rank，结果保持为 $a_0$。</p>
+<p>虽然所有进程都参与，后一个进程必须等待前一个进程的结果，累加链具有顺序依赖。这类程序适合学习通信与依赖关系，不能仅凭进程数增加就期待加速。</p>
+<h3 id="数据分解与负载均衡">数据分解与负载均衡</h3>
+<h4 id="商与余数分块">商与余数分块</h4>
+<p>把 $N$ 项任务分给 $P$ 个进程，令：</p>
+<p>$$ q=\left\lfloor\frac NP\right\rfloor,\qquad r=N\bmod P. $$</p>
+<p>编号为 $k$ 的进程分配到：</p>
+<p>$$ n_k=q+\begin{cases}1,&amp;k&lt;r,\\0,&amp;k\ge r,\end{cases} \qquad b_k=kq+\min(k,r). $$</p>
+<p>其中 $n_k$ 是任务数量，$b_k$ 是从 0 开始的全局起始下标。对应的 C 写法：</p>
+<div class="code-block" data-code-block="5"><div class="code-toolbar"><span class="code-language">C</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-c" data-highlighted="local"><span class="hljs-type">int</span> base = N / <span class="hljs-built_in">size</span>;
+<span class="hljs-type">int</span> remainder = N % <span class="hljs-built_in">size</span>;
+<span class="hljs-type">int</span> local_count = base + (rank &lt; remainder);
+<span class="hljs-type">int</span> offset = rank * base + (rank &lt; remainder ? rank : remainder);</code></pre></div>
+<p>这样每项任务恰好分配一次，各进程的任务数量最多相差 1。$P&gt;N$ 时部分进程分到 0 项，仍须按程序约定参与通信。空数组可以分配至少一个占位元素，再用 <code>count=0</code> 传输，避免无效指针运算。</p>
+<p>任务数量均衡并不总能保证时间均衡；如果每项任务的计算成本差异很大，还需要考虑按成本分配或动态调度。本实验每个网格点、每笔订单的成本相近，适合静态分块。</p>
+<h4 id="二维数组按行划分">二维数组按行划分</h4>
+<p>Beale 函数为：</p>
+<p>$$ f(x,y)=(1.5-x+xy)^2+(2.25-x+xy^2)^2+(2.625-x+xy^3)^2. $$</p>
+<p>$x,y\in[-4.5,4.5]$，步长 0.1，两端都包含，因此每个方向有：</p>
+<p>$$ n=\frac{4.5-(-4.5)}{0.1}+1=91 $$</p>
+<p>个点，共 $91\times91=8281$ 点。使用整数下标构造坐标 <code>x = -4.5 + j / 10.0</code>，可避免用浮点数反复累加来控制循环终点。</p>
+<p>规定 <code>F[i,j] = f(x_j,y_i)</code>，按 $y$ 的连续行划分。C 行主序数组的一行连续存储，第 $i$ 行、第 $j$ 列的线性下标为 <code>i*nx+j</code>，一个完整行块也连续存储，适合一次发送。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>rank（P=4）</th><th>起始行</th><th>行数</th><th>点数</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>23</td><td>2093</td></tr><tr><td>1</td><td>23</td><td>23</td><td>2093</td></tr><tr><td>2</td><td>46</td><td>23</td><td>2093</td></tr><tr><td>3</td><td>69</td><td>22</td><td>2002</td></tr></tbody></table></div>
+<p>各进程独立计算本地行块。rank 0 将自己的结果复制到完整数组，再按各 rank 的起始行和行数接收，其接收位置为 <code>global + first_row*nx</code>，元素数量为 <code>local_rows*nx</code>。</p>
+<h4 id="分发-计算与收集">分发、计算与收集</h4>
+<p>独立订单处理采用同样的分块公式。rank 0 分发输入，各 rank（包括 0）计算自己的分块，最后由 rank 0 收集结果。Beale 函数的输入坐标可由下标直接生成，因此只需收集输出，不必先发送整个坐标数组。</p>
+<p>任务能独立计算，不代表整个程序没有通信成本。若输入和输出都集中在 rank 0，它仍承担集中分发、回收及数据复制的工作。</p>
+<p>常用集合通信可用来表达一些整体操作：</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>接口</th><th>用途</th></tr></thead><tbody><tr><td><code>MPI_Bcast</code></td><td>将一个 root 上的数据广播给全体进程，如统一校验状态</td></tr><tr><td><code>MPI_Gather</code></td><td>从每个进程收集相同数量的元素，如每个 rank 的一个耗时值</td></tr><tr><td><code>MPI_Reduce</code></td><td>归约到 root，如求和或取最大值</td></tr><tr><td><code>MPI_Gatherv</code> / <code>MPI_Scatterv</code></td><td>扩展：处理各进程收发数量不同的收集或分发</td></tr></tbody></table></div>
+<p>同一通信器中的参与进程必须按一致的顺序调用相应的集合通信。Lab 15 的数组结果收集明确要求使用 <code>MPI_Send</code> / <code>MPI_Recv</code>，实现时应遵守该约束。</p>
+<h3 id="并行程序的正确性验证">并行程序的正确性验证</h3>
+<p>并行程序需要同时验证计算结果、任务覆盖和通信流程，程序正常退出并不足以证明结果正确。</p>
+<h4 id="数组计算">数组计算</h4>
+<ol>
+<li>用串行实现逐点计算参考值。</li>
+<li>检查每个全局网格点恰好归属于一个子域，没有遗漏或重叠。</li>
+<li>检查子域拼接值与收集到的完整数组相同。</li>
+<li>对浮点参考值采用绝对误差和相对误差联合判断：</li>
+</ol>
+<p>$$ |a-b|\le\mathrm{atol}+\mathrm{rtol}|b|. $$</p>
+<p>不同语言、编译器优化和表达式求值方式可能带来微小浮点差异。Lab 15 中，MPI 结果与同一 C 公式的串行参考差为 0；与独立 NumPy 参考的最大绝对差约为 $5.82\times10^{-11}$，最大缩放误差约为 $9.99\times10^{-16}$。这里缩放误差使用 $|a-b|/\max(1,|b|)$，用于同时处理零附近和大数值。</p>
+<p>Beale 函数的网格最小值为 $f(3,0.5)=0$，可以作为额外的已知点检查。</p>
+<h4 id="订单处理">订单处理</h4>
+<p>金额用整数“分”表示，避免浮点金额的舍入歧义。对原始小计 $s\ge0$：</p>
+<p>$$ d(s)=\begin{cases}\lfloor s/10\rfloor,&amp;s\ge10000,\\0,&amp;s&lt;10000,\end{cases} \qquad h(s)=\begin{cases}800,&amp;s&lt;5000,\\0,&amp;s\ge5000,\end{cases} $$</p>
+<p>$$ \mathrm{payable}=s-d(s)+h(s). $$</p>
+<p>折扣和运费都按<strong>原始小计</strong>判断。“折扣金额向下取整”要求先求折扣，再从小计扣除。例如 10009 分折扣 1000 分，应付 9009 分；直接对 $0.9s$ 向下取整会得到另一结果。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>原始小计 / 分</th><th>折扣 / 分</th><th>运费 / 分</th><th>应付 / 分</th></tr></thead><tbody><tr><td>4999</td><td>0</td><td>800</td><td>5799</td></tr><tr><td>5000</td><td>0</td><td>0</td><td>5000</td></tr><tr><td>9999</td><td>0</td><td>0</td><td>9999</td></tr><tr><td>10000</td><td>1000</td><td>0</td><td>9000</td></tr><tr><td>10009</td><td>1000</td><td>0</td><td>9009</td></tr></tbody></table></div>
+<p>每笔订单都与独立的串行参考逐字段比较，使用唯一 ID 和 <code>seen</code> 数组检查遗漏、重复、非法 ID，再比较总金额。仅比较总金额可能掩盖不同订单之间互相抵消的错误。</p>
+<p>测试应覆盖 $P=1$、$N\bmod P\ne0$、$N&lt;P$ 和空输入。固定随机种子，并让 rank 0 生成与进程数无关的完整输入，保证不同配置比较的是同一批数据。批量计时还要确认实际计算没有被编译器合并或删除。</p>
+<h3 id="通信开销与可靠计时">通信开销与可靠计时</h3>
+<h4 id="pingpong-从往返时间估计单程开销">Ping-pong：从往返时间估计单程开销</h4>
+<p>两个进程完成 $R$ 次往返，由 rank 0 记录总时间 $\Delta t$：</p>
+<p>$$ t_{\mathrm{RTT}}=\frac{\Delta t}{R},\qquad t_{\mathrm{oneway}}\approx\frac{\Delta t}{2R}. $$</p>
+<p>后者是两个方向均分后的单程估计，包含 MPI 软件、数据复制、同步等开销，不能解释为单独测得的物理链路传播时间。</p>
+<p>若每条消息的有效载荷是 $m$ 字节，则往返共传输 $2m$ 字节，有效带宽为：</p>
+<p>$$ B_{\mathrm{eff}}=\frac{2m}{t_{\mathrm{RTT}}}. $$</p>
+<p>简单的延迟—带宽模型写为 $t(m)\approx\alpha+\beta m$：$\alpha$ 是固定启动开销，$\beta$ 是每字节传输成本。小消息较受 $\alpha$ 影响，大消息更能体现数据传输成本；不同消息协议和缓存状态可能使实测曲线偏离这条直线。零字节消息可用于观察不含有效载荷时的控制开销。</p>
+<h4 id="mpiwtime-与多进程计时">MPI_Wtime 与多进程计时</h4>
+<p><code>MPI_Wtime()</code> 返回调用进程的墙钟时间，时间原点在不同进程间不保证一致。因此，应该在<strong>同一 rank 内作时间差</strong>，不能直接用 rank 1 的结束时间减去 rank 0 的开始时间。<a href="https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man3/MPI_Wtime.3.html" target="_blank" rel="noopener noreferrer">MPI_Wtime 文档</a></p>
+<div class="code-block" data-code-block="6"><div class="code-toolbar"><span class="code-language">C</span><div class="code-actions"><button type="button" class="code-copy">Copy</button><button type="button" class="code-toggle" aria-expanded="true">Collapse</button></div></div><pre><code class="hljs language-c" data-highlighted="local">MPI_Barrier(MPI_COMM_WORLD);
+<span class="hljs-type">double</span> start = MPI_Wtime();
+
+<span class="hljs-comment">/* 所有进程：执行待测的分发、计算和收集 */</span>
+
+<span class="hljs-type">double</span> local_elapsed = MPI_Wtime() - start;
+<span class="hljs-type">double</span> maximum_elapsed;
+MPI_Reduce(&amp;local_elapsed, &amp;maximum_elapsed, <span class="hljs-number">1</span>, MPI_DOUBLE,
+           MPI_MAX, <span class="hljs-number">0</span>, MPI_COMM_WORLD);</code></pre></div>
+<p><code>MPI_Barrier</code> 保证参与进程都已进入屏障后，才允许任何进程返回；它不校准时钟，也不保证所有进程同时返回。取各 rank 本地耗时的最大值，是对整体完成耗时的常用估计，应明确称为“最大本地耗时”，而非严格的跨进程全局时间跨度。上例的屏障和计时归约本身均在计时区间之外。<a href="https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man3/MPI_Reduce.3.html" target="_blank" rel="noopener noreferrer">MPI_Reduce 文档</a></p>
+<p>测量时应做到：</p>
+<ul>
+<li><strong>先预热，再计时</strong>：减小初始化、缺页和缓存初始状态的影响。</li>
+<li><strong>明确时间边界</strong>：包含哪些通信、是否包含内存分配、文件输出和进程启动，都要记录。</li>
+<li><strong>重复测量</strong>：本实验每个配置正式测量 5 次，报告中位数并保留原始数据。</li>
+<li><strong>处理计时分辨率</strong>：通过 <code>MPI_Wtick()</code> 了解计时器分辨率；极短任务可连续执行 $K$ 次完整工作，再用总时间除以 $K$。</li>
+<li><strong>控制比较条件</strong>：固定输入、编译优化和计时范围，避免同时运行其他基准。</li>
+</ul>
+<p>批量平均得到的每次耗时可以小于计时器分辨率，因为实际测量的是较长的批次总时间。它描述重复执行下的平均成本，不能当成一次孤立运行的精确延迟。</p>
+<h3 id="加速比-效率与扩展性">加速比、效率与扩展性</h3>
+<p>给定相同问题规模，定义：</p>
+<p>$$ S(P)=\frac{T(1)}{T(P)},\qquad E(P)=\frac{S(P)}P. $$</p>
+<p>$S(P)$ 是加速比，$E(P)$ 是并行效率。理想情况下 $S(P)=P$；若 $S(P)&lt;1$，表示当前多进程实现比所选单进程基准更慢。</p>
+<p>必须说明 $T(1)$ 的含义：可以使用同一 MPI 实现的单进程耗时，也可以使用可比的普通串行实现耗时，但同一张表不能悄悄更换基准。Lab 15 使用 $T_{\mathrm{MPI}}(1)/T_{\mathrm{MPI}}(P)$；串行参考还做结果构造与总额累加，其计时单独列出。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>扩展方式</th><th>改变进程数时保持什么不变</th><th>观察重点</th></tr></thead><tbody><tr><td>强扩展（strong scaling）</td><td>总问题规模 $N$</td><td>固定任务能否更快完成</td></tr><tr><td>弱扩展（weak scaling）</td><td>每进程任务量 $N/P$ 近似不变</td><td>更大问题能否维持近似耗时</td></tr></tbody></table></div>
+<p>本实验分别固定 17、100003 笔订单，再改变进程数，属于两组强扩展观察；仅仅测试两个规模并不构成弱扩展实验。</p>
+<h4 id="串行部分与通信限制">串行部分与通信限制</h4>
+<p>若单进程工作中串行时间比例为 $f$，并行部分能够理想均分，忽略新增通信等成本，则 Amdahl 定律给出：</p>
+<p>$$ S(P)=\frac{1}{f+(1-f)/P},\qquad \lim_{P\to\infty}S(P)=\frac1f\quad(f&gt;0). $$</p>
+<p>实际运行还要考虑通信、同步和负载不均衡，可粗略分解为：</p>
+<p>$$ T(P)\approx T_{\mathrm{serial}}+\frac{T_{\mathrm{parallel}}}{P} +T_{\mathrm{communication}}(P)+T_{\mathrm{synchronization}}(P) +T_{\mathrm{imbalance}}(P). $$</p>
+<p>对很轻的单项计算，增加进程所增加的开销可能超过节省的计算时间。集中在 rank 0 的数据收发也可能成为瓶颈。</p>
+<h3 id="lab-15-的实测结论">Lab 15 的实测结论</h3>
+<p>测量环境为同一台 macOS ARM64 电脑、Open MPI 5.0.11、C 编译优化 <code>-O2</code>。以下时间包含任务分发、计算和收集，排除数据生成、分配、验证、输出、进程启动及计时归约。每种配置取 5 个样本的中位数；17 笔订单每个样本批量执行 1000 次后折算，100003 笔每个样本执行 1 次。</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>订单数 N</th><th>进程数 P</th><th>中位耗时 / μs</th><th>加速比 $T(1)/T(P)$</th></tr></thead><tbody><tr><td>17</td><td>1</td><td>0.046</td><td>1.000</td></tr><tr><td>17</td><td>2</td><td>0.377</td><td>0.122</td></tr><tr><td>17</td><td>4</td><td>0.499</td><td>0.092</td></tr><tr><td>100003</td><td>1</td><td>203</td><td>1.000</td></tr><tr><td>100003</td><td>2</td><td>232</td><td>0.875</td></tr><tr><td>100003</td><td>4</td><td>265</td><td>0.766</td></tr></tbody></table></div>
+<p>两种规模下，多进程都没有取得加速。每笔订单只有少量整数运算，计算成本很低，而消息匹配、数据复制和集中收发仍有成本。这个结果说明：<strong>独立任务容易拆分，但是否值得并行取决于计算量与通信量的比例。</strong></p>
+<p>Ping-pong 中，零字节消息的估计单程耗时约 0.073 μs，1 MiB 消息约 21.38 μs。这些是同机进程间的批量测量值，不能直接推广到多节点网络。</p>
+<p>Beale 函数的各 rank 子图、汇总图和串行参考图使用相同色标及范围。比较多个子域时若分别自动缩放色标，相同颜色就可能代表不同数值，容易造成误读。图件采用 symlog 显示零附近及较大函数值，数值验证仍基于原始数据。</p>
+<p>完整实现与原始数据见 Lab 15 实验报告 和 运行说明。</p>
+<h3 id="常见问题排查">常见问题排查</h3>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>现象</th><th>优先检查</th></tr></thead><tbody><tr><td>程序挂起</td><td>是否存在循环等待；source、tag、comm 是否匹配；集合通信调用是否一致</td></tr><tr><td>单进程配置挂起</td><td>是否进行了没有匹配接收的阻塞式自发送</td></tr><tr><td>数组少点或重复</td><td>余数分配、全局偏移、接收元素数和二维索引是否正确</td></tr><tr><td>金额在边界出错</td><td>是否按原始小计判断；是否对折扣金额向下取整</td></tr><tr><td>总额正确但逐单错误</td><td>是否按唯一 ID 验证每条结果，是否检查遗漏和重复</td></tr><tr><td>极短任务耗时为 0</td><td>是否需要批量计时，是否保留了真实计算</td></tr><tr><td>多进程更慢</td><td>计算是否太轻；通信、同步和集中收发成本是否占主导</td></tr></tbody></table></div>
+<p>通信匹配和接收缓冲区容量的细节可查 <a href="https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man3/MPI_Recv.3.html" target="_blank" rel="noopener noreferrer">MPI_Recv 文档</a>。</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"parallel-computing-todo","level":1,"text":"Parallel Computing (TODO)"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"parallel-computing","level":1,"text":"Parallel Computing"},{"id":"并行模型与-mpi","level":2,"text":"并行模型与 MPI"},{"id":"rank-size-与-communicator","level":3,"text":"rank、size 与 communicator"},{"id":"c-程序的基本结构","level":3,"text":"C 程序的基本结构"},{"id":"点对点通信","level":2,"text":"点对点通信"},{"id":"阻塞通信与死锁","level":3,"text":"阻塞通信与死锁"},{"id":"环形传值与计算依赖","level":2,"text":"环形传值与计算依赖"},{"id":"数据分解与负载均衡","level":2,"text":"数据分解与负载均衡"},{"id":"商与余数分块","level":3,"text":"商与余数分块"},{"id":"二维数组按行划分","level":3,"text":"二维数组按行划分"},{"id":"分发-计算与收集","level":3,"text":"分发、计算与收集"},{"id":"并行程序的正确性验证","level":2,"text":"并行程序的正确性验证"},{"id":"数组计算","level":3,"text":"数组计算"},{"id":"订单处理","level":3,"text":"订单处理"},{"id":"通信开销与可靠计时","level":2,"text":"通信开销与可靠计时"},{"id":"pingpong-从往返时间估计单程开销","level":3,"text":"Ping-pong：从往返时间估计单程开销"},{"id":"mpiwtime-与多进程计时","level":3,"text":"MPIWtime 与多进程计时"},{"id":"加速比-效率与扩展性","level":2,"text":"加速比、效率与扩展性"},{"id":"串行部分与通信限制","level":3,"text":"串行部分与通信限制"},{"id":"lab-15-的实测结论","level":2,"text":"Lab 15 的实测结论"},{"id":"常见问题排查","level":2,"text":"常见问题排查"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -79,7 +237,359 @@
         </section>
 
         <script type="text/plain" id="article-markdown">
-# Parallel Computing (TODO)
+# Parallel Computing
+
+并行计算把一个问题分成多个可同时执行的部分，再组合各部分的结果。Lab 15 使用 MPI，通过通信开销测量、环形传值、Beale 函数计算和订单处理，练习进程间通信、任务划分与性能分析。
+
+## 并行模型与 MPI
+
+**并发（concurrency）**强调多个任务在同一时间段内推进；**并行（parallelism）**强调多个任务同时执行。启动多个进程提供了并行执行的条件，实际运行还受 CPU 核数和操作系统调度影响。
+
+| 模型 | 数据与协作方式 | 典型工具 |
+| --- | --- | --- |
+| 共享内存 | 多个执行单元访问共享数据，需要处理同步与竞争 | 线程、OpenMP |
+| 消息传递 | 各进程管理自己的数据，通过消息交换信息 | MPI |
+
+MPI（Message Passing Interface）是一套消息传递接口标准，Open MPI 是其实现之一。它既能用于单机多进程，也能用于多节点集群。MPI 还提供共享内存等机制，本实验采用各进程拥有独立地址空间的消息传递用法。
+
+本实验采用 **SPMD（Single Program, Multiple Data）**：所有进程运行同一个程序，通过自己的 rank 选择数据和分支。它是一种程序组织方式；硬件的指令流、数据流分类见 [Flynn 分类](computer_organization_and_design.html#computer-hardware)。
+
+### rank、size 与 communicator
+
+- `rank`：进程在某个通信器中的编号，从 0 开始。
+- `size`：该通信器中的进程总数，以下记为 $P$。
+- `communicator`：描述进程组及其通信上下文；本实验使用 `MPI_COMM_WORLD`。
+- rank 0 是普通进程，可以被程序指定为任务分发者或结果收集者；本实验中它也参与计算。
+
+不同进程中同名的 C 变量并不自动共享。例如 rank 0 修改 `value`，其他 rank 的 `value` 不会随之改变，必须通过通信传递。
+
+### C 程序的基本结构
+
+```c
+#include <mpi.h>
+#include <stdio.h>
+
+int main(int argc, char **argv) {
+    MPI_Init(&argc, &argv);
+
+    int rank, size;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &size);
+
+    printf("rank %d of %d\n", rank, size);
+
+    MPI_Finalize();
+    return 0;
+}
+```
+
+```bash
+mpicc -O2 -std=c11 -Wall -Wextra program.c -o program
+mpiexec -n 4 ./program
+```
+
+`mpicc` 是编译器包装器，负责补充 MPI 所需的头文件、库等选项；`mpiexec -n 4` 启动 4 个进程。多个进程同时输出时，终端中的行顺序不一定按 rank 排列。
+
+## 点对点通信
+
+```c
+MPI_Send(buffer, count, datatype, destination, tag, communicator);
+MPI_Recv(buffer, count, datatype, source, tag, communicator,
+         MPI_STATUS_IGNORE);
+```
+
+| 参数 | 含义与注意点 |
+| --- | --- |
+| `buffer` | 发送数据或接收数据的内存地址 |
+| `count` | 数据类型元素的个数；使用 `MPI_BYTE` 时可直接按字节计 |
+| `datatype` | 与实际缓冲区匹配，如 `MPI_INT`、`MPI_DOUBLE`、`MPI_INT64_T` |
+| `source` / `destination` | 消息来源或目标的 rank |
+| `tag` | 区分消息用途，例如任务长度、任务数据、计算结果 |
+| `communicator` | 限定消息匹配的进程组和通信上下文 |
+
+接收操作要匹配通信器、来源和标签。发送与接收的数据类型签名需要兼容；接收方的 `count` 是缓冲区容量，可以大于实际接收元素数，不能小于消息所需容量。需要查询实际长度时，可保留 `MPI_Status` 并使用 `MPI_Get_count`。
+
+本实验的金额使用 C 的 `int64_t`，传输时对应 `MPI_INT64_T`。不能仅凭某个平台上两个类型大小相同，就随意替换 MPI 数据类型。`count=0` 的消息合法，适合空分块；它仍然是一次需要正确匹配的通信。
+
+### 阻塞通信与死锁
+
+`MPI_Send` 是阻塞的标准模式发送。它返回时，发送缓冲区可以安全重用，但不能由此断定接收进程已完成 `MPI_Recv`。实现可能使用内部缓冲，程序不能依赖一定存在缓冲来保证正确性。`MPI_Recv` 返回时，收到的数据已写入接收缓冲区。[MPI 通信模式标准](https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report/node67.htm)
+
+如果两个进程都先执行阻塞发送，再执行接收，消息较大或无法缓冲时就可能互相等待。Lab 15 的 ping-pong 使用互补顺序：
+
+```mermaid
+sequenceDiagram
+    participant R0 as rank 0
+    participant R1 as rank 1
+    loop R 次往返
+        R0->>R1: MPI_Send / MPI_Recv
+        R1->>R0: MPI_Send / MPI_Recv
+    end
+```
+
+rank 0 先发送后接收，rank 1 先接收后发送，因此双方可以依次推进。一般的双向交换也可考虑 `MPI_Sendrecv`。单进程配置应单独处理，避免没有匹配接收的阻塞式自发送。
+
+## 环形传值与计算依赖
+
+Lab 15 第 2 题的路径为：
+
+```text
+rank 0 → rank 1 → … → rank P−1 → rank 0
+```
+
+rank 0 生成初始数 $a_0$；每个非零 rank 接收后加 10，再发给下一个进程。因此：
+
+$$
+a_{\mathrm{final}}=a_0+10(P-1).
+$$
+
+rank 0 只负责初始发送和最终接收，不再额外加 10。$P=1$ 时没有非零 rank，结果保持为 $a_0$。
+
+虽然所有进程都参与，后一个进程必须等待前一个进程的结果，累加链具有顺序依赖。这类程序适合学习通信与依赖关系，不能仅凭进程数增加就期待加速。
+
+## 数据分解与负载均衡
+
+### 商与余数分块
+
+把 $N$ 项任务分给 $P$ 个进程，令：
+
+$$
+q=\left\lfloor\frac NP\right\rfloor,\qquad r=N\bmod P.
+$$
+
+编号为 $k$ 的进程分配到：
+
+$$
+n_k=q+\begin{cases}1,&k<r,\\0,&k\ge r,\end{cases}
+\qquad
+b_k=kq+\min(k,r).
+$$
+
+其中 $n_k$ 是任务数量，$b_k$ 是从 0 开始的全局起始下标。对应的 C 写法：
+
+```c
+int base = N / size;
+int remainder = N % size;
+int local_count = base + (rank < remainder);
+int offset = rank * base + (rank < remainder ? rank : remainder);
+```
+
+这样每项任务恰好分配一次，各进程的任务数量最多相差 1。$P>N$ 时部分进程分到 0 项，仍须按程序约定参与通信。空数组可以分配至少一个占位元素，再用 `count=0` 传输，避免无效指针运算。
+
+任务数量均衡并不总能保证时间均衡；如果每项任务的计算成本差异很大，还需要考虑按成本分配或动态调度。本实验每个网格点、每笔订单的成本相近，适合静态分块。
+
+### 二维数组按行划分
+
+Beale 函数为：
+
+$$
+f(x,y)=(1.5-x+xy)^2+(2.25-x+xy^2)^2+(2.625-x+xy^3)^2.
+$$
+
+$x,y\in[-4.5,4.5]$，步长 0.1，两端都包含，因此每个方向有：
+
+$$
+n=\frac{4.5-(-4.5)}{0.1}+1=91
+$$
+
+个点，共 $91\times91=8281$ 点。使用整数下标构造坐标 `x = -4.5 + j / 10.0`，可避免用浮点数反复累加来控制循环终点。
+
+规定 `F[i,j] = f(x_j,y_i)`，按 $y$ 的连续行划分。C 行主序数组的一行连续存储，第 $i$ 行、第 $j$ 列的线性下标为 `i*nx+j`，一个完整行块也连续存储，适合一次发送。
+
+| rank（P=4） | 起始行 | 行数 | 点数 |
+| --- | --- | --- | --- |
+| 0 | 0 | 23 | 2093 |
+| 1 | 23 | 23 | 2093 |
+| 2 | 46 | 23 | 2093 |
+| 3 | 69 | 22 | 2002 |
+
+各进程独立计算本地行块。rank 0 将自己的结果复制到完整数组，再按各 rank 的起始行和行数接收，其接收位置为 `global + first_row*nx`，元素数量为 `local_rows*nx`。
+
+### 分发、计算与收集
+
+独立订单处理采用同样的分块公式。rank 0 分发输入，各 rank（包括 0）计算自己的分块，最后由 rank 0 收集结果。Beale 函数的输入坐标可由下标直接生成，因此只需收集输出，不必先发送整个坐标数组。
+
+任务能独立计算，不代表整个程序没有通信成本。若输入和输出都集中在 rank 0，它仍承担集中分发、回收及数据复制的工作。
+
+常用集合通信可用来表达一些整体操作：
+
+| 接口 | 用途 |
+| --- | --- |
+| `MPI_Bcast` | 将一个 root 上的数据广播给全体进程，如统一校验状态 |
+| `MPI_Gather` | 从每个进程收集相同数量的元素，如每个 rank 的一个耗时值 |
+| `MPI_Reduce` | 归约到 root，如求和或取最大值 |
+| `MPI_Gatherv` / `MPI_Scatterv` | 扩展：处理各进程收发数量不同的收集或分发 |
+
+同一通信器中的参与进程必须按一致的顺序调用相应的集合通信。Lab 15 的数组结果收集明确要求使用 `MPI_Send` / `MPI_Recv`，实现时应遵守该约束。
+
+## 并行程序的正确性验证
+
+并行程序需要同时验证计算结果、任务覆盖和通信流程，程序正常退出并不足以证明结果正确。
+
+### 数组计算
+
+1. 用串行实现逐点计算参考值。
+2. 检查每个全局网格点恰好归属于一个子域，没有遗漏或重叠。
+3. 检查子域拼接值与收集到的完整数组相同。
+4. 对浮点参考值采用绝对误差和相对误差联合判断：
+
+$$
+|a-b|\le\mathrm{atol}+\mathrm{rtol}|b|.
+$$
+
+不同语言、编译器优化和表达式求值方式可能带来微小浮点差异。Lab 15 中，MPI 结果与同一 C 公式的串行参考差为 0；与独立 NumPy 参考的最大绝对差约为 $5.82\times10^{-11}$，最大缩放误差约为 $9.99\times10^{-16}$。这里缩放误差使用 $|a-b|/\max(1,|b|)$，用于同时处理零附近和大数值。
+
+Beale 函数的网格最小值为 $f(3,0.5)=0$，可以作为额外的已知点检查。
+
+### 订单处理
+
+金额用整数“分”表示，避免浮点金额的舍入歧义。对原始小计 $s\ge0$：
+
+$$
+d(s)=\begin{cases}\lfloor s/10\rfloor,&s\ge10000,\\0,&s<10000,\end{cases}
+\qquad
+h(s)=\begin{cases}800,&s<5000,\\0,&s\ge5000,\end{cases}
+$$
+
+$$
+\mathrm{payable}=s-d(s)+h(s).
+$$
+
+折扣和运费都按**原始小计**判断。“折扣金额向下取整”要求先求折扣，再从小计扣除。例如 10009 分折扣 1000 分，应付 9009 分；直接对 $0.9s$ 向下取整会得到另一结果。
+
+| 原始小计 / 分 | 折扣 / 分 | 运费 / 分 | 应付 / 分 |
+| --- | --- | --- | --- |
+| 4999 | 0 | 800 | 5799 |
+| 5000 | 0 | 0 | 5000 |
+| 9999 | 0 | 0 | 9999 |
+| 10000 | 1000 | 0 | 9000 |
+| 10009 | 1000 | 0 | 9009 |
+
+每笔订单都与独立的串行参考逐字段比较，使用唯一 ID 和 `seen` 数组检查遗漏、重复、非法 ID，再比较总金额。仅比较总金额可能掩盖不同订单之间互相抵消的错误。
+
+测试应覆盖 $P=1$、$N\bmod P\ne0$、$N<P$ 和空输入。固定随机种子，并让 rank 0 生成与进程数无关的完整输入，保证不同配置比较的是同一批数据。批量计时还要确认实际计算没有被编译器合并或删除。
+
+## 通信开销与可靠计时
+
+### Ping-pong：从往返时间估计单程开销
+
+两个进程完成 $R$ 次往返，由 rank 0 记录总时间 $\Delta t$：
+
+$$
+t_{\mathrm{RTT}}=\frac{\Delta t}{R},\qquad
+t_{\mathrm{oneway}}\approx\frac{\Delta t}{2R}.
+$$
+
+后者是两个方向均分后的单程估计，包含 MPI 软件、数据复制、同步等开销，不能解释为单独测得的物理链路传播时间。
+
+若每条消息的有效载荷是 $m$ 字节，则往返共传输 $2m$ 字节，有效带宽为：
+
+$$
+B_{\mathrm{eff}}=\frac{2m}{t_{\mathrm{RTT}}}.
+$$
+
+简单的延迟—带宽模型写为 $t(m)\approx\alpha+\beta m$：$\alpha$ 是固定启动开销，$\beta$ 是每字节传输成本。小消息较受 $\alpha$ 影响，大消息更能体现数据传输成本；不同消息协议和缓存状态可能使实测曲线偏离这条直线。零字节消息可用于观察不含有效载荷时的控制开销。
+
+### MPI_Wtime 与多进程计时
+
+`MPI_Wtime()` 返回调用进程的墙钟时间，时间原点在不同进程间不保证一致。因此，应该在**同一 rank 内作时间差**，不能直接用 rank 1 的结束时间减去 rank 0 的开始时间。[MPI_Wtime 文档](https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man3/MPI_Wtime.3.html)
+
+```c
+MPI_Barrier(MPI_COMM_WORLD);
+double start = MPI_Wtime();
+
+/* 所有进程：执行待测的分发、计算和收集 */
+
+double local_elapsed = MPI_Wtime() - start;
+double maximum_elapsed;
+MPI_Reduce(&local_elapsed, &maximum_elapsed, 1, MPI_DOUBLE,
+           MPI_MAX, 0, MPI_COMM_WORLD);
+```
+
+`MPI_Barrier` 保证参与进程都已进入屏障后，才允许任何进程返回；它不校准时钟，也不保证所有进程同时返回。取各 rank 本地耗时的最大值，是对整体完成耗时的常用估计，应明确称为“最大本地耗时”，而非严格的跨进程全局时间跨度。上例的屏障和计时归约本身均在计时区间之外。[MPI_Reduce 文档](https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man3/MPI_Reduce.3.html)
+
+测量时应做到：
+
+- **先预热，再计时**：减小初始化、缺页和缓存初始状态的影响。
+- **明确时间边界**：包含哪些通信、是否包含内存分配、文件输出和进程启动，都要记录。
+- **重复测量**：本实验每个配置正式测量 5 次，报告中位数并保留原始数据。
+- **处理计时分辨率**：通过 `MPI_Wtick()` 了解计时器分辨率；极短任务可连续执行 $K$ 次完整工作，再用总时间除以 $K$。
+- **控制比较条件**：固定输入、编译优化和计时范围，避免同时运行其他基准。
+
+批量平均得到的每次耗时可以小于计时器分辨率，因为实际测量的是较长的批次总时间。它描述重复执行下的平均成本，不能当成一次孤立运行的精确延迟。
+
+## 加速比、效率与扩展性
+
+给定相同问题规模，定义：
+
+$$
+S(P)=\frac{T(1)}{T(P)},\qquad E(P)=\frac{S(P)}P.
+$$
+
+$S(P)$ 是加速比，$E(P)$ 是并行效率。理想情况下 $S(P)=P$；若 $S(P)<1$，表示当前多进程实现比所选单进程基准更慢。
+
+必须说明 $T(1)$ 的含义：可以使用同一 MPI 实现的单进程耗时，也可以使用可比的普通串行实现耗时，但同一张表不能悄悄更换基准。Lab 15 使用 $T_{\mathrm{MPI}}(1)/T_{\mathrm{MPI}}(P)$；串行参考还做结果构造与总额累加，其计时单独列出。
+
+| 扩展方式 | 改变进程数时保持什么不变 | 观察重点 |
+| --- | --- | --- |
+| 强扩展（strong scaling） | 总问题规模 $N$ | 固定任务能否更快完成 |
+| 弱扩展（weak scaling） | 每进程任务量 $N/P$ 近似不变 | 更大问题能否维持近似耗时 |
+
+本实验分别固定 17、100003 笔订单，再改变进程数，属于两组强扩展观察；仅仅测试两个规模并不构成弱扩展实验。
+
+### 串行部分与通信限制
+
+若单进程工作中串行时间比例为 $f$，并行部分能够理想均分，忽略新增通信等成本，则 Amdahl 定律给出：
+
+$$
+S(P)=\frac{1}{f+(1-f)/P},\qquad
+\lim_{P\to\infty}S(P)=\frac1f\quad(f>0).
+$$
+
+实际运行还要考虑通信、同步和负载不均衡，可粗略分解为：
+
+$$
+T(P)\approx T_{\mathrm{serial}}+\frac{T_{\mathrm{parallel}}}{P}
++T_{\mathrm{communication}}(P)+T_{\mathrm{synchronization}}(P)
++T_{\mathrm{imbalance}}(P).
+$$
+
+对很轻的单项计算，增加进程所增加的开销可能超过节省的计算时间。集中在 rank 0 的数据收发也可能成为瓶颈。
+
+## Lab 15 的实测结论
+
+测量环境为同一台 macOS ARM64 电脑、Open MPI 5.0.11、C 编译优化 `-O2`。以下时间包含任务分发、计算和收集，排除数据生成、分配、验证、输出、进程启动及计时归约。每种配置取 5 个样本的中位数；17 笔订单每个样本批量执行 1000 次后折算，100003 笔每个样本执行 1 次。
+
+| 订单数 N | 进程数 P | 中位耗时 / μs | 加速比 $T(1)/T(P)$ |
+| --- | --- | --- | --- |
+| 17 | 1 | 0.046 | 1.000 |
+| 17 | 2 | 0.377 | 0.122 |
+| 17 | 4 | 0.499 | 0.092 |
+| 100003 | 1 | 203 | 1.000 |
+| 100003 | 2 | 232 | 0.875 |
+| 100003 | 4 | 265 | 0.766 |
+
+两种规模下，多进程都没有取得加速。每笔订单只有少量整数运算，计算成本很低，而消息匹配、数据复制和集中收发仍有成本。这个结果说明：**独立任务容易拆分，但是否值得并行取决于计算量与通信量的比例。**
+
+Ping-pong 中，零字节消息的估计单程耗时约 0.073 μs，1 MiB 消息约 21.38 μs。这些是同机进程间的批量测量值，不能直接推广到多节点网络。
+
+Beale 函数的各 rank 子图、汇总图和串行参考图使用相同色标及范围。比较多个子域时若分别自动缩放色标，相同颜色就可能代表不同数值，容易造成误读。图件采用 symlog 显示零附近及较大函数值，数值验证仍基于原始数据。
+
+完整实现与原始数据见 Lab 15 实验报告 和 运行说明。
+
+## 常见问题排查
+
+| 现象 | 优先检查 |
+| --- | --- |
+| 程序挂起 | 是否存在循环等待；source、tag、comm 是否匹配；集合通信调用是否一致 |
+| 单进程配置挂起 | 是否进行了没有匹配接收的阻塞式自发送 |
+| 数组少点或重复 | 余数分配、全局偏移、接收元素数和二维索引是否正确 |
+| 金额在边界出错 | 是否按原始小计判断；是否对折扣金额向下取整 |
+| 总额正确但逐单错误 | 是否按唯一 ID 验证每条结果，是否检查遗漏和重复 |
+| 极短任务耗时为 0 | 是否需要批量计时，是否保留了真实计算 |
+| 多进程更慢 | 计算是否太轻；通信、同步和集中收发成本是否占主导 |
+
+通信匹配和接收缓冲区容量的细节可查 [MPI_Recv 文档](https://docs.open-mpi.org/en/v5.0.x/man-openmpi/man3/MPI_Recv.3.html)。
         </script>
     </main>
 

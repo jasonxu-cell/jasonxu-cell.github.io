@@ -52,7 +52,7 @@
                     <span>Tides</span>
                     <span>Geodesy</span>
                 </div>
-                <time datetime="2026-07-30">Jul 30, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -101,11 +101,59 @@
 <p><img src="../attachments/Screenshot%202026-05-27%20at%2021.28.45.png" alt="Screenshot 2026-05-27 at 21.28.45" loading="lazy" decoding="async" style="width: min(100%, 526px);"></p>
 <h3 id="crustal-isostatic-rebound">Crustal Isostatic Rebound</h3>
 <p><img src="../attachments/Screenshot%202026-05-26%20at%2016.46.34-optimized.webp" alt="Screenshot 2026-05-26 at 16.46.34" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
-<h2 id="ocean-tides-todo">Ocean Tides (TODO)</h2>
+<h2 id="ocean-tides">Ocean Tides</h2>
+<p>Ocean tides are the periodic rise and fall of sea level driven by the differential gravitational attraction of the Moon and the Sun across Earth&#039;s finite diameter (<a href="../physics/mechanism.html#tidal-force">Tidal Force</a>).</p>
+<h3 id="equilibrium-theory-of-tides">Equilibrium Theory of Tides</h3>
+<p>The lowest-order (degree-$2$) tide-generating potential at Earth&#039;s surface ($r=R_\oplus$) due to a body of mass $M$ at geocentric distance $d$ and zenith angle $\psi$ is $$W(\psi) = -\frac{G M R_\oplus^2}{2d^3}(3\cos^2\psi - 1).$$ In the idealized equilibrium model (a frictionless, uniform global ocean adjusting instantaneously to an equipotential surface), sea-surface elevation is $\zeta_{\text{eq}} = -W/g$, with maximum lunar amplitude $\sim 0.36\text{ m}$ (range $0.54\text{ m}$) and solar range $\sim 0.25\text{ m}$ (ratio $M_{\text{Sun}}/d_{\text{Sun}}^3 : M_{\text{Moon}}/d_{\text{Moon}}^3 \approx 0.46 : 1$).</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Laplace&#039;s Decomposition into Tidal Species</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Expressing $\cos\psi$ via the spherical law of cosines (<a href="../math/classical-geometry.html#spherical-law-of-cosines">Spherical Law of Cosines</a>) in terms of geographic latitude $\phi$, celestial declination $\delta$, and local hour angle $H$ of the tide-raising body, $$\cos\psi = \sin\phi\sin\delta + \cos\phi\cos\delta\cos H,$$ splits the equilibrium tidal potential into three distinct <span class="obsidian-red">tidal species</span>: $$\boxed{-W = \frac{3GM R_\oplus^2}{4d^3}\left[\left(\sin^2\phi - \frac{1}{3}\right)\left(3\sin^2\delta - 1\right) + \sin(2\phi)\sin(2\delta)\cos H + \cos^2\phi\cos^2\delta\cos(2H)\right].}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Squaring $\cos\psi$ gives $\cos^2\psi = \sin^2\phi\sin^2\delta + 2\sin\phi\cos\phi\sin\delta\cos\delta\cos H + \cos^2\phi\cos^2\delta\cos^2 H$. Applying $\cos^2 H = \frac{1}{2}(1+\cos 2H)$ and $\cos^2\phi = 1-\sin^2\phi$, $\cos^2\delta = 1-\sin^2\delta$ in $3\cos^2\psi - 1$: $$3\cos^2\psi - 1 = 3\sin^2\phi\sin^2\delta + \frac{3}{2}(1-\sin^2\phi)(1-\sin^2\delta) - 1 + \frac{3}{2}\sin(2\phi)\sin(2\delta)\cos H + \frac{3}{2}\cos^2\phi\cos^2\delta\cos(2H).$$ Collecting the $H$-independent terms yields $\frac{3}{2}\left(\sin^2\phi - \frac{1}{3}\right)(3\sin^2\delta - 1)$; multiplying by $\frac{GMR_\oplus^2}{2d^3}$ produces the stated decomposition. $\square$</p></div></div>
+<p>Each term governs a distinct observational feature:</p>
+<ul>
+<li>Semidiurnal species ($\propto\cos 2H$, two highs per day): peaks at the equator ($\cos^2\phi$) and when the body crosses the celestial equator ($\delta=0$). Because the Moon advances eastward along its orbit by $\sim 13.2^\circ/\text{day}$, Earth must rotate an extra $\sim 50\text{ min}$ to bring the Moon back to the meridian; one lunar day is $24\text{ h }50\text{ min}$, so the principal lunar semidiurnal period is $12.42\text{ h}$.</li>
+<li>Diurnal species ($\propto\cos H$, one high per day): vanishes when $\delta=0$ or at the equator/poles, and peaks at mid-latitudes ($\phi=\pm 45^\circ$) when lunar declination reaches $\pm 18.3^\circ$ to $\pm 28.6^\circ$. Superposition of diurnal and semidiurnal terms causes unequal successive high or low waters, known as <span class="obsidian-red">diurnal inequality</span>.</li>
+<li>Long-period zonal species (independent of $H$): varies over fortnightly ($13.66\text{ d}$), monthly, and semi-annual timescales as $\delta$ and $d$ change.</li>
+</ul>
+<p>Astronomical alignments modulate tidal amplitude through harmonic superposition:</p>
+<ul>
+<li><span class="obsidian-red">Spring tide</span>: at syzygy (new and full moon), lunar and solar tidal bulges align constructively, maximizing tidal range every half synodic month ($14.77\text{ d}$).</li>
+<li><span class="obsidian-red">Neap tide</span>: at first and third quarter (quadrature), lunar and solar bulges act at $90^\circ$ and partially cancel, minimizing tidal range.</li>
+<li>Perigean–apogean modulation: lunar orbital eccentricity ($e\approx 0.055$) alters $d^{-3}$ by $\sim 39\%$ over the anomalistic month ($27.55\text{ d}$).</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Harmonic constituent</th><th>Symbol</th><th>Period ($\text{h}$)</th><th>Relative equilibrium amplitude</th><th>Physical origin</th></tr></thead><tbody><tr><td>Principal lunar semidiurnal</td><td>$M_2$</td><td>$12.42$</td><td>$1.000$</td><td>Mean Moon in circular equatorial orbit</td></tr><tr><td>Principal solar semidiurnal</td><td>$S_2$</td><td>$12.00$</td><td>$0.466$</td><td>Mean Sun in circular equatorial orbit</td></tr><tr><td>Larger lunar elliptic semidiurnal</td><td>$N_2$</td><td>$12.66$</td><td>$0.192$</td><td>Variation in lunar distance (eccentricity)</td></tr><tr><td>Lunisolar diurnal</td><td>$K_1$</td><td>$23.93$</td><td>$0.584$</td><td>Combined lunar and solar declinations</td></tr><tr><td>Principal lunar diurnal</td><td>$O_1$</td><td>$25.82$</td><td>$0.415$</td><td>Lunar declination</td></tr></tbody></table></div>
+<p>Local tidal regimes are classified by the form number $F=(H_{K_1}+H_{O_1})/(H_{M_2}+H_{S_2})$: semidiurnal ($F&lt;0.25$, two nearly equal highs/lows per day, e.g. Atlantic coasts), mixed mainly semidiurnal ($0.25\le F&lt;1.5$, e.g. US Pacific coast), mixed mainly diurnal ($1.5\le F&lt;3.0$), and diurnal ($F\ge 3.0$, one high/low per day, e.g. Gulf of Mexico, parts of the South China Sea).</p>
+<h3 id="dynamic-theory-of-tides">Dynamic Theory of Tides</h3>
+<p>Equilibrium theory predicts neither observed amplitudes (often $2$–$16\text{ m}$ along coasts) nor high-tide phase lags. Because tidal wavelengths ($\sim 20\,000\text{ km}$) vastly exceed ocean depth ($H\approx 4\text{ km}$), tides behave as forced shallow-water waves with phase speed $c=\sqrt{gH}\approx 200\text{ m s}^{-1}$ — far slower than Earth&#039;s equatorial rotation speed ($465\text{ m s}^{-1}$). Continents also block unrestricted westward wave travel.</p>
+<p>On a rotating Earth with Coriolis parameter $f=2\Omega\sin\phi$, horizontal tidal velocity $\mathbf{u}=(u,v)$ and surface elevation $\zeta$ obey Laplace&#039;s tidal equations: $$\frac{\partial \mathbf{u}}{\partial t} + f\hat{k}\times\mathbf{u} = -g\nabla(\zeta - \zeta_{\text{eq}}),\qquad \frac{\partial \zeta}{\partial t} + \nabla\cdot(H\mathbf{u}) = 0.$$ In an enclosed or semi-enclosed ocean basin, the forced wave reflects off coasts and is deflected right (Northern Hemisphere) or left (Southern Hemisphere) by the Coriolis force, forming a coastally trapped <span class="obsidian-red">Kelvin wave</span> whose amplitude decays exponentially offshore over the barotropic Rossby deformation radius $R_d = \sqrt{gH}/|f|$.</p>
+<p>Superposition of opposing Kelvin waves around a basin generates an <span class="obsidian-red">amphidromic system</span>: a rotary standing wave circulating counterclockwise around a central node in the Northern Hemisphere (clockwise in the Southern Hemisphere):</p>
+<ul>
+<li><span class="obsidian-red">Amphidromic point</span>: nodal point in the open ocean where tidal range is zero.</li>
+<li><span class="obsidian-red">Cotidal lines</span>: contours radiating from the amphidromic point along which high tide occurs simultaneously (spaced by $1\text{ h}$ or $30^\circ$ of phase).</li>
+<li>Corange lines: concentric contours of equal tidal amplitude, increasing outward from zero at the amphidromic point toward continental margins.</li>
+</ul>
+<p>Coastal geometry further amplifies tides:</p>
+<ul>
+<li>Shoaling and funneling: as a tidal wave enters shallow continental shelves or converging estuaries, conservation of energy flux increases amplitude; extreme nonlinear steepening creates a breaking upstream wave front (a tidal bore, e.g. Qiantang River).</li>
+<li>Basin resonance: a semi-enclosed bay of length $L$ and mean depth $H$ open to the ocean has a fundamental quarter-wave seiche period</li>
+</ul>
+<p>$$\boxed{T_0 = \frac{4L}{\sqrt{gH}}.}$$ When $T_0$ approaches the $12.42\text{ h}$ $M_2$ forcing period, resonance produces extreme macrotidal ranges (e.g. Bay of Fundy, exceeding $16\text{ m}$).</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Estimate the fundamental resonant period of a rectangular bay of length $L=270\text{ km}$ and average depth $H=75\text{ m}$.</p>
+<ol>
+<li>Shallow-water wave speed: $c=\sqrt{gH}=\sqrt{9.81\times 75}\approx 27.1\text{ m s}^{-1}$.</li>
+<li>Quarter-wave period:</li>
+</ol>
+<p>$$T_0 = \frac{4\times 2.70\times 10^5}{27.1}\approx 3.98\times 10^4\text{ s}\approx 11.1\text{ h}.$$ Including shelf coupling and mouth inertia shifts the natural period closer to $12.5\text{–}13\text{ h}$, nearly matching the $M_2$ tide ($12.42\text{ h}$) and explaining the extreme tides of the Bay of Fundy.</p></div></div>
+<p>Turbulent bottom dissipation in shallow marginal seas and internal-tide generation over mid-ocean topography produce <span class="obsidian-red">tidal friction</span> ($\sim 3.5\text{ TW}$ globally). Because Earth rotates faster than the Moon orbits, friction carries the tidal bulge slightly ahead of the Earth–Moon line. The Moon pulls backward on the leading bulge, exerting a decelerating torque on Earth (lengthening the solar day by $\sim 1.7$–$2.3\text{ ms/century}$, corroborated by Devonian coral daily growth bands showing $\sim 400$ days per year); by conservation of total angular momentum, the equal and opposite forward pull accelerates the Moon into a higher orbit, causing lunar recession of $\sim 3.8\text{ cm yr}^{-1}$ (measured directly by lunar laser ranging).</p>
 <h2 id="earth-tides">Earth Tides</h2>
 <p><img src="../attachments/Screenshot%202026-05-26%20at%2016.48.53-optimized.webp" alt="Screenshot 2026-05-26 at 16.48.53" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
+<p>The solid Earth is not perfectly rigid; it yields elastically to the same lunisolar tidal potential $W$ with a vertical surface displacement of $\sim 30$–$50\text{ cm}$. This elastic deformation is parametrized by three dimensionless <span class="obsidian-red">Love numbers</span> (and Shida number $l$):</p>
+<ul>
+<li>$h \approx 0.61$: ratio of actual radial displacement of the solid surface to the equilibrium tidal height, $u_r = h(-W/g)$.</li>
+<li>$k \approx 0.30$: ratio of the additional gravitational potential produced by the deformed mass distribution to the applied tidal potential, $\Delta V = kW$.</li>
+<li>$l \approx 0.085$: ratio of horizontal surface displacement to the horizontal equilibrium displacement.</li>
+</ul>
+<p>Because a gravimeter on Earth&#039;s surface rises and falls with the deformed crust (changing $r$ in $-GM_\oplus/r^2$) and senses the extra self-attraction $kW$, the measured tidal gravity variation is amplified over a rigid Earth by the gravimetric factor $$\boxed{\delta_g = 1 + h - \frac{3}{2}k \approx 1.16.}$$ Conversely, because the ocean floor rises together with the water surface and the deformed Earth adds potential $kW$, the observed ocean tide relative to the solid crust (and surface tilt relative to the local vertical) is reduced by the diminishing factor $\gamma = 1 + k - h \approx 0.69$. Exact measurements of Love numbers and tidal phase lag constrain deep-mantle elasticity, core–mantle coupling, and anelastic attenuation.</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"gravitational-acceleration","level":1,"text":"Gravitational Acceleration"},{"id":"geoid","level":1,"text":"Geoid"},{"id":"gravity-anomaly-bouguer-anomaly","level":1,"text":"Gravity Anomaly (Bouguer Anomaly)"},{"id":"correction-for-ellipsoid-and-rotation","level":2,"text":"Correction for Ellipsoid and Rotation"},{"id":"elevation-correction-free-air-anomaly","level":2,"text":"Elevation Correction (Free Air Anomaly)"},{"id":"intermediate-layer-correction","level":2,"text":"Intermediate Layer Correction"},{"id":"terrain-correction","level":2,"text":"Terrain Correction"},{"id":"isostasy","level":1,"text":"Isostasy"},{"id":"airy-isostasy","level":2,"text":"Airy Isostasy"},{"id":"pratt-isostasy","level":2,"text":"Pratt Isostasy"},{"id":"crustal-isostatic-rebound","level":2,"text":"Crustal Isostatic Rebound"},{"id":"ocean-tides-todo","level":1,"text":"Ocean Tides (TODO)"},{"id":"earth-tides","level":1,"text":"Earth Tides"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"gravitational-acceleration","level":1,"text":"Gravitational Acceleration"},{"id":"geoid","level":1,"text":"Geoid"},{"id":"gravity-anomaly-bouguer-anomaly","level":1,"text":"Gravity Anomaly (Bouguer Anomaly)"},{"id":"correction-for-ellipsoid-and-rotation","level":2,"text":"Correction for Ellipsoid and Rotation"},{"id":"elevation-correction-free-air-anomaly","level":2,"text":"Elevation Correction (Free Air Anomaly)"},{"id":"intermediate-layer-correction","level":2,"text":"Intermediate Layer Correction"},{"id":"terrain-correction","level":2,"text":"Terrain Correction"},{"id":"isostasy","level":1,"text":"Isostasy"},{"id":"airy-isostasy","level":2,"text":"Airy Isostasy"},{"id":"pratt-isostasy","level":2,"text":"Pratt Isostasy"},{"id":"crustal-isostatic-rebound","level":2,"text":"Crustal Isostatic Rebound"},{"id":"ocean-tides","level":1,"text":"Ocean Tides"},{"id":"equilibrium-theory-of-tides","level":2,"text":"Equilibrium Theory of Tides"},{"id":"dynamic-theory-of-tides","level":2,"text":"Dynamic Theory of Tides"},{"id":"earth-tides","level":1,"text":"Earth Tides"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -188,13 +236,92 @@ Then the mountain will have three situations:
 ## Crustal Isostatic Rebound
 ![Screenshot 2026-05-26 at 16.46.34](../attachments/Screenshot%202026-05-26%20at%2016.46.34-optimized.webp){width=450}
 
-# Ocean Tides (TODO)
+# Ocean Tides
 
+Ocean tides are the periodic rise and fall of sea level driven by the differential gravitational attraction of the Moon and the Sun across Earth's finite diameter ([Tidal Force](../physics/mechanism.html#tidal-force)).
 
+## Equilibrium Theory of Tides
+
+The lowest-order (degree-$2$) tide-generating potential at Earth's surface ($r=R_\oplus$) due to a body of mass $M$ at geocentric distance $d$ and zenith angle $\psi$ is
+$$W(\psi) = -\frac{G M R_\oplus^2}{2d^3}(3\cos^2\psi - 1).$$
+In the idealized equilibrium model (a frictionless, uniform global ocean adjusting instantaneously to an equipotential surface), sea-surface elevation is $\zeta_{\text{eq}} = -W/g$, with maximum lunar amplitude $\sim 0.36\text{ m}$ (range $0.54\text{ m}$) and solar range $\sim 0.25\text{ m}$ (ratio $M_{\text{Sun}}/d_{\text{Sun}}^3 : M_{\text{Moon}}/d_{\text{Moon}}^3 \approx 0.46 : 1$).
+
+>[!THEOREM] Laplace's Decomposition into Tidal Species
+>Expressing $\cos\psi$ via the spherical law of cosines ([Spherical Law of Cosines](../math/classical-geometry.html#spherical-law-of-cosines)) in terms of geographic latitude $\phi$, celestial declination $\delta$, and local hour angle $H$ of the tide-raising body,
+>$$\cos\psi = \sin\phi\sin\delta + \cos\phi\cos\delta\cos H,$$
+>splits the equilibrium tidal potential into three distinct <span style="color: red;">tidal species</span>:
+>$$\boxed{-W = \frac{3GM R_\oplus^2}{4d^3}\left[\left(\sin^2\phi - \frac{1}{3}\right)\left(3\sin^2\delta - 1\right) + \sin(2\phi)\sin(2\delta)\cos H + \cos^2\phi\cos^2\delta\cos(2H)\right].}$$
+
+>[!PROOF]
+>Squaring $\cos\psi$ gives $\cos^2\psi = \sin^2\phi\sin^2\delta + 2\sin\phi\cos\phi\sin\delta\cos\delta\cos H + \cos^2\phi\cos^2\delta\cos^2 H$. Applying $\cos^2 H = \frac{1}{2}(1+\cos 2H)$ and $\cos^2\phi = 1-\sin^2\phi$, $\cos^2\delta = 1-\sin^2\delta$ in $3\cos^2\psi - 1$:
+>$$3\cos^2\psi - 1 = 3\sin^2\phi\sin^2\delta + \frac{3}{2}(1-\sin^2\phi)(1-\sin^2\delta) - 1 + \frac{3}{2}\sin(2\phi)\sin(2\delta)\cos H + \frac{3}{2}\cos^2\phi\cos^2\delta\cos(2H).$$
+>Collecting the $H$-independent terms yields $\frac{3}{2}\left(\sin^2\phi - \frac{1}{3}\right)(3\sin^2\delta - 1)$; multiplying by $\frac{GMR_\oplus^2}{2d^3}$ produces the stated decomposition. $\square$
+
+Each term governs a distinct observational feature:
+
+- Semidiurnal species ($\propto\cos 2H$, two highs per day): peaks at the equator ($\cos^2\phi$) and when the body crosses the celestial equator ($\delta=0$). Because the Moon advances eastward along its orbit by $\sim 13.2^\circ/\text{day}$, Earth must rotate an extra $\sim 50\text{ min}$ to bring the Moon back to the meridian; one lunar day is $24\text{ h }50\text{ min}$, so the principal lunar semidiurnal period is $12.42\text{ h}$.
+- Diurnal species ($\propto\cos H$, one high per day): vanishes when $\delta=0$ or at the equator/poles, and peaks at mid-latitudes ($\phi=\pm 45^\circ$) when lunar declination reaches $\pm 18.3^\circ$ to $\pm 28.6^\circ$. Superposition of diurnal and semidiurnal terms causes unequal successive high or low waters, known as <span style="color: red;">diurnal inequality</span>.
+- Long-period zonal species (independent of $H$): varies over fortnightly ($13.66\text{ d}$), monthly, and semi-annual timescales as $\delta$ and $d$ change.
+
+Astronomical alignments modulate tidal amplitude through harmonic superposition:
+
+- <span style="color: red;">Spring tide</span>: at syzygy (new and full moon), lunar and solar tidal bulges align constructively, maximizing tidal range every half synodic month ($14.77\text{ d}$).
+- <span style="color: red;">Neap tide</span>: at first and third quarter (quadrature), lunar and solar bulges act at $90^\circ$ and partially cancel, minimizing tidal range.
+- Perigean–apogean modulation: lunar orbital eccentricity ($e\approx 0.055$) alters $d^{-3}$ by $\sim 39\%$ over the anomalistic month ($27.55\text{ d}$).
+
+| Harmonic constituent | Symbol | Period ($\text{h}$) | Relative equilibrium amplitude | Physical origin |
+| --- | --- | --- | --- | --- |
+| Principal lunar semidiurnal | $M_2$ | $12.42$ | $1.000$ | Mean Moon in circular equatorial orbit |
+| Principal solar semidiurnal | $S_2$ | $12.00$ | $0.466$ | Mean Sun in circular equatorial orbit |
+| Larger lunar elliptic semidiurnal | $N_2$ | $12.66$ | $0.192$ | Variation in lunar distance (eccentricity) |
+| Lunisolar diurnal | $K_1$ | $23.93$ | $0.584$ | Combined lunar and solar declinations |
+| Principal lunar diurnal | $O_1$ | $25.82$ | $0.415$ | Lunar declination |
+
+Local tidal regimes are classified by the form number $F=(H_{K_1}+H_{O_1})/(H_{M_2}+H_{S_2})$: semidiurnal ($F<0.25$, two nearly equal highs/lows per day, e.g. Atlantic coasts), mixed mainly semidiurnal ($0.25\le F<1.5$, e.g. US Pacific coast), mixed mainly diurnal ($1.5\le F<3.0$), and diurnal ($F\ge 3.0$, one high/low per day, e.g. Gulf of Mexico, parts of the South China Sea).
+
+## Dynamic Theory of Tides
+
+Equilibrium theory predicts neither observed amplitudes (often $2$–$16\text{ m}$ along coasts) nor high-tide phase lags. Because tidal wavelengths ($\sim 20\,000\text{ km}$) vastly exceed ocean depth ($H\approx 4\text{ km}$), tides behave as forced shallow-water waves with phase speed $c=\sqrt{gH}\approx 200\text{ m s}^{-1}$ — far slower than Earth's equatorial rotation speed ($465\text{ m s}^{-1}$). Continents also block unrestricted westward wave travel.
+
+On a rotating Earth with Coriolis parameter $f=2\Omega\sin\phi$, horizontal tidal velocity $\mathbf{u}=(u,v)$ and surface elevation $\zeta$ obey Laplace's tidal equations:
+$$\frac{\partial \mathbf{u}}{\partial t} + f\hat{k}\times\mathbf{u} = -g\nabla(\zeta - \zeta_{\text{eq}}),\qquad \frac{\partial \zeta}{\partial t} + \nabla\cdot(H\mathbf{u}) = 0.$$
+In an enclosed or semi-enclosed ocean basin, the forced wave reflects off coasts and is deflected right (Northern Hemisphere) or left (Southern Hemisphere) by the Coriolis force, forming a coastally trapped <span style="color: red;">Kelvin wave</span> whose amplitude decays exponentially offshore over the barotropic Rossby deformation radius $R_d = \sqrt{gH}/|f|$.
+
+Superposition of opposing Kelvin waves around a basin generates an <span style="color: red;">amphidromic system</span>: a rotary standing wave circulating counterclockwise around a central node in the Northern Hemisphere (clockwise in the Southern Hemisphere):
+
+- <span style="color: red;">Amphidromic point</span>: nodal point in the open ocean where tidal range is zero.
+- <span style="color: red;">Cotidal lines</span>: contours radiating from the amphidromic point along which high tide occurs simultaneously (spaced by $1\text{ h}$ or $30^\circ$ of phase).
+- Corange lines: concentric contours of equal tidal amplitude, increasing outward from zero at the amphidromic point toward continental margins.
+
+Coastal geometry further amplifies tides:
+
+- Shoaling and funneling: as a tidal wave enters shallow continental shelves or converging estuaries, conservation of energy flux increases amplitude; extreme nonlinear steepening creates a breaking upstream wave front (a tidal bore, e.g. Qiantang River).
+- Basin resonance: a semi-enclosed bay of length $L$ and mean depth $H$ open to the ocean has a fundamental quarter-wave seiche period
+  $$\boxed{T_0 = \frac{4L}{\sqrt{gH}}.}$$
+  When $T_0$ approaches the $12.42\text{ h}$ $M_2$ forcing period, resonance produces extreme macrotidal ranges (e.g. Bay of Fundy, exceeding $16\text{ m}$).
+
+>[!EXAMPLE]
+>Estimate the fundamental resonant period of a rectangular bay of length $L=270\text{ km}$ and average depth $H=75\text{ m}$.
+>1. Shallow-water wave speed: $c=\sqrt{gH}=\sqrt{9.81\times 75}\approx 27.1\text{ m s}^{-1}$.
+>2. Quarter-wave period:
+>   $$T_0 = \frac{4\times 2.70\times 10^5}{27.1}\approx 3.98\times 10^4\text{ s}\approx 11.1\text{ h}.$$
+>   Including shelf coupling and mouth inertia shifts the natural period closer to $12.5\text{–}13\text{ h}$, nearly matching the $M_2$ tide ($12.42\text{ h}$) and explaining the extreme tides of the Bay of Fundy.
+
+Turbulent bottom dissipation in shallow marginal seas and internal-tide generation over mid-ocean topography produce <span style="color: red;">tidal friction</span> ($\sim 3.5\text{ TW}$ globally). Because Earth rotates faster than the Moon orbits, friction carries the tidal bulge slightly ahead of the Earth–Moon line. The Moon pulls backward on the leading bulge, exerting a decelerating torque on Earth (lengthening the solar day by $\sim 1.7$–$2.3\text{ ms/century}$, corroborated by Devonian coral daily growth bands showing $\sim 400$ days per year); by conservation of total angular momentum, the equal and opposite forward pull accelerates the Moon into a higher orbit, causing lunar recession of $\sim 3.8\text{ cm yr}^{-1}$ (measured directly by lunar laser ranging).
 
 # Earth Tides
 
 ![Screenshot 2026-05-26 at 16.48.53](../attachments/Screenshot%202026-05-26%20at%2016.48.53-optimized.webp){width=450}
+
+The solid Earth is not perfectly rigid; it yields elastically to the same lunisolar tidal potential $W$ with a vertical surface displacement of $\sim 30$–$50\text{ cm}$. This elastic deformation is parametrized by three dimensionless <span style="color: red;">Love numbers</span> (and Shida number $l$):
+
+- $h \approx 0.61$: ratio of actual radial displacement of the solid surface to the equilibrium tidal height, $u_r = h(-W/g)$.
+- $k \approx 0.30$: ratio of the additional gravitational potential produced by the deformed mass distribution to the applied tidal potential, $\Delta V = kW$.
+- $l \approx 0.085$: ratio of horizontal surface displacement to the horizontal equilibrium displacement.
+
+Because a gravimeter on Earth's surface rises and falls with the deformed crust (changing $r$ in $-GM_\oplus/r^2$) and senses the extra self-attraction $kW$, the measured tidal gravity variation is amplified over a rigid Earth by the gravimetric factor
+$$\boxed{\delta_g = 1 + h - \frac{3}{2}k \approx 1.16.}$$
+Conversely, because the ocean floor rises together with the water surface and the deformed Earth adds potential $kW$, the observed ocean tide relative to the solid crust (and surface tilt relative to the local vertical) is reduced by the diminishing factor $\gamma = 1 + k - h \approx 0.69$. Exact measurements of Love numbers and tidal phase lag constrain deep-mantle elasticity, core–mantle coupling, and anelastic attenuation.
         </script>
     </main>
 

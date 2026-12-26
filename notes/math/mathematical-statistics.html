@@ -50,7 +50,7 @@
                     <span>Hypothesis Testing</span>
                     <span>Bayesian Inference</span>
                 </div>
-                <time datetime="2026-12-03">Dec 3, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -68,8 +68,8 @@
 <li>How do we combine prior physical knowledge with observations, and how do we check that the resulting model is trustworthy?</li>
 <li>How do we model counts, proportions, outliers and unlabelled data, and what changes when observations are correlated in space?</li>
 </ul>
-<p>Probability theory, in <a href="probability-theory.html#random-variables-and-distributions">Random Variables and Distributions</a>, reasons from a known distribution to data. Statistics goes the other way.</p>
 <h2 id="estimation">Estimation</h2>
+<p>Probability theory, in <a href="probability-theory.html#random-variables-and-distributions">Random Variables and Distributions</a>, reasons from a known distribution to data. Statistics goes the other way.</p>
 <p>A <span class="obsidian-red">statistical model</span> is a family of distributions $\{p(y\mid\theta)\}$ indexed by a parameter $\theta$; the data $y=(y_1,\dots,y_n)$ are assumed drawn from one member. A statistic is a function of the data, and an estimator $\hat\theta$ is a statistic used to approximate $\theta$. The sample mean and the sample variance are $$\bar y=\frac1n\sum_{i=1}^ny_i,\qquad s^2=\frac{1}{n-1}\sum_{i=1}^n(y_i-\bar y)^2.$$</p>
 <p>An estimator is judged by its sampling distribution:</p>
 <ul>
@@ -82,8 +82,11 @@
 <p>For observed data, the <span class="obsidian-red">likelihood</span> is the model density regarded as a function of the parameter, $L(\theta)=p(y\mid\theta)$, and $\ell(\theta)=\ln L(\theta)$. The maximum likelihood estimator (MLE) is $$\hat\theta=\arg\max_\theta\ell(\theta).$$ For independent $y_i\sim N(\mu,\sigma^2)$, $\hat\mu=\bar y$ and $\hat\sigma^2=\frac1n\sum(y_i-\bar y)^2$; for Bernoulli$(p)$ data with $k$ successes, $\hat p=k/n$. With independent normal errors of known variance, maximizing the likelihood is the same as least squares in <a href="numerical_analysis.html#fitting">Fitting</a>.</p>
 <p>The Fisher information of one observation is $$I(\theta)=E\Big[\Big(\frac{\partial}{\partial\theta}\ln p(y\mid\theta)\Big)^2\Big]=-E\Big[\frac{\partial^2}{\partial\theta^2}\ln p(y\mid\theta)\Big].$$</p>
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Cramér–Rao Bound and Asymptotic Normality</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Under regularity conditions, every unbiased estimator from $n$ independent observations satisfies $\operatorname{Var}(\hat\theta)\ge\dfrac{1}{nI(\theta)}$, and the MLE attains the bound asymptotically: $$\sqrt n(\hat\theta-\theta)\xrightarrow{\ d\ }N\big(0,I(\theta)^{-1}\big).$$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">German Tank Problem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Suppose $k$ serial numbers $X_1,\dots,X_k$ are drawn uniformly without replacement from $\{1,2,\dots,N\}$, where the total $N\ge k$ is unknown, and let $m=\max(X_1,\dots,X_k)$. The likelihood is $$L(N)=\frac{1}{\binom Nk}\,\mathbf 1_{\{N\ge m\}},$$ which decreases with $N$ for $N\ge m$, so the MLE is $\hat N_{\mathrm{MLE}}=m$. Because the support $\{1,\dots,N\}$ depends on $N$, the Cramér–Rao regularity conditions fail: $\hat N_{\mathrm{MLE}}$ is strictly biased downward ($m\le N$), and the estimation error scales as $O(1/k)$ rather than $O(1/\sqrt k)$.</p>
+<p>To remove the bias, note that $m$ is a complete sufficient statistic with exact mass function $$P(m=j)=\frac{\binom{j-1}{k-1}}{\binom Nk},\qquad j=k,k+1,\dots,N.$$ Using $j\binom{j-1}{k-1}=k\binom jk$ and the hockey-stick identity $\sum_{j=k}^N\binom jk=\binom{N+1}{k+1}$, and similarly $j(j+1)\binom{j-1}{k-1}=k(k+1)\binom{j+1}{k+1}$, we obtain $$E[m]=\frac{k}{k+1}(N+1),\qquad \operatorname{Var}(m)=\frac{k(N+1)(N-k)}{(k+1)^2(k+2)}.$$ Inverting $E[m]$ yields the uniformly minimum-variance unbiased estimator (MVUE): $$\boxed{\hat N_{\mathrm{MVUE}}=\frac{k+1}{k}\,m-1=m+\frac{m}{k}-1},\qquad \operatorname{Var}(\hat N_{\mathrm{MVUE}})=\frac{(N+1)(N-k)}{k(k+2)}.$$ Intuitively, the $k$ observations partition the $N-k$ unobserved numbers into $k+1$ exchangeable gaps; the $k$ gaps up to $m$ contain $m-k$ unobserved numbers in total, so adding their average $\frac{m-k}{k}=\frac{m}{k}-1$ to $m$ estimates the unseen trailing gap $N-m$. By contrast, the method-of-moments estimator $\hat N_{\mathrm{MoM}}=2\bar X-1$ has variance $\operatorname{Var}(\hat N_{\mathrm{MoM}})=\dfrac{(N+1)(N-k)}{3k}$, larger by a factor of $\dfrac{k+2}{3}$: its standard error is $O(N/\sqrt k)$ instead of $O(N/k)$.</p>
+<p>For $k=4$ observed serial numbers $19,40,42,60$ ($m=60$, $\bar X=40.25$), $\hat N_{\mathrm{MLE}}=60$, $\hat N_{\mathrm{MVUE}}=60+\frac{60}{4}-1=74$, and $\hat N_{\mathrm{MoM}}=79.5$. In World War II, Allied analysts applied this estimator to serial numbers of captured German tanks and estimated monthly production accurately where conventional intelligence overestimated it by roughly a factor of five.</p></div></div>
 <h3 id="confidence-intervals">Confidence Intervals</h3>
-<p>A $1-\alpha$ <span class="obsidian-red">confidence interval</span> is a random interval $[L(y),U(y)]$ with $$P_\theta\big(L(y)\le\theta\le U(y)\big)\ge1-\alpha\quad\text{for every }\theta.$$ The probability refers to the procedure over repeated data sets. It is not the probability that $\theta$ lies in the one interval computed. For a normal mean with unknown variance, $$\bar y\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n},$$ where the $t$ quantile exceeds the normal quantile $1.96$ for small $n$ (for $n=10$ and $\alpha=0.05$ it is $2.262$). By the central limit theorem in <a href="probability-theory.html#limit-theorems">Limit Theorems</a>, $\hat\theta\pm1.96\,\mathrm{se}$ is an approximate $95\%$ interval for most estimators when $n$ is large.</p>
+<p>A $1-\alpha$ <span class="obsidian-red">confidence interval</span> is a random interval $[L(y),U(y)]$ with $$P_\theta\big(L(y)\le\theta\le U(y)\big)\ge1-\alpha\quad\text{for every }\theta.$$ The probability refers to the procedure over repeated data sets. It is not the probability that $\theta$ lies in the one interval computed. For a normal mean with unknown variance, $$\bar y\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n},$$ where the $t$ quantile exceeds the normal quantile $1.96$ for small $n$ (for $n=10$ and $\alpha=0.05$ it is $2.262$). By the central limit theorem in <a href="probability-theory.html#limit-theorems">Limit Theorems</a>, $\hat\theta\pm1.96\,\mathrm{se}$ is an approximate $95\%$ interval for most estimators when $n$ is large. For the German tank problem in <a href="#maximum-likelihood">Maximum Likelihood</a>, inverting $P_N(m\le m_{\mathrm{obs}})=\binom{m_{\mathrm{obs}}}{k}/\binom Nk$ yields the exact one-sided $1-\alpha$ confidence interval $[m,\,N_{\max}]$ where $N_{\max}$ is the largest integer with $\binom mk/\binom{N_{\max}}{k}\ge\alpha$ (approximately $[m,\,m\alpha^{-1/k}]$ for $m\gg k$).</p>
 <h2 id="principal-component-analysis">Principal Component Analysis</h2>
 <p>For data vectors $\mathbf x_1,\dots,\mathbf x_n\in\mathbb R^d$ with mean $\bar{\mathbf x}$, the sample covariance matrix is $$S=\frac{1}{n-1}\sum_{i=1}^n(\mathbf x_i-\bar{\mathbf x})(\mathbf x_i-\bar{\mathbf x})^\top.$$ <span class="obsidian-red">Principal component analysis</span> (PCA) finds the orthogonal directions along which the data vary most.</p>
 <ol>
@@ -141,6 +144,7 @@
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr></thead><tbody><tr><td>Binomial$(n,\theta)$, $k$ successes</td><td>Beta$(a,b)$</td><td>Beta$(a+k,\ b+n-k)$</td></tr><tr><td>Poisson$(\lambda)$, $n$ counts with sum $S$</td><td>Gamma$(\alpha,\beta)$</td><td>Gamma$(\alpha+S,\ \beta+n)$</td></tr><tr><td>$N(\mu,\sigma^2)$, $\sigma^2$ known, $n$ observations</td><td>$N(\mu_0,\tau^2)$</td><td>$N\Big(\dfrac{\mu_0/\tau^2+n\bar y/\sigma^2}{1/\tau^2+n/\sigma^2},\ \dfrac{1}{1/\tau^2+n/\sigma^2}\Big)$</td></tr></tbody></table></div>
 <p>In the normal case precisions add, and the posterior mean is the precision-weighted average of the prior mean and the data mean. As $n\to\infty$ the data dominate and the posterior concentrates around the MLE; with little or uninformative data the posterior stays close to the prior.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Prior Beta$(2,2)$ and $6$ successes in $18$ trials give the posterior Beta$(8,14)$, with mean $\frac{8}{22}=0.364$, mode $\frac{7}{20}=0.35$ and central $95\%$ credible interval $[0.181,\ 0.570]$. The MLE is $\frac{6}{18}=0.333$; the prior pulls the estimate slightly toward $\frac12$.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">German Tank Problem (Bayesian)</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In the German tank problem of <a href="#maximum-likelihood">Maximum Likelihood</a>, placing an improper uniform prior $p(N)\propto 1$ on $N\ge k$ gives $P(N=n\mid m,k)\propto 1/\binom nk$ for $n\ge m$. Using the telescoping identity $\frac{k-1}{k}\frac{1}{\binom nk}=\frac{1}{\binom{n-1}{k-1}}-\frac{1}{\binom{n}{k-1}}$, the posterior is proper for $k\ge2$: $$P(N=n\mid m,k)=\frac{k-1}{k}\frac{\binom{m-1}{k-1}}{\binom nk}\quad(n\ge m),\qquad P(N&gt;n\mid m,k)=\frac{\binom{m-1}{k-1}}{\binom{n}{k-1}}.$$ Applying the same sum to $\frac{n}{\binom nk}=\frac{k}{\binom{n-1}{k-1}}$ gives a finite posterior mean for $k\ge3$: $$E[N\mid m,k]=(m-1)\frac{k-1}{k-2}.$$ For $k=4$ and $m=60$, the posterior mean is $88.5$ (pulled up by the heavy right tail $\propto n^{-k}$), whereas the posterior median is $75$ (close to $\hat N_{\mathrm{MVUE}}=74$) and the posterior mode is $m=60$.</p></div></div>
 <p>Two properties must be checked in every application. A parameter is <span class="obsidian-red">identifiable</span> if different values give different distributions of the data; if the likelihood is flat in some direction, the posterior there equals the prior, however many observations are collected. And the conclusion should be reported with its sensitivity to the prior: if reasonable priors move the answer substantially, the data have not settled the question.</p>
 <h3 id="hierarchical-models">Hierarchical Models</h3>
 <p>When there are many related units (stations, pixels, events), each with its own parameter $\theta_j$, a <span class="obsidian-red">hierarchical model</span> gives the $\theta_j$ a common distribution whose hyperparameters $\phi$ are themselves estimated: $$y_j\sim p(y\mid\theta_j),\qquad \theta_j\sim p(\theta\mid\phi),\qquad \phi\sim p(\phi).$$ For normal data $y_j\sim N(\theta_j,\sigma_j^2)$ and $\theta_j\sim N(\mu,\tau^2)$, $$E[\theta_j\mid y_j,\mu,\tau]=(1-B_j)y_j+B_j\mu,\qquad B_j=\frac{\sigma_j^2}{\sigma_j^2+\tau^2}.$$ Each estimate is shrunk toward the common mean, more strongly when its own data are noisy. For $y_j=10$, $\sigma_j=4$, $\mu=0$, $\tau=2$, the shrinkage factor is $B_j=0.8$ and the posterior mean is $2$. This partial pooling lies between analysing every unit separately ($\tau\to\infty$) and assuming all units identical ($\tau\to0$).</p>
@@ -208,7 +212,7 @@
 <p>A <span class="obsidian-red">confounder</span> is a variable associated with both the grouping and the outcome. It produces an association that is not caused by the grouping, and it can reverse the direction of a comparison.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Simpson&#039;s Paradox</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Success counts for two treatments, by case severity:</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th></th><th>Treatment A</th><th>Treatment B</th></tr></thead><tbody><tr><td>Mild cases</td><td>$81/87=93\%$</td><td>$234/270=87\%$</td></tr><tr><td>Severe cases</td><td>$192/263=73\%$</td><td>$55/80=69\%$</td></tr><tr><td>All cases</td><td>$273/350=78\%$</td><td>$289/350=83\%$</td></tr></tbody></table></div>
-<p>A is better within each group and worse overall, because A was given mostly to severe cases. Severity is a confounder, and the pooled comparison measures the mix of cases.</p></div></div>
+<p>A is better within each group and worse overall, because A was given mostly to severe cases. Severity is a confounder, and the pooled comparison measures the mix of cases (for the weighted-average algebra behind this reversal, see <a href="probability-theory.html#probability-space-and-conditional-probability">Probability Space and Conditional Probability</a>).</p></div></div>
 <p>Ways to control a measured confounder:</p>
 <ul>
 <li>Stratification: compare within levels of the confounder and combine the within-stratum differences.</li>
@@ -348,8 +352,101 @@
 <li>Spatial confounding: if a covariate is itself smooth in space, the spatial field can absorb its effect, and the estimate of $\beta$ changes or loses precision when $\mathbf{\phi}$ is added. Whether the adjusted or the unadjusted coefficient is the relevant one depends on the scientific question, as with any adjustment in <a href="#observational-studies-and-confounding">Observational Studies and Confounding</a>.</li>
 <li>Smoothing versus evidence: a spatial prior produces a smooth, plausible map whether or not the data are informative. Where the likelihood is weak, the posterior map shows the structure of the prior and of the covariates. The comparison of posterior with prior, and the checks of <a href="#model-checking-and-calibration">Model Checking and Calibration</a> on spatially held-out blocks, are what distinguish the two.</li>
 </ul>
+<h2 id="directional-statistics">Directional Statistics</h2>
+<p>Some data are directions in space: the remanent magnetization of rock samples, the normals of bedding planes, the axes of crystals. A direction is a unit vector, a point of the unit sphere. Its declination $D$ and inclination $I$, or any other pair of angles, cannot be averaged as numbers: two directions with $I=80^\circ$ and declinations $0^\circ$ and $180^\circ$ lie $20^\circ$ apart on opposite sides of the vertical, and their mean is the vertical, not $D=90^\circ$, $I=80^\circ$. The statistics of directions is built on the vectors themselves.</p>
+<h3 id="fisher-distribution">Fisher Distribution</h3>
+<p>The <span class="obsidian-red">Fisher distribution</span> with mean direction $\hat{\mu}$ and precision parameter $\kappa\ge0$ has the density, per unit area of the unit sphere, $$\boxed{f(\hat{x})=\frac{\kappa}{4\pi\sinh\kappa}\,e^{\kappa\,\hat{\mu}\cdot\hat{x}}}$$ It depends only on the angle $\theta$ between $\hat{x}$ and $\hat{\mu}$, through $\hat{\mu}\cdot\hat{x}=\cos\theta$, so the distribution is symmetric about the mean direction. It is the analogue on the sphere of the isotropic normal distribution in the plane. With the element of area $\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$, the azimuth $\varphi$ about $\hat{\mu}$ is uniform and the angle $\theta$ has the density $$p(\theta)=\frac{\kappa}{2\sinh\kappa}\,e^{\kappa\cos\theta}\sin\theta,\qquad0\le\theta\le\pi.$$ The normalization follows from $\displaystyle\int_0^\pi e^{\kappa\cos\theta}\sin\theta\,\mathrm{d}\theta=\frac{2\sinh\kappa}{\kappa}$.</p>
+<ul>
+<li>$\kappa=0$ is the uniform distribution on the sphere. The larger $\kappa$, the more closely the directions cluster about $\hat{\mu}$.</li>
+<li>The mean of the unit vectors is $E[\hat{x}]=\Big(\coth\kappa-\dfrac1\kappa\Big)\hat{\mu}$, shorter than $1$ because the vectors do not all point the same way.</li>
+<li>For $\kappa\gtrsim3$ the factor $e^{-2\kappa}$ is negligible and</li>
+</ul>
+<p>$$P(\theta&gt;\theta_0)=e^{-\kappa(1-\cos\theta_0)}.$$ The quantity $\kappa(1-\cos\theta)$ is then exponentially distributed with mean $1$, that is, $2\kappa(1-\cos\theta)\sim\chi^2_2$.</p>
+<ul>
+<li>For large $\kappa$ the angles are small, $1-\cos\theta\approx\frac12\theta^2$, and $p(\theta)\approx\kappa\theta\,e^{-\kappa\theta^2/2}$: the directions are normally distributed in the tangent plane with standard deviation $\dfrac{1}{\sqrt\kappa}$ in each of two perpendicular directions. In degrees, $63\%$ of them lie within $\dfrac{81^\circ}{\sqrt\kappa}$ of the mean direction and $95\%$ within $\dfrac{140^\circ}{\sqrt\kappa}$.</li>
+</ul>
+<h3 id="mean-direction-and-precision">Mean Direction and Precision</h3>
+<p>Let $\hat{x}_1,\dots,\hat{x}_N$ be independent directions from a Fisher distribution. Their vector sum is the resultant $$\mathbf{R}=\sum_{i=1}^N\hat{x}_i,\qquad R=\|\mathbf{R}\|\le N.$$ $R$ is close to $N$ when the directions are nearly parallel and of order $\sqrt N$ when they are scattered at random. The log-likelihood of <a href="#maximum-likelihood">Maximum Likelihood</a> is $$\ell(\hat{\mu},\kappa)=N\ln\frac{\kappa}{4\pi\sinh\kappa}+\kappa\,\hat{\mu}\cdot\mathbf{R}.$$ It is greatest for $\hat{\mu}$ along $\mathbf{R}$, so the estimate of the mean direction is $$\boxed{\hat{m}=\frac{\mathbf{R}}{R}}$$ Setting $\partial\ell/\partial\kappa=0$ with $\hat{\mu}\cdot\mathbf{R}=R$ gives $\coth\kappa-\dfrac1\kappa=\dfrac RN$, and for large $\kappa$, where $\coth\kappa\approx1$, $\hat\kappa=\dfrac{N}{N-R}$. This estimate is biased. For large $\kappa$ the distribution of the resultant is $$2\kappa(N-R)\sim\chi^2_{2(N-1)},$$ since each direction has two degrees of freedom and two are used in fitting the mean direction. Hence $E[N-R]=\dfrac{N-1}{\kappa}$, and the estimate in use is $$\boxed{k=\frac{N-1}{N-R}}$$ for which $1/k$ is an unbiased estimate of $1/\kappa$. The divisor $N-1$ has the same origin as in the sample variance $s^2$ of <a href="#estimation">Estimation</a>.</p>
+<p>For directions given by declination and inclination, with axes north, east and down, $$l_i=\cos I_i\cos D_i,\qquad m_i=\cos I_i\sin D_i,\qquad n_i=\sin I_i,$$ $$R^2=\Big(\sum l_i\Big)^2+\Big(\sum m_i\Big)^2+\Big(\sum n_i\Big)^2,\qquad D_m=\operatorname{atan2}\Big(\sum m_i,\ \sum l_i\Big),\qquad I_m=\arcsin\frac{\sum n_i}{R}.$$</p>
+<h3 id="confidence-cone">Confidence Cone</h3>
+<p>The estimate $\hat{m}$ differs from the true mean direction $\hat{\mu}$ by some angle. The <span class="obsidian-red">confidence cone</span> of level $1-P$ is the set of directions within the angle $\alpha_{(1-P)}$ of $\hat{m}$, chosen so that it contains $\hat{\mu}$ with probability $1-P$ over repeated samples, in the sense of <a href="#confidence-intervals">Confidence Intervals</a>.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Fisher</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $N$ directions from a Fisher distribution with large $\kappa$, $$\boxed{\cos\alpha_{(1-P)}=1-\frac{N-R}{R}\left[\Big(\frac1P\Big)^{\frac{1}{N-1}}-1\right]}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $R_\mu=\hat{\mu}\cdot\mathbf{R}=R\cos\alpha$ be the component of the resultant along the true mean direction, with $\alpha$ the angle between $\hat{m}$ and $\hat{\mu}$. Then $$N-R_\mu=(N-R)+(R-R_\mu).$$ The left side is $\sum_i(1-\cos\theta_i)$, so $2\kappa(N-R_\mu)\sim\chi^2_{2N}$. The first term on the right has $2\kappa(N-R)\sim\chi^2_{2(N-1)}$, and the second is independent of it with $2\kappa(R-R_\mu)\sim\chi^2_2$: the dispersion of the directions about their own mean, and the displacement of that mean from the true one. The ratio of two independent $\chi^2$ variables, each divided by its number of degrees of freedom, has an $F$ distribution, so $$F=(N-1)\,\frac{R-R_\mu}{N-R}\sim F_{2,\,2(N-1)}.$$ The unknown $\kappa$ has cancelled. An $F$ distribution with $2$ and $2\nu$ degrees of freedom has $P(F&gt;x)=\Big(1+\dfrac x\nu\Big)^{-\nu}$, so with $\nu=N-1$, $$P\big(R-R_\mu&gt;(N-R)\,c\big)=(1+c)^{-(N-1)}.$$ Setting this equal to $P$ gives $c=P^{-1/(N-1)}-1$, and $R-R_\mu=R(1-\cos\alpha)$.</p></div></div>
+<p>For $P=0.05$ the angle is written $\alpha_{95}$: $$\cos\alpha_{95}=1-\frac{N-R}{R}\left[20^{\frac{1}{N-1}}-1\right].$$ When $N$ is not small, $20^{1/(N-1)}-1\approx\dfrac{\ln20}{N-1}$ and $R\approx N$, so $1-\cos\alpha_{95}\approx\dfrac{\ln20}{kN}$ and $$\alpha_{95}\approx\sqrt{\frac{2\ln20}{kN}}=\frac{140^\circ}{\sqrt{kN}}.$$</p>
+<ul>
+<li>$\alpha_{95}$ describes the uncertainty of the mean direction and decreases as $1/\sqrt N$. The scatter of the individual directions, $\dfrac{140^\circ}{\sqrt k}$ for $95\%$ of them, does not decrease with $N$. The two stand in the relation of the standard error to the standard deviation.</li>
+<li>The approximation gives too small an angle for small $N$, as the normal quantile $1.96$ is smaller than the $t$ quantile.</li>
+<li>The result assumes a Fisher distribution, symmetric about its mean. Directions that are elongated in one plane, or that fall into two antipodal groups, as normal and reversed magnetizations do, must first be tested or transformed; reversed directions are inverted through the origin before averaging.</li>
+<li>In paleomagnetism a mean direction is commonly accepted if $\alpha_{95}$ is below about $15^\circ$ and $k$ above about $10$, and the cone is carried over to the pole in <a href="../geoscience/geomagnetism_and_geoelectricity.html#virtual-geomagnetic-pole">Virtual Geomagnetic Pole</a>.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Eight samples from one site have the directions</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Sample</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>$D$ ($^\circ$)</td><td>$20$</td><td>$28$</td><td>$31$</td><td>$22$</td><td>$18$</td><td>$27$</td><td>$33$</td><td>$21$</td></tr><tr><td>$I$ ($^\circ$)</td><td>$42$</td><td>$48$</td><td>$44$</td><td>$50$</td><td>$41$</td><td>$46$</td><td>$43$</td><td>$47$</td></tr></tbody></table></div>
+<p>The sums of the components are $\sum l_i=5.0885$, $\sum m_i=2.3709$ and $\sum n_i=5.6617$, so $R=7.9730$ and $$D_m=\operatorname{atan2}(2.3709,\,5.0885)=25.0^\circ,\qquad I_m=\arcsin\frac{5.6617}{7.9730}=45.2^\circ.$$ The precision is $k=\dfrac{7}{8-7.9730}=260$, and with $20^{1/7}-1=0.5341$, $$\cos\alpha_{95}=1-\frac{0.0270}{7.9730}\times0.5341=0.99819,\qquad\alpha_{95}=3.4^\circ.$$ The approximation gives $\dfrac{140^\circ}{\sqrt{260\times8}}=3.1^\circ$. Single directions scatter by about $\dfrac{81^\circ}{\sqrt{260}}=5.0^\circ$.</p></div></div>
+<h2 id="time-series-analysis">Time Series Analysis</h2>
+<p>A <span class="obsidian-red">time series</span> is a sequence of observations indexed by time. An observed series $y_1,\dots,y_T$ is regarded as a realization of a stochastic process $\{Y_t\}$. Unlike independent samples, its observations can depend on earlier values, seasonal position and a changing variance.</p>
+<p>A descriptive decomposition is $$Y_t=T_t+S_t+C_t+\varepsilon_t,$$ where $T_t$ is trend, $S_t$ is seasonality with a fixed period, $C_t$ is a cycle without a fixed period, and $\varepsilon_t$ is irregular variation. A multiplicative decomposition $Y_t=T_tS_tC_t\varepsilon_t$ can be appropriate when fluctuations grow with the level; a logarithmic transformation may then stabilize the variance.</p>
+<h3 id="stationarity-and-autocorrelation">Stationarity and Autocorrelation</h3>
+<p>A process is <span class="obsidian-red">weakly stationary</span> when, for all relevant $t$ and $k$, $$E[Y_t]=\mu,\qquad \operatorname{Var}(Y_t)=\gamma_0&lt;\infty,\qquad \operatorname{Cov}(Y_t,Y_{t-k})=\gamma(k).$$ Thus the mean and variance are constant, and covariance depends only on the lag $k$, not on the absolute time. Weak stationarity does not require independent observations, nor does it by itself imply strict stationarity of the full joint distribution.</p>
+<p>The <span class="obsidian-red">autocorrelation function</span> is $$\boxed{\rho(k)=\frac{\gamma(k)}{\gamma_0}}.$$ For a sample, the usual estimates are $$\bar y=\frac1T\sum_{t=1}^Ty_t,\qquad \widehat\gamma(k)=\frac1T\sum_{t=k+1}^T(y_t-\bar y)(y_{t-k}-\bar y),\qquad \widehat\rho(k)=\frac{\widehat\gamma(k)}{\widehat\gamma(0)}.$$ Large autocorrelation at lag $s$ can indicate seasonality of period $s$, but a slowly decaying autocorrelation can also be caused by a trend.</p>
+<p><span class="obsidian-red">White noise</span> $\{\varepsilon_t\}$ satisfies $$E[\varepsilon_t]=0,\qquad \operatorname{Var}(\varepsilon_t)=\sigma^2,\qquad \operatorname{Cov}(\varepsilon_t,\varepsilon_s)=0\quad(t\ne s).$$ Uncorrelated innovations need not be independent. For Gaussian white noise, however, zero correlation does imply independence. Residuals that remain autocorrelated indicate that a fitted model has left usable temporal structure unexplained.</p>
+<h3 id="smoothing-and-forecasting">Smoothing and Forecasting</h3>
+<p>A centered moving average of odd window width $2q+1$ is $$m_t=\frac1{2q+1}\sum_{j=-q}^qy_{t+j}.$$ It is useful for smoothing historical observations but uses future values and therefore is not directly a real-time forecast.</p>
+<p><span class="obsidian-red">Simple exponential smoothing</span> updates a level by $$\boxed{\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}},\qquad0&lt;\alpha&lt;1,$$ and forecasts every future horizon by $\widehat y_{T+h\mid T}=\ell_T$. Expanding the recursion shows that observation $y_{t-j}$ receives weight $\alpha(1-\alpha)^j$, so older observations decay geometrically. This model is suitable mainly for series without a systematic trend or seasonality.</p>
+<p>Holt&#039;s linear method adds a slope: $$\ell_t=\alpha y_t+(1-\alpha)(\ell_{t-1}+b_{t-1}),$$ $$b_t=\beta(\ell_t-\ell_{t-1})+(1-\beta)b_{t-1},\qquad \widehat y_{T+h\mid T}=\ell_T+hb_T.$$ Seasonal extensions add a periodically updated seasonal component. Initial states and smoothing parameters are estimated from training data, not from the test observations.</p>
+<h3 id="arma-and-arima-models">ARMA and ARIMA Models</h3>
+<p>The <span class="obsidian-red">backshift operator</span> is defined by $BY_t=Y_{t-1}$, so $B^kY_t=Y_{t-k}$. An autoregressive model of order $p$ is $$Y_t=c+\sum_{i=1}^p\phi_iY_{t-i}+\varepsilon_t,$$ and a moving-average model of order $q$ is $$Y_t=\mu+\varepsilon_t+\sum_{j=1}^q\theta_j\varepsilon_{t-j}.$$ Here moving average refers to a linear combination of current and past innovations, not to smoothing the observed series.</p>
+<p>An ARMA$(p,q)$ model for a stationary series combines both parts: $$\phi(B)(Y_t-\mu)=\theta(B)\varepsilon_t,$$ where $$\phi(B)=1-\sum_{i=1}^p\phi_iB^i,\qquad \theta(B)=1+\sum_{j=1}^q\theta_jB^j.$$ The autocorrelation and partial autocorrelation functions provide traditional identification clues:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Model</th><th>Autocorrelation</th><th>Partial autocorrelation</th></tr></thead><tbody><tr><td>AR($p$)</td><td>Decays gradually</td><td>Cuts off after lag $p$</td></tr><tr><td>MA($q$)</td><td>Cuts off after lag $q$</td><td>Decays gradually</td></tr><tr><td>ARMA($p,q$)</td><td>Decays gradually</td><td>Decays gradually</td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">A Stationary AR(1) Process</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $Y_t=c+\phi Y_{t-1}+\varepsilon_t$ with $|\phi|&lt;1$, the long-run mean and autocovariances are $$E[Y_t]=\frac{c}{1-\phi},\qquad \gamma(0)=\frac{\sigma^2}{1-\phi^2},\qquad \gamma(k)=\phi^k\gamma(0).$$ Hence $\rho(k)=\phi^k$. If $|\phi|\ge1$, this finite constant-variance expression is no longer valid.</p></div></div>
+<p>Nonstationarity caused by a stochastic trend is often handled by differencing: $$\nabla Y_t=(1-B)Y_t=Y_t-Y_{t-1},\qquad \nabla_sY_t=(1-B^s)Y_t=Y_t-Y_{t-s}.$$ An <span class="obsidian-red">ARIMA$(p,d,q)$ model</span> applies an ARMA model after $d$ ordinary differences: $$\boxed{\phi(B)(1-B)^dY_t=\theta(B)\varepsilon_t}.$$ Differencing removes certain trends but also changes the object being modeled. A deterministic linear trend, for example, may instead be represented explicitly and its stationary residual modeled.</p>
+<p>A practical modeling sequence is:</p>
+<ol>
+<li>Plot the series and inspect missing values, outliers, trend, seasonality and changing variance.</li>
+<li>Split observations chronologically into training and test periods; do not randomly mix future and past observations.</li>
+<li>Transform or difference only as justified, then select candidate orders using diagnostics and information criteria such as $AIC=-2\ell+2k$.</li>
+<li>Fit on the training data and check whether the residuals resemble white noise, including their variance and distributional assumptions.</li>
+<li>Evaluate genuine out-of-sample forecasts and report prediction intervals as well as point forecasts.</li>
+</ol>
+<p>For residual autocorrelations through lag $h$, the Ljung–Box statistic is $$Q=T(T+2)\sum_{k=1}^h\frac{\widehat\rho_\varepsilon(k)^2}{T-k}.$$ Under a correctly specified model and suitable regularity conditions, it is approximately chi-squared, with a degrees-of-freedom adjustment for fitted ARMA parameters. Failure to reject white noise is not proof that the model is correct.</p>
+<p>Common forecast errors over a test set of size $N$ are $$MAE=\frac1N\sum_{t=1}^N|e_t|,\qquad RMSE=\sqrt{\frac1N\sum_{t=1}^Ne_t^2},\qquad MAPE=\frac{100\%}{N}\sum_{t=1}^N\left|\frac{e_t}{y_t}\right|.$$ MAPE is unstable or undefined when actual values are near or equal to zero. Rolling-origin evaluation gives a more reliable picture than a single favorable train–test split when enough observations are available.</p>
+<h2 id="clustering-algorithms">Clustering Algorithms</h2>
+<p><span class="obsidian-red">Clustering</span> groups unlabelled observations so that points within a group are similar and points in different groups are dissimilar, according to an explicit metric and model. For data $\mathbf{x}_1,\dots,\mathbf{x}_N\in\mathbb R^d$, the result is not automatically a discovery of real categories: it depends on feature scaling, distance, algorithm and validation.</p>
+<p>Feature standardization is often necessary when variables have different units: $$z_{ij}=\frac{x_{ij}-\bar x_j}{s_j}.$$ Otherwise a variable with a large numerical scale can dominate Euclidean distance regardless of its substantive importance.</p>
+<h3 id="kmeans-clustering">K-Means Clustering</h3>
+<p>For a specified number $K$, <span class="obsidian-red">K-means clustering</span> seeks centroids $\mathbf{\mu}_1,\dots,\mathbf{\mu}_K$ and assignments $c_i\in\{1,\dots,K\}$ that minimize the within-cluster sum of squares, also called <span class="obsidian-red">inertia</span>: $$\boxed{J=\sum_{k=1}^K\sum_{c_i=k}\|\mathbf{x}_i-\mathbf{\mu}_k\|_2^2}.$$ For fixed assignments, the optimal centroid is the cluster mean $$\mathbf{\mu}_k=\frac1{N_k}\sum_{c_i=k}\mathbf{x}_i.$$</p>
+<p>Lloyd&#039;s algorithm alternates two updates:</p>
+<ol>
+<li>Assign each point to its nearest centroid, $c_i=\arg\min_k\|\mathbf{x}_i-\mathbf{\mu}_k\|_2^2$.</li>
+<li>Replace every centroid by the mean of the points currently assigned to it.</li>
+<li>Repeat until assignments or the objective stop changing.</li>
+</ol>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Local Convergence of Lloyd&#039;s Algorithm</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The assignment step cannot increase $J$ for fixed centroids, and the centroid step cannot increase $J$ for fixed assignments. Because there are only finitely many assignments, the algorithm terminates at a stable assignment after finitely many iterations. This does not imply that the stable assignment is a global minimizer.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For one-dimensional points $\{0,2,10,12\}$ and $K=2$, the partition $\{0,2\}$ and $\{10,12\}$ has centroids $1$ and $11$. Its inertia is $1+1+1+1=4$.</p></div></div>
+<p>Different initializations can lead to different local minima, so multiple starts are standard. K-means is most effective for compact, approximately convex clusters of comparable scale. Squared Euclidean distance makes it sensitive to outliers, and a mean centroid is not generally appropriate for categorical data or non-Euclidean dissimilarities.</p>
+<h3 id="cluster-validity">Cluster Validity</h3>
+<p>The elbow method plots inertia against $K$ and looks for diminishing improvement. Inertia always decreases as $K$ increases, so the smallest $K$ or the largest drop is not by itself a sufficient rule.</p>
+<p>For a point $i$ in cluster $C$, let $a(i)$ be its mean distance to other points in $C$, and let $b(i)$ be the smallest mean distance from $i$ to any other cluster. The <span class="obsidian-red">silhouette coefficient</span> is $$\boxed{s(i)=\frac{b(i)-a(i)}{\max\{a(i),b(i)\}}},\qquad -1\le s(i)\le1,$$ with the singleton convention $s(i)=0$. Values near $1$ indicate a point much closer to its own cluster than to the nearest alternative; negative values suggest a possible misassignment. The mean silhouette can compare candidate $K$ values, but it favors geometries compatible with the chosen distance and should be accompanied by visual and stability checks.</p>
+<p>Validation can also measure whether clusters persist under bootstrap resampling, feature perturbation or different initializations. External indices compare labels when trusted labels exist, but they should not be used to redefine an unsupervised problem after the fact.</p>
+<h3 id="hierarchical-clustering">Hierarchical Clustering</h3>
+<p><span class="obsidian-red">Agglomerative hierarchical clustering</span> starts with every point as its own cluster and repeatedly merges the closest pair according to a linkage rule. The resulting merge tree is represented by a dendrogram; cutting it at a chosen height yields a partition.</p>
+<p>For clusters $A$ and $B$, common linkages are:</p>
+<ul>
+<li>Single linkage: $D(A,B)=\min_{\mathbf{x}\in A,\mathbf{y}\in B}\|\mathbf{x}-\mathbf{y}\|$. It can chain together clusters connected by a sequence of close points.</li>
+<li>Complete linkage: $D(A,B)=\max_{\mathbf{x}\in A,\mathbf{y}\in B}\|\mathbf{x}-\mathbf{y}\|$. It favors compact clusters and is sensitive to outliers.</li>
+<li>Average linkage: $D(A,B)=|A|^{-1}|B|^{-1}\sum_{\mathbf{x}\in A}\sum_{\mathbf{y}\in B}\|\mathbf{x}-\mathbf{y}\|$.</li>
+<li>Ward linkage: merge the pair producing the smallest increase in within-cluster sum of squares. It is specifically aligned with squared Euclidean geometry.</li>
+</ul>
+<p>Early merges cannot be undone. Single and complete linkage need only a dissimilarity matrix, whereas Ward linkage requires coordinates or equivalent squared-Euclidean information.</p>
+<h3 id="dbscan">DBSCAN</h3>
+<p><span class="obsidian-red">DBSCAN</span> defines clusters through local density. For a radius $\varepsilon&gt;0$, the neighborhood of $\mathbf{x}$ is $$N_\varepsilon(\mathbf{x})=\{\mathbf{y}:\|\mathbf{x}-\mathbf{y}\|\le\varepsilon\}.$$ A <span class="obsidian-red">core point</span> has at least $MinPts$ points in $N_\varepsilon(\mathbf{x})$, including itself. A point reachable from a core point through a chain of core points belongs to its density-connected cluster. A non-core point in a core point&#039;s neighborhood is a border point; a point assigned to no cluster is labeled noise.</p>
+<p>DBSCAN can recover non-convex clusters and does not require $K$ in advance. Its main difficulty is choosing a common $\varepsilon$ and $MinPts$: one global density threshold can fail when genuine clusters have very different densities. Distances still require appropriate scaling.</p>
+<h3 id="gaussian-mixture-models">Gaussian Mixture Models</h3>
+<p>A <span class="obsidian-red">Gaussian mixture model</span> treats clustering as probabilistic density estimation: $$\boxed{p(\mathbf{x})=\sum_{k=1}^K\pi_k\,\mathcal N(\mathbf{x}\mid\mathbf{\mu}_k,\Sigma_k)},\qquad \pi_k\ge0,\qquad\sum_{k=1}^K\pi_k=1.$$ Each component has its own mean and covariance, so elliptical clusters with different sizes and orientations can be represented.</p>
+<p>Given parameters, the posterior component probability, or <span class="obsidian-red">responsibility</span>, is $$\gamma_{ik}=\frac{\pi_k\mathcal N(\mathbf{x}_i\mid\mathbf{\mu}_k,\Sigma_k)} {\sum_{\ell=1}^K\pi_\ell\mathcal N(\mathbf{x}_i\mid\mathbf{\mu}_\ell,\Sigma_\ell)}.$$ Expectation–maximization alternates these responsibilities with updates based on $N_k=\sum_i\gamma_{ik}$: $$\pi_k=\frac{N_k}{N},\qquad \mathbf{\mu}_k=\frac1{N_k}\sum_{i=1}^N\gamma_{ik}\mathbf{x}_i,$$ $$\Sigma_k=\frac1{N_k}\sum_{i=1}^N\gamma_{ik} (\mathbf{x}_i-\mathbf{\mu}_k)(\mathbf{x}_i-\mathbf{\mu}_k)^\top.$$ A hard assignment $\arg\max_k\gamma_{ik}$ gives clusters when required, while the responsibilities retain assignment uncertainty.</p>
+<p>Each EM iteration does not decrease the observed-data log-likelihood, but convergence can still be to a local optimum. Unconstrained Gaussian mixtures can also drive a covariance toward singularity and the likelihood toward infinity by concentrating a component around too few points. Covariance regularization, shared-covariance constraints and multiple initializations help control these problems.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Algorithm</th><th>Number of clusters</th><th>Typical geometry</th><th>Noise treatment</th><th>Main caution</th></tr></thead><tbody><tr><td>K-means</td><td>Required in advance</td><td>Convex, similar-scale clusters</td><td>No explicit noise label</td><td>Local minima and outliers</td></tr><tr><td>Hierarchical clustering</td><td>Chosen from the tree</td><td>Linkage-dependent</td><td>Limited explicit treatment</td><td>Irreversible merges and computational cost</td></tr><tr><td>DBSCAN</td><td>Inferred from density</td><td>Arbitrary density-connected shapes</td><td>Explicit noise label</td><td>A single global density threshold</td></tr><tr><td>Gaussian mixture</td><td>Required in advance</td><td>Elliptical probabilistic components</td><td>No automatic noise label</td><td>Local optima and covariance singularity</td></tr></tbody></table></div>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"estimation","level":1,"text":"Estimation"},{"id":"maximum-likelihood","level":2,"text":"Maximum Likelihood"},{"id":"confidence-intervals","level":2,"text":"Confidence Intervals"},{"id":"principal-component-analysis","level":1,"text":"Principal Component Analysis"},{"id":"space-time-data","level":2,"text":"Space–Time Data"},{"id":"hypothesis-testing","level":1,"text":"Hypothesis Testing"},{"id":"multiple-testing","level":2,"text":"Multiple Testing"},{"id":"bayesian-inference","level":1,"text":"Bayesian Inference"},{"id":"hierarchical-models","level":2,"text":"Hierarchical Models"},{"id":"markov-chain-monte-carlo","level":1,"text":"Markov Chain Monte Carlo"},{"id":"monte-carlo-integration","level":2,"text":"Monte Carlo Integration"},{"id":"metropolis-hastings-algorithm","level":2,"text":"Metropolis–Hastings Algorithm"},{"id":"convergence-diagnostics","level":2,"text":"Convergence Diagnostics"},{"id":"model-checking-and-calibration","level":1,"text":"Model Checking and Calibration"},{"id":"simulationbased-calibration","level":2,"text":"Simulation-Based Calibration"},{"id":"posterior-predictive-checks","level":2,"text":"Posterior Predictive Checks"},{"id":"crossvalidation","level":2,"text":"Cross-Validation"},{"id":"calibration","level":2,"text":"Calibration"},{"id":"resampling-methods","level":1,"text":"Resampling Methods"},{"id":"bootstrap","level":2,"text":"Bootstrap"},{"id":"block-bootstrap","level":2,"text":"Block Bootstrap"},{"id":"observational-studies-and-confounding","level":1,"text":"Observational Studies and Confounding"},{"id":"generalized-linear-models","level":1,"text":"Generalized Linear Models"},{"id":"exponential-families-and-link-functions","level":2,"text":"Exponential Families and Link Functions"},{"id":"logistic-regression","level":2,"text":"Logistic Regression"},{"id":"poisson-regression","level":2,"text":"Poisson Regression"},{"id":"overdispersion","level":2,"text":"Overdispersion"},{"id":"robust-and-mixture-models","level":1,"text":"Robust and Mixture Models"},{"id":"heavytailed-likelihoods","level":2,"text":"Heavy-Tailed Likelihoods"},{"id":"finite-mixture-models","level":2,"text":"Finite Mixture Models"},{"id":"learning-from-positive-and-unlabelled-data","level":2,"text":"Learning from Positive and Unlabelled Data"},{"id":"spatial-statistics","level":1,"text":"Spatial Statistics"},{"id":"spatial-autocorrelation","level":2,"text":"Spatial Autocorrelation"},{"id":"variogram-and-covariance-functions","level":2,"text":"Variogram and Covariance Functions"},{"id":"kriging","level":2,"text":"Kriging"},{"id":"conditional-autoregressive-models","level":2,"text":"Conditional Autoregressive Models"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"estimation","level":1,"text":"Estimation"},{"id":"maximum-likelihood","level":2,"text":"Maximum Likelihood"},{"id":"confidence-intervals","level":2,"text":"Confidence Intervals"},{"id":"principal-component-analysis","level":1,"text":"Principal Component Analysis"},{"id":"space-time-data","level":2,"text":"Space–Time Data"},{"id":"hypothesis-testing","level":1,"text":"Hypothesis Testing"},{"id":"multiple-testing","level":2,"text":"Multiple Testing"},{"id":"bayesian-inference","level":1,"text":"Bayesian Inference"},{"id":"hierarchical-models","level":2,"text":"Hierarchical Models"},{"id":"markov-chain-monte-carlo","level":1,"text":"Markov Chain Monte Carlo"},{"id":"monte-carlo-integration","level":2,"text":"Monte Carlo Integration"},{"id":"metropolis-hastings-algorithm","level":2,"text":"Metropolis–Hastings Algorithm"},{"id":"convergence-diagnostics","level":2,"text":"Convergence Diagnostics"},{"id":"model-checking-and-calibration","level":1,"text":"Model Checking and Calibration"},{"id":"simulationbased-calibration","level":2,"text":"Simulation-Based Calibration"},{"id":"posterior-predictive-checks","level":2,"text":"Posterior Predictive Checks"},{"id":"crossvalidation","level":2,"text":"Cross-Validation"},{"id":"calibration","level":2,"text":"Calibration"},{"id":"resampling-methods","level":1,"text":"Resampling Methods"},{"id":"bootstrap","level":2,"text":"Bootstrap"},{"id":"block-bootstrap","level":2,"text":"Block Bootstrap"},{"id":"observational-studies-and-confounding","level":1,"text":"Observational Studies and Confounding"},{"id":"generalized-linear-models","level":1,"text":"Generalized Linear Models"},{"id":"exponential-families-and-link-functions","level":2,"text":"Exponential Families and Link Functions"},{"id":"logistic-regression","level":2,"text":"Logistic Regression"},{"id":"poisson-regression","level":2,"text":"Poisson Regression"},{"id":"overdispersion","level":2,"text":"Overdispersion"},{"id":"robust-and-mixture-models","level":1,"text":"Robust and Mixture Models"},{"id":"heavytailed-likelihoods","level":2,"text":"Heavy-Tailed Likelihoods"},{"id":"finite-mixture-models","level":2,"text":"Finite Mixture Models"},{"id":"learning-from-positive-and-unlabelled-data","level":2,"text":"Learning from Positive and Unlabelled Data"},{"id":"spatial-statistics","level":1,"text":"Spatial Statistics"},{"id":"spatial-autocorrelation","level":2,"text":"Spatial Autocorrelation"},{"id":"variogram-and-covariance-functions","level":2,"text":"Variogram and Covariance Functions"},{"id":"kriging","level":2,"text":"Kriging"},{"id":"conditional-autoregressive-models","level":2,"text":"Conditional Autoregressive Models"},{"id":"directional-statistics","level":1,"text":"Directional Statistics"},{"id":"fisher-distribution","level":2,"text":"Fisher Distribution"},{"id":"mean-direction-and-precision","level":2,"text":"Mean Direction and Precision"},{"id":"confidence-cone","level":2,"text":"Confidence Cone"},{"id":"time-series-analysis","level":1,"text":"Time Series Analysis"},{"id":"stationarity-and-autocorrelation","level":2,"text":"Stationarity and Autocorrelation"},{"id":"smoothing-and-forecasting","level":2,"text":"Smoothing and Forecasting"},{"id":"arma-and-arima-models","level":2,"text":"ARMA and ARIMA Models"},{"id":"clustering-algorithms","level":1,"text":"Clustering Algorithms"},{"id":"kmeans-clustering","level":2,"text":"K-Means Clustering"},{"id":"cluster-validity","level":2,"text":"Cluster Validity"},{"id":"hierarchical-clustering","level":2,"text":"Hierarchical Clustering"},{"id":"dbscan","level":2,"text":"DBSCAN"},{"id":"gaussian-mixture-models","level":2,"text":"Gaussian Mixture Models"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -370,9 +467,9 @@
 - How do we combine prior physical knowledge with observations, and how do we check that the resulting model is trustworthy?
 - How do we model counts, proportions, outliers and unlabelled data, and what changes when observations are correlated in space?
 
-Probability theory, in [Random Variables and Distributions](probability-theory.html#random-variables-and-distributions), reasons from a known distribution to data. Statistics goes the other way.
-
 # Estimation
+
+Probability theory, in [Random Variables and Distributions](probability-theory.html#random-variables-and-distributions), reasons from a known distribution to data. Statistics goes the other way.
 
 A <span style="color: red;">statistical model</span> is a family of distributions $\{p(y\mid\theta)\}$ indexed by a parameter $\theta$; the data $y=(y_1,\dots,y_n)$ are assumed drawn from one member. A statistic is a function of the data, and an estimator $\hat\theta$ is a statistic used to approximate $\theta$. The sample mean and the sample variance are
 $$\bar y=\frac1n\sum_{i=1}^ny_i,\qquad s^2=\frac{1}{n-1}\sum_{i=1}^n(y_i-\bar y)^2.$$
@@ -397,13 +494,28 @@ $$I(\theta)=E\Big[\Big(\frac{\partial}{\partial\theta}\ln p(y\mid\theta)\Big)^2\
 >Under regularity conditions, every unbiased estimator from $n$ independent observations satisfies $\operatorname{Var}(\hat\theta)\ge\dfrac{1}{nI(\theta)}$, and the MLE attains the bound asymptotically:
 >$$\sqrt n(\hat\theta-\theta)\xrightarrow{\ d\ }N\big(0,I(\theta)^{-1}\big).$$
 
+>[!EXAMPLE] German Tank Problem
+>Suppose $k$ serial numbers $X_1,\dots,X_k$ are drawn uniformly without replacement from $\{1,2,\dots,N\}$, where the total $N\ge k$ is unknown, and let $m=\max(X_1,\dots,X_k)$. The likelihood is
+>$$L(N)=\frac{1}{\binom Nk}\,\mathbf 1_{\{N\ge m\}},$$
+>which decreases with $N$ for $N\ge m$, so the MLE is $\hat N_{\mathrm{MLE}}=m$. Because the support $\{1,\dots,N\}$ depends on $N$, the Cramér–Rao regularity conditions fail: $\hat N_{\mathrm{MLE}}$ is strictly biased downward ($m\le N$), and the estimation error scales as $O(1/k)$ rather than $O(1/\sqrt k)$.
+>
+>To remove the bias, note that $m$ is a complete sufficient statistic with exact mass function
+>$$P(m=j)=\frac{\binom{j-1}{k-1}}{\binom Nk},\qquad j=k,k+1,\dots,N.$$
+>Using $j\binom{j-1}{k-1}=k\binom jk$ and the hockey-stick identity $\sum_{j=k}^N\binom jk=\binom{N+1}{k+1}$, and similarly $j(j+1)\binom{j-1}{k-1}=k(k+1)\binom{j+1}{k+1}$, we obtain
+>$$E[m]=\frac{k}{k+1}(N+1),\qquad \operatorname{Var}(m)=\frac{k(N+1)(N-k)}{(k+1)^2(k+2)}.$$
+>Inverting $E[m]$ yields the uniformly minimum-variance unbiased estimator (MVUE):
+>$$\boxed{\hat N_{\mathrm{MVUE}}=\frac{k+1}{k}\,m-1=m+\frac{m}{k}-1},\qquad \operatorname{Var}(\hat N_{\mathrm{MVUE}})=\frac{(N+1)(N-k)}{k(k+2)}.$$
+>Intuitively, the $k$ observations partition the $N-k$ unobserved numbers into $k+1$ exchangeable gaps; the $k$ gaps up to $m$ contain $m-k$ unobserved numbers in total, so adding their average $\frac{m-k}{k}=\frac{m}{k}-1$ to $m$ estimates the unseen trailing gap $N-m$. By contrast, the method-of-moments estimator $\hat N_{\mathrm{MoM}}=2\bar X-1$ has variance $\operatorname{Var}(\hat N_{\mathrm{MoM}})=\dfrac{(N+1)(N-k)}{3k}$, larger by a factor of $\dfrac{k+2}{3}$: its standard error is $O(N/\sqrt k)$ instead of $O(N/k)$.
+>
+>For $k=4$ observed serial numbers $19,40,42,60$ ($m=60$, $\bar X=40.25$), $\hat N_{\mathrm{MLE}}=60$, $\hat N_{\mathrm{MVUE}}=60+\frac{60}{4}-1=74$, and $\hat N_{\mathrm{MoM}}=79.5$. In World War II, Allied analysts applied this estimator to serial numbers of captured German tanks and estimated monthly production accurately where conventional intelligence overestimated it by roughly a factor of five.
+
 ## Confidence Intervals
 
 A $1-\alpha$ <span style="color: red;">confidence interval</span> is a random interval $[L(y),U(y)]$ with
 $$P_\theta\big(L(y)\le\theta\le U(y)\big)\ge1-\alpha\quad\text{for every }\theta.$$
 The probability refers to the procedure over repeated data sets. It is not the probability that $\theta$ lies in the one interval computed. For a normal mean with unknown variance,
 $$\bar y\pm t_{n-1,1-\alpha/2}\frac{s}{\sqrt n},$$
-where the $t$ quantile exceeds the normal quantile $1.96$ for small $n$ (for $n=10$ and $\alpha=0.05$ it is $2.262$). By the central limit theorem in [Limit Theorems](probability-theory.html#limit-theorems), $\hat\theta\pm1.96\,\mathrm{se}$ is an approximate $95\%$ interval for most estimators when $n$ is large.
+where the $t$ quantile exceeds the normal quantile $1.96$ for small $n$ (for $n=10$ and $\alpha=0.05$ it is $2.262$). By the central limit theorem in [Limit Theorems](probability-theory.html#limit-theorems), $\hat\theta\pm1.96\,\mathrm{se}$ is an approximate $95\%$ interval for most estimators when $n$ is large. For the German tank problem in [Maximum Likelihood](#maximum-likelihood), inverting $P_N(m\le m_{\mathrm{obs}})=\binom{m_{\mathrm{obs}}}{k}/\binom Nk$ yields the exact one-sided $1-\alpha$ confidence interval $[m,\,N_{\max}]$ where $N_{\max}$ is the largest integer with $\binom mk/\binom{N_{\max}}{k}\ge\alpha$ (approximately $[m,\,m\alpha^{-1/k}]$ for $m\gg k$).
 
 # Principal Component Analysis
 
@@ -508,6 +620,13 @@ In the normal case precisions add, and the posterior mean is the precision-weigh
 
 >[!EXAMPLE]
 >Prior Beta$(2,2)$ and $6$ successes in $18$ trials give the posterior Beta$(8,14)$, with mean $\frac{8}{22}=0.364$, mode $\frac{7}{20}=0.35$ and central $95\%$ credible interval $[0.181,\ 0.570]$. The MLE is $\frac{6}{18}=0.333$; the prior pulls the estimate slightly toward $\frac12$.
+
+>[!EXAMPLE] German Tank Problem (Bayesian)
+>In the German tank problem of [Maximum Likelihood](#maximum-likelihood), placing an improper uniform prior $p(N)\propto 1$ on $N\ge k$ gives $P(N=n\mid m,k)\propto 1/\binom nk$ for $n\ge m$. Using the telescoping identity $\frac{k-1}{k}\frac{1}{\binom nk}=\frac{1}{\binom{n-1}{k-1}}-\frac{1}{\binom{n}{k-1}}$, the posterior is proper for $k\ge2$:
+>$$P(N=n\mid m,k)=\frac{k-1}{k}\frac{\binom{m-1}{k-1}}{\binom nk}\quad(n\ge m),\qquad P(N>n\mid m,k)=\frac{\binom{m-1}{k-1}}{\binom{n}{k-1}}.$$
+>Applying the same sum to $\frac{n}{\binom nk}=\frac{k}{\binom{n-1}{k-1}}$ gives a finite posterior mean for $k\ge3$:
+>$$E[N\mid m,k]=(m-1)\frac{k-1}{k-2}.$$
+>For $k=4$ and $m=60$, the posterior mean is $88.5$ (pulled up by the heavy right tail $\propto n^{-k}$), whereas the posterior median is $75$ (close to $\hat N_{\mathrm{MVUE}}=74$) and the posterior mode is $m=60$.
 
 Two properties must be checked in every application. A parameter is <span style="color: red;">identifiable</span> if different values give different distributions of the data; if the likelihood is flat in some direction, the posterior there equals the prior, however many observations are collected. And the conclusion should be reported with its sensitivity to the prior: if reasonable priors move the answer substantially, the data have not settled the question.
 
@@ -642,7 +761,7 @@ A <span style="color: red;">confounder</span> is a variable associated with both
 >| Severe cases | $192/263=73\%$ | $55/80=69\%$ |
 >| All cases | $273/350=78\%$ | $289/350=83\%$ |
 >
->A is better within each group and worse overall, because A was given mostly to severe cases. Severity is a confounder, and the pooled comparison measures the mix of cases.
+>A is better within each group and worse overall, because A was given mostly to severe cases. Severity is a confounder, and the pooled comparison measures the mix of cases (for the weighted-average algebra behind this reversal, see [Probability Space and Conditional Probability](probability-theory.html#probability-space-and-conditional-probability)).
 
 Ways to control a measured confounder:
 
@@ -925,6 +1044,266 @@ so that neighbouring sites share information. Two cautions apply.
 
 - Spatial confounding: if a covariate is itself smooth in space, the spatial field can absorb its effect, and the estimate of $\beta$ changes or loses precision when $\mathbf{\phi}$ is added. Whether the adjusted or the unadjusted coefficient is the relevant one depends on the scientific question, as with any adjustment in [Observational Studies and Confounding](#observational-studies-and-confounding).
 - Smoothing versus evidence: a spatial prior produces a smooth, plausible map whether or not the data are informative. Where the likelihood is weak, the posterior map shows the structure of the prior and of the covariates. The comparison of posterior with prior, and the checks of [Model Checking and Calibration](#model-checking-and-calibration) on spatially held-out blocks, are what distinguish the two.
+
+
+# Directional Statistics
+
+Some data are directions in space: the remanent magnetization of rock samples, the normals of bedding planes, the axes of crystals. A direction is a unit vector, a point of the unit sphere. Its declination $D$ and inclination $I$, or any other pair of angles, cannot be averaged as numbers: two directions with $I=80^\circ$ and declinations $0^\circ$ and $180^\circ$ lie $20^\circ$ apart on opposite sides of the vertical, and their mean is the vertical, not $D=90^\circ$, $I=80^\circ$. The statistics of directions is built on the vectors themselves.
+
+## Fisher Distribution
+
+The <span style="color: red;">Fisher distribution</span> with mean direction $\hat{\mu}$ and precision parameter $\kappa\ge0$ has the density, per unit area of the unit sphere,
+$$\boxed{f(\hat{x})=\frac{\kappa}{4\pi\sinh\kappa}\,e^{\kappa\,\hat{\mu}\cdot\hat{x}}}$$
+It depends only on the angle $\theta$ between $\hat{x}$ and $\hat{\mu}$, through $\hat{\mu}\cdot\hat{x}=\cos\theta$, so the distribution is symmetric about the mean direction. It is the analogue on the sphere of the isotropic normal distribution in the plane. With the element of area $\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$, the azimuth $\varphi$ about $\hat{\mu}$ is uniform and the angle $\theta$ has the density
+$$p(\theta)=\frac{\kappa}{2\sinh\kappa}\,e^{\kappa\cos\theta}\sin\theta,\qquad0\le\theta\le\pi.$$
+The normalization follows from $\displaystyle\int_0^\pi e^{\kappa\cos\theta}\sin\theta\,\mathrm{d}\theta=\frac{2\sinh\kappa}{\kappa}$.
+
+- $\kappa=0$ is the uniform distribution on the sphere. The larger $\kappa$, the more closely the directions cluster about $\hat{\mu}$.
+- The mean of the unit vectors is $E[\hat{x}]=\Big(\coth\kappa-\dfrac1\kappa\Big)\hat{\mu}$, shorter than $1$ because the vectors do not all point the same way.
+- For $\kappa\gtrsim3$ the factor $e^{-2\kappa}$ is negligible and
+  $$P(\theta>\theta_0)=e^{-\kappa(1-\cos\theta_0)}.$$
+  The quantity $\kappa(1-\cos\theta)$ is then exponentially distributed with mean $1$, that is, $2\kappa(1-\cos\theta)\sim\chi^2_2$.
+- For large $\kappa$ the angles are small, $1-\cos\theta\approx\frac12\theta^2$, and $p(\theta)\approx\kappa\theta\,e^{-\kappa\theta^2/2}$: the directions are normally distributed in the tangent plane with standard deviation $\dfrac{1}{\sqrt\kappa}$ in each of two perpendicular directions. In degrees, $63\%$ of them lie within $\dfrac{81^\circ}{\sqrt\kappa}$ of the mean direction and $95\%$ within $\dfrac{140^\circ}{\sqrt\kappa}$.
+
+## Mean Direction and Precision
+
+Let $\hat{x}_1,\dots,\hat{x}_N$ be independent directions from a Fisher distribution. Their vector sum is the resultant
+$$\mathbf{R}=\sum_{i=1}^N\hat{x}_i,\qquad R=\|\mathbf{R}\|\le N.$$
+$R$ is close to $N$ when the directions are nearly parallel and of order $\sqrt N$ when they are scattered at random. The log-likelihood of [Maximum Likelihood](#maximum-likelihood) is
+$$\ell(\hat{\mu},\kappa)=N\ln\frac{\kappa}{4\pi\sinh\kappa}+\kappa\,\hat{\mu}\cdot\mathbf{R}.$$
+It is greatest for $\hat{\mu}$ along $\mathbf{R}$, so the estimate of the mean direction is
+$$\boxed{\hat{m}=\frac{\mathbf{R}}{R}}$$
+Setting $\partial\ell/\partial\kappa=0$ with $\hat{\mu}\cdot\mathbf{R}=R$ gives $\coth\kappa-\dfrac1\kappa=\dfrac RN$, and for large $\kappa$, where $\coth\kappa\approx1$, $\hat\kappa=\dfrac{N}{N-R}$. This estimate is biased. For large $\kappa$ the distribution of the resultant is
+$$2\kappa(N-R)\sim\chi^2_{2(N-1)},$$
+since each direction has two degrees of freedom and two are used in fitting the mean direction. Hence $E[N-R]=\dfrac{N-1}{\kappa}$, and the estimate in use is
+$$\boxed{k=\frac{N-1}{N-R}}$$
+for which $1/k$ is an unbiased estimate of $1/\kappa$. The divisor $N-1$ has the same origin as in the sample variance $s^2$ of [Estimation](#estimation).
+
+For directions given by declination and inclination, with axes north, east and down,
+$$l_i=\cos I_i\cos D_i,\qquad m_i=\cos I_i\sin D_i,\qquad n_i=\sin I_i,$$
+$$R^2=\Big(\sum l_i\Big)^2+\Big(\sum m_i\Big)^2+\Big(\sum n_i\Big)^2,\qquad D_m=\operatorname{atan2}\Big(\sum m_i,\ \sum l_i\Big),\qquad I_m=\arcsin\frac{\sum n_i}{R}.$$
+
+## Confidence Cone
+
+The estimate $\hat{m}$ differs from the true mean direction $\hat{\mu}$ by some angle. The <span style="color: red;">confidence cone</span> of level $1-P$ is the set of directions within the angle $\alpha_{(1-P)}$ of $\hat{m}$, chosen so that it contains $\hat{\mu}$ with probability $1-P$ over repeated samples, in the sense of [Confidence Intervals](#confidence-intervals).
+
+>[!THEOREM] Fisher
+>For $N$ directions from a Fisher distribution with large $\kappa$,
+>$$\boxed{\cos\alpha_{(1-P)}=1-\frac{N-R}{R}\left[\Big(\frac1P\Big)^{\frac{1}{N-1}}-1\right]}$$
+
+>[!PROOF]
+>Let $R_\mu=\hat{\mu}\cdot\mathbf{R}=R\cos\alpha$ be the component of the resultant along the true mean direction, with $\alpha$ the angle between $\hat{m}$ and $\hat{\mu}$. Then
+>$$N-R_\mu=(N-R)+(R-R_\mu).$$
+>The left side is $\sum_i(1-\cos\theta_i)$, so $2\kappa(N-R_\mu)\sim\chi^2_{2N}$. The first term on the right has $2\kappa(N-R)\sim\chi^2_{2(N-1)}$, and the second is independent of it with $2\kappa(R-R_\mu)\sim\chi^2_2$: the dispersion of the directions about their own mean, and the displacement of that mean from the true one. The ratio of two independent $\chi^2$ variables, each divided by its number of degrees of freedom, has an $F$ distribution, so
+>$$F=(N-1)\,\frac{R-R_\mu}{N-R}\sim F_{2,\,2(N-1)}.$$
+>The unknown $\kappa$ has cancelled. An $F$ distribution with $2$ and $2\nu$ degrees of freedom has $P(F>x)=\Big(1+\dfrac x\nu\Big)^{-\nu}$, so with $\nu=N-1$,
+>$$P\big(R-R_\mu>(N-R)\,c\big)=(1+c)^{-(N-1)}.$$
+>Setting this equal to $P$ gives $c=P^{-1/(N-1)}-1$, and $R-R_\mu=R(1-\cos\alpha)$.
+
+For $P=0.05$ the angle is written $\alpha_{95}$:
+$$\cos\alpha_{95}=1-\frac{N-R}{R}\left[20^{\frac{1}{N-1}}-1\right].$$
+When $N$ is not small, $20^{1/(N-1)}-1\approx\dfrac{\ln20}{N-1}$ and $R\approx N$, so $1-\cos\alpha_{95}\approx\dfrac{\ln20}{kN}$ and
+$$\alpha_{95}\approx\sqrt{\frac{2\ln20}{kN}}=\frac{140^\circ}{\sqrt{kN}}.$$
+
+- $\alpha_{95}$ describes the uncertainty of the mean direction and decreases as $1/\sqrt N$. The scatter of the individual directions, $\dfrac{140^\circ}{\sqrt k}$ for $95\%$ of them, does not decrease with $N$. The two stand in the relation of the standard error to the standard deviation.
+- The approximation gives too small an angle for small $N$, as the normal quantile $1.96$ is smaller than the $t$ quantile.
+- The result assumes a Fisher distribution, symmetric about its mean. Directions that are elongated in one plane, or that fall into two antipodal groups, as normal and reversed magnetizations do, must first be tested or transformed; reversed directions are inverted through the origin before averaging.
+- In paleomagnetism a mean direction is commonly accepted if $\alpha_{95}$ is below about $15^\circ$ and $k$ above about $10$, and the cone is carried over to the pole in [Virtual Geomagnetic Pole](../geoscience/geomagnetism_and_geoelectricity.html#virtual-geomagnetic-pole).
+
+>[!EXAMPLE]
+>Eight samples from one site have the directions
+>
+>| Sample | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+>| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+>| $D$ ($^\circ$) | $20$ | $28$ | $31$ | $22$ | $18$ | $27$ | $33$ | $21$ |
+>| $I$ ($^\circ$) | $42$ | $48$ | $44$ | $50$ | $41$ | $46$ | $43$ | $47$ |
+>
+>The sums of the components are $\sum l_i=5.0885$, $\sum m_i=2.3709$ and $\sum n_i=5.6617$, so $R=7.9730$ and
+>$$D_m=\operatorname{atan2}(2.3709,\,5.0885)=25.0^\circ,\qquad I_m=\arcsin\frac{5.6617}{7.9730}=45.2^\circ.$$
+>The precision is $k=\dfrac{7}{8-7.9730}=260$, and with $20^{1/7}-1=0.5341$,
+>$$\cos\alpha_{95}=1-\frac{0.0270}{7.9730}\times0.5341=0.99819,\qquad\alpha_{95}=3.4^\circ.$$
+>The approximation gives $\dfrac{140^\circ}{\sqrt{260\times8}}=3.1^\circ$. Single directions scatter by about $\dfrac{81^\circ}{\sqrt{260}}=5.0^\circ$.
+
+# Time Series Analysis
+
+A <span style="color: red;">time series</span> is a sequence of observations indexed by time. An observed series $y_1,\dots,y_T$ is regarded as a realization of a stochastic process $\{Y_t\}$. Unlike independent samples, its observations can depend on earlier values, seasonal position and a changing variance.
+
+A descriptive decomposition is
+$$Y_t=T_t+S_t+C_t+\varepsilon_t,$$
+where $T_t$ is trend, $S_t$ is seasonality with a fixed period, $C_t$ is a cycle without a fixed period, and $\varepsilon_t$ is irregular variation. A multiplicative decomposition $Y_t=T_tS_tC_t\varepsilon_t$ can be appropriate when fluctuations grow with the level; a logarithmic transformation may then stabilize the variance.
+
+## Stationarity and Autocorrelation
+
+A process is <span style="color: red;">weakly stationary</span> when, for all relevant $t$ and $k$,
+$$E[Y_t]=\mu,\qquad \operatorname{Var}(Y_t)=\gamma_0<\infty,\qquad
+\operatorname{Cov}(Y_t,Y_{t-k})=\gamma(k).$$
+Thus the mean and variance are constant, and covariance depends only on the lag $k$, not on the absolute time. Weak stationarity does not require independent observations, nor does it by itself imply strict stationarity of the full joint distribution.
+
+The <span style="color: red;">autocorrelation function</span> is
+$$\boxed{\rho(k)=\frac{\gamma(k)}{\gamma_0}}.$$
+For a sample, the usual estimates are
+$$\bar y=\frac1T\sum_{t=1}^Ty_t,\qquad
+\widehat\gamma(k)=\frac1T\sum_{t=k+1}^T(y_t-\bar y)(y_{t-k}-\bar y),\qquad
+\widehat\rho(k)=\frac{\widehat\gamma(k)}{\widehat\gamma(0)}.$$
+Large autocorrelation at lag $s$ can indicate seasonality of period $s$, but a slowly decaying autocorrelation can also be caused by a trend.
+
+<span style="color: red;">White noise</span> $\{\varepsilon_t\}$ satisfies
+$$E[\varepsilon_t]=0,\qquad \operatorname{Var}(\varepsilon_t)=\sigma^2,\qquad
+\operatorname{Cov}(\varepsilon_t,\varepsilon_s)=0\quad(t\ne s).$$
+Uncorrelated innovations need not be independent. For Gaussian white noise, however, zero correlation does imply independence. Residuals that remain autocorrelated indicate that a fitted model has left usable temporal structure unexplained.
+
+## Smoothing and Forecasting
+
+A centered moving average of odd window width $2q+1$ is
+$$m_t=\frac1{2q+1}\sum_{j=-q}^qy_{t+j}.$$
+It is useful for smoothing historical observations but uses future values and therefore is not directly a real-time forecast.
+
+<span style="color: red;">Simple exponential smoothing</span> updates a level by
+$$\boxed{\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}},\qquad0<\alpha<1,$$
+and forecasts every future horizon by $\widehat y_{T+h\mid T}=\ell_T$. Expanding the recursion shows that observation $y_{t-j}$ receives weight $\alpha(1-\alpha)^j$, so older observations decay geometrically. This model is suitable mainly for series without a systematic trend or seasonality.
+
+Holt's linear method adds a slope:
+$$\ell_t=\alpha y_t+(1-\alpha)(\ell_{t-1}+b_{t-1}),$$
+$$b_t=\beta(\ell_t-\ell_{t-1})+(1-\beta)b_{t-1},\qquad
+\widehat y_{T+h\mid T}=\ell_T+hb_T.$$
+Seasonal extensions add a periodically updated seasonal component. Initial states and smoothing parameters are estimated from training data, not from the test observations.
+
+## ARMA and ARIMA Models
+
+The <span style="color: red;">backshift operator</span> is defined by $BY_t=Y_{t-1}$, so $B^kY_t=Y_{t-k}$. An autoregressive model of order $p$ is
+$$Y_t=c+\sum_{i=1}^p\phi_iY_{t-i}+\varepsilon_t,$$
+and a moving-average model of order $q$ is
+$$Y_t=\mu+\varepsilon_t+\sum_{j=1}^q\theta_j\varepsilon_{t-j}.$$
+Here moving average refers to a linear combination of current and past innovations, not to smoothing the observed series.
+
+An ARMA$(p,q)$ model for a stationary series combines both parts:
+$$\phi(B)(Y_t-\mu)=\theta(B)\varepsilon_t,$$
+where
+$$\phi(B)=1-\sum_{i=1}^p\phi_iB^i,\qquad
+\theta(B)=1+\sum_{j=1}^q\theta_jB^j.$$
+The autocorrelation and partial autocorrelation functions provide traditional identification clues:
+
+| Model | Autocorrelation | Partial autocorrelation |
+| --- | --- | --- |
+| AR($p$) | Decays gradually | Cuts off after lag $p$ |
+| MA($q$) | Cuts off after lag $q$ | Decays gradually |
+| ARMA($p,q$) | Decays gradually | Decays gradually |
+
+>[!EXAMPLE] A Stationary AR(1) Process
+>For $Y_t=c+\phi Y_{t-1}+\varepsilon_t$ with $|\phi|<1$, the long-run mean and autocovariances are
+>$$E[Y_t]=\frac{c}{1-\phi},\qquad \gamma(0)=\frac{\sigma^2}{1-\phi^2},\qquad \gamma(k)=\phi^k\gamma(0).$$
+>Hence $\rho(k)=\phi^k$. If $|\phi|\ge1$, this finite constant-variance expression is no longer valid.
+
+Nonstationarity caused by a stochastic trend is often handled by differencing:
+$$\nabla Y_t=(1-B)Y_t=Y_t-Y_{t-1},\qquad
+\nabla_sY_t=(1-B^s)Y_t=Y_t-Y_{t-s}.$$
+An <span style="color: red;">ARIMA$(p,d,q)$ model</span> applies an ARMA model after $d$ ordinary differences:
+$$\boxed{\phi(B)(1-B)^dY_t=\theta(B)\varepsilon_t}.$$
+Differencing removes certain trends but also changes the object being modeled. A deterministic linear trend, for example, may instead be represented explicitly and its stationary residual modeled.
+
+A practical modeling sequence is:
+
+1. Plot the series and inspect missing values, outliers, trend, seasonality and changing variance.
+2. Split observations chronologically into training and test periods; do not randomly mix future and past observations.
+3. Transform or difference only as justified, then select candidate orders using diagnostics and information criteria such as $AIC=-2\ell+2k$.
+4. Fit on the training data and check whether the residuals resemble white noise, including their variance and distributional assumptions.
+5. Evaluate genuine out-of-sample forecasts and report prediction intervals as well as point forecasts.
+
+For residual autocorrelations through lag $h$, the Ljung–Box statistic is
+$$Q=T(T+2)\sum_{k=1}^h\frac{\widehat\rho_\varepsilon(k)^2}{T-k}.$$
+Under a correctly specified model and suitable regularity conditions, it is approximately chi-squared, with a degrees-of-freedom adjustment for fitted ARMA parameters. Failure to reject white noise is not proof that the model is correct.
+
+Common forecast errors over a test set of size $N$ are
+$$MAE=\frac1N\sum_{t=1}^N|e_t|,\qquad
+RMSE=\sqrt{\frac1N\sum_{t=1}^Ne_t^2},\qquad
+MAPE=\frac{100\%}{N}\sum_{t=1}^N\left|\frac{e_t}{y_t}\right|.$$
+MAPE is unstable or undefined when actual values are near or equal to zero. Rolling-origin evaluation gives a more reliable picture than a single favorable train–test split when enough observations are available.
+
+# Clustering Algorithms
+
+<span style="color: red;">Clustering</span> groups unlabelled observations so that points within a group are similar and points in different groups are dissimilar, according to an explicit metric and model. For data $\mathbf{x}_1,\dots,\mathbf{x}_N\in\mathbb R^d$, the result is not automatically a discovery of real categories: it depends on feature scaling, distance, algorithm and validation.
+
+Feature standardization is often necessary when variables have different units:
+$$z_{ij}=\frac{x_{ij}-\bar x_j}{s_j}.$$
+Otherwise a variable with a large numerical scale can dominate Euclidean distance regardless of its substantive importance.
+
+## K-Means Clustering
+
+For a specified number $K$, <span style="color: red;">K-means clustering</span> seeks centroids $\mathbf{\mu}_1,\dots,\mathbf{\mu}_K$ and assignments $c_i\in\{1,\dots,K\}$ that minimize the within-cluster sum of squares, also called <span style="color: red;">inertia</span>:
+$$\boxed{J=\sum_{k=1}^K\sum_{c_i=k}\|\mathbf{x}_i-\mathbf{\mu}_k\|_2^2}.$$
+For fixed assignments, the optimal centroid is the cluster mean
+$$\mathbf{\mu}_k=\frac1{N_k}\sum_{c_i=k}\mathbf{x}_i.$$
+
+Lloyd's algorithm alternates two updates:
+
+1. Assign each point to its nearest centroid, $c_i=\arg\min_k\|\mathbf{x}_i-\mathbf{\mu}_k\|_2^2$.
+2. Replace every centroid by the mean of the points currently assigned to it.
+3. Repeat until assignments or the objective stop changing.
+
+>[!THEOREM] Local Convergence of Lloyd's Algorithm
+>The assignment step cannot increase $J$ for fixed centroids, and the centroid step cannot increase $J$ for fixed assignments. Because there are only finitely many assignments, the algorithm terminates at a stable assignment after finitely many iterations. This does not imply that the stable assignment is a global minimizer.
+
+>[!EXAMPLE]
+>For one-dimensional points $\{0,2,10,12\}$ and $K=2$, the partition $\{0,2\}$ and $\{10,12\}$ has centroids $1$ and $11$. Its inertia is $1+1+1+1=4$.
+
+Different initializations can lead to different local minima, so multiple starts are standard. K-means is most effective for compact, approximately convex clusters of comparable scale. Squared Euclidean distance makes it sensitive to outliers, and a mean centroid is not generally appropriate for categorical data or non-Euclidean dissimilarities.
+
+## Cluster Validity
+
+The elbow method plots inertia against $K$ and looks for diminishing improvement. Inertia always decreases as $K$ increases, so the smallest $K$ or the largest drop is not by itself a sufficient rule.
+
+For a point $i$ in cluster $C$, let $a(i)$ be its mean distance to other points in $C$, and let $b(i)$ be the smallest mean distance from $i$ to any other cluster. The <span style="color: red;">silhouette coefficient</span> is
+$$\boxed{s(i)=\frac{b(i)-a(i)}{\max\{a(i),b(i)\}}},\qquad -1\le s(i)\le1,$$
+with the singleton convention $s(i)=0$. Values near $1$ indicate a point much closer to its own cluster than to the nearest alternative; negative values suggest a possible misassignment. The mean silhouette can compare candidate $K$ values, but it favors geometries compatible with the chosen distance and should be accompanied by visual and stability checks.
+
+Validation can also measure whether clusters persist under bootstrap resampling, feature perturbation or different initializations. External indices compare labels when trusted labels exist, but they should not be used to redefine an unsupervised problem after the fact.
+
+## Hierarchical Clustering
+
+<span style="color: red;">Agglomerative hierarchical clustering</span> starts with every point as its own cluster and repeatedly merges the closest pair according to a linkage rule. The resulting merge tree is represented by a dendrogram; cutting it at a chosen height yields a partition.
+
+For clusters $A$ and $B$, common linkages are:
+
+- Single linkage: $D(A,B)=\min_{\mathbf{x}\in A,\mathbf{y}\in B}\|\mathbf{x}-\mathbf{y}\|$. It can chain together clusters connected by a sequence of close points.
+- Complete linkage: $D(A,B)=\max_{\mathbf{x}\in A,\mathbf{y}\in B}\|\mathbf{x}-\mathbf{y}\|$. It favors compact clusters and is sensitive to outliers.
+- Average linkage: $D(A,B)=|A|^{-1}|B|^{-1}\sum_{\mathbf{x}\in A}\sum_{\mathbf{y}\in B}\|\mathbf{x}-\mathbf{y}\|$.
+- Ward linkage: merge the pair producing the smallest increase in within-cluster sum of squares. It is specifically aligned with squared Euclidean geometry.
+
+Early merges cannot be undone. Single and complete linkage need only a dissimilarity matrix, whereas Ward linkage requires coordinates or equivalent squared-Euclidean information.
+
+## DBSCAN
+
+<span style="color: red;">DBSCAN</span> defines clusters through local density. For a radius $\varepsilon>0$, the neighborhood of $\mathbf{x}$ is
+$$N_\varepsilon(\mathbf{x})=\{\mathbf{y}:\|\mathbf{x}-\mathbf{y}\|\le\varepsilon\}.$$
+A <span style="color: red;">core point</span> has at least $MinPts$ points in $N_\varepsilon(\mathbf{x})$, including itself. A point reachable from a core point through a chain of core points belongs to its density-connected cluster. A non-core point in a core point's neighborhood is a border point; a point assigned to no cluster is labeled noise.
+
+DBSCAN can recover non-convex clusters and does not require $K$ in advance. Its main difficulty is choosing a common $\varepsilon$ and $MinPts$: one global density threshold can fail when genuine clusters have very different densities. Distances still require appropriate scaling.
+
+## Gaussian Mixture Models
+
+A <span style="color: red;">Gaussian mixture model</span> treats clustering as probabilistic density estimation:
+$$\boxed{p(\mathbf{x})=\sum_{k=1}^K\pi_k\,\mathcal N(\mathbf{x}\mid\mathbf{\mu}_k,\Sigma_k)},\qquad
+\pi_k\ge0,\qquad\sum_{k=1}^K\pi_k=1.$$
+Each component has its own mean and covariance, so elliptical clusters with different sizes and orientations can be represented.
+
+Given parameters, the posterior component probability, or <span style="color: red;">responsibility</span>, is
+$$\gamma_{ik}=\frac{\pi_k\mathcal N(\mathbf{x}_i\mid\mathbf{\mu}_k,\Sigma_k)}
+{\sum_{\ell=1}^K\pi_\ell\mathcal N(\mathbf{x}_i\mid\mathbf{\mu}_\ell,\Sigma_\ell)}.$$
+Expectation–maximization alternates these responsibilities with updates based on $N_k=\sum_i\gamma_{ik}$:
+$$\pi_k=\frac{N_k}{N},\qquad
+\mathbf{\mu}_k=\frac1{N_k}\sum_{i=1}^N\gamma_{ik}\mathbf{x}_i,$$
+$$\Sigma_k=\frac1{N_k}\sum_{i=1}^N\gamma_{ik}
+(\mathbf{x}_i-\mathbf{\mu}_k)(\mathbf{x}_i-\mathbf{\mu}_k)^\top.$$
+A hard assignment $\arg\max_k\gamma_{ik}$ gives clusters when required, while the responsibilities retain assignment uncertainty.
+
+Each EM iteration does not decrease the observed-data log-likelihood, but convergence can still be to a local optimum. Unconstrained Gaussian mixtures can also drive a covariance toward singularity and the likelihood toward infinity by concentrating a component around too few points. Covariance regularization, shared-covariance constraints and multiple initializations help control these problems.
+
+| Algorithm | Number of clusters | Typical geometry | Noise treatment | Main caution |
+| --- | --- | --- | --- | --- |
+| K-means | Required in advance | Convex, similar-scale clusters | No explicit noise label | Local minima and outliers |
+| Hierarchical clustering | Chosen from the tree | Linkage-dependent | Limited explicit treatment | Irreversible merges and computational cost |
+| DBSCAN | Inferred from density | Arbitrary density-connected shapes | Explicit noise label | A single global density threshold |
+| Gaussian mixture | Required in advance | Elliptical probabilistic components | No automatic noise label | Local optima and covariance singularity |
         </script>
     </main>
 

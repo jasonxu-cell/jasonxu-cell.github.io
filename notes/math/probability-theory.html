@@ -50,7 +50,7 @@
                     <span>Limit Theorems</span>
                     <span>Markov Chains</span>
                 </div>
-                <time datetime="2026-12-03">Dec 3, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -61,6 +61,10 @@
             </aside>
 
             <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>How do we formalize uncertainty, conditional events, and random variables, and what governs the long-run behaviour of averages and stochastic processes?</li>
+</ul>
 <h2 id="probability-space-and-conditional-probability">Probability Space and Conditional Probability</h2>
 <p>A <span class="obsidian-red">probability space</span> is a triple $(\Omega,\mathcal F,P)$: a sample space $\Omega$, a collection $\mathcal F$ of events (subsets of $\Omega$ closed under complements and countable unions), and a function $P:\mathcal F\to[0,1]$ satisfying Kolmogorov&#039;s axioms</p>
 <ol>
@@ -69,10 +73,20 @@
 <li>$P\big(\bigcup_iA_i\big)=\sum_iP(A_i)$ for countably many pairwise disjoint events.</li>
 </ol>
 <p>Consequences: $P(A^c)=1-P(A)$, $P(A\cup B)=P(A)+P(B)-P(A\cap B)$, and the union bound $P\big(\bigcup_iA_i\big)\le\sum_iP(A_i)$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Bertrand&#039;s Paradox</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A chord is chosen &quot;at random&quot; in a circle of radius $R$. What is the probability that its length $L$ exceeds the side $\sqrt{3}\,R$ of an inscribed equilateral triangle? Equivalently, since $L=2\sqrt{R^2-d^2}$, what is the probability that the chord&#039;s distance $d\in[0,R]$ from the centre satisfies $d&lt;R/2$? Three natural interpretations give three different answers:</p>
+<ol>
+<li>Random endpoints: fix one endpoint $A$ by symmetry and choose the other endpoint $B$ uniformly on the circumference, so the smaller central angle $\phi\in[0,\pi]$ is uniform and $d=R\cos(\phi/2)$. Then $P_1(d\le r)=\dfrac{2}{\pi}\arcsin(r/R)$, giving $P_1(d&lt;R/2)=\dfrac13$ (only the opposite third of the circumference).</li>
+<li>Random radial midpoint: pick a radius uniformly in direction and pick the chord&#039;s midpoint $M$ uniformly along that radius. Then $P_2(d\le r)=\dfrac{r}{R}$, giving $P_2(d&lt;R/2)=\dfrac12$.</li>
+<li>Random areal midpoint: pick the chord&#039;s midpoint $M$ uniformly by area inside the disk of radius $R$ (every $M\neq O$ determines a unique chord perpendicular to $OM$). Then $P_3(d\le r)=\dfrac{r^2}{R^2}$, giving $P_3(d&lt;R/2)=\dfrac14$ (the concentric disk of radius $R/2$ has a quarter of the area).</li>
+</ol>
+<p>There is no contradiction: &quot;at random&quot; leaves the probability measure $P$ in $(\Omega,\mathcal F,P)$ unspecified, and the three procedures define three distinct measures on the same space of chords. Jaynes (1973) showed that if the distribution of a random line $x\cos\alpha+y\sin\alpha=p$ is required to be invariant under translations, rotations and rescalings of the circle (as when tossing a long straw onto the circle from afar), the unique invariant measure up to scale is $\mathrm{d}\alpha\,\mathrm{d}p$, which restricts to $d$ uniform on $[0,R]$ and singles out $P_2=\frac12$.</p></div></div>
 <p>For $P(B)&gt;0$, the <span class="obsidian-red">conditional probability</span> of $A$ given $B$ is $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$ Events are <span class="obsidian-red">independent</span> if $P(A\cap B)=P(A)P(B)$, equivalently $P(A\mid B)=P(A)$. Pairwise independence of several events does not imply mutual independence.</p>
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Law of Total Probability and Bayes&#039; Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $B_1,B_2,\dots$ partition $\Omega$ with $P(B_i)&gt;0$, then $$P(A)=\sum_iP(A\mid B_i)P(B_i),\qquad \boxed{P(B_k\mid A)=\frac{P(A\mid B_k)P(B_k)}{\sum_iP(A\mid B_i)P(B_i)}}$$</p></div></div>
 <div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$A$ is the disjoint union of the $A\cap B_i$, so $P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)P(B_i)$. Then $P(B_k\mid A)=P(A\cap B_k)/P(A)$. $\square$</p></div></div>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A detector fires on $99\%$ of true targets and on $5\%$ of non-targets, and $1\%$ of the cells contain a target. Given that the detector fired, $$P(\text{target}\mid\text{fire})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac16.$$ With a low base rate, most detections are false even for a sensitive detector.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Monty Hall Problem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A prize is placed uniformly behind one of three doors ($C_1,C_2,C_3$, each of probability $\frac13$). A contestant chooses door $1$. The host, knowing the prize&#039;s location, always opens an empty door among the remaining two (choosing uniformly if both are empty) and offers the contestant a switch. Given that the host opens door $3$ (event $H_3$), $$P(H_3\mid C_1)=\frac12,\qquad P(H_3\mid C_2)=1,\qquad P(H_3\mid C_3)=0,$$ so Bayes&#039; theorem gives $$P(C_2\mid H_3)=\frac{1\cdot\frac13}{\frac12\cdot\frac13+1\cdot\frac13+0}=\frac23,\qquad P(C_1\mid H_3)=\frac13.$$ Switching doubles the chance of winning: the initial pick misses with probability $\frac23$, and since the host always eliminates the other empty door, switching wins whenever the initial pick missed (with $n$ doors and $n-2$ empty doors opened, switching wins with probability $\frac{n-1}{n}$).</p>
+<p>The answer hinges on the conditioning mechanism. If the host instead opens one of the unchosen doors blindly and happens by chance to reveal an empty door $3$ (event $E_3$), then $P(E_3\mid C_1)=P(E_3\mid C_2)=\frac12$ and $P(E_3\mid C_3)=0$, giving $P(C_1\mid E_3)=P(C_2\mid E_3)=\frac12$. More generally, if a knowing host opens door $3$ with probability $q\in[0,1]$ when $C_1$ holds, then $P(C_2\mid H_3)=\frac{1}{1+q}\ge\frac12$, while the unconditional win probability of switching remains $\frac23$.</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Simpson&#039;s Paradox</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For events $A,B,C$, it is possible that $B$ raises the probability of $A$ within every stratum of $C$, $$P(A\mid B\cap C)&gt;P(A\mid B^c\cap C)\qquad\text{and}\qquad P(A\mid B\cap C^c)&gt;P(A\mid B^c\cap C^c),$$ yet lowers it marginally, $P(A\mid B)&lt;P(A\mid B^c)$. By the law of total probability conditioned on $B$ and on $B^c$, $$P(A\mid B)=P(A\mid B\cap C)\,P(C\mid B)+P(A\mid B\cap C^c)\,P(C^c\mid B),$$ $$P(A\mid B^c)=P(A\mid B^c\cap C)\,P(C\mid B^c)+P(A\mid B^c\cap C^c)\,P(C^c\mid B^c).$$ Each marginal probability is a weighted average of the two stratum rates, but with weights $P(C\mid B)$ and $P(C\mid B^c)$. If $B$ and $C$ are independent the weights coincide and reversal is impossible; when $B$ and $C$ are dependent, $B$ can concentrate weight in the low-rate stratum while $B^c$ concentrates weight in the high-rate stratum. For instance, with $P(A\mid B\cap C)=0.9&gt;0.8=P(A\mid B^c\cap C)$, $P(A\mid B\cap C^c)=0.3&gt;0.2=P(A\mid B^c\cap C^c)$, and $P(C\mid B)=0.1$, $P(C\mid B^c)=0.9$, $$P(A\mid B)=0.9(0.1)+0.3(0.9)=0.36&lt;0.74=0.8(0.9)+0.2(0.1)=P(A\mid B^c).$$ Whether the stratified or marginal comparison is appropriate cannot be read off the joint distribution alone and depends on the causal relationship between $B$ and $C$.</p></div></div>
 <h2 id="random-variables-and-distributions">Random Variables and Distributions</h2>
 <p>A <span class="obsidian-red">random variable</span> is a function $X:\Omega\to\mathbb R$ such that $\{X\le x\}$ is an event for every $x$. Its distribution function is $F(x)=P(X\le x)$, which is nondecreasing and right-continuous with $F(-\infty)=0$, $F(+\infty)=1$. A discrete variable has a probability mass function $p(x)=P(X=x)$; a continuous one has a density $f=F&#039;$, with $P(a&lt;X\le b)=\int_a^bf(x)\,\mathrm{d}x$.</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Distribution</th><th>Mass function or density</th><th>Mean</th><th>Variance</th></tr></thead><tbody><tr><td>Bernoulli$(p)$</td><td>$p^x(1-p)^{1-x}$, $x\in\{0,1\}$</td><td>$p$</td><td>$p(1-p)$</td></tr><tr><td>Binomial$(n,p)$</td><td>$\binom nxp^x(1-p)^{n-x}$</td><td>$np$</td><td>$np(1-p)$</td></tr><tr><td>Geometric$(p)$</td><td>$(1-p)^{x-1}p$, $x\ge1$</td><td>$\frac1p$</td><td>$\frac{1-p}{p^2}$</td></tr><tr><td>Poisson$(\lambda)$</td><td>$e^{-\lambda}\frac{\lambda^x}{x!}$</td><td>$\lambda$</td><td>$\lambda$</td></tr><tr><td>Uniform$(a,b)$</td><td>$\frac{1}{b-a}$ on $[a,b]$</td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td></tr><tr><td>Exponential$(\lambda)$</td><td>$\lambda e^{-\lambda x}$, $x\ge0$</td><td>$\frac1\lambda$</td><td>$\frac1{\lambda^2}$</td></tr><tr><td>Normal $N(\mu,\sigma^2)$</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}$</td><td>$\mu$</td><td>$\sigma^2$</td></tr><tr><td>Gamma$(\alpha,\beta)$</td><td>$\frac{\beta^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\beta x}$, $x&gt;0$</td><td>$\frac\alpha\beta$</td><td>$\frac{\alpha}{\beta^2}$</td></tr><tr><td>Beta$(a,b)$</td><td>$\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1}$ on $[0,1]$</td><td>$\frac{a}{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td></tr></tbody></table></div>
@@ -191,7 +205,7 @@
 </ul>
 <p>$$Var[T]=\frac{1}{k\mu^2}$$</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"probability-space-and-conditional-probability","level":1,"text":"Probability Space and Conditional Probability"},{"id":"random-variables-and-distributions","level":1,"text":"Random Variables and Distributions"},{"id":"mathematical-expectation-and-variance","level":1,"text":"Mathematical Expectation and Variance"},{"id":"multivariate-normal-distribution","level":1,"text":"Multivariate Normal Distribution"},{"id":"limit-theorems","level":1,"text":"Limit Theorems"},{"id":"markov-chains","level":1,"text":"Markov Chains"},{"id":"poisson-process","level":2,"text":"Poisson Process"},{"id":"queueing-theory","level":1,"text":"Queueing Theory"},{"id":"notation-explanation","level":2,"text":"Notation Explanation"},{"id":"model-establishment","level":2,"text":"Model Establishment"},{"id":"m-m-1-model","level":2,"text":"$M/M/1$ Model"},{"id":"m-m-c-model","level":2,"text":"$M/M/c$ Model"},{"id":"m-g-1-infty-infty-model","level":2,"text":"$M/G/1/\\infty/\\infty$ Model"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"probability-space-and-conditional-probability","level":1,"text":"Probability Space and Conditional Probability"},{"id":"random-variables-and-distributions","level":1,"text":"Random Variables and Distributions"},{"id":"mathematical-expectation-and-variance","level":1,"text":"Mathematical Expectation and Variance"},{"id":"multivariate-normal-distribution","level":1,"text":"Multivariate Normal Distribution"},{"id":"limit-theorems","level":1,"text":"Limit Theorems"},{"id":"markov-chains","level":1,"text":"Markov Chains"},{"id":"poisson-process","level":2,"text":"Poisson Process"},{"id":"queueing-theory","level":1,"text":"Queueing Theory"},{"id":"notation-explanation","level":2,"text":"Notation Explanation"},{"id":"model-establishment","level":2,"text":"Model Establishment"},{"id":"m-m-1-model","level":2,"text":"$M/M/1$ Model"},{"id":"m-m-c-model","level":2,"text":"$M/M/c$ Model"},{"id":"m-g-1-infty-infty-model","level":2,"text":"$M/G/1/\\infty/\\infty$ Model"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -205,6 +219,10 @@
         </section>
 
         <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- How do we formalize uncertainty, conditional events, and random variables, and what governs the long-run behaviour of averages and stochastic processes?
+
 # Probability Space and Conditional Probability
 
 A <span style="color: red;">probability space</span> is a triple $(\Omega,\mathcal F,P)$: a sample space $\Omega$, a collection $\mathcal F$ of events (subsets of $\Omega$ closed under complements and countable unions), and a function $P:\mathcal F\to[0,1]$ satisfying Kolmogorov's axioms
@@ -214,6 +232,15 @@ A <span style="color: red;">probability space</span> is a triple $(\Omega,\mathc
 3. $P\big(\bigcup_iA_i\big)=\sum_iP(A_i)$ for countably many pairwise disjoint events.
 
 Consequences: $P(A^c)=1-P(A)$, $P(A\cup B)=P(A)+P(B)-P(A\cap B)$, and the union bound $P\big(\bigcup_iA_i\big)\le\sum_iP(A_i)$.
+
+>[!EXAMPLE] Bertrand's Paradox
+>A chord is chosen "at random" in a circle of radius $R$. What is the probability that its length $L$ exceeds the side $\sqrt{3}\,R$ of an inscribed equilateral triangle? Equivalently, since $L=2\sqrt{R^2-d^2}$, what is the probability that the chord's distance $d\in[0,R]$ from the centre satisfies $d<R/2$? Three natural interpretations give three different answers:
+>
+>1. Random endpoints: fix one endpoint $A$ by symmetry and choose the other endpoint $B$ uniformly on the circumference, so the smaller central angle $\phi\in[0,\pi]$ is uniform and $d=R\cos(\phi/2)$. Then $P_1(d\le r)=\dfrac{2}{\pi}\arcsin(r/R)$, giving $P_1(d<R/2)=\dfrac13$ (only the opposite third of the circumference).
+>2. Random radial midpoint: pick a radius uniformly in direction and pick the chord's midpoint $M$ uniformly along that radius. Then $P_2(d\le r)=\dfrac{r}{R}$, giving $P_2(d<R/2)=\dfrac12$.
+>3. Random areal midpoint: pick the chord's midpoint $M$ uniformly by area inside the disk of radius $R$ (every $M\neq O$ determines a unique chord perpendicular to $OM$). Then $P_3(d\le r)=\dfrac{r^2}{R^2}$, giving $P_3(d<R/2)=\dfrac14$ (the concentric disk of radius $R/2$ has a quarter of the area).
+>
+>There is no contradiction: "at random" leaves the probability measure $P$ in $(\Omega,\mathcal F,P)$ unspecified, and the three procedures define three distinct measures on the same space of chords. Jaynes (1973) showed that if the distribution of a random line $x\cos\alpha+y\sin\alpha=p$ is required to be invariant under translations, rotations and rescalings of the circle (as when tossing a long straw onto the circle from afar), the unique invariant measure up to scale is $\mathrm{d}\alpha\,\mathrm{d}p$, which restricts to $d$ uniform on $[0,R]$ and singles out $P_2=\frac12$.
 
 For $P(B)>0$, the <span style="color: red;">conditional probability</span> of $A$ given $B$ is
 $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$
@@ -230,6 +257,25 @@ Events are <span style="color: red;">independent</span> if $P(A\cap B)=P(A)P(B)$
 >A detector fires on $99\%$ of true targets and on $5\%$ of non-targets, and $1\%$ of the cells contain a target. Given that the detector fired,
 >$$P(\text{target}\mid\text{fire})=\frac{0.99\times0.01}{0.99\times0.01+0.05\times0.99}=\frac16.$$
 >With a low base rate, most detections are false even for a sensitive detector.
+
+>[!EXAMPLE] Monty Hall Problem
+>A prize is placed uniformly behind one of three doors ($C_1,C_2,C_3$, each of probability $\frac13$). A contestant chooses door $1$. The host, knowing the prize's location, always opens an empty door among the remaining two (choosing uniformly if both are empty) and offers the contestant a switch. Given that the host opens door $3$ (event $H_3$),
+>$$P(H_3\mid C_1)=\frac12,\qquad P(H_3\mid C_2)=1,\qquad P(H_3\mid C_3)=0,$$
+>so Bayes' theorem gives
+>$$P(C_2\mid H_3)=\frac{1\cdot\frac13}{\frac12\cdot\frac13+1\cdot\frac13+0}=\frac23,\qquad P(C_1\mid H_3)=\frac13.$$
+>Switching doubles the chance of winning: the initial pick misses with probability $\frac23$, and since the host always eliminates the other empty door, switching wins whenever the initial pick missed (with $n$ doors and $n-2$ empty doors opened, switching wins with probability $\frac{n-1}{n}$).
+>
+>The answer hinges on the conditioning mechanism. If the host instead opens one of the unchosen doors blindly and happens by chance to reveal an empty door $3$ (event $E_3$), then $P(E_3\mid C_1)=P(E_3\mid C_2)=\frac12$ and $P(E_3\mid C_3)=0$, giving $P(C_1\mid E_3)=P(C_2\mid E_3)=\frac12$. More generally, if a knowing host opens door $3$ with probability $q\in[0,1]$ when $C_1$ holds, then $P(C_2\mid H_3)=\frac{1}{1+q}\ge\frac12$, while the unconditional win probability of switching remains $\frac23$.
+
+>[!EXAMPLE] Simpson's Paradox
+>For events $A,B,C$, it is possible that $B$ raises the probability of $A$ within every stratum of $C$,
+>$$P(A\mid B\cap C)>P(A\mid B^c\cap C)\qquad\text{and}\qquad P(A\mid B\cap C^c)>P(A\mid B^c\cap C^c),$$
+>yet lowers it marginally, $P(A\mid B)<P(A\mid B^c)$. By the law of total probability conditioned on $B$ and on $B^c$,
+>$$P(A\mid B)=P(A\mid B\cap C)\,P(C\mid B)+P(A\mid B\cap C^c)\,P(C^c\mid B),$$
+>$$P(A\mid B^c)=P(A\mid B^c\cap C)\,P(C\mid B^c)+P(A\mid B^c\cap C^c)\,P(C^c\mid B^c).$$
+>Each marginal probability is a weighted average of the two stratum rates, but with weights $P(C\mid B)$ and $P(C\mid B^c)$. If $B$ and $C$ are independent the weights coincide and reversal is impossible; when $B$ and $C$ are dependent, $B$ can concentrate weight in the low-rate stratum while $B^c$ concentrates weight in the high-rate stratum. For instance, with $P(A\mid B\cap C)=0.9>0.8=P(A\mid B^c\cap C)$, $P(A\mid B\cap C^c)=0.3>0.2=P(A\mid B^c\cap C^c)$, and $P(C\mid B)=0.1$, $P(C\mid B^c)=0.9$,
+>$$P(A\mid B)=0.9(0.1)+0.3(0.9)=0.36<0.74=0.8(0.9)+0.2(0.1)=P(A\mid B^c).$$
+>Whether the stratified or marginal comparison is appropriate cannot be read off the joint distribution alone and depends on the causal relationship between $B$ and $C$.
 
 # Random Variables and Distributions
 

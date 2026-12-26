@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="424" viewBox="0 0 1040 424">
+  <rect width="1040" height="424" fill="#ffffff"/>
+  <line x1="518" y1="22" x2="518" y2="402" stroke="#dce4ec" stroke-width="1.2"/>
+  <defs>
+    <marker id="arr_axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M 0 1.4 L 9.0 5 L 0 8.6 z" fill="#5e6e7e"/>
+    </marker>
+    <marker id="arr_n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M 0 1.3 L 9.0 5 L 0 8.7 z" fill="#b96518"/>
+    </marker>
+    <marker id="arr_dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2471a3"/>
+    </marker>
+    <marker id="arr_dim_s" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 10 1.5 L 1.5 5 L 10 8.5 z" fill="#2471a3"/>
+    </marker>
+  </defs>
+
+  <!-- Panel titles -->
+  <text x="259.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(a) Dirichlet BC: irregular interior node 0</text>
+  <text x="779.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(b) Neumann / Robin BC: control triangle &#9651;<tspan font-style="italic">ABC</tspan></text>
+
+  <!-- ================= PANEL (a) ================= -->
+  <path d="M 120.00,348.00 L 121.56,341.51 L 123.08,335.09 L 124.57,328.73 L 126.04,322.44 L 127.48,316.23 L 128.90,310.08 L 130.31,304.00 L 131.70,297.99 L 133.09,292.05 L 134.46,286.18 L 135.84,280.38 L 137.22,274.65 L 138.60,268.99 L 139.99,263.40 L 141.40,257.89 L 142.82,252.45 L 144.25,247.08 L 145.71,241.78 L 147.20,236.56 L 148.72,231.41 L 150.27,226.33 L 151.86,221.33 L 153.48,216.40 L 155.15,211.54 L 156.87,206.76 L 158.64,202.06 L 160.47,197.43 L 162.35,192.87 L 164.29,188.40 L 166.30,184.00 L 168.38,179.67 L 170.53,175.42 L 172.75,171.25 L 175.06,167.16 L 177.45,163.15 L 179.92,159.21 L 182.48,155.35 L 185.14,151.57 L 187.90,147.87 L 190.75,144.25 L 193.71,140.71 L 196.78,137.25 L 199.95,133.87 L 203.25,130.57 L 206.66,127.35 L 210.19,124.21 L 213.85,121.15 L 217.63,118.18 L 221.55,115.28 L 225.61,112.47 L 229.80,109.74 L 234.14,107.10 L 238.62,104.54 L 243.25,102.06 L 248.04,99.67 L 252.99,97.36 L 258.09,95.13 L 263.36,92.99 L 268.80,90.94 L 274.41,88.97 L 280.19,87.09 L 286.15,85.29 L 292.29,83.58 L 298.62,81.95 L 305.14,80.41 L 311.85,78.96 L 318.76,77.60 L 325.87,76.33 L 333.18,75.14 L 340.69,74.04 L 348.42,73.03 L 356.36,72.11 L 364.52,71.28 L 372.89,70.54 L 381.50,69.89 L 390.33,69.33 L 399.39,68.86 L 408.69,68.48 L 418.22,68.20 L 428.00,68.00 L 428.00,348.00 L 120.00,348.00 Z" fill="#eaf2f8" fill-opacity="0.62" stroke="none"/>
+
+  <!-- Grid lines -->
+  <line x1="88.0" y1="68.0" x2="88.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="156.0" y1="68.0" x2="156.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="224.0" y1="68.0" x2="224.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="292.0" y1="68.0" x2="292.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="360.0" y1="68.0" x2="360.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="428.0" y1="68.0" x2="428.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="88.0" y1="68.0" x2="428.0" y2="68.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="88.0" y1="124.0" x2="428.0" y2="124.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="88.0" y1="180.0" x2="428.0" y2="180.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="88.0" y1="236.0" x2="428.0" y2="236.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="88.0" y1="292.0" x2="428.0" y2="292.0" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="88.0" y1="348.0" x2="428.0" y2="348.0" stroke="#cbd5e1" stroke-width="1.0"/>
+
+  <!-- Curved domain boundary Gamma -->
+  <path d="M 120.00,348.00 L 121.56,341.51 L 123.08,335.09 L 124.57,328.73 L 126.04,322.44 L 127.48,316.23 L 128.90,310.08 L 130.31,304.00 L 131.70,297.99 L 133.09,292.05 L 134.46,286.18 L 135.84,280.38 L 137.22,274.65 L 138.60,268.99 L 139.99,263.40 L 141.40,257.89 L 142.82,252.45 L 144.25,247.08 L 145.71,241.78 L 147.20,236.56 L 148.72,231.41 L 150.27,226.33 L 151.86,221.33 L 153.48,216.40 L 155.15,211.54 L 156.87,206.76 L 158.64,202.06 L 160.47,197.43 L 162.35,192.87 L 164.29,188.40 L 166.30,184.00 L 168.38,179.67 L 170.53,175.42 L 172.75,171.25 L 175.06,167.16 L 177.45,163.15 L 179.92,159.21 L 182.48,155.35 L 185.14,151.57 L 187.90,147.87 L 190.75,144.25 L 193.71,140.71 L 196.78,137.25 L 199.95,133.87 L 203.25,130.57 L 206.66,127.35 L 210.19,124.21 L 213.85,121.15 L 217.63,118.18 L 221.55,115.28 L 225.61,112.47 L 229.80,109.74 L 234.14,107.10 L 238.62,104.54 L 243.25,102.06 L 248.04,99.67 L 252.99,97.36 L 258.09,95.13 L 263.36,92.99 L 268.80,90.94 L 274.41,88.97 L 280.19,87.09 L 286.15,85.29 L 292.29,83.58 L 298.62,81.95 L 305.14,80.41 L 311.85,78.96 L 318.76,77.60 L 325.87,76.33 L 333.18,75.14 L 340.69,74.04 L 348.42,73.03 L 356.36,72.11 L 364.52,71.28 L 372.89,70.54 L 381.50,69.89 L 390.33,69.33 L 399.39,68.86 L 408.69,68.48 L 418.22,68.20 L 428.00,68.00" fill="none" stroke="#1a2536" stroke-width="2.1" stroke-linecap="round"/>
+  <text x="388.0" y="64.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" font-style="italic" fill="#1a2536">&#915;</text>
+  <text x="386.0" y="318.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.0" font-style="italic" fill="#2471a3" opacity="0.72">&#937;</text>
+
+  <!-- Highlighted unequal 5-point stencil arms at node 0 -->
+  <line x1="168.22" y1="180.00" x2="292.00" y2="180.00" stroke="#b96518" stroke-width="2.1"/>
+  <line x1="224.00" y1="124.00" x2="224.00" y2="236.00" stroke="#b96518" stroke-width="2.1"/>
+
+  <!-- Dimension indicators: h1^- (left), h1 (right), h2 (vertical) -->
+  <line x1="168.22" y1="200.00" x2="168.22" y2="185.00" stroke="#2471a3" stroke-width="0.9" opacity="0.7"/>
+  <line x1="224.00" y1="200.00" x2="224.00" y2="185.00" stroke="#2471a3" stroke-width="0.9" opacity="0.7"/>
+  <line x1="169.72" y1="196.00" x2="222.50" y2="196.00" stroke="#2471a3" stroke-width="1.05" marker-start="url(#arr_dim_s)" marker-end="url(#arr_dim)"/>
+  <text x="196.11" y="210.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.6" font-size="8.0">1</tspan><tspan dy="-2.6">&#8203;</tspan><tspan dy="-4.2" font-size="9.0">&#8722;</tspan><tspan dy="1.6">&#8203;</tspan></text>
+
+  <line x1="292.00" y1="200.00" x2="292.00" y2="185.00" stroke="#2471a3" stroke-width="0.9" opacity="0.7"/>
+  <line x1="225.50" y1="196.00" x2="290.50" y2="196.00" stroke="#2471a3" stroke-width="1.05" marker-start="url(#arr_dim_s)" marker-end="url(#arr_dim)"/>
+  <text x="258.00" y="210.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.6" font-size="8.0">1</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+
+  <line x1="240.00" y1="125.50" x2="240.00" y2="178.50" stroke="#2471a3" stroke-width="1.05" marker-start="url(#arr_dim_s)" marker-end="url(#arr_dim)"/>
+  <text x="247.00" y="155.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="start"><tspan font-style="italic">h</tspan><tspan dy="2.6" font-size="8.0">2</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+
+  <!-- Other boundary intersection dots on Gamma -->
+  <circle cx="210.43" cy="124.00" r="3.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="224.00" cy="113.56" r="3.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="292.00" cy="83.66" r="3.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="147.36" cy="236.00" r="3.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="133.10" cy="292.00" r="3.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Regular neighbor nodes 1, 4 and irregular neighbor 2 -->
+  <circle cx="292.00" cy="180.00" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="301.00" y="174.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536">1</text>
+  <circle cx="224.00" cy="124.00" r="4.6" fill="#b96518" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="232.50" y="118.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#b96518">2</text>
+  <circle cx="224.00" cy="236.00" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="233.00" y="251.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536">4</text>
+
+  <!-- Boundary neighbor node 3 and irregular node 0 -->
+  <circle cx="168.22" cy="180.00" r="4.8" fill="#2471a3" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="158.22" y="173.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#2471a3" text-anchor="end">3</text>
+  <circle cx="224.00" cy="180.00" r="5.0" fill="#b96518" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="216.50" y="172.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#b96518" text-anchor="end">0</text>
+
+  <!-- Panel (a) legend & summary -->
+  <circle cx="96.0" cy="374.0" r="4.1" fill="#b96518" stroke="#ffffff" stroke-width="1.0"/>
+  <text x="104.5" y="377.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e">irregular node &#8712; <tspan font-style="italic">G</tspan><tspan dy="2.5" font-size="8.0" font-style="italic">h</tspan><tspan dy="-2.5">&#8203;</tspan><tspan dy="-3.5" font-size="8.6">*</tspan><tspan dy="3.5">&#8203;</tspan></text>
+  <circle cx="222.0" cy="374.0" r="4.0" fill="#1a2536" stroke="#ffffff" stroke-width="1.0"/>
+  <text x="230.5" y="377.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e">regular node &#8712; <tspan font-style="italic">G</tspan><tspan dy="2.5" font-size="8.0" font-style="italic">h</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="336.0" cy="374.0" r="4.0" fill="#2471a3" stroke="#ffffff" stroke-width="1.0"/>
+  <text x="344.5" y="377.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e">boundary node &#8712; &#915;<tspan dy="2.5" font-size="8.0" font-style="italic">h</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+
+  <line x1="122.2" y1="393.0" x2="128.0" y2="393.0" stroke="#5e6e7e" stroke-width="0.9"/>
+  <text x="259.0" y="403.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#5e6e7e" text-anchor="middle"><tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="8.0">1</tspan><tspan dy="-2.5">&#8203;</tspan> = &#189;(<tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="8.0">1</tspan><tspan dy="-2.5">&#8203;</tspan> + <tspan font-style="italic">h</tspan><tspan dy="2.5" font-size="8.0">1</tspan><tspan dy="-2.5">&#8203;</tspan><tspan dy="-3.6" font-size="8.6">&#8722;</tspan><tspan dy="3.6">&#8203;</tspan>)   &#183;   Shortley&#8211;Weller: <tspan font-style="italic">R</tspan><tspan dy="2.5" font-size="8.0">0</tspan><tspan dy="-2.5">&#8203;</tspan> = <tspan font-style="italic">O</tspan>(<tspan font-style="italic">h</tspan>),  global <tspan font-style="italic">O</tspan>(<tspan font-style="italic">h</tspan>&#178;)</text>
+
+  <!-- ================= PANEL (b) ================= -->
+  <path d="M 645.74,293.45 L 645.86,289.39 L 646.08,285.33 L 646.38,281.28 L 646.77,277.24 L 647.26,273.20 L 647.83,269.18 L 648.49,265.17 L 649.23,261.18 L 650.07,257.20 L 650.99,253.24 L 651.99,249.31 L 653.09,245.39 L 654.27,241.50 L 655.53,237.64 L 656.88,233.81 L 658.31,230.01 L 659.83,226.24 L 661.43,222.50 L 663.11,218.80 L 664.87,215.14 L 666.71,211.52 L 668.63,207.94 L 670.63,204.40 L 672.70,200.91 L 674.86,197.46 L 677.08,194.06 L 679.38,190.71 L 681.76,187.42 L 684.20,184.17 L 686.72,180.98 L 689.31,177.85 L 691.96,174.77 L 694.68,171.76 L 697.47,168.80 L 700.32,165.90 L 703.23,163.07 L 706.21,160.30 L 709.24,157.60 L 712.34,154.97 L 715.49,152.40 L 718.70,149.91 L 721.96,147.49 L 725.27,145.13 L 728.63,142.85 L 732.05,140.65 L 735.51,138.52 L 739.01,136.47 L 742.57,134.49 L 746.16,132.60 L 749.79,130.78 L 753.47,129.04 L 757.18,127.39 L 760.92,125.81 L 764.70,124.32 L 768.51,122.92 L 772.36,121.59 L 776.22,120.35 L 780.12,119.20 L 784.04,118.13 L 787.98,117.15 L 791.95,116.26 L 795.93,115.45 L 799.93,114.73 L 803.94,114.10 L 807.97,113.55 L 812.01,113.10 L 816.05,112.73 L 820.11,112.45 L 824.17,112.27 L 828.23,112.17 L 832.29,112.16 L 836.35,112.24 L 840.41,112.41 L 844.47,112.66 L 848.52,113.01 L 852.55,113.45 L 856.58,113.97 L 860.60,114.58 L 864.60,115.28 L 868.59,116.07 L 872.56,116.95 L 876.50,117.91 L 880.43,118.96 L 884.33,120.10 L 888.21,121.32 L 892.05,122.62 L 895.87,124.01 L 899.66,125.48 L 903.41,127.04 L 907.13,128.68 L 910.81,130.40 L 914.45,132.20 L 918.06,134.08 L 921.62,136.03 L 925.13,138.07 L 928.61,140.18 L 932.03,142.37 L 935.40,144.63 L 938.73,146.97 L 942.00,149.38 L 942.00,296.00 L 645.74,296.00 Z" fill="#eaf2f8" fill-opacity="0.52" stroke="none"/>
+
+  <!-- Cartesian axes -->
+  <line x1="588.0" y1="326.0" x2="964.0" y2="326.0" stroke="#5e6e7e" stroke-width="1.2" marker-end="url(#arr_axis)"/>
+  <line x1="588.0" y1="326.0" x2="588.0" y2="62.0" stroke="#5e6e7e" stroke-width="1.2" marker-end="url(#arr_axis)"/>
+  <text x="972.0" y="330.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" font-style="italic" fill="#5e6e7e">x</text>
+  <text x="588.0" y="54.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" font-style="italic" fill="#5e6e7e" text-anchor="middle">y</text>
+  <text x="580.0" y="340.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" font-style="italic" fill="#5e6e7e" text-anchor="end">O</text>
+
+  <!-- Grid lines through P0, P1, P2 -->
+  <line x1="716.0" y1="90.0" x2="716.0" y2="296.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="804.0" y1="90.0" x2="804.0" y2="296.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="636.0" y1="152.0" x2="942.0" y2="152.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="636.0" y1="228.0" x2="942.0" y2="228.0" stroke="#cbd5e1" stroke-width="1.1"/>
+
+  <!-- Half-grid lines x = x_{i0+1/2} and y = y_{j0-1/2} -->
+  <line x1="760.0" y1="90.0" x2="760.0" y2="296.0" stroke="#b96518" stroke-width="1.1" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+  <line x1="636.0" y1="190.0" x2="942.0" y2="190.0" stroke="#b96518" stroke-width="1.1" stroke-dasharray="4,3" stroke-opacity="0.72"/>
+
+  <!-- Highlighted curved control triangle ABC -->
+  <path d="M 679.89,190.00 L 760.00,190.00 L 760.00,126.19 L 757.61,127.20 L 755.23,128.24 L 752.87,129.32 L 750.53,130.43 L 748.20,131.57 L 745.88,132.74 L 743.59,133.95 L 741.31,135.18 L 739.04,136.45 L 736.80,137.75 L 734.57,139.09 L 732.37,140.45 L 730.18,141.84 L 728.01,143.27 L 725.86,144.72 L 723.74,146.21 L 721.63,147.72 L 719.54,149.27 L 717.48,150.84 L 715.44,152.44 L 713.42,154.07 L 711.43,155.73 L 709.46,157.42 L 707.51,159.13 L 705.59,160.87 L 703.69,162.64 L 701.81,164.44 L 699.97,166.26 L 698.14,168.10 L 696.35,169.97 L 694.58,171.87 L 692.83,173.79 L 691.12,175.74 L 689.43,177.71 L 687.77,179.70 L 686.13,181.71 L 684.53,183.75 L 682.95,185.81 L 681.41,187.90 L 679.89,190.00 Z" fill="#fdebd0" fill-opacity="0.80" stroke="#b96518" stroke-width="2.0" stroke-linejoin="round"/>
+
+  <!-- Curved domain boundary Gamma -->
+  <path d="M 645.74,293.45 L 645.86,289.39 L 646.08,285.33 L 646.38,281.28 L 646.77,277.24 L 647.26,273.20 L 647.83,269.18 L 648.49,265.17 L 649.23,261.18 L 650.07,257.20 L 650.99,253.24 L 651.99,249.31 L 653.09,245.39 L 654.27,241.50 L 655.53,237.64 L 656.88,233.81 L 658.31,230.01 L 659.83,226.24 L 661.43,222.50 L 663.11,218.80 L 664.87,215.14 L 666.71,211.52 L 668.63,207.94 L 670.63,204.40 L 672.70,200.91 L 674.86,197.46 L 677.08,194.06 L 679.38,190.71 L 681.76,187.42 L 684.20,184.17 L 686.72,180.98 L 689.31,177.85 L 691.96,174.77 L 694.68,171.76 L 697.47,168.80 L 700.32,165.90 L 703.23,163.07 L 706.21,160.30 L 709.24,157.60 L 712.34,154.97 L 715.49,152.40 L 718.70,149.91 L 721.96,147.49 L 725.27,145.13 L 728.63,142.85 L 732.05,140.65 L 735.51,138.52 L 739.01,136.47 L 742.57,134.49 L 746.16,132.60 L 749.79,130.78 L 753.47,129.04 L 757.18,127.39 L 760.92,125.81 L 764.70,124.32 L 768.51,122.92 L 772.36,121.59 L 776.22,120.35 L 780.12,119.20 L 784.04,118.13 L 787.98,117.15 L 791.95,116.26 L 795.93,115.45 L 799.93,114.73 L 803.94,114.10 L 807.97,113.55 L 812.01,113.10 L 816.05,112.73 L 820.11,112.45 L 824.17,112.27 L 828.23,112.17 L 832.29,112.16 L 836.35,112.24 L 840.41,112.41 L 844.47,112.66 L 848.52,113.01 L 852.55,113.45 L 856.58,113.97 L 860.60,114.58 L 864.60,115.28 L 868.59,116.07 L 872.56,116.95 L 876.50,117.91 L 880.43,118.96 L 884.33,120.10 L 888.21,121.32 L 892.05,122.62 L 895.87,124.01 L 899.66,125.48 L 903.41,127.04 L 907.13,128.68 L 910.81,130.40 L 914.45,132.20 L 918.06,134.08 L 921.62,136.03 L 925.13,138.07 L 928.61,140.18 L 932.03,142.37 L 935.40,144.63 L 938.73,146.97 L 942.00,149.38" fill="none" stroke="#1a2536" stroke-width="2.1" stroke-linecap="round"/>
+  <text x="900.0" y="96.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" font-style="italic" fill="#1a2536">&#915;</text>
+  <text x="896.0" y="274.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.0" font-style="italic" fill="#2471a3" opacity="0.72">&#937;</text>
+
+  <!-- Outward normal arrows on AB, BC, and arc CA -->
+  <line x1="719.94" y1="190.00" x2="719.94" y2="212.00" stroke="#b96518" stroke-width="1.45" marker-end="url(#arr_n)"/>
+  <text x="711.94" y="211.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" font-style="italic" fill="#b96518" text-anchor="end">n</text>
+  <line x1="760.00" y1="158.10" x2="782.00" y2="158.10" stroke="#b96518" stroke-width="1.45" marker-end="url(#arr_n)"/>
+  <text x="778.00" y="152.10" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" font-style="italic" fill="#b96518" text-anchor="start">n</text>
+  <line x1="737.11" y1="137.57" x2="726.99" y2="120.32" stroke="#b96518" stroke-width="1.45" marker-end="url(#arr_n)"/>
+  <text x="722.46" y="116.01" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" font-style="italic" fill="#b96518" text-anchor="end">n</text>
+
+  <!-- Half-grid axis tick labels -->
+  <text x="760.0" y="314.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#b96518" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan dy="2.4" font-size="7.8">i&#8320;+&#189;</tspan><tspan dy="-2.4">&#8203;</tspan></text>
+  <text x="630.0" y="193.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#b96518" text-anchor="end"><tspan font-style="italic">y</tspan><tspan dy="2.4" font-size="7.8">j&#8320;&#8722;&#189;</tspan><tspan dy="-2.4">&#8203;</tspan></text>
+
+  <!-- Dimension indicators h1 (P0 to P1) and h2 (P2 to P0) -->
+  <line x1="718.0" y1="264.0" x2="802.0" y2="264.0" stroke="#2471a3" stroke-width="1.05" marker-start="url(#arr_dim_s)" marker-end="url(#arr_dim)"/>
+  <text x="760.0" y="278.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="middle" paint-order="stroke" stroke="#f2f7fb" stroke-width="4.5"><tspan font-style="italic">h</tspan><tspan dy="2.6" font-size="8.0">1</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+  <line x1="836.0" y1="154.0" x2="836.0" y2="226.0" stroke="#2471a3" stroke-width="1.05" marker-start="url(#arr_dim_s)" marker-end="url(#arr_dim)"/>
+  <text x="844.0" y="193.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="start"><tspan font-style="italic">h</tspan><tspan dy="2.6" font-size="8.0">2</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+
+  <!-- Vertices A, B, C -->
+  <circle cx="679.89" cy="190.00" r="3.4" fill="#b96518" stroke="#ffffff" stroke-width="1.0"/>
+  <text x="671.89" y="184.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#b96518" text-anchor="end">A</text>
+  <circle cx="760.00" cy="190.00" r="3.4" fill="#b96518" stroke="#ffffff" stroke-width="1.0"/>
+  <text x="766.50" y="203.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#b96518" text-anchor="start">B</text>
+  <circle cx="760.00" cy="126.19" r="3.4" fill="#b96518" stroke="#ffffff" stroke-width="1.0"/>
+  <text x="763.00" y="118.19" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#b96518" text-anchor="start">C</text>
+
+  <!-- Nodes P0, P1, P2 -->
+  <circle cx="716.00" cy="152.00" r="4.9" fill="#b96518" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="706.00" y="144.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#b96518" text-anchor="end"><tspan font-style="italic">P</tspan><tspan dy="2.5" font-size="8.4">0</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="804.00" cy="152.00" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="813.00" y="146.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536"><tspan font-style="italic">P</tspan><tspan dy="2.5" font-size="8.4">1</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="716.00" cy="228.00" r="4.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="707.00" y="243.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="end"><tspan font-style="italic">P</tspan><tspan dy="2.5" font-size="8.4">2</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+
+  <!-- Panel (b) equations -->
+  <text x="779.0" y="376.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#1a2536" text-anchor="middle">&#8722;&#8750;<tspan dx="1.5" dy="3.2" font-size="8.0" font-style="italic">ABCA</tspan><tspan dy="-3.2">&#8203;</tspan> (&#8706;<tspan font-style="italic">u</tspan>/&#8706;<tspan font-style="italic">n</tspan>) d<tspan font-style="italic">s</tspan> = &#8748;<tspan dx="1.5" dy="3.2" font-size="8.0">&#9651;<tspan font-style="italic">ABC</tspan></tspan><tspan dy="-3.2">&#8203;</tspan> <tspan font-style="italic">f</tspan> d<tspan font-style="italic">x</tspan> d<tspan font-style="italic">y</tspan></text>
+  <text x="779.0" y="403.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#5e6e7e" text-anchor="middle">&#8706;<tspan font-style="italic">u</tspan>/&#8706;<tspan font-style="italic">n</tspan> + <tspan font-style="italic">k</tspan><tspan font-style="italic">u</tspan> = <tspan font-style="italic">&#947;</tspan> on arc <tspan font-style="italic">CA</tspan>   &#183;   <tspan font-style="italic">P</tspan><tspan dy="2.5" font-size="8.0">0</tspan><tspan dy="-2.5">&#8203;</tspan> &#8712; &#915;<tspan dy="2.5" font-size="8.0" font-style="italic">h</tspan><tspan dy="-2.5">&#8203;</tspan> at grid intersection</text>
+</svg>

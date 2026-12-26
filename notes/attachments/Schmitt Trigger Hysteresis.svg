@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="365" viewBox="0 0 1050 365">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/>
+    </marker>
+    <marker id="mid-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="context-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1050" height="365" fill="white"/>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #182535; }
+    .title { font-size: 17px; font-weight: 600; fill: #182535; }
+    .label { font-size: 15px; fill: #182535; }
+    .small { font-size: 13.5px; fill: #4a5a6a; }
+    .axis { stroke: #182535; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #687788; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+    .dash-r { stroke: #c13732; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+    .dash-b { stroke: #36729a; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+    .dash-l { stroke: #9aa7b5; stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+    .dim { stroke: #687788; stroke-width: 1.4; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+    .curve-inv { stroke: #36729a; stroke-width: 2.8; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .curve-non { stroke: #c13732; stroke-width: 2.8; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .curve-in { stroke: #182535; stroke-width: 1.9; fill: none; stroke-linejoin: round; }
+    .curve-comp { stroke: #8a5a30; stroke-width: 2.0; fill: none; stroke-linejoin: round; }
+    .curve-st { stroke: #c13732; stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+    .sep { stroke: #dce3ea; stroke-width: 1.2; }
+  </style>
+
+  <!-- Panel separators -->
+  <line class="sep" x1="330" y1="20" x2="330" y2="345"/>
+  <line class="sep" x1="655" y1="20" x2="655" y2="345"/>
+
+  <!-- ==================== PANEL 1: INVERTING VTC ==================== -->
+  <text class="title" x="30" y="34">Inverting VTC (clockwise)</text>
+
+  <!-- Hysteresis shaded region -->
+  <rect x="135" y="102" width="90" height="150" fill="#edf4fa"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="72" y1="296" x2="72" y2="62"/>
+  <line class="axis" x1="56" y1="284" x2="306" y2="284"/>
+  <text class="label" x="62" y="68" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">out</tspan></text>
+  <text class="label" x="296" y="308" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">in</tspan></text>
+
+  <!-- Reference dashed lines (stop cleanly at axes) -->
+  <line class="dash" x1="72" y1="102" x2="135" y2="102"/>
+  <line class="dash" x1="72" y1="252" x2="135" y2="252"/>
+  <line class="dash" x1="135" y1="252" x2="135" y2="284"/>
+  <line class="dash" x1="225" y1="252" x2="225" y2="284"/>
+
+  <!-- Axis tick labels -->
+  <text class="label" x="62" y="107" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">OH</tspan></text>
+  <text class="label" x="62" y="257" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">OL</tspan></text>
+  <text class="label" x="135" y="308" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">T−</tspan></text>
+  <text class="label" x="225" y="308" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">T+</tspan></text>
+
+  <!-- Inverting curve with directional mid-arrows (clockwise) -->
+  <path class="curve-inv" d="M 76 102 L 180 102" marker-end="url(#mid-arrow)"/>
+  <path class="curve-inv" d="M 180 102 L 225 102 L 225 177" marker-end="url(#mid-arrow)"/>
+  <path class="curve-inv" d="M 225 177 L 225 252 L 288 252"/>
+
+  <path class="curve-inv" d="M 288 252 L 180 252" marker-end="url(#mid-arrow)"/>
+  <path class="curve-inv" d="M 180 252 L 135 252 L 135 177" marker-end="url(#mid-arrow)"/>
+  <path class="curve-inv" d="M 135 177 L 135 102"/>
+
+  <!-- Hysteresis width dimension cleanly inside loop -->
+  <line class="dim" x1="143" y1="186" x2="217" y2="186"/>
+  <text class="label" x="180" y="175" text-anchor="middle">ΔV<tspan baseline-shift="sub" font-size="11">H</tspan></text>
+
+  <!-- ==================== PANEL 2: NON-INVERTING VTC ==================== -->
+  <text class="title" x="348" y="34">Non-inverting VTC (counterclockwise)</text>
+
+  <!-- Hysteresis shaded region -->
+  <rect x="462" y="102" width="90" height="150" fill="#fdf1f0"/>
+
+  <!-- Axes -->
+  <line class="axis" x1="399" y1="296" x2="399" y2="62"/>
+  <line class="axis" x1="383" y1="284" x2="633" y2="284"/>
+  <text class="label" x="389" y="68" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">out</tspan></text>
+  <text class="label" x="623" y="308" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">in</tspan></text>
+
+  <!-- Reference dashed lines (stop cleanly at axes) -->
+  <line class="dash" x1="399" y1="102" x2="462" y2="102"/>
+  <line class="dash" x1="399" y1="252" x2="462" y2="252"/>
+  <line class="dash" x1="462" y1="252" x2="462" y2="284"/>
+  <line class="dash" x1="552" y1="252" x2="552" y2="284"/>
+
+  <!-- Axis tick labels -->
+  <text class="label" x="389" y="107" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">OH</tspan></text>
+  <text class="label" x="389" y="257" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">OL</tspan></text>
+  <text class="label" x="462" y="308" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">T−</tspan></text>
+  <text class="label" x="552" y="308" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">T+</tspan></text>
+
+  <!-- Non-inverting curve (counterclockwise) -->
+  <path class="curve-non" d="M 403 252 L 507 252" marker-end="url(#mid-arrow)"/>
+  <path class="curve-non" d="M 507 252 L 552 252 L 552 177" marker-end="url(#mid-arrow)"/>
+  <path class="curve-non" d="M 552 177 L 552 102 L 615 102"/>
+
+  <path class="curve-non" d="M 615 102 L 507 102" marker-end="url(#mid-arrow)"/>
+  <path class="curve-non" d="M 507 102 L 462 102 L 462 177" marker-end="url(#mid-arrow)"/>
+  <path class="curve-non" d="M 462 177 L 462 252"/>
+
+  <!-- Hysteresis width dimension cleanly inside loop -->
+  <line class="dim" x1="470" y1="186" x2="544" y2="186"/>
+  <text class="label" x="507" y="175" text-anchor="middle">ΔV<tspan baseline-shift="sub" font-size="11">H</tspan></text>
+
+  <!-- ==================== PANEL 3: NOISE REJECTION ==================== -->
+  <text class="title" x="676" y="34">Noise rejection (non-inverting)</text>
+
+  <!-- Input axis & threshold lines -->
+  <line class="axis" x1="695" y1="168" x2="1008" y2="168"/>
+  <line class="axis" x1="695" y1="171" x2="695" y2="54"/>
+  <text class="small" x="687" y="66" text-anchor="end">V<tspan baseline-shift="sub" font-size="10">in</tspan></text>
+
+  <line class="dash-r" x1="695" y1="90.0" x2="994" y2="90.0"/>
+  <line class="dash-l" x1="695" y1="114.0" x2="994" y2="114.0"/>
+  <line class="dash-b" x1="695" y1="138.0" x2="994" y2="138.0"/>
+  <text class="small" x="1000" y="94.0" style="fill:#c13732">V<tspan baseline-shift="sub" font-size="10">T+</tspan></text>
+  <text class="small" x="1000" y="118.0" style="fill:#687788">V<tspan baseline-shift="sub" font-size="10">M</tspan></text>
+  <text class="small" x="1000" y="142.0" style="fill:#36729a">V<tspan baseline-shift="sub" font-size="10">T−</tspan></text>
+
+  <!-- Vertical alignment lines for Schmitt transitions -->
+  <line class="dash-r" x1="761.6" y1="90.0" x2="761.6" y2="318.0"/>
+  <line class="dash-b" x1="959.9" y1="138.0" x2="959.9" y2="318.0"/>
+
+  <!-- Noisy input curve -->
+  <path class="curve-in" d="M 695.0,153.9 L 696.0,150.6 L 696.9,147.2 L 697.9,143.9 L 698.9,140.9 L 699.9,138.2 L 700.8,135.9 L 701.8,134.0 L 702.8,132.7 L 703.8,131.9 L 704.7,131.5 L 705.7,131.8 L 706.7,132.4 L 707.7,133.5 L 708.6,134.9 L 709.6,136.6 L 710.6,138.5 L 711.5,140.3 L 712.5,142.2 L 713.5,143.9 L 714.5,145.3 L 715.4,146.4 L 716.4,147.0 L 717.4,147.2 L 718.4,146.9 L 719.3,146.1 L 720.3,144.7 L 721.3,142.8 L 722.3,140.4 L 723.2,137.7 L 724.2,134.6 L 725.2,131.3 L 726.1,127.9 L 727.1,124.4 L 728.1,121.0 L 729.1,117.8 L 730.0,114.9 L 731.0,112.3 L 732.0,110.2 L 733.0,108.5 L 733.9,107.4 L 734.9,106.8 L 735.9,106.7 L 736.9,107.2 L 737.8,108.0 L 738.8,109.3 L 739.8,110.9 L 740.7,112.7 L 741.7,114.6 L 742.7,116.6 L 743.7,118.4 L 744.6,120.0 L 745.6,121.4 L 746.6,122.4 L 747.6,122.9 L 748.5,123.0 L 749.5,122.5 L 750.5,121.5 L 751.5,120.0 L 752.4,118.0 L 753.4,115.6 L 754.4,112.8 L 755.3,109.7 L 756.3,106.5 L 757.3,103.1 L 758.3,99.8 L 759.2,96.6 L 760.2,93.6 L 761.2,90.9 L 762.2,88.7 L 763.1,86.9 L 764.1,85.6 L 765.1,84.8 L 766.1,84.5 L 767.0,84.8 L 768.0,85.6 L 769.0,86.8 L 769.9,88.4 L 770.9,90.2 L 771.9,92.2 L 772.9,94.3 L 773.8,96.4 L 774.8,98.3 L 775.8,100.0 L 776.8,101.4 L 777.7,102.4 L 778.7,102.9 L 779.7,102.9 L 780.7,102.4 L 781.6,101.4 L 782.6,99.9 L 783.6,97.9 L 784.5,95.5 L 785.5,92.8 L 786.5,89.8 L 787.5,86.7 L 788.4,83.5 L 789.4,80.5 L 790.4,77.5 L 791.4,74.9 L 792.3,72.6 L 793.3,70.7 L 794.3,69.3 L 795.3,68.5 L 796.2,68.1 L 797.2,68.4 L 798.2,69.1 L 799.1,70.3 L 800.1,71.9 L 801.1,73.8 L 802.1,76.0 L 803.0,78.3 L 804.0,80.6 L 805.0,82.9 L 806.0,84.9 L 806.9,86.8 L 807.9,88.2 L 808.9,89.3 L 809.9,89.8 L 810.8,89.9 L 811.8,89.4 L 812.8,88.4 L 813.7,86.9 L 814.7,85.0 L 815.7,82.7 L 816.7,80.2 L 817.6,77.4 L 818.6,74.5 L 819.6,71.6 L 820.6,68.9 L 821.5,66.3 L 822.5,64.1 L 823.5,62.2 L 824.5,60.8 L 825.4,59.9 L 826.4,59.5 L 827.4,59.7 L 828.3,60.4 L 829.3,61.6 L 830.3,63.3 L 831.3,65.3 L 832.2,67.6 L 833.2,70.1 L 834.2,72.7 L 835.2,75.3 L 836.1,77.8 L 837.1,80.1 L 838.1,82.0 L 839.1,83.6 L 840.0,84.7 L 841.0,85.4 L 842.0,85.5 L 842.9,85.1 L 843.9,84.2 L 844.9,82.8 L 845.9,81.0 L 846.8,78.9 L 847.8,76.5 L 848.8,73.9 L 849.8,71.3 L 850.7,68.8 L 851.7,66.4 L 852.7,64.2 L 853.7,62.4 L 854.6,61.0 L 855.6,60.1 L 856.6,59.7 L 857.5,59.9 L 858.5,60.6 L 859.5,61.8 L 860.5,63.5 L 861.4,65.6 L 862.4,68.0 L 863.4,70.7 L 864.4,73.6 L 865.3,76.5 L 866.3,79.3 L 867.3,82.0 L 868.3,84.5 L 869.2,86.5 L 870.2,88.2 L 871.2,89.4 L 872.1,90.1 L 873.1,90.3 L 874.1,90.0 L 875.1,89.2 L 876.0,87.9 L 877.0,86.2 L 878.0,84.2 L 879.0,82.0 L 879.9,79.7 L 880.9,77.4 L 881.9,75.2 L 882.9,73.2 L 883.8,71.4 L 884.8,70.1 L 885.8,69.2 L 886.7,68.8 L 887.7,68.9 L 888.7,69.5 L 889.7,70.7 L 890.6,72.4 L 891.6,74.5 L 892.6,77.0 L 893.6,79.9 L 894.5,82.9 L 895.5,86.0 L 896.5,89.2 L 897.5,92.2 L 898.4,95.1 L 899.4,97.7 L 900.4,99.8 L 901.3,101.6 L 902.3,102.8 L 903.3,103.6 L 904.3,103.8 L 905.2,103.5 L 906.2,102.7 L 907.2,101.5 L 908.2,99.9 L 909.1,98.1 L 910.1,96.1 L 911.1,94.0 L 912.1,91.9 L 913.0,90.0 L 914.0,88.3 L 915.0,86.9 L 915.9,86.0 L 916.9,85.5 L 917.9,85.5 L 918.9,86.1 L 919.8,87.2 L 920.8,88.8 L 921.8,90.9 L 922.8,93.4 L 923.7,96.2 L 924.7,99.4 L 925.7,102.7 L 926.7,106.0 L 927.6,109.4 L 928.6,112.5 L 929.6,115.5 L 930.5,118.1 L 931.5,120.2 L 932.5,122.0 L 933.5,123.2 L 934.4,123.9 L 935.4,124.0 L 936.4,123.7 L 937.4,122.9 L 938.3,121.7 L 939.3,120.2 L 940.3,118.4 L 941.3,116.5 L 942.2,114.6 L 943.2,112.7 L 944.2,111.0 L 945.1,109.6 L 946.1,108.6 L 947.1,107.9 L 948.1,107.8 L 949.0,108.2 L 950.0,109.1 L 951.0,110.5 L 952.0,112.5 L 952.9,114.9 L 953.9,117.7 L 954.9,120.8 L 955.9,124.1 L 956.8,127.5 L 957.8,131.0 L 958.8,134.4 L 959.7,137.6 L 960.7,140.5 L 961.7,143.0 L 962.7,145.1 L 963.6,146.7 L 964.6,147.7 L 965.6,148.3 L 966.6,148.3 L 967.5,147.8 L 968.5,146.9 L 969.5,145.6 L 970.5,144.0 L 971.4,142.3 L 972.4,140.4 L 973.4,138.5 L 974.3,136.8 L 975.3,135.2 L 976.3,134.0 L 977.3,133.1 L 978.2,132.7 L 979.2,132.8 L 980.2,133.4 L 981.2,134.5 L 982.1,136.1 L 983.1,138.3 L 984.1,140.8 L 985.1,143.7 L 986.0,146.8 L 987.0,150.1"/>
+
+  <!-- Single-threshold comparator output -->
+  <text class="small" x="698" y="189" style="fill:#8a5a30">Single-threshold comparator (chatter)</text>
+  <line class="axis" x1="695" y1="242" x2="1008" y2="242"/>
+  <path class="curve-comp" d="M 695.0,232.0 L 730.4,232.0 L 730.4,196.0 L 741.4,196.0 L 741.4,232.0 L 754.0,232.0 L 754.0,196.0 L 929.1,196.0 L 929.1,232.0 L 942.5,232.0 L 942.5,196.0 L 952.6,196.0 L 952.6,232.0 L 987.0,232.0"/>
+
+  <!-- Schmitt trigger output -->
+  <text class="small" x="698" y="268" style="fill:#c13732">Schmitt trigger output (clean)</text>
+  <line class="axis" x1="695" y1="324" x2="1008" y2="324"/>
+  <text class="label" x="1004" y="344" text-anchor="middle">t</text>
+  <path class="curve-st" d="M 695.0,314.0 L 761.6,314.0 L 761.6,276.0 L 959.9,276.0 L 959.9,314.0 L 987.0,314.0"/>
+</svg>

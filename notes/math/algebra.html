@@ -49,7 +49,7 @@
                     <span>Rings</span>
                     <span>Linear Algebra</span>
                 </div>
-                <time datetime="2026-12-03">Dec 3, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -129,6 +129,15 @@
 <p>Ideals of $\mathbb{Z}$ are principal: every ideal $I \subseteq \mathbb{Z}$ equals $d\mathbb{Z}$ for the smallest positive $d \in I$. The kernel $\ker f = f^{-1}(0&#039;)$ of a ring homomorphism is an ideal, and $\operatorname{im} f$ is a subring.</p>
 <p>For an ideal $I \trianglelefteq R$, the <span class="obsidian-red">quotient ring</span> $R/I$ has elements $r + I = \{r + i \mid i \in I\}$ with $$(r_1 + I) + (r_2 + I) = (r_1 + r_2) + I, \qquad (r_1 + I)(r_2 + I) = r_1 r_2 + I$$ (multiplication well-defined precisely because $I$ is an ideal).</p>
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">First Isomorphism Theorem (Rings)</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $f : R \to R&#039;$ is a ring homomorphism, then $R / \ker f \cong \operatorname{im} f$. In particular, if $f$ is surjective, $R/\ker f\cong R&#039;$.</p></div></div>
+<h3 id="characteristic-and-freshman-s-dream">Characteristic and Freshman&#039;s Dream</h3>
+<p>The <span class="obsidian-red">characteristic</span> of a ring $R$, written $\operatorname{char} R$, is the smallest positive integer $n$ such that $n \cdot 1 = \underbrace{1 + \cdots + 1}_{n} = 0$, or $0$ if no such positive integer exists. In an integral domain, $\operatorname{char} R$ is either $0$ or a prime $p$: if $ab \cdot 1 = (a \cdot 1)(b \cdot 1) = 0$ with $1 &lt; a, b &lt; n$, the absence of zero divisors forces $a \cdot 1 = 0$ or $b \cdot 1 = 0$, contradicting minimality of $n$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Freshman&#039;s Dream</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $R$ be a commutative ring of prime characteristic $p$. Then for all $x, y \in R$ and every integer $n \ge 1$ (<span class="obsidian-red">Freshman&#039;s dream</span>), $$\boxed{(x + y)^p = x^p + y^p, \qquad (x + y)^{p^n} = x^{p^n} + y^{p^n}.}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>By the binomial theorem in a commutative ring, $$(x + y)^p = x^p + y^p + \sum_{k=1}^{p-1} \binom{p}{k} x^{p-k} y^k.$$ For $1 \le k \le p - 1$, $p$ divides $p!$ while $p \nmid k!(p - k)!$, so $p \mid \binom{p}{k}$ and hence $\binom{p}{k} \cdot 1 = 0$ in $R$. Thus $(x + y)^p = x^p + y^p$. The power $p^n$ follows immediately by induction: $(x + y)^{p^{n+1}} = \big((x + y)^{p^n}\big)^p = (x^{p^n} + y^{p^n})^p = x^{p^{n+1}} + y^{p^{n+1}}$. $\square$</p></div></div>
+<ul>
+<li><span class="obsidian-red">Frobenius endomorphism</span>: the map $\varphi: R \to R$ defined by $\varphi(x) = x^p$ satisfies $\varphi(1) = 1$, $\varphi(xy) = \varphi(x)\varphi(y)$, and (by Freshman&#039;s dream) $\varphi(x + y) = \varphi(x) + \varphi(y)$, so $\varphi$ is a ring endomorphism. If $R$ is an integral domain, $\ker\varphi = \{0\}$ (so $\varphi$ is injective); if $R$ is a finite field $\mathbb{F}_{p^n}$, $\varphi$ is a field automorphism generating $\operatorname{Gal}(\mathbb{F}_{p^n}/\mathbb{F}_p)$.</li>
+<li>Fermat&#039;s Little Theorem (<a href="number-theory.html#euler-s-theorem-and-fermat-s-little-theorem">Euler&#039;s Theorem and Fermat&#039;s Little Theorem</a>): working in $R = \mathbb{Z}/p\mathbb{Z}$, induction on $a \ge 0$ via Freshman&#039;s dream gives $(a + 1)^p = a^p + 1^p = a + 1$, hence $a^p \equiv a \pmod{p}$ for all $a \in \mathbb{Z}$.</li>
+<li>Contrast with characteristic $0$: over $\mathbb{R}$ or $\mathbb{C}$, $(x + y)^p = x^p + y^p$ is famously false in general (giving the identity its nickname), in humorous contrast to <a href="mathematical-analysis.html#sophomore-s-dream">Sophomore&#039;s Dream</a>, which appears equally implausible yet holds genuinely in $\mathbb{R}$.</li>
+</ul>
 <h2 id="polynomials">Polynomials</h2>
 <p>For a field $F$, the <span class="obsidian-red">polynomial ring</span> $F[x] = \{a_n x^n + \cdots + a_1 x + a_0 \mid a_i \in F\}$, with $\deg f = n$.</p>
 <p>Division algorithm. For $f, g \in F[x]$ with $g \neq 0$, there exist unique $q, r \in F[x]$ with $f = qg + r$, $\deg r &lt; \deg g$.</p>
@@ -199,7 +208,7 @@
 <p>Real roots.</p>
 <ul>
 <li>Intermediate values: if $f\in\mathbb R[x]$ and $f(a)f(b)&lt;0$, then $f$ has a root in $(a,b)$.</li>
-<li>Rolle: between two real roots of $f$ lies a root of $f&#039;$. Hence if all $n$ roots of $f$ are real, so are all $n-1$ roots of $f&#039;$. Applied to $\prod(x-x_i)$ and repeated, this proves Newton&#039;s inequalities of <a href="mathematical-analysis.html#symmetric-inequalities">Symmetric Inequalities</a>.</li>
+<li>Rolle: between two real roots of $f$ lies a root of $f&#039;$. Hence if all $n$ roots of $f$ are real, so are all $n-1$ roots of $f&#039;$. Applied to $\prod(x-x_i)$ and repeated, this proves Newton&#039;s inequalities for elementary symmetric means.</li>
 <li><span class="obsidian-red">Descartes&#039; rule of signs</span>: the number of positive roots of $f\in\mathbb R[x]$, counted with multiplicity, is at most the number of sign changes in its sequence of nonzero coefficients, and differs from it by an even number. For negative roots apply the rule to $f(-x)$.</li>
 </ul>
 <p>Complex roots.</p>
@@ -247,7 +256,29 @@
 <li>Over $\mathbb F_p$ this fails: $x^p-x$ vanishes everywhere. Every function $\mathbb F_p^n\to\mathbb F_p$ is given by a unique polynomial of degree less than $p$ in each variable.</li>
 <li>$f$ is <span class="obsidian-red">homogeneous</span> of degree $d$ if $f(tx_1,\dots,tx_n)=t^df(x_1,\dots,x_n)$. Every polynomial is uniquely a sum of homogeneous parts, and every factor of a homogeneous polynomial is homogeneous.</li>
 </ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>(IMO 2017) Call an integer pair $(x,y)$ primitive if $\gcd(x,y)=1$. For any finite set $S$ of primitive points, there exist a positive integer $n$ and a homogeneous polynomial $P(x,y)=\sum_{i=0}^na_ix^{n-i}y^i\in\mathbb Z[x,y]$ such that $P(x,y)=1$ for every $(x,y)\in S$.</p>
+<p><em>Proof.</em> We construct $P$ of even positive degree $n$. For $S=\emptyset$ take $P=x^2$. Since $P(-x,-y)=(-1)^nP(x,y)=P(x,y)$ when $n$ is even, and two proportional primitive points differ only by a sign, we may keep one point from each antipodal pair $\{(x,y),(-x,-y)\}$ and assume no two points of $S$ are proportional. Induct on $k=|S|$. For $k=1$, Bézout&#039;s identity (<a href="number-theory.html#b-zout-s-identity">Bézout&#039;s Identity</a>) gives $u,v\in\mathbb Z$ with $ux_1+vy_1=1$, and $P(x,y)=(ux+vy)^2$ works.</p>
+<p>For $k\ge2$, write $S=\{(x_1,y_1),\dots,(x_k,y_k)\}$; by induction there is a homogeneous $Q\in\mathbb Z[x,y]$ of even degree $d\ge2$ with $Q(x_i,y_i)=1$ for $1\le i\le k-1$. Pick $u,v\in\mathbb Z$ with $ux_k+vy_k=1$ and apply the unimodular change of coordinates $$X=ux+vy,\qquad Y=-y_kx+x_ky$$ (with inverse $x=x_kX-vY$, $y=y_kX+uY$, preserving homogeneous integer polynomials of every degree). Then $(x_k,y_k)$ maps to $(1,0)$, and each $(x_i,y_i)$ ($1\le i\le k-1$) maps to $(X_i,Y_i)$ with $Y_i=x_ky_i-y_kx_i\ne0$. Let $\tilde Q(X,Y)=Q(x_kX-vY,y_kX+uY)\in\mathbb Z[X,Y]$ (so $\tilde Q(X_i,Y_i)=1$ for $i&lt;k$) and set $$L(X,Y)=\prod_{i=1}^{k-1}(Y_iX-X_iY)\in\mathbb Z[X,Y],$$ homogeneous of degree $k-1$, with $L(X_i,Y_i)=0$ for $i&lt;k$ and $M=L(1,0)=\prod_{i=1}^{k-1}Y_i\ne0$. For any prime $p\mid M$, we have $p\mid Y_i$ for some $i&lt;k$; homogeneity of $\tilde Q$ gives $1=\tilde Q(X_i,Y_i)\equiv\tilde Q(1,0)\,X_i^d\pmod p$, so $p\nmid\tilde Q(1,0)$. Hence $\gcd(\tilde Q(1,0),M)=1$. Setting $m=(k-1)\varphi(|M|)$ (so $md\ge2(k-1)&gt;k-1$), Euler&#039;s theorem (<a href="number-theory.html#euler-s-theorem-and-fermat-s-little-theorem">Euler&#039;s Theorem and Fermat&#039;s Little Theorem</a>) gives $\tilde Q(1,0)^m\equiv1\pmod{|M|}$, so $c=\frac{1-\tilde Q(1,0)^m}M\in\mathbb Z$. Then $$\tilde P(X,Y)=\tilde Q(X,Y)^m+c\,X^{md-(k-1)}L(X,Y)\in\mathbb Z[X,Y]$$ is homogeneous of even degree $n=md$, with $\tilde P(X_i,Y_i)=1^m+0=1$ for $i&lt;k$ and $\tilde P(1,0)=\tilde Q(1,0)^m+cM=1$; substituting back $X=ux+vy$, $Y=-y_kx+x_ky$ yields $P(x,y)$. $\square$</p></div></div>
 <p>The Combinatorial Nullstellensatz, which replaces the degrees $d_i$ by the exponents of a single monomial of maximal total degree, and the Chevalley–Warning theorem are in <a href="number-theory.html#combinatorial-number-theory">Combinatorial Number Theory</a>.</p>
+<h3 id="hilbert-s-fourteenth-problem">Hilbert&#039;s Fourteenth Problem</h3>
+<p>Let $k$ be a field and $K$ an intermediate field between $k$ and the rational function field $k(x_1, \dots, x_n)$ ($k \subseteq K \subseteq k(x_1, \dots, x_n)$). Hilbert&#039;s fourteenth problem asks whether the intersection ring $$R = K \cap k[x_1, \dots, x_n]$$ is always finitely generated as a $k$-algebra. The motivating case is invariant theory: for a subgroup $G \le \mathrm{GL}_n(k)$ acting linearly on $k[x_1, \dots, x_n]$ (see <a href="#group-actions">Group Actions</a>), taking $K = k(x_1, \dots, x_n)^G$ gives the <span class="obsidian-red">invariant ring</span> $R = k[x_1, \dots, x_n]^G$ (when $G$ has no nontrivial rational characters, e.g. $G \le \mathrm{SL}_n(k)$).</p>
+<p>Hilbert&#039;s own basis theorem and Reynolds operator (1890–1893) proved finite generation when $G$ is finite or linearly reductive in characteristic $0$ (such as $\mathrm{SL}_m(\mathbb{C})$), and Zariski (1954) proved affirmative answers whenever $\operatorname{tr.deg}_k K \le 2$. However, the general answer is negative:</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Nagata&#039;s Counterexample (1958)</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>There exists an algebraic subgroup $G \le \mathrm{GL}_{32}(\mathbb{C})$ (a $13$-dimensional unipotent additive group $\mathbb{G}_a^{13}$ acting on $16$ pairs of variables) whose invariant ring $\mathbb{C}[x_1, \dots, x_{32}]^G$ is not finitely generated over $\mathbb{C}$.</p></div></div>
+<p>Geometrically, Nagata reduced finite generation of this invariant ring to bounding the minimal degree of plane curves vanishing to prescribed orders at $16$ very general points in $\mathbb{P}^2$, and showed that finite generation would contradict an explicit degree-multiplicity bound (leading to the Nagata conjecture on Seshadri constants of $\ge 10$ points in $\mathbb{P}^2$).</p>
+<p>Status and subsequent developments: resolved negatively in general (Nagata, 1958). Later work sharpened both the counterexamples and the positive boundaries:</p>
+<ul>
+<li>Smaller counterexamples: Roberts (1990), Freudenburg (2000), and Mukai (2001, $G = \mathbb{G}_a^3$ acting on a $6$-variable polynomial ring; Totaro 2008) constructed counterexamples in much lower dimensions, showing failure already occurs for $\mathbb{G}_a$-actions on $\mathbb{C}[x_1, \dots, x_5]$ (Daigle–Freudenburg, 1999), whereas Weitzenböck&#039;s theorem guarantees finite generation for linear $\mathbb{G}_a$-actions.</li>
+<li>Positive characterization: Mumford&#039;s Geometric Invariant Theory and Haboush&#039;s theorem (1975) established that $k[x_1, \dots, x_n]^G$ is finitely generated for every reductive algebraic group $G$ over any field $k$ of arbitrary characteristic; Popov and Grosshans further characterized finite generation for unipotent subgroups via the Grosshans principle.</li>
+</ul>
+<h3 id="hilbert-s-seventeenth-problem">Hilbert&#039;s Seventeenth Problem</h3>
+<p>A real polynomial $f \in \mathbb{R}[x_1, \dots, x_n]$ is positive semidefinite (PSD) if $f(\mathbf{a}) \ge 0$ for all $\mathbf{a} \in \mathbb{R}^n$. Hilbert (1888) proved non-constructively that a PSD polynomial need not be a sum of squares (SOS) of <em>polynomials</em> — the two cones coincide only for univariate polynomials ($n = 1$), quadratic forms ($\deg f = 2$), and ternary quartics ($n = 2$ affine / $3$ homogeneous, $\deg f = 4$). The simplest explicit counterexample is the <span class="obsidian-red">Motzkin polynomial</span> (1967): $$M(x, y, z) = x^4 y^2 + x^2 y^4 + z^6 - 3x^2 y^2 z^2 \ge 0,$$ which is nonnegative by AM–GM (<a href="mathematical-analysis.html#means">Means</a>), yet cannot be written as $\sum_i p_i(x, y, z)^2$ with $p_i \in \mathbb{R}[x, y, z]$. Hilbert&#039;s seventeenth problem asks whether allowing denominators resolves the obstruction.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Artin&#039;s Theorem (1927)</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every positive semidefinite polynomial $f \in \mathbb{R}[x_1, \dots, x_n]$ (or more generally over any real-closed field $R$, or $f \in \mathbb{Q}[x_1, \dots, x_n]$ nonnegative on $\mathbb{R}^n$) is a sum of squares of rational functions: $$\boxed{f(\mathbf{x}) = \sum_{i=1}^{m} \left(\frac{p_i(\mathbf{x})}{q_i(\mathbf{x})}\right)^2, \qquad p_i, q_i \in \mathbb{R}[x_1, \dots, x_n].}$$</p></div></div>
+<p><em>Proof mechanism.</em> Artin and Schreier developed the theory of formally real fields and real-closed fields: an element $f$ of a field $F$ fails to be a sum of squares in $F$ if and only if there exists a field ordering on $F$ making $f &lt; 0$. If $f \in \mathbb{R}[x_1, \dots, x_n]$ were not a sum of squares in $\mathbb{R}(x_1, \dots, x_n)$, an ordering making $f &lt; 0$ would extend to a real-closed extension of $\mathbb{R}(x_1, \dots, x_n)$ containing a point where $f &lt; 0$; by Sturm/Tarski transfer (quantifier elimination for real-closed fields), there would already exist a point $\mathbf{a} \in \mathbb{R}^n$ with $f(\mathbf{a}) &lt; 0$, contradiction. $\square$</p>
+<p>Status and quantitative developments: solved affirmatively (Artin, 1927). Subsequent breakthroughs quantified the representation and turned it into real algebraic geometry and polynomial optimization:</p>
+<ul>
+<li>Number of squares (Pfister&#039;s theorem, 1967): every PSD polynomial in $n$ variables over $\mathbb{R}$ is a sum of at most $2^n$ squares of rational functions (sharp for $n \le 2$; for $n \ge 3$ the exact Pythagoras number lies between $n + 2$ and $2^n$, with $4$ needed already for $n = 2$ by Cassels–Ellison–Pfister on the Motzkin polynomial).</li>
+<li>Constructive bounds and Positivstellensätze: effective degree bounds on $p_i, q_i$ were obtained by Delzell (1984, continuous SOS representations) and Lombardi–Perrucci–Roy (2020, five-fold exponential tower bound in general); Stengle&#039;s Positivstellensatz (1974), Schmüdgen&#039;s theorem (1991), and Putinar&#039;s theorem (1993) characterize positivity on compact semialgebraic sets and underpin Lasserre&#039;s sum-of-squares semidefinite programming hierarchy.</li>
+</ul>
 <h2 id="solving-polynomial-equations-by-radicals">Solving Polynomial Equations by Radicals</h2>
 <ul>
 <li>Linear $ax + b = 0$: $x = -b/a$.</li>
@@ -381,6 +412,24 @@
 <p>Let $M_{ij}$ be the determinant of $A$ with row $i$ and column $j$ removed, and $C_{ij}=(-1)^{i+j}M_{ij}$ the cofactor. The Laplace expansion along row $i$ is $$\det A=\sum_{j=1}^na_{ij}C_{ij}.$$ Expanding a matrix with two equal rows gives $\sum_ja_{kj}C_{ij}=0$ for $k\ne i$. With the adjugate $\operatorname{adj}A=(C_{ji})$ these two facts read $$A\operatorname{adj}A=(\det A)I,\qquad A^{-1}=\frac{\operatorname{adj}A}{\det A}.$$ Applied to $A\mathbf x=\mathbf b$, this is Cramer&#039;s rule: $x_j=\det A_j/\det A$, where $A_j$ is $A$ with column $j$ replaced by $\mathbf b$.</p>
 <p>These formulas are for theory. The permutation sum has $n!$ terms, whereas elimination gives $\det A=(-1)^s\prod_iu_{ii}$ in $O(n^3)$ operations, with $s$ the number of row exchanges, as in <a href="#lu-decomposition">LU Decomposition</a>.</p>
 <p>Geometrically, $|\det A|$ is the factor by which the linear map $\mathbf x\mapsto A\mathbf x$ scales volumes, and the sign of $\det A$ tells whether orientation is preserved.</p>
+<h4 id="permanent">Permanent</h4>
+<p>For $A\in\mathbb C^{n\times n}$, the <span class="obsidian-red">permanent</span> is defined like the determinant without the permutation signs: $$\boxed{\operatorname{perm}A=\sum_{\sigma\in S_n}\prod_{i=1}^na_{i\sigma(i)}}$$ (also written $|A|_{\text{perm}}$). For $n=2$ this is $a_{11}a_{22}+a_{12}a_{21}$.</p>
+<ul>
+<li>Multilinearity and symmetry: $\operatorname{perm}A$ is linear in each row (and each column) and invariant under any permutation of rows or columns, so $\operatorname{perm}(PAQ)=\operatorname{perm}A$ for permutation matrices $P,Q$ and $\operatorname{perm}A^\top=\operatorname{perm}A$.</li>
+<li>Triangular matrices: for a diagonal or triangular matrix, $\operatorname{perm}A=\prod_{i=1}^na_{ii}$.</li>
+<li>Laplace expansion: expanding along row $i$ without alternating signs gives</li>
+</ul>
+<p>$$\operatorname{perm}A=\sum_{j=1}^na_{ij}\operatorname{perm}A^{(i,j)},$$ where $A^{(i,j)}$ is obtained from $A$ by deleting row $i$ and column $j$.</p>
+<ul>
+<li>Failures compared with the determinant: adding a multiple of one row to another generally changes $\operatorname{perm}A$ (so Gaussian elimination does not apply); equal rows do not make $\operatorname{perm}A$ vanish (e.g. $\operatorname{perm}J_n=n!$ for the all-ones matrix $J_n$); and $\operatorname{perm}$ is neither multiplicative ($\operatorname{perm}(AB)\ne\operatorname{perm}A\operatorname{perm}B$ in general) nor similarity-invariant.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Ryser&#039;s Formula</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\boxed{\operatorname{perm}A=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}a_{ij}}$$ <em>Proof.</em> Expand $\prod_{i=1}^n\sum_{j\in S}a_{ij}=\sum_{f:[n]\to S}\prod_{i=1}^na_{i,f(i)}$. A function $f:[n]\to[n]$ with $|\operatorname{im}f|=k$ contributes with total coefficient $\sum_{\operatorname{im}f\subseteq S\subseteq[n]}(-1)^{n-|S|}=\sum_{r=0}^{n-k}\binom{n-k}{r}(-1)^{n-k-r}=(1-1)^{n-k}$, which equals $1$ if $k=n$ ($f\in S_n$) and $0$ otherwise. $\square$</p></div></div>
+<p>Whereas $\det A$ takes $O(n^3)$ operations via <a href="#lu-decomposition">LU Decomposition</a>, computing $\operatorname{perm}A$ is <code>#P</code>-complete even for $\{0,1\}$-matrices; Ryser&#039;s inclusion–exclusion formula (cf. <a href="combinatorics.html#inclusion-exclusion">Inclusion–Exclusion</a>) reduces the naive $O(n\cdot n!)$ sum to $O(n^22^n)$ (or $O(n2^n)$ using Gray codes).</p>
+<ul>
+<li>Combinatorics: if $A\in\{0,1\}^{n\times n}$ is the biadjacency matrix of a bipartite graph on $n+n$ vertices, $\operatorname{perm}A$ counts its perfect matchings; in particular, $\operatorname{perm}(J_n-I)=D_n$, the number of derangements in <a href="combinatorics.html#classical-applications">Classical Applications</a>.</li>
+<li>Quantum mechanics: while antisymmetric many-fermion wave functions are written as Slater determinants, symmetric many-boson wave functions are written as permanents (<a href="../physics/quantum-physics.html#identical-particles-and-symmetrization">Identical Particles and Symmetrization</a>).</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Property</th><th>$\det A$</th><th>$\operatorname{perm}A$</th></tr></thead><tbody><tr><td>Row or column swap</td><td>Flips sign</td><td>Unchanged</td></tr><tr><td>Row addition $R_i\leftarrow R_i+cR_j$</td><td>Unchanged</td><td>Changes in general</td></tr><tr><td>Multiplicativity</td><td>$\det(AB)=\det A\det B$</td><td>Fails in general</td></tr><tr><td>Exact computation</td><td>$O(n^3)$ (Gaussian elimination)</td><td><code>#P</code>-complete ($O(n2^n)$ via Ryser)</td></tr><tr><td>Identical particles</td><td>Fermions (Slater determinant)</td><td>Bosons (symmetric permanent)</td></tr></tbody></table></div>
 <h3 id="trace-and-cyclicity">Trace and Cyclicity</h3>
 <p>For a square matrix $A\in\mathbb C^{n\times n}$, the <span class="obsidian-red">trace</span> is the sum of its diagonal entries: $$\boxed{\operatorname{Tr}A=\sum_{i=1}^n A_{ii}}.$$ It is linear: $\operatorname{Tr}(aA+bB)=a\operatorname{Tr}A+b\operatorname{Tr}B$.</p>
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Cyclicity of the Trace</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $A\in\mathbb C^{m\times n}$ and $B\in\mathbb C^{n\times m}$, $$\boxed{\operatorname{Tr}(AB)=\operatorname{Tr}(BA)}.$$ In particular, for square matrices of the same size, $$\operatorname{Tr}(ABC)=\operatorname{Tr}(BCA)=\operatorname{Tr}(CAB).$$</p></div></div>
@@ -415,6 +464,11 @@
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Gershgorin Circle Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every eigenvalue of $A$ lies in at least one of the disks $$|z-a_{ii}|\le\sum_{j\ne i}|a_{ij}|,\qquad i=1,\dots,n.$$</p></div></div>
 <div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $A\mathbf v=\lambda\mathbf v$ and choose $i$ with $|v_i|=\max_j|v_j|&gt;0$. Row $i$ gives $(\lambda-a_{ii})v_i=\sum_{j\ne i}a_{ij}v_j$, and dividing by $|v_i|$ yields $|\lambda-a_{ii}|\le\sum_{j\ne i}|a_{ij}|$. $\square$</p></div></div>
 <p>For $n\ge5$ the roots of $p_A$ cannot in general be expressed by radicals, as explained in <a href="#field-extensions-and-galois-groups">Field Extensions and Galois Groups</a>, so every eigenvalue algorithm is iterative.</p>
+<h3 id="similarity-invariants">Similarity Invariants</h3>
+<p>A scalar function $f$ on $\mathbb C^{n\times n}$ is a <span class="obsidian-red">similarity invariant</span> if $$f(S^{-1}AS)=f(A)\qquad\text{for all }S\in\mathrm{GL}_n(\mathbb C).$$ Since similar matrices share the same characteristic polynomial $$p_A(\lambda)=\det(\lambda I-A)=\lambda^n-I_1(A)\lambda^{n-1}+I_2(A)\lambda^{n-2}-\cdots+(-1)^n I_n(A),$$ all $n$ coefficients $I_1(A),\dots,I_n(A)$ are similarity invariants, called the <span class="obsidian-red">principal invariants</span> of $A$ (with convention $I_0(A)=1$).</p>
+<p>Expanding $p_A(\lambda)=\prod_{i=1}^n(\lambda-\lambda_i)$ and comparing with the determinant expansion gives $$I_k(A)=S_k(\lambda_1,\dots,\lambda_n)=\sum_{1\le i_1&lt;\cdots&lt;i_k\le n}\lambda_{i_1}\cdots\lambda_{i_k}=\sum_{\substack{J\subset\{1,\dots,n\}\\|J|=k}}\det A_{JJ},\qquad k=1,\dots,n,$$ where $S_k$ is the $k$-th elementary symmetric polynomial of <a href="#symmetric-polynomials">Symmetric Polynomials</a> and $A_{JJ}$ denotes the $k\times k$ principal submatrix indexed by $J$. In particular, $I_1(A)=\operatorname{Tr}A$ and $I_n(A)=\det A$.</p>
+<p>The power-sum traces $t_k=\operatorname{Tr}(A^k)=\sum_{i=1}^n\lambda_i^k$ are likewise similarity invariants, because $(S^{-1}AS)^k=S^{-1}A^kS$ and the trace is similarity-invariant (<a href="#trace-and-cyclicity">Trace and Cyclicity</a>). Newton&#039;s identities in <a href="#symmetric-polynomials">Symmetric Polynomials</a> give the recursion $$k\,I_k(A)=\sum_{j=1}^k(-1)^{j-1}I_{k-j}(A)\operatorname{Tr}(A^j),$$ so the first three principal invariants can be evaluated directly from traces without finding eigenvalues: $$\boxed{\begin{aligned} I_1(A)&amp;=\operatorname{Tr}A,\\ I_2(A)&amp;=\frac12\big[(\operatorname{Tr}A)^2-\operatorname{Tr}(A^2)\big],\\ I_3(A)&amp;=\frac16\big[(\operatorname{Tr}A)^3-3(\operatorname{Tr}A)\operatorname{Tr}(A^2)+2\operatorname{Tr}(A^3)\big]. \end{aligned}}$$ For $n=3$, the third invariant simplifies to $I_3(A)=\det A$, and $p_A(\lambda)=\lambda^3-I_1\lambda^2+I_2\lambda-I_3$.</p>
+<p>Equality of all principal invariants is equivalent to sharing the same characteristic polynomial (and the same eigenvalues with algebraic multiplicities). In general this is necessary but not sufficient for similarity — for instance $\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}$ and $0$ share all principal invariants yet are not similar. For diagonalizable matrices (in particular real symmetric and Hermitian matrices, which are orthogonally/unitarily diagonalizable), the principal invariants completely determine the similarity class.</p>
 <h3 id="power-method">Power Method</h3>
 <p>Suppose $A$ is diagonalizable with eigenpairs $(\lambda_i,\mathbf v_i)$ and a dominant eigenvalue: $$|\lambda_1|&gt;|\lambda_2|\ge\cdots\ge|\lambda_n|.$$ Write the starting vector as $\mathbf x_0=\sum_ic_i\mathbf v_i$ and assume $c_1\ne0$. Then $$A^k\mathbf x_0=\lambda_1^k\Big[c_1\mathbf v_1+\sum_{i\ge2}c_i\Big(\frac{\lambda_i}{\lambda_1}\Big)^k\mathbf v_i\Big],$$ and the direction of $A^k\mathbf x_0$ tends to that of $\mathbf v_1$. The <span class="obsidian-red">power method</span> computes these vectors with a normalization that prevents overflow. Let $\max(\mathbf y)$ denote the component of $\mathbf y$ of largest modulus. For $k=1,2,\dots$ $$\mathbf y_k=A\mathbf x_{k-1},\qquad \mu_k=\max(\mathbf y_k),\qquad \mathbf x_k=\frac{\mathbf y_k}{\mu_k}.$$ Then $$\mu_k=\lambda_1+O\Big(\Big|\frac{\lambda_2}{\lambda_1}\Big|^k\Big),\qquad \mathbf x_k\to\frac{\mathbf v_1}{\max(\mathbf v_1)}.$$ The convergence is linear with ratio $|\lambda_2/\lambda_1|$. Each step costs one matrix–vector product, which makes the method suitable for large sparse matrices.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $A=\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}$ and $\mathbf x_0=(1,1)^\top$,</p>
@@ -479,97 +533,112 @@
 </ul>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $A=\begin{pmatrix}3&amp;0\\4&amp;5\end{pmatrix}$, $A^\top A=\begin{pmatrix}25&amp;20\\20&amp;25\end{pmatrix}$ has eigenvalues $45$ and $5$ with eigenvectors $\frac{1}{\sqrt2}(1,1)^\top$ and $\frac{1}{\sqrt2}(1,-1)^\top$. So $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$, and $$A=\frac{1}{\sqrt{10}}\begin{pmatrix}1&amp;3\\3&amp;-1\end{pmatrix}\begin{pmatrix}3\sqrt5&amp;0\\0&amp;\sqrt5\end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}.$$ Check: $\sigma_1\sigma_2=15=\det A$.</p></div></div>
 <p>The <span class="obsidian-red">pseudoinverse</span> of $A$ is $$A^+=V\Sigma^+U^\top=\sum_{i=1}^r\frac{1}{\sigma_i}\mathbf v_i\mathbf u_i^\top,$$ where $\Sigma^+\in\mathbb R^{n\times m}$ has the diagonal entries $1/\sigma_i$. For any $\mathbf b$, $\mathbf x=A^+\mathbf b$ minimizes $\|A\mathbf x-\mathbf b\|_2$, and among all minimizers it has the smallest $\|\mathbf x\|_2$. If $A$ has full column rank, $A^+=(A^\top A)^{-1}A^\top$; if $A$ is square and invertible, $A^+=A^{-1}$.</p>
+<h3 id="spectral-norm-of-symmetric-matrices">Spectral Norm of Symmetric Matrices</h3>
+<p>The <span class="obsidian-red">spectral norm</span> is the induced Euclidean norm. By the SVD, $$\|A\|_2=\max_{\|\mathbf x\|_2=1}\|A\mathbf x\|_2=\sqrt{\lambda_{\max}(A^\top A)}.$$</p>
+<div class="markdown-callout markdown-callout-corollary"><div class="callout-title"><span class="callout-icon" aria-hidden="true">C</span><span class="callout-title-text">Corollary</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $A\in\mathbb R^{n\times n}$ is symmetric with eigenvalues $\lambda_1,\dots,\lambda_n$, its singular values are $|\lambda_1|,\dots,|\lambda_n|$ (up to ordering), and $$\boxed{\|A\|_2=\max_i|\lambda_i|=\rho(A),}$$ where $\rho(A)$ is the spectral radius, the largest absolute value of an eigenvalue.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>By the spectral theorem in <a href="#hermitian-operators">Hermitian Operators</a>, $A=Q\Lambda Q^\top$ with $Q$ orthogonal and $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ real. Since $A^\top=A$, $$A^\top A=A^2=Q\Lambda^2Q^\top.$$ Thus the eigenvalues of $A^\top A$ are $\lambda_1^2,\dots,\lambda_n^2$, so its nonnegative square roots, the singular values of $A$, are $|\lambda_1|,\dots,|\lambda_n|$. Therefore $$\|A\|_2=\sqrt{\lambda_{\max}(A^\top A)}=\sqrt{\max_i\lambda_i^2}=\max_i|\lambda_i|=\rho(A).\qquad\square$$</p></div></div>
 <h3 id="eckartyoungmirsky-theorem">Eckart-Young-Mirsky Theorem</h3>
 <p>Truncating the sum after $k&lt;r$ terms gives a matrix of rank $k$, $$A_k=\sum_{i=1}^k\sigma_i\mathbf u_i\mathbf v_i^\top.$$</p>
 <div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Eckart–Young–Mirsky</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For every $B\in\mathbb R^{m\times n}$ with $\operatorname{rank}B\le k$, $$\|A-B\|_2\ge\|A-A_k\|_2=\sigma_{k+1},\qquad \|A-B\|_F\ge\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\cdots+\sigma_r^2}.$$ So $A_k$ is a best approximation of $A$ by a matrix of rank at most $k$, in both norms.</p></div></div>
 <p>Here $\|M\|_2=\max_{\|\mathbf x\|_2=1}\|M\mathbf x\|_2$ is the largest singular value of $M$, and $\|M\|_F^2=\sum_{i,j}m_{ij}^2=\operatorname{Tr}(M^\top M)$ is the sum of the squares of its singular values; both are unchanged when $M$ is multiplied by orthogonal matrices.</p>
 <div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$A-A_k=\sum_{i&gt;k}\sigma_i\mathbf u_i\mathbf v_i^\top$ is an SVD with singular values $\sigma_{k+1},\dots,\sigma_r$, which gives the two equalities.</p>
 <p>Spectral norm. By rank–nullity, $\dim N(B)\ge n-k$, and $\operatorname{span}(\mathbf v_1,\dots,\mathbf v_{k+1})$ has dimension $k+1$. Their dimensions add up to more than $n$, so they share a unit vector $\mathbf z=\sum_{i\le k+1}c_i\mathbf v_i$ with $B\mathbf z=\mathbf 0$ and $\sum c_i^2=1$. Then $$\|A-B\|_2^2\ge\|(A-B)\mathbf z\|_2^2=\|A\mathbf z\|_2^2=\sum_{i\le k+1}\sigma_i^2c_i^2\ge\sigma_{k+1}^2.$$</p>
-<p>Frobenius norm. First, for any matrices $X,Y$ of the same size, Weyl&#039;s inequality $\sigma_{i+j-1}(X+Y)\le\sigma_i(X)+\sigma_j(Y)$ holds: by the spectral norm case, $\sigma_i(X)=\|X-X_{i-1}\|_2$ and $\sigma_j(Y)=\|Y-Y_{j-1}\|_2$, and $X_{i-1}+Y_{j-1}$ has rank at most $i+j-2$, so $$\sigma_{i+j-1}(X+Y)\le\|X+Y-X_{i-1}-Y_{j-1}\|_2\le\sigma_i(X)+\sigma_j(Y).$$ Take $X=A-B$, $Y=B$ and $j=k+1$. Since $\sigma_{k+1}(B)=0$, $\sigma_{i+k}(A)\le\sigma_i(A-B)$ for all $i\ge1$. Hence $$\|A-B\|_F^2=\sum_i\sigma_i(A-B)^2\ge\sum_i\sigma_{i+k}(A)^2=\sigma_{k+1}^2+\cdots+\sigma_r^2.\qquad\square$$</p></div></div>
+<p>Frobenius norm. First, for any matrices $X,Y$ of the same size, Weyl&#039;s inequality $\sigma_{i+j-1}(X+Y)\le\sigma_i(X)+\sigma_j(Y)$ holds: by the spectral norm case, $\sigma_i(X)=\|X-X_{i-1}\|_2$ and $\sigma_j(Y)=\|Y-Y_{j-1}\|_2$, and $X_{i-1}+Y_{j-1}$ has rank at most $i+j-2$, so $$\sigma_{i+j-1}(X+Y)\le\|X+Y-X_{i-1}-Y_{j-1}\|_2\le\sigma_i(X)+\sigma_j(Y).$$ Take $X=A-B$, $Y=B$ and $j=k+1$. Since $\sigma_{k+1}(B)=0$, $\sigma_{i+k}(A)\le\sigma_i(A-B)$ for all $i\ge1$. Hence $$\|A-B\|_F^2=\sum_i\sigma_i(A-B)^2\ge\sum_i\sigma_{i+k}(A)^2=\sigma_{k+1}^2+\cdots+\sigma_r^2.$$</p></div></div>
 <p>The best approximation is unique in the Frobenius norm when $\sigma_k&gt;\sigma_{k+1}$. Storing $A_k$ takes $k(m+n+1)$ numbers instead of $mn$, and the relative error $\|A-A_k\|_F/\|A\|_F$ is small whenever the singular values decay quickly. This is the basis of low-rank compression, of principal component analysis (the leading right singular vectors of the centered data matrix are the principal directions), and of truncated-SVD regularization of ill-conditioned least-squares problems.</p>
-<h2 id="norm">Norm</h2>
-<h3 id="vector-norm">Vector Norm</h3>
-<p>For vector $\mathbf{X}\in\mathbb{R}^n$, a <span class="obsidian-red">vector norm</span> $\left \| \mathbf{X} \right \|$ should have the following properties:</p>
-<ol>
-<li>$\left \| \mathbf{X} \right \|\ge 0$ and $\left \| \mathbf{X} \right \|= 0$ iff $\mathbf{X}=0$</li>
-<li>$\forall \alpha \in \mathbb{R}$, $\left \| \alpha \mathbf{X} \right \|=\left | \alpha \right | \left \|  \mathbf{X} \right \|$</li>
-<li>$\left \|  \mathbf{X}+\mathbf{Y} \right \|\le\left \|  \mathbf{X} \right \|+\left \|  \mathbf{Y} \right \|$</li>
-</ol>
-<p>A common norm is $L_p$ norm / Hölder norm, which is defined as $$\left \| \mathbf{X} \right \|_p=\big(\sum_{i=1}^n \left | x_i \right |^p \big)^{\frac{1}{p}},1\le p&lt;+\infty$$ The three most commonly used $L_p$ vector norms are</p>
-<ul>
-<li>$p=1$ (Manhattan Norm)</li>
-</ul>
-<p>$$\left \| \mathbf{X} \right \|_1=\sum_{i=1}^n \left | x_i \right |$$</p>
-<ul>
-<li>$p=2$ (Euclidean Norm)</li>
-</ul>
-<p>$$\left \| \mathbf{X} \right \|_2=\sqrt{\sum_{i=1}^n  x_i^2}$$</p>
-<ul>
-<li>$p=+\infty$ (Chebyshev Norm)</li>
-</ul>
-<p>$$\left \| \mathbf{X} \right \|_\infty=\lim_{p\to+\infty}\big(\sum_{i=1}^n  \left | x_i \right |^p\big)^{\frac{1}{p}}=\max\{\left | x_i \right |\}$$</p>
-<p>For $p=2$ the triangle inequality follows from the Cauchy–Schwarz inequality in <a href="#inner-product-spaces">Inner Product Spaces</a>. For general $p$ it is Minkowski&#039;s inequality, a consequence of Hölder&#039;s inequality $$\sum_{i=1}^n|x_iy_i|\le\|\mathbf X\|_p\|\mathbf Y\|_q,\qquad \frac1p+\frac1q=1.$$ For $0&lt;p&lt;1$ the same formula does not define a norm: with $\mathbf X=(1,0)$, $\mathbf Y=(0,1)$, the left side of the triangle inequality is $2^{1/p}&gt;2$.</p>
-<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Equivalence of Norms</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Any two norms $\|\cdot\|_\alpha$ and $\|\cdot\|_\beta$ on $\mathbb R^n$ are equivalent: there are constants $0&lt;c\le C$ with $$c\|\mathbf X\|_\beta\le\|\mathbf X\|_\alpha\le C\|\mathbf X\|_\beta\qquad\text{for all }\mathbf X.$$</p></div></div>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>It suffices to take $\|\cdot\|_\beta=\|\cdot\|_\infty$. With the standard basis $\mathbf e_i$, $$\|\mathbf X\|_\alpha=\Big\|\sum_ix_i\mathbf e_i\Big\|_\alpha\le\sum_i|x_i|\,\|\mathbf e_i\|_\alpha\le C\|\mathbf X\|_\infty,\qquad C=\sum_i\|\mathbf e_i\|_\alpha.$$ Hence $\big|\|\mathbf X\|_\alpha-\|\mathbf Y\|_\alpha\big|\le\|\mathbf X-\mathbf Y\|_\alpha\le C\|\mathbf X-\mathbf Y\|_\infty$, so $\|\cdot\|_\alpha$ is continuous. On the compact set $\{\|\mathbf X\|_\infty=1\}$ it attains a minimum $c$, and $c&gt;0$ because the norm vanishes only at $\mathbf 0$. By homogeneity $\|\mathbf X\|_\alpha\ge c\|\mathbf X\|_\infty$ for all $\mathbf X$. $\square$</p></div></div>
-<p>For the common norms the constants are explicit: $$\|\mathbf X\|_\infty\le\|\mathbf X\|_2\le\|\mathbf X\|_1\le\sqrt n\,\|\mathbf X\|_2\le n\|\mathbf X\|_\infty.$$ Consequently convergence of a sequence of vectors does not depend on the norm: $\mathbf X^{(k)}\to\mathbf X$ in one norm if and only if it does in every norm, if and only if every component converges.</p>
-<h3 id="matrix-norm">Matrix Norm</h3>
-<p>For matrix $\mathbf{A}\in\mathbb{R}^{n\times n}$, a <span class="obsidian-red">matrix norm</span> $\left \| \mathbf{A} \right \|$ should have the following properties:</p>
-<ol>
-<li>$\left \| \mathbf{A} \right \|\ge 0$ and $\left \| \mathbf{A} \right \|= 0$ iff $\mathbf{A}=0$</li>
-<li>$\forall \lambda \in \mathbb{R}$, $\left \| \lambda \mathbf{A} \right \|=\left | \lambda \right | \left \|  \mathbf{A} \right \|$</li>
-<li>For any two matrices $\mathbf{A}$ and $\mathbf{B}$ of the same order, $\left \|  \mathbf{A}+\mathbf{B} \right \|\le\left \|  \mathbf{A} \right \|+\left \|  \mathbf{B} \right \|$</li>
-<li>For any two matrices $\mathbf{A}$ and $\mathbf{B}$ of the same order, $\left \|  \mathbf{A}\mathbf{B} \right \|\le\left \|  \mathbf{A} \right \|\left \|  \mathbf{B} \right \|$</li>
-</ol>
-<p>A matrix norm is compatible with a vector norm if, in addition,</p>
-<ol>
-<li>For any vector $\mathbf{X}\in \mathbb{R}^n$, $\left \|  \mathbf{A}\mathbf{X} \right \|\le\left \|  \mathbf{A} \right \|\left \|  \mathbf{X} \right \|$</li>
-</ol>
-<p>Given a vector norm, the <span class="obsidian-red">induced matrix norm</span> (operator norm) is defined as: $$\left \|  \mathbf{A} \right \|=\sup_{\mathbf{X}\in\mathbb{R}^n,\mathbf{X}\ne0}\frac{\left \|  \mathbf{A}\mathbf{X} \right \|}{\left \|  \mathbf{X} \right \|}=\sup_{\mathbf{X}\in\mathbb{R}^n,\left \|  \mathbf{X} \right \|=1}\left \|  \mathbf{A}\mathbf{X} \right \|$$ The supremum is attained, because $\mathbf X\mapsto\|\mathbf A\mathbf X\|$ is continuous on the compact unit sphere. Properties 1–3 follow from those of the vector norm, property 5 holds by definition, and property 4 follows from it: $\|\mathbf A\mathbf B\mathbf X\|\le\|\mathbf A\|\,\|\mathbf B\mathbf X\|\le\|\mathbf A\|\,\|\mathbf B\|\,\|\mathbf X\|$. Every induced norm satisfies $\|\mathbf I\|=1$, and it is the smallest matrix norm compatible with the given vector norm.</p>
-<p>Correspondingly, the common norm:</p>
-<ul>
-<li>$p=1$</li>
-</ul>
-<p>$$\left \| \mathbf{A} \right \|_1=\max_j\sum_{i=1}^n \left | a_{ij} \right |$$</p>
-<ul>
-<li>$p=2$</li>
-</ul>
-<p>$$\left \| \mathbf{A} \right \|_2=\sqrt{\lambda_1}$$ where $\lambda_1$ is the largest eigenvalue of $\mathbf{A}^{\top}\mathbf{A}$</p>
-<ul>
-<li>$p=+\infty$</li>
-</ul>
-<p>$$\left \| \mathbf{A} \right \|_\infty=\max_i\sum_{j=1}^n \left | a_{ij} \right |$$</p>
-<p>So $\|\mathbf A\|_1$ is the largest absolute column sum, $\|\mathbf A\|_\infty$ the largest absolute row sum, and $\|\mathbf A\|_2$ the largest singular value of $\mathbf A$, as in <a href="#svd-decomposition">SVD Decomposition</a>.</p>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$p=1$. Let $\mathbf a_j$ be the columns of $\mathbf A$ and $M=\max_j\|\mathbf a_j\|_1$. Then $$\|\mathbf A\mathbf X\|_1=\Big\|\sum_jx_j\mathbf a_j\Big\|_1\le\sum_j|x_j|\,\|\mathbf a_j\|_1\le M\|\mathbf X\|_1,$$ and equality holds for $\mathbf X=\mathbf e_k$, where $k$ is a column with $\|\mathbf a_k\|_1=M$.</p>
-<p>$p=+\infty$. Let $M=\max_i\sum_j|a_{ij}|$. Then $$\|\mathbf A\mathbf X\|_\infty=\max_i\Big|\sum_ja_{ij}x_j\Big|\le\max_i\sum_j|a_{ij}|\,\|\mathbf X\|_\infty=M\|\mathbf X\|_\infty.$$ If row $k$ attains the maximum, the vector with $x_j=\operatorname{sgn}(a_{kj})$ (and $x_j=1$ where $a_{kj}=0$) has $\|\mathbf X\|_\infty=1$ and $(\mathbf A\mathbf X)_k=M$.</p>
-<p>$p=2$. $\mathbf A^\top\mathbf A$ is symmetric positive semidefinite, so it has an orthonormal eigenbasis $\mathbf v_i$ with eigenvalues $\lambda_1\ge\cdots\ge\lambda_n\ge0$. For $\mathbf X=\sum_ic_i\mathbf v_i$, $$\|\mathbf A\mathbf X\|_2^2=\mathbf X^\top\mathbf A^\top\mathbf A\mathbf X=\sum_i\lambda_ic_i^2\le\lambda_1\sum_ic_i^2=\lambda_1\|\mathbf X\|_2^2,$$ with equality for $\mathbf X=\mathbf v_1$. $\square$</p></div></div>
-<p>Another common norm is Frobenius norm: $$\left \|  \mathbf{A} \right \|_F=\big(\sum_{i=1}^n\sum_{j=1}^n\left| a_{ij} \right |^2\big)^{\frac{1}{2}}=\sqrt{\operatorname{Tr}(\mathbf A^\top\mathbf A)}$$ It satisfies properties 1–4 and is compatible with the Euclidean vector norm, by the Cauchy–Schwarz inequality applied to each row, but it is not an induced norm for $n\ge2$, since $\|\mathbf I\|_F=\sqrt n$. Since $\|\mathbf A\|_F^2$ is the sum of the squared singular values, $$\|\mathbf A\|_2\le\|\mathbf A\|_F\le\sqrt n\,\|\mathbf A\|_2.$$ Other useful comparisons are $$\frac{1}{\sqrt n}\|\mathbf A\|_\infty\le\|\mathbf A\|_2\le\sqrt n\,\|\mathbf A\|_\infty,\qquad \frac{1}{\sqrt n}\|\mathbf A\|_1\le\|\mathbf A\|_2\le\sqrt n\,\|\mathbf A\|_1,\qquad \|\mathbf A\|_2^2\le\|\mathbf A\|_1\|\mathbf A\|_\infty.$$</p>
-<p>For an eigenvalue $\lambda$ of the matrix $\mathbf{A}$ with eigenvector $\mathbf X\ne0$, and a matrix norm compatible with a vector norm, $$\left | \lambda \right | \left \|  \mathbf{X} \right \|= \left \|  \lambda \mathbf{X} \right \|=\left \|  \mathbf{A} \mathbf{X} \right \|\le\left \|  \mathbf{A} \right \|\left \|  \mathbf{X} \right \|$$ As a result, $$\left | \lambda \right |\le\left \|  \mathbf{A} \right \|$$ If $\lambda$ is not real, $\mathbf X$ is complex and the norm is understood on $\mathbb C^n$. So we define the <span class="obsidian-red">spectral radius</span> $\rho (\mathbf{A})$ of the matrix $\mathbf{A}$ as $$\rho (\mathbf{A})=\max \left | \lambda_i \right |$$ and we have shown $$\boxed{\rho(\mathbf A)\le\|\mathbf A\|}$$ Moreover, $$\left \| \mathbf{A} \right \|_2=\sqrt{\rho (\mathbf{A}^{\top}\mathbf{A})}$$ and if $\mathbf A$ is symmetric, $\|\mathbf A\|_2=\rho(\mathbf A)$. The spectral radius itself is not a norm: $\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}$ is nonzero but has $\rho=0$. It is, however, the greatest lower bound of all induced norms:</p>
-<div class="markdown-callout markdown-callout-lemma"><div class="callout-title"><span class="callout-icon" aria-hidden="true">L</span><span class="callout-title-text">Lemma</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For every $\mathbf A$ and every $\varepsilon&gt;0$ there is an induced matrix norm with $\|\mathbf A\|\le\rho(\mathbf A)+\varepsilon$.</p></div></div>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $\mathbf A=\mathbf P\mathbf J\mathbf P^{-1}$ be the Jordan form, with the eigenvalues on the diagonal of $\mathbf J$ and entries $0$ or $1$ on the superdiagonal. With $\mathbf D=\operatorname{diag}(1,\varepsilon,\dots,\varepsilon^{n-1})$, the matrix $\mathbf D^{-1}\mathbf J\mathbf D$ has the same diagonal and the superdiagonal entries multiplied by $\varepsilon$, so $\|\mathbf D^{-1}\mathbf J\mathbf D\|_\infty\le\rho(\mathbf A)+\varepsilon$. Put $\mathbf S=\mathbf P\mathbf D$. Then $\|\mathbf X\|_S=\|\mathbf S^{-1}\mathbf X\|_\infty$ is a vector norm, and the matrix norm it induces is $$\|\mathbf A\|_S=\|\mathbf S^{-1}\mathbf A\mathbf S\|_\infty=\|\mathbf D^{-1}\mathbf J\mathbf D\|_\infty\le\rho(\mathbf A)+\varepsilon.\qquad\square$$</p></div></div>
-<p>A <span class="obsidian-red">convergent matrix</span> $\mathbf{A}$ is defined as $$\lim_{k\to +\infty}\mathbf{A}^k=0$$</p>
-<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A matrix $\mathbf{A}$ is convergent matrix iff $\rho(\mathbf{A})&lt;1$</p></div></div>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\mathbf A^k\to0$ and $\mathbf A\mathbf X=\lambda\mathbf X$ with $\mathbf X\ne0$, then $\lambda^k\mathbf X=\mathbf A^k\mathbf X\to0$, so $|\lambda|&lt;1$. Hence $\rho(\mathbf A)&lt;1$.</p>
-<p>Conversely, if $\rho(\mathbf A)&lt;1$, the lemma with $\varepsilon=\frac{1-\rho(\mathbf A)}{2}$ gives an induced norm with $\|\mathbf A\|&lt;1$. Then $\|\mathbf A^k\|\le\|\mathbf A\|^k\to0$, and by the equivalence of norms every entry of $\mathbf A^k$ tends to $0$. $\square$</p></div></div>
-<div class="markdown-callout markdown-callout-corollary"><div class="callout-title"><span class="callout-icon" aria-hidden="true">C</span><span class="callout-title-text">Corollary</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\left \|  \mathbf{A} \right \|&lt;1$ for some matrix norm, then $\mathbf{A}$ is a convergent matrix. Conversely, if $\mathbf A$ is convergent, then $\|\mathbf A\|&lt;1$ for some induced norm, though not necessarily for a given one.</p></div></div>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\|\mathbf A\|&lt;1$, then $\|\mathbf A^k\|\le\|\mathbf A\|^k\to0$. The converse is the lemma, as in the proof above. A fixed norm can fail: $\mathbf A=\begin{pmatrix}0&amp;2\\0&amp;0\end{pmatrix}$ has $\mathbf A^2=0$ but $\|\mathbf A\|_1=\|\mathbf A\|_2=\|\mathbf A\|_\infty=2$. $\square$</p></div></div>
-<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Neumann Series</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If $\rho(\mathbf A)&lt;1$, then $\mathbf I-\mathbf A$ is invertible and $$(\mathbf I-\mathbf A)^{-1}=\sum_{k=0}^\infty\mathbf A^k.$$ If moreover $\|\mathbf A\|&lt;1$ for an induced norm, then $\|(\mathbf I-\mathbf A)^{-1}\|\le\dfrac{1}{1-\|\mathbf A\|}$.</p></div></div>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The eigenvalues of $\mathbf I-\mathbf A$ are $1-\lambda_i\ne0$, so it is invertible. From $$(\mathbf I-\mathbf A)(\mathbf I+\mathbf A+\cdots+\mathbf A^k)=\mathbf I-\mathbf A^{k+1}\to\mathbf I$$ the partial sums converge to $(\mathbf I-\mathbf A)^{-1}$. The bound follows from $\big\|\sum_k\mathbf A^k\big\|\le\sum_k\|\mathbf A\|^k$. $\square$</p></div></div>
-<h3 id="condition-number">Condition Number</h3>
-<p>For a system of equations $$\mathbf{A}\mathbf{x}=\mathbf{b}$$ with $\mathbf A$ nonsingular and $\mathbf b\ne0$, if the constant term $\mathbf{b}$ has a small disturbance, then $$\mathbf{A}(\mathbf{x}+\delta \mathbf{x})=\mathbf{b}+\delta \mathbf{b}$$ Then $$\delta \mathbf{x}=\mathbf{A}^{-1}(\mathbf{b}+\delta \mathbf{b})-\mathbf{x}=\mathbf{A}^{-1}\delta \mathbf{b}$$ Hence, $$\left \|  \delta \mathbf{x} \right \|=\left \|  \mathbf{A}^{-1}\delta \mathbf{b} \right \|\le\left \|  \mathbf{A}^{-1} \right \|\left \| \delta \mathbf{b} \right \|$$ $$\left \|  \mathbf{b} \right \|=\left \|  \mathbf{A}\mathbf{x} \right \|\le \left \|  \mathbf{A} \right \| \left \|  \mathbf{x} \right \|$$ $$\frac{\left \|  \delta \mathbf{x} \right \|}{\left \|\mathbf{x}\right \|}\le\left \|  \mathbf{A}^{-1} \right \|\left \|  \mathbf{A} \right \|\frac{\left \|  \delta \mathbf{b} \right \|}{\left \|\mathbf{b}\right \|}$$ Define $\left \|  \mathbf{A}^{-1} \right \|\left \|  \mathbf{A} \right \|$ as the <span class="obsidian-red">condition number</span> $\operatorname{Cond}(\mathbf{A})$ of the matrix $\mathbf{A}$. It bounds the factor by which a relative error in the data is amplified in the solution, and the bound is attained for suitable $\mathbf b$ and $\delta\mathbf b$.</p>
-<p>We can find that $$\operatorname{Cond}(\mathbf{A})=\left \|  \mathbf{A}^{-1} \right \|\left \|  \mathbf{A} \right \|\ge\left \|  \mathbf{A}^{-1}\mathbf{A} \right \|=\left \|  \mathbf{I} \right \|=1$$ The value depends on the norm. In the $2$-norm, $$\operatorname{Cond}_2(\mathbf A)=\frac{\sigma_1}{\sigma_n},$$ the ratio of the largest to the smallest singular value; for a symmetric positive definite matrix this is $\lambda_{\max}/\lambda_{\min}$, and for an orthogonal matrix it is $1$. Also $\operatorname{Cond}(c\mathbf A)=\operatorname{Cond}(\mathbf A)$ for $c\ne0$, so the condition number is not related to the size of $\det\mathbf A$: the matrix $0.1\,\mathbf I$ has determinant $10^{-n}$ and condition number $1$.</p>
-<p>If the matrix $\mathbf{A}$ has a small disturbance $\delta \mathbf{A}$ with $\|\mathbf A^{-1}\|\|\delta\mathbf A\|&lt;1$, we can also find that $$\frac{\left \|  \delta \mathbf{x} \right \|}{\left \|\mathbf{x}\right \|}\le\frac{\operatorname{Cond}(\mathbf{A})\frac{\left \|  \delta \mathbf{A} \right \|}{\left \|\mathbf{A}\right \|}}{1-\operatorname{Cond}(\mathbf{A})\frac{\left \|  \delta \mathbf{A} \right \|}{\left \|\mathbf{A}\right \|}}$$</p>
-<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Subtracting $\mathbf A\mathbf x=\mathbf b$ from $(\mathbf A+\delta\mathbf A)(\mathbf x+\delta\mathbf x)=\mathbf b$ gives $\mathbf A\,\delta\mathbf x=-\delta\mathbf A(\mathbf x+\delta\mathbf x)$, so $$\|\delta\mathbf x\|\le\|\mathbf A^{-1}\|\,\|\delta\mathbf A\|\left(\|\mathbf x\|+\|\delta\mathbf x\|\right).$$ Writing $\|\mathbf A^{-1}\|\|\delta\mathbf A\|=\operatorname{Cond}(\mathbf A)\dfrac{\|\delta\mathbf A\|}{\|\mathbf A\|}&lt;1$ and solving for $\|\delta\mathbf x\|/\|\mathbf x\|$ gives the bound. The perturbed matrix is nonsingular, since $\mathbf A+\delta\mathbf A=\mathbf A(\mathbf I+\mathbf A^{-1}\delta\mathbf A)$ and $\rho(\mathbf A^{-1}\delta\mathbf A)&lt;1$. $\square$</p></div></div>
-<p>A computed solution $\tilde{\mathbf x}$ is usually judged by its residual $\mathbf r=\mathbf b-\mathbf A\tilde{\mathbf x}$. Taking $\delta\mathbf b=-\mathbf r$ above, $$\frac{\|\mathbf x-\tilde{\mathbf x}\|}{\|\mathbf x\|}\le\operatorname{Cond}(\mathbf A)\frac{\|\mathbf r\|}{\|\mathbf b\|},$$ so a small residual guarantees a small error only when the matrix is well conditioned.</p>
-<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>$$\mathbf A=\begin{pmatrix}1&amp;1\\1&amp;1.0001\end{pmatrix},\qquad \mathbf A^{-1}=\begin{pmatrix}10001&amp;-10000\\-10000&amp;10000\end{pmatrix},\qquad \operatorname{Cond}_\infty(\mathbf A)=2.0001\times20001\approx4.0\times10^4.$$ For $\mathbf b=(2,2.0001)^\top$ the solution is $(1,1)^\top$; for $\mathbf b=(2,2.0002)^\top$ it is $(0,2)^\top$. A relative change of $5\times10^{-5}$ in $\mathbf b$ changes the solution by $100\%$.</p></div></div>
-<p>As a rule of thumb, solving a system with $\operatorname{Cond}(\mathbf A)\approx10^k$ in floating-point arithmetic loses about $k$ significant digits. The Hilbert matrix $\big(\frac{1}{i+j-1}\big)$ is the classical ill-conditioned example, with $\operatorname{Cond}_2\approx1.6\times10^{13}$ already for $n=10$.</p>
 <h2 id="the-hierarchy-of-rings">The Hierarchy of Rings</h2>
 <p>$$\text{Field} \subsetneq \text{ED} \subsetneq \text{PID} \subsetneq \text{UFD} \subsetneq \text{GCD domain} \subsetneq \text{Integral domain}$$ (<span class="obsidian-red">Euclidean domain</span> $\subsetneq$ <span class="obsidian-red">principal ideal domain</span> $\subsetneq$ <span class="obsidian-red">unique factorization domain</span>.) Examples: $\mathbb{Z}[i]$ (Gaussian integers, a ED); $\mathbb{Z}\!\left[\frac{1 + \sqrt{-19}}{2}\right]$ (a PID that is not Euclidean); $\mathbb{Z}[x]$ (a UFD that is not a PID).</p>
 <div class="markdown-callout markdown-callout-note"><div class="callout-title"><span class="callout-icon" aria-hidden="true">N</span><span class="callout-title-text">Planned Sections</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Similarity and congruence of matrices, and algebraic number theory (headings only in the source).</p></div></div>
+<h2 id="rotation-groups-and-quaternions">Rotation Groups and Quaternions</h2>
+<h3 id="orthogonal-and-rotation-groups">Orthogonal and Rotation Groups</h3>
+<p>With the standard real inner product $\mathbf{u}^\top\mathbf{v}$ of <a href="#inner-product-spaces">Inner Product Spaces</a>, the linear isometries of $\mathbb{R}^n$ form the <span class="obsidian-red">orthogonal group</span></p>
+<p>$$ \mathrm{O}(n)=\{R\in\mathbb{R}^{n\times n}\mid R^\top R=I\}. $$</p>
+<p>By <a href="#determinant">Determinant</a>, $\det(R^\top R)=(\det R)^2=1$, so $\det R=\pm1$. The map $\det:\mathrm{O}(n)\to\{\pm1\}$ is a surjective group homomorphism whose kernel is the <span class="obsidian-red">special orthogonal group</span> (rotation group)</p>
+<p>$$ \mathrm{SO}(n)=\{R\in\mathrm{O}(n)\mid\det R=1\}\trianglelefteq\mathrm{O}(n), $$</p>
+<p>of index $2$ in $\mathrm{O}(n)$, consisting of orientation-preserving isometries. Over $\mathbb{C}^n$, preserving $\langle u|v\rangle$ analogously defines the unitary group $\mathrm{U}(n)=\{U\in\mathbb{C}^{n\times n}\mid U^\dagger U=I\}$ and the special unitary group $\mathrm{SU}(n)=\{U\in\mathrm{U}(n)\mid\det U=1\}$.</p>
+<p>In two dimensions, $\mathrm{SO}(2)$ is Abelian ($\mathrm{SO}(2)\cong S^1$), parametrized by</p>
+<p>$$ R(\theta)=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{pmatrix},\qquad R(\theta_2)R(\theta_1)=R(\theta_1+\theta_2). $$</p>
+<p>In three dimensions, every element of $\mathrm{SO}(3)$ is a rotation about a fixed axis.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Euler&#039;s Rotation Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every $R\in\mathrm{SO}(3)$ has $\lambda=1$ as an eigenvalue. Consequently, every non-identity $R\in\mathrm{SO}(3)$ fixes a unique line (spanned by a unit vector $\hat{n}$) and acts as a rotation by some angle $\theta$ in the orthogonal plane $\hat{n}^\perp$.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Since $R^\top R=I$ and $\det R=1$, using $\det M^\top=\det M$ and $\det(-M)=(-1)^3\det M=-\det M$ for $3\times3$ matrices from <a href="#determinant">Determinant</a>, $$\det(R-I)=\det(R-RR^\top)=\det R\cdot\det(I-R^\top)=\det(I-R)=-\det(R-I),$$ so $\det(R-I)=0$. Thus there exists a unit eigenvector $\hat{n}$ with $R\hat{n}=\hat{n}$. Since $R$ is orthogonal, it maps $\hat{n}^\perp$ isometrically onto itself with determinant $+1$, hence acts there as an element of $\mathrm{SO}(2)$. $\square$</p></div></div>
+<p>Decomposing any $\mathbf{r}\in\mathbb{R}^3$ into $\mathbf{r}_\parallel=(\hat{n}\cdot\mathbf{r})\hat{n}$ and $\mathbf{r}_\perp=\mathbf{r}-(\hat{n}\cdot\mathbf{r})\hat{n}$, the parallel part is fixed while $\mathbf{r}_\perp$ rotates by $\theta$ toward $\hat{n}\times\mathbf{r}$ in the right-handed sense, yielding <span class="obsidian-red">Rodrigues&#039; rotation formula</span>:</p>
+<p>$$ \boxed{R(\hat{n},\theta)\mathbf{r}=\mathbf{r}\cos\theta+(\hat{n}\times\mathbf{r})\sin\theta+\hat{n}(\hat{n}\cdot\mathbf{r})(1-\cos\theta)} $$</p>
+<p>In matrix form, define the skew-symmetric matrix $N$ by $N_{ij}=-\varepsilon_{ijk}n_k$, so that $N\mathbf{r}=\hat{n}\times\mathbf{r}$ and $N^2\mathbf{r}=\hat{n}(\hat{n}\cdot\mathbf{r})-\mathbf{r}$, hence $N^3=-N$. Expanding the matrix exponential of <a href="#matrix-exponential-and-linear-evolution">Matrix Exponential and Linear Evolution</a> gives</p>
+<p>$$ \boxed{R(\hat{n},\theta)=I+N\sin\theta+N^2(1-\cos\theta)=e^{\theta N}} $$</p>
+<p>with $\operatorname{Tr}R(\hat{n},\theta)=1+2\cos\theta$ (since $\operatorname{Tr}N=0$ and $\operatorname{Tr}N^2=-2|\hat{n}|^2=-2$).</p>
+<p>For $n\ge3$, $\mathrm{SO}(n)$ is non-Abelian: rotations about distinct axes do not commute in general, $R_2R_1\ne R_1R_2$. Only rotations sharing a common axis $\hat{n}$ form an Abelian subgroup ($\cong\mathrm{SO}(2)$) satisfying $R(\hat{n},\theta_2)R(\hat{n},\theta_1)=R(\hat{n},\theta_1+\theta_2)$.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The right-handed $\pi/2$ rotations about the $x$- and $y$-axes in $\mathrm{SO}(3)$ are $$R_x\!\left(\frac\pi2\right)=\begin{pmatrix}1&amp;0&amp;0\\0&amp;0&amp;-1\\0&amp;1&amp;0\end{pmatrix},\qquad R_y\!\left(\frac\pi2\right)=\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\-1&amp;0&amp;0\end{pmatrix}.$$ Their products in opposite orders are $$R_y\!\left(\frac\pi2\right)R_x\!\left(\frac\pi2\right)=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;-1\\-1&amp;0&amp;0\end{pmatrix}\ne\begin{pmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}=R_x\!\left(\frac\pi2\right)R_y\!\left(\frac\pi2\right).$$ The first sends $\hat{e}_x\mapsto-\hat{e}_z$ and is a $2\pi/3$ rotation about $\frac{1}{\sqrt3}(1,1,-1)$; the second sends $\hat{e}_x\mapsto\hat{e}_y$ and is a $2\pi/3$ rotation about $\frac{1}{\sqrt3}(1,1,1)$. Neither matches the other, nor the vector sum $\frac\pi2\hat{e}_x+\frac\pi2\hat{e}_y$ (axis $\frac{1}{\sqrt2}(1,1,0)$, angle $\frac{\pi}{\sqrt2}$).</p></div></div>
+<h3 id="infinitesimal-rotations-and-the-lie-algebra-so-3">Infinitesimal Rotations and the Lie Algebra so(3)</h3>
+<p>Differentiating $R(t)^\top R(t)=I$ at $t=0$ for any smooth curve $R(t)\in\mathrm{SO}(3)$ with $R(0)=I$ (equivalently, expanding $R=I+\mathrm{d}\Omega+O(\mathrm{d}\varphi^2)$ in $R^\top R=I$) yields $\Omega^\top=-\Omega$. The tangent space to $\mathrm{SO}(3)$ at the identity is therefore the $3$-dimensional real <span class="obsidian-red">Lie algebra</span></p>
+<p>$$ \mathfrak{so}(3)=\{\Omega\in\mathbb{R}^{3\times3}\mid\Omega^\top=-\Omega\}, $$</p>
+<p>a real vector space closed under the matrix commutator $[\Omega_1,\Omega_2]=\Omega_1\Omega_2-\Omega_2\Omega_1$.</p>
+<p>Every $\Omega\in\mathfrak{so}(3)$ is uniquely parametrized by a vector $\mathbf{\varphi}=(\varphi_1,\varphi_2,\varphi_3)\in\mathbb{R}^3$ via the linear isomorphism</p>
+<p>$$ \Omega_{ij}=-\varepsilon_{ijk}\varphi_k\;\Longleftrightarrow\;\varphi_k=-\frac12\varepsilon_{kij}\Omega_{ij},\qquad \Omega=\begin{pmatrix}0&amp;-\varphi_3&amp;\varphi_2\\\varphi_3&amp;0&amp;-\varphi_1\\-\varphi_2&amp;\varphi_1&amp;0\end{pmatrix}. $$</p>
+<p>Its action on $\mathbf{r}\in\mathbb{R}^3$ is $(\Omega\mathbf{r})_i=-\varepsilon_{ijk}\varphi_kr_j=\varepsilon_{ikj}\varphi_kr_j=(\mathbf{\varphi}\times\mathbf{r})_i$, matching the first-order expansion of Rodrigues&#039; rotation formula in <a href="#orthogonal-and-rotation-groups">Orthogonal and Rotation Groups</a> with $\mathrm{d}\mathbf{\varphi}=\mathrm{d}\varphi\,\hat{n}$. Moreover, by the Jacobi identity,</p>
+<p>$$ [\Omega_1,\Omega_2]\mathbf{r}=\mathbf{\varphi}_1\times(\mathbf{\varphi}_2\times\mathbf{r})-\mathbf{\varphi}_2\times(\mathbf{\varphi}_1\times\mathbf{r})=(\mathbf{\varphi}_1\times\mathbf{\varphi}_2)\times\mathbf{r}, $$</p>
+<p>so $(\mathbb{R}^3,\times)\cong(\mathfrak{so}(3),[\cdot,\cdot])$ as Lie algebras.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Infinitesimal Commutativity and Adjoint Action on so(3)</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ol>
+<li>Two infinitesimal rotations $R_1=e^{\mathrm{d}\Omega_1}$ and $R_2=e^{\mathrm{d}\Omega_2}$ commute to first order and add linearly in $\mathfrak{so}(3)\cong\mathbb{R}^3$:</li>
+</ol>
+<p>$$R_2R_1=I+(\mathrm{d}\Omega_1+\mathrm{d}\Omega_2)+O(\mathrm{d}\varphi^2)=R_1R_2+O(\mathrm{d}\varphi^2),$$ corresponding to $\mathrm{d}\mathbf{\varphi}=\mathrm{d}\mathbf{\varphi}_1+\mathrm{d}\mathbf{\varphi}_2$, while the commutator enters only at second order: $(R_2R_1-R_1R_2)\mathbf{r}=(\mathrm{d}\mathbf{\varphi}_2\times\mathrm{d}\mathbf{\varphi}_1)\times\mathbf{r}+O(\mathrm{d}\varphi^3)$.</p>
+<ol>
+<li>Under conjugation $\Omega&#039;=A\Omega A^\top$ by any $A\in\mathrm{O}(3)$, the associated vector $\mathbf{\varphi}\in\mathbb{R}^3$ transforms as</li>
+</ol>
+<p>$$\boxed{\mathbf{\varphi}&#039;=(\det A)\,A\mathbf{\varphi}}$$ Thus $\mathbf{\varphi}$ transforms as an ordinary vector under $\mathrm{SO}(3)$ ($\det A=+1$) and as an <span class="obsidian-red">axial vector</span> (pseudovector) under $\mathrm{O}(3)$ ($\det A=-1$).</p>
+<ol>
+<li>Along any smooth curve $R(t)\in\mathrm{SO}(3)$, the matrices $\Omega(t)=\dot R(t)R(t)^\top$ and $\Omega_{\mathrm{b}}(t)=R(t)^\top\dot R(t)=R(t)^\top\Omega(t)R(t)$ belong to $\mathfrak{so}(3)$ identically. If $R(t+\Delta t)=R_2(\Delta t)R_1(\Delta t)R(t)$ with $R_a(\Delta t)=I+\Omega_a\Delta t+O(\Delta t^2)$, then in the limit $\Delta t\to0$ the $O((\Delta t)^2)$ commutator vanishes upon dividing by $\Delta t$, giving exact addition $\Omega=\Omega_1+\Omega_2$, i.e. $\mathbf{\omega}=\mathbf{\omega}_1+\mathbf{\omega}_2$.</li>
+</ol></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><ol>
+<li>Expanding $R_a=I+\mathrm{d}\Omega_a+\frac12\mathrm{d}\Omega_a^2+O(\mathrm{d}\varphi^3)$ for $a=1,2$ gives</li>
+</ol>
+<p>$$R_2R_1=I+(\mathrm{d}\Omega_1+\mathrm{d}\Omega_2)+\frac12\mathrm{d}\Omega_1^2+\frac12\mathrm{d}\Omega_2^2+\mathrm{d}\Omega_2\mathrm{d}\Omega_1+O(\mathrm{d}\varphi^3).$$ Matrix addition is commutative, so to first order $R_2R_1=I+(\mathrm{d}\Omega_1+\mathrm{d}\Omega_2)+O(\mathrm{d}\varphi^2)=R_1R_2+O(\mathrm{d}\varphi^2)$, and $\mathrm{d}\Omega_{1,ij}+\mathrm{d}\Omega_{2,ij}=-\varepsilon_{ijk}(\mathrm{d}\varphi_{1,k}+\mathrm{d}\varphi_{2,k})$. Subtracting $R_1R_2$ cancels $\frac12\mathrm{d}\Omega_1^2+\frac12\mathrm{d}\Omega_2^2$, leaving $R_2R_1-R_1R_2=[\mathrm{d}\Omega_2,\mathrm{d}\Omega_1]+O(\mathrm{d}\varphi^3)$, whose action on $\mathbf{r}$ is $(\mathrm{d}\mathbf{\varphi}_2\times\mathrm{d}\mathbf{\varphi}_1)\times\mathbf{r}+O(\mathrm{d}\varphi^3)$.</p>
+<ol>
+<li>Write $\Omega&#039;_{ij}=A_{ip}A_{jq}\Omega_{pq}=-A_{ip}A_{jq}\varepsilon_{pqs}\varphi_s$. By the permutation definition of the determinant in <a href="#determinant">Determinant</a>, $(\det A)\,\varepsilon_{pqr}=\varepsilon_{lmn}A_{lp}A_{mq}A_{nr}$. Contracting with $A_{kr}$ and using $A_{nr}A_{kr}=\delta_{nk}$ gives $\varepsilon_{kij}A_{ip}A_{jq}=(\det A)\,\varepsilon_{pqr}A_{kr}$. Using $\varepsilon_{pqr}\varepsilon_{pqs}=2\delta_{rs}$,</li>
+</ol>
+<p>$$\varphi&#039;_k=-\frac12\varepsilon_{kij}\Omega&#039;_{ij}=\frac12\varepsilon_{kij}A_{ip}A_{jq}\varepsilon_{pqs}\varphi_s=\frac12(\det A)\,\varepsilon_{pqr}\varepsilon_{pqs}A_{kr}\varphi_s=(\det A)\,A_{ks}\varphi_s,$$ i.e. $\mathbf{\varphi}&#039;=(\det A)\,A\mathbf{\varphi}$.</p>
+<ol>
+<li>Differentiating $R(t)R(t)^\top=I$ gives $\dot RR^\top+R\dot R^\top=0$, so $\Omega^\top=-\Omega$; similarly $R^\top R=I$ gives $\Omega_{\mathrm{b}}^\top=-\Omega_{\mathrm{b}}$. For $R(t+\Delta t)R(t)^\top=(I+\Omega_2\Delta t)(I+\Omega_1\Delta t)+O(\Delta t^2)=I+(\Omega_1+\Omega_2)\Delta t+O(\Delta t^2)$, subtracting $I$, dividing by $\Delta t$, and letting $\Delta t\to0$ yields $\Omega=\Omega_1+\Omega_2$ exactly.</li>
+</ol></div></div>
+<h3 id="quaternions-and-the-double-cover-of-so-3">Quaternions and the Double Cover of SO(3)</h3>
+<p>The <span class="obsidian-red">quaternions</span> $\mathbb{H}$ form a $4$-dimensional real associative, non-commutative division algebra (cf. <a href="#modules-and-algebras">Modules and Algebras</a>). Every element is written</p>
+<p>$$ q=q_0+q_1i+q_2j+q_3k=(q_0,\mathbf{q}),\qquad q_0\in\mathbb{R},\quad \mathbf{q}=(q_1,q_2,q_3)\in\mathbb{R}^3, $$</p>
+<p>with scalar part $q_0$, vector part $\mathbf{q}$, and basis units obeying Hamilton&#039;s relations (extending the finite quaternion group $Q_8\subset\mathbb{H}^\times$ of <a href="#some-common-groups">Some Common Groups</a>):</p>
+<p>$$ i^2=j^2=k^2=ijk=-1\;\Longrightarrow\;ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j. $$</p>
+<p>For $p=(p_0,\mathbf{p})$ and $q=(q_0,\mathbf{q})$, quaternion multiplication takes the Grassmann form</p>
+<p>$$ \boxed{pq=\big(p_0q_0-\mathbf{p}\cdot\mathbf{q},\;p_0\mathbf{q}+q_0\mathbf{p}+\mathbf{p}\times\mathbf{q}\big)} $$</p>
+<p>which fails to commute whenever $\mathbf{p}\times\mathbf{q}\ne\mathbf{0}$. Conjugate, norm, and inverse are defined by</p>
+<p>$$ q^*=(q_0,-\mathbf{q}),\qquad |q|^2=q^*q=qq^*=q_0^2+|\mathbf{q}|^2,\qquad q^{-1}=\frac{q^*}{|q|^2}\quad(q\ne0), $$</p>
+<p>with $(pq)^*=q^*p^*$ and $|pq|=|p||q|$.</p>
+<p>The unit quaternions $S^3=\{q\in\mathbb{H}\mid|q|=1\}$ form a subgroup of $\mathbb{H}^\times$ with $q^{-1}=q^*$. Since $|q_0|\le1$ and $|\mathbf{q}|=\sqrt{1-q_0^2}$, every $q\in S^3$ has the polar form</p>
+<p>$$ q=\left(\cos\frac\theta2,\;\hat{n}\sin\frac\theta2\right)=e^{\frac\theta2\hat{n}}, $$</p>
+<p>where $|\hat{n}|=1$ and $\hat{n}$ denotes the pure unit quaternion $(0,\hat{n})$ satisfying $\hat{n}^2=-1$. Writing $\mathrm{i}=\sqrt{-1}\in\mathbb{C}$ and letting $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices, the map</p>
+<p>$$ q\longmapsto U(q)=q_0I-\mathrm{i}(q_1\sigma_1+q_2\sigma_2+q_3\sigma_3)=\begin{pmatrix}q_0-\mathrm{i}q_3 &amp; -q_2-\mathrm{i}q_1\\q_2-\mathrm{i}q_1 &amp; q_0+\mathrm{i}q_3\end{pmatrix} $$</p>
+<p>satisfies $U(q)^\dagger U(q)=|q|^2I$ and $\det U(q)=|q|^2$, giving a group isomorphism $S^3\cong\mathrm{SU}(2)$.</p>
+<p>Identify $\mathbb{R}^3$ with the subspace of pure quaternions $\operatorname{Im}\mathbb{H}=\{r=(0,\mathbf{r})\mid r^*=-r\}$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Double Cover of SO(3) by Unit Quaternions</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For every $q=\big(\cos(\theta/2),\;\hat{n}\sin(\theta/2)\big)\in S^3$, the conjugation map $$\boxed{\Phi_q(r)=qrq^*}$$ preserves $\operatorname{Im}\mathbb{H}$ and acts on $\mathbf{r}\in\mathbb{R}^3$ as the rotation $R(\hat{n},\theta)\in\mathrm{SO}(3)$ of <a href="#orthogonal-and-rotation-groups">Orthogonal and Rotation Groups</a>. The assignment $\Phi:S^3\to\mathrm{SO}(3)$, $q\mapsto\Phi_q$, is a surjective $2$-to-$1$ group homomorphism with $\ker\Phi=\{\pm1\}$, so $$\boxed{\mathrm{SO}(3)\cong S^3/\{\pm1\}\cong\mathrm{SU}(2)/\{\pm I\}\cong\mathbb{R}P^3}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Write $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$, so $q=(c,s\hat{n})$ and $q^*=(c,-s\hat{n})$. Then $qr=(-s\,\hat{n}\cdot\mathbf{r},\;c\mathbf{r}+s\,\hat{n}\times\mathbf{r})$, and multiplying on the right by $q^*$ gives scalar part $$-cs(\hat{n}\cdot\mathbf{r})+cs(\mathbf{r}\cdot\hat{n})+s^2(\hat{n}\times\mathbf{r})\cdot\hat{n}=0,$$ so $\Phi_q(r)\in\operatorname{Im}\mathbb{H}$, and vector part $$\begin{aligned} \mathbf{r}&#039;&amp;=s^2(\hat{n}\cdot\mathbf{r})\hat{n}+c^2\mathbf{r}+cs(\hat{n}\times\mathbf{r})-cs(\mathbf{r}\times\hat{n})-s^2(\hat{n}\times\mathbf{r})\times\hat{n}\\ &amp;=(c^2-s^2)\mathbf{r}+2cs(\hat{n}\times\mathbf{r})+2s^2\hat{n}(\hat{n}\cdot\mathbf{r})\\ &amp;=\mathbf{r}\cos\theta+(\hat{n}\times\mathbf{r})\sin\theta+\hat{n}(\hat{n}\cdot\mathbf{r})(1-\cos\theta), \end{aligned}$$ using $-\mathbf{r}\times\hat{n}=\hat{n}\times\mathbf{r}$, $-(\hat{n}\times\mathbf{r})\times\hat{n}=\hat{n}(\hat{n}\cdot\mathbf{r})-\mathbf{r}$, and double-angle identities. This is Rodrigues&#039; rotation formula for $R(\hat{n},\theta)$.</p>
+<p>For any $q_1,q_2\in S^3$, $\Phi_{q_2q_1}(r)=(q_2q_1)r(q_2q_1)^*=q_2(q_1rq_1^*)q_2^*=\Phi_{q_2}(\Phi_{q_1}(r))$, so $\Phi$ is a group homomorphism. Surjectivity onto $\mathrm{SO}(3)$ follows from Euler&#039;s rotation theorem in <a href="#orthogonal-and-rotation-groups">Orthogonal and Rotation Groups</a>, as every $R(\hat{n},\theta)$ has preimages $\pm(\cos\frac\theta2,\hat{n}\sin\frac\theta2)$. Finally, $q\in\ker\Phi$ iff $qrq^*=r$ for all $r=(0,\mathbf{r})$, i.e. $qr=rq$, which by the Grassmann product means $2(\mathbf{q}\times\mathbf{r})=\mathbf{0}$ for all $\mathbf{r}\in\mathbb{R}^3$, forcing $\mathbf{q}=\mathbf{0}$ and hence $q=\pm1$ since $|q|=1$. The quotient isomorphism $\mathrm{SO}(3)\cong S^3/\{\pm1\}$ then follows from the First Isomorphism Theorem in <a href="#quotient-groups">Quotient Groups</a>; identifying antipodal points of $S^3$ gives real projective $3$-space $\mathbb{R}P^3$.</p></div></div>
+<p>Expanding $\mathbf{r}&#039;=(q_0^2-|\mathbf{q}|^2)\mathbf{r}+2q_0(\mathbf{q}\times\mathbf{r})+2(\mathbf{q}\cdot\mathbf{r})\mathbf{q}$ with $q_0^2+q_1^2+q_2^2+q_3^2=1$ gives the explicit matrix of $\Phi_q\in\mathrm{SO}(3)$:</p>
+<p>$$ R(q)= \begin{pmatrix} 1-2(q_2^2+q_3^2) &amp; 2(q_1q_2-q_0q_3) &amp; 2(q_1q_3+q_0q_2)\\ 2(q_1q_2+q_0q_3) &amp; 1-2(q_1^2+q_3^2) &amp; 2(q_2q_3-q_0q_1)\\ 2(q_1q_3-q_0q_2) &amp; 2(q_2q_3+q_0q_1) &amp; 1-2(q_1^2+q_2^2) \end{pmatrix}. $$</p>
+<p>Because $\mathrm{SO}(3)\cong\mathbb{R}P^3$ is not homeomorphic to an open subset of $\mathbb{R}^3$, no single three-parameter coordinate chart can cover $\mathrm{SO}(3)$ without singularities. Lifting paths from $\mathrm{SO}(3)$ to its simply connected double cover $S^3$ removes coordinate singularities globally at the cost of one redundant parameter subject to $|q|^2=1$.</p>
+<p>Differential on $S^3$. For a smooth path $q(t)\in S^3$ and $r(t)=q(t)r_0q(t)^*$, differentiating $qq^*=1$ gives $q\dot q^*=-\dot qq^*=(\dot qq^*)^*$, so $\dot qq^*=(0,\mathbf{u})\in\operatorname{Im}\mathbb{H}$ is pure. Substituting $r_0=q^*rq$ into $\dot r=\dot qr_0q^*+qr_0\dot q^*$ yields</p>
+<p>$$ \dot r=(\dot qq^*)r-r(\dot qq^*)=(0,\;2\mathbf{u}\times\mathbf{r}). $$</p>
+<p>Comparing with $\dot{\mathbf{r}}=\mathbf{\omega}_{\mathrm{s}}\times\mathbf{r}$ from <a href="#infinitesimal-rotations-and-the-lie-algebra-so-3">Infinitesimal Rotations and the Lie Algebra so(3)</a> gives $2\mathbf{u}=\mathbf{\omega}_{\mathrm{s}}$. Writing $\omega_{\mathrm{s}}=(0,\mathbf{\omega}_{\mathrm{s}})$ and $\omega_{\mathrm{b}}=q^*\omega_{\mathrm{s}}q=(0,R(q)^\top\mathbf{\omega}_{\mathrm{s}})$, the lifted differential equation on $S^3$ is</p>
+<p>$$ \boxed{\dot q=\frac12\omega_{\mathrm{s}}\,q=\frac12q\,\omega_{\mathrm{b}}} $$</p>
+<p>which is bilinear and nonsingular everywhere on $S^3$ and preserves $|q|^2=1$ automatically.</p>
+<h3 id="hilbert-s-fifth-problem">Hilbert&#039;s Fifth Problem</h3>
+<p>A <span class="obsidian-red">Lie group</span> (such as $\mathrm{SO}(3)$ and $\mathrm{SU}(2) \cong S^3$ above, see <a href="#infinitesimal-rotations-and-the-lie-algebra-so-3">Infinitesimal Rotations and the Lie Algebra so(3)</a>) is a group equipped with a smooth manifold structure making multiplication and inversion smooth (even real-analytic). Hilbert&#039;s fifth problem asks whether smoothness is redundant: must every locally Euclidean topological group — a topological group that is locally homeomorphic to $\mathbb{R}^n$ — automatically carry a unique compatible real-analytic Lie group structure?</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Gleason (1952) and Montgomery–Zippin (1952)</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Every locally Euclidean topological group $G$ is isomorphic (as a topological group) to a real Lie group. More generally, a locally compact topological group $G$ is a Lie group if and only if it has no small subgroups (NSS): there exists a neighborhood $U$ of the identity containing no nontrivial subgroup of $G$.</p></div></div>
+<p>Key steps and related structure theory:</p>
+<ul>
+<li>Early special cases: Brouwer (1909–1910) proved dimensions $1$ and $2$; von Neumann (1933) solved compact groups using the Haar measure and Peter–Weyl theorem; Pontryagin (1934) solved locally compact abelian groups via Pontryagin duality.</li>
+<li>General resolution (Gleason, Montgomery–Zippin, 1952; Yamabe, 1953): Gleason proved that every finite-dimensional locally compact group with NSS is a Lie group by constructing one-parameter subgroups and an approximate Lie algebra; Montgomery and Zippin showed every locally Euclidean group satisfies NSS. Yamabe strengthened this to the Gleason–Yamabe theorem: every connected locally compact group is a projective limit of Lie groups (approximable by Lie groups modulo arbitrarily small compact normal subgroups). Later, Goldbring (2010) resolved the local-group variant, and Tao (2014) gave a modern exposition linking Hilbert&#039;s fifth problem to approximate groups and additive combinatorics (Breuillard–Green–Tao).</li>
+</ul>
+<p>Status and open descendant: the group formulation is solved affirmatively (1952). However, Hilbert&#039;s broader transformation-group interpretation lives on in the <span class="obsidian-red">Hilbert–Smith conjecture</span>: if a locally compact group $G$ acts continuously and faithfully on a connected topological $n$-manifold, must $G$ be a Lie group? By Newman&#039;s theorem and Gleason–Yamabe, this reduces to ruling out any faithful continuous action of the $p$-adic integers $\mathbb{Z}_p$ on a connected $n$-manifold. It is proved for smooth/bi-Lipschitz actions (Repovš–Ščepin, 1997) and for all topological actions in dimensions $n \le 3$ (Pardon, 2013), and remains open in dimensions $n \ge 4$.</p>
 <h2 id="appendix">Appendix</h2>
 <h3 id="groups-of-order-1-15">Groups of Order 1–15</h3>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Order</th><th>Abelian</th><th>Non-Abelian</th></tr></thead><tbody><tr><td>1</td><td>$\{e\}$</td><td></td></tr><tr><td>2</td><td>$\mathbb{Z}_2$</td><td></td></tr><tr><td>3</td><td>$\mathbb{Z}_3$</td><td></td></tr><tr><td>4</td><td>$\mathbb{Z}_4,\ K_4$</td><td></td></tr><tr><td>5</td><td>$\mathbb{Z}_5$</td><td></td></tr><tr><td>6</td><td>$\mathbb{Z}_6$</td><td>$S_3$</td></tr><tr><td>7</td><td>$\mathbb{Z}_7$</td><td></td></tr><tr><td>8</td><td>$\mathbb{Z}_8,\ \mathbb{Z}_4 \times \mathbb{Z}_2,\ \mathbb{Z}_2^3$</td><td>$D_4,\ Q_8$</td></tr><tr><td>9</td><td>$\mathbb{Z}_9,\ \mathbb{Z}_3 \times \mathbb{Z}_3$</td><td></td></tr><tr><td>10</td><td>$\mathbb{Z}_{10}$</td><td>$D_5$</td></tr><tr><td>11</td><td>$\mathbb{Z}_{11}$</td><td></td></tr><tr><td>12</td><td>$\mathbb{Z}_{12},\ \mathbb{Z}_3 \times K_4$</td><td>$A_4,\ Q_{12},\ D_6$</td></tr><tr><td>13</td><td>$\mathbb{Z}_{13}$</td><td></td></tr><tr><td>14</td><td>$\mathbb{Z}_{14}$</td><td>$D_7$</td></tr><tr><td>15</td><td>$\mathbb{Z}_{15}$</td><td></td></tr></tbody></table></div>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"groups","level":1,"text":"Groups"},{"id":"homomorphisms","level":2,"text":"Homomorphisms"},{"id":"cyclic-groups","level":2,"text":"Cyclic Groups"},{"id":"cosets-and-lagrange-s-theorem","level":2,"text":"Cosets and Lagrange's Theorem"},{"id":"quotient-groups","level":2,"text":"Quotient Groups"},{"id":"symmetric-groups","level":2,"text":"Symmetric Groups"},{"id":"group-actions","level":2,"text":"Group Actions"},{"id":"structural-consequences","level":2,"text":"Structural Consequences"},{"id":"some-common-groups","level":2,"text":"Some Common Groups"},{"id":"rings-integral-domains-fields","level":1,"text":"Rings, Integral Domains, Fields"},{"id":"polynomials","level":1,"text":"Polynomials"},{"id":"integer-polynomials","level":2,"text":"Integer Polynomials"},{"id":"interpolation-and-finite-differences","level":2,"text":"Interpolation and Finite Differences"},{"id":"multiple-roots-and-location-of-roots","level":2,"text":"Multiple Roots and Location of Roots"},{"id":"symmetric-polynomials","level":2,"text":"Symmetric Polynomials"},{"id":"cyclotomic-polynomials","level":2,"text":"Cyclotomic Polynomials"},{"id":"chebyshev-polynomials","level":2,"text":"Chebyshev Polynomials"},{"id":"factorization-identities","level":2,"text":"Factorization Identities"},{"id":"polynomials-in-several-variables","level":2,"text":"Polynomials in Several Variables"},{"id":"solving-polynomial-equations-by-radicals","level":1,"text":"Solving Polynomial Equations by Radicals"},{"id":"field-extensions-and-galois-groups","level":2,"text":"Field Extensions and Galois Groups"},{"id":"modules-and-algebras","level":1,"text":"Modules and Algebras"},{"id":"introduction-to-linear-algebra","level":1,"text":"Introduction to Linear Algebra"},{"id":"gaussian-elimination","level":2,"text":"Gaussian Elimination"},{"id":"lu-decomposition","level":2,"text":"LU Decomposition"},{"id":"doolittle-decomposition","level":3,"text":"Doolittle Decomposition"},{"id":"crout-decomposition","level":3,"text":"Crout Decomposition"},{"id":"rank","level":2,"text":"Rank"},{"id":"determinant","level":2,"text":"Determinant"},{"id":"trace-and-cyclicity","level":2,"text":"Trace and Cyclicity"},{"id":"matrix-exponential-and-linear-evolution","level":2,"text":"Matrix Exponential and Linear Evolution"},{"id":"inner-product-spaces","level":2,"text":"Inner Product Spaces"},{"id":"eigenvalues-and-eigenvectors","level":1,"text":"Eigenvalues and Eigenvectors"},{"id":"power-method","level":2,"text":"Power Method"},{"id":"inverse-power-method","level":2,"text":"Inverse Power Method"},{"id":"householder-matrix","level":2,"text":"Householder Matrix"},{"id":"qr-decomposition","level":2,"text":"QR Decomposition"},{"id":"hermitian-operators","level":2,"text":"Hermitian Operators"},{"id":"svd-decomposition","level":1,"text":"SVD Decomposition"},{"id":"eckartyoungmirsky-theorem","level":2,"text":"Eckart-Young-Mirsky Theorem"},{"id":"norm","level":1,"text":"Norm"},{"id":"vector-norm","level":2,"text":"Vector Norm"},{"id":"matrix-norm","level":2,"text":"Matrix Norm"},{"id":"condition-number","level":2,"text":"Condition Number"},{"id":"the-hierarchy-of-rings","level":1,"text":"The Hierarchy of Rings"},{"id":"appendix","level":1,"text":"Appendix"},{"id":"groups-of-order-1-15","level":2,"text":"Groups of Order 1–15"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"groups","level":1,"text":"Groups"},{"id":"homomorphisms","level":2,"text":"Homomorphisms"},{"id":"cyclic-groups","level":2,"text":"Cyclic Groups"},{"id":"cosets-and-lagrange-s-theorem","level":2,"text":"Cosets and Lagrange's Theorem"},{"id":"quotient-groups","level":2,"text":"Quotient Groups"},{"id":"symmetric-groups","level":2,"text":"Symmetric Groups"},{"id":"group-actions","level":2,"text":"Group Actions"},{"id":"structural-consequences","level":2,"text":"Structural Consequences"},{"id":"some-common-groups","level":2,"text":"Some Common Groups"},{"id":"rings-integral-domains-fields","level":1,"text":"Rings, Integral Domains, Fields"},{"id":"characteristic-and-freshman-s-dream","level":2,"text":"Characteristic and Freshman's Dream"},{"id":"polynomials","level":1,"text":"Polynomials"},{"id":"integer-polynomials","level":2,"text":"Integer Polynomials"},{"id":"interpolation-and-finite-differences","level":2,"text":"Interpolation and Finite Differences"},{"id":"multiple-roots-and-location-of-roots","level":2,"text":"Multiple Roots and Location of Roots"},{"id":"symmetric-polynomials","level":2,"text":"Symmetric Polynomials"},{"id":"cyclotomic-polynomials","level":2,"text":"Cyclotomic Polynomials"},{"id":"chebyshev-polynomials","level":2,"text":"Chebyshev Polynomials"},{"id":"factorization-identities","level":2,"text":"Factorization Identities"},{"id":"polynomials-in-several-variables","level":2,"text":"Polynomials in Several Variables"},{"id":"hilbert-s-fourteenth-problem","level":2,"text":"Hilbert's Fourteenth Problem"},{"id":"hilbert-s-seventeenth-problem","level":2,"text":"Hilbert's Seventeenth Problem"},{"id":"solving-polynomial-equations-by-radicals","level":1,"text":"Solving Polynomial Equations by Radicals"},{"id":"field-extensions-and-galois-groups","level":2,"text":"Field Extensions and Galois Groups"},{"id":"modules-and-algebras","level":1,"text":"Modules and Algebras"},{"id":"introduction-to-linear-algebra","level":1,"text":"Introduction to Linear Algebra"},{"id":"gaussian-elimination","level":2,"text":"Gaussian Elimination"},{"id":"lu-decomposition","level":2,"text":"LU Decomposition"},{"id":"doolittle-decomposition","level":3,"text":"Doolittle Decomposition"},{"id":"crout-decomposition","level":3,"text":"Crout Decomposition"},{"id":"rank","level":2,"text":"Rank"},{"id":"determinant","level":2,"text":"Determinant"},{"id":"permanent","level":3,"text":"Permanent"},{"id":"trace-and-cyclicity","level":2,"text":"Trace and Cyclicity"},{"id":"matrix-exponential-and-linear-evolution","level":2,"text":"Matrix Exponential and Linear Evolution"},{"id":"inner-product-spaces","level":2,"text":"Inner Product Spaces"},{"id":"eigenvalues-and-eigenvectors","level":1,"text":"Eigenvalues and Eigenvectors"},{"id":"similarity-invariants","level":2,"text":"Similarity Invariants"},{"id":"power-method","level":2,"text":"Power Method"},{"id":"inverse-power-method","level":2,"text":"Inverse Power Method"},{"id":"householder-matrix","level":2,"text":"Householder Matrix"},{"id":"qr-decomposition","level":2,"text":"QR Decomposition"},{"id":"hermitian-operators","level":2,"text":"Hermitian Operators"},{"id":"svd-decomposition","level":1,"text":"SVD Decomposition"},{"id":"spectral-norm-of-symmetric-matrices","level":2,"text":"Spectral Norm of Symmetric Matrices"},{"id":"eckartyoungmirsky-theorem","level":2,"text":"Eckart-Young-Mirsky Theorem"},{"id":"the-hierarchy-of-rings","level":1,"text":"The Hierarchy of Rings"},{"id":"rotation-groups-and-quaternions","level":1,"text":"Rotation Groups and Quaternions"},{"id":"orthogonal-and-rotation-groups","level":2,"text":"Orthogonal and Rotation Groups"},{"id":"infinitesimal-rotations-and-the-lie-algebra-so-3","level":2,"text":"Infinitesimal Rotations and the Lie Algebra so(3)"},{"id":"quaternions-and-the-double-cover-of-so-3","level":2,"text":"Quaternions and the Double Cover of SO(3)"},{"id":"hilbert-s-fifth-problem","level":2,"text":"Hilbert's Fifth Problem"},{"id":"appendix","level":1,"text":"Appendix"},{"id":"groups-of-order-1-15","level":2,"text":"Groups of Order 1–15"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -704,6 +773,23 @@ $$(r_1 + I) + (r_2 + I) = (r_1 + r_2) + I, \qquad (r_1 + I)(r_2 + I) = r_1 r_2 +
 > [!THEOREM] First Isomorphism Theorem (Rings)
 > If $f : R \to R'$ is a ring homomorphism, then $R / \ker f \cong \operatorname{im} f$. In particular, if $f$ is surjective, $R/\ker f\cong R'$.
 
+## Characteristic and Freshman's Dream
+
+The <span style="color: red;">characteristic</span> of a ring $R$, written $\operatorname{char} R$, is the smallest positive integer $n$ such that $n \cdot 1 = \underbrace{1 + \cdots + 1}_{n} = 0$, or $0$ if no such positive integer exists. In an integral domain, $\operatorname{char} R$ is either $0$ or a prime $p$: if $ab \cdot 1 = (a \cdot 1)(b \cdot 1) = 0$ with $1 < a, b < n$, the absence of zero divisors forces $a \cdot 1 = 0$ or $b \cdot 1 = 0$, contradicting minimality of $n$.
+
+> [!THEOREM] Freshman's Dream
+> Let $R$ be a commutative ring of prime characteristic $p$. Then for all $x, y \in R$ and every integer $n \ge 1$ (<span style="color: red;">Freshman's dream</span>),
+> $$\boxed{(x + y)^p = x^p + y^p, \qquad (x + y)^{p^n} = x^{p^n} + y^{p^n}.}$$
+
+> [!PROOF]
+> By the binomial theorem in a commutative ring,
+> $$(x + y)^p = x^p + y^p + \sum_{k=1}^{p-1} \binom{p}{k} x^{p-k} y^k.$$
+> For $1 \le k \le p - 1$, $p$ divides $p!$ while $p \nmid k!(p - k)!$, so $p \mid \binom{p}{k}$ and hence $\binom{p}{k} \cdot 1 = 0$ in $R$. Thus $(x + y)^p = x^p + y^p$. The power $p^n$ follows immediately by induction: $(x + y)^{p^{n+1}} = \big((x + y)^{p^n}\big)^p = (x^{p^n} + y^{p^n})^p = x^{p^{n+1}} + y^{p^{n+1}}$. $\square$
+
+- <span style="color: red;">Frobenius endomorphism</span>: the map $\varphi: R \to R$ defined by $\varphi(x) = x^p$ satisfies $\varphi(1) = 1$, $\varphi(xy) = \varphi(x)\varphi(y)$, and (by Freshman's dream) $\varphi(x + y) = \varphi(x) + \varphi(y)$, so $\varphi$ is a ring endomorphism. If $R$ is an integral domain, $\ker\varphi = \{0\}$ (so $\varphi$ is injective); if $R$ is a finite field $\mathbb{F}_{p^n}$, $\varphi$ is a field automorphism generating $\operatorname{Gal}(\mathbb{F}_{p^n}/\mathbb{F}_p)$.
+- Fermat's Little Theorem ([Euler's Theorem and Fermat's Little Theorem](number-theory.html#euler-s-theorem-and-fermat-s-little-theorem)): working in $R = \mathbb{Z}/p\mathbb{Z}$, induction on $a \ge 0$ via Freshman's dream gives $(a + 1)^p = a^p + 1^p = a + 1$, hence $a^p \equiv a \pmod{p}$ for all $a \in \mathbb{Z}$.
+- Contrast with characteristic $0$: over $\mathbb{R}$ or $\mathbb{C}$, $(x + y)^p = x^p + y^p$ is famously false in general (giving the identity its nickname), in humorous contrast to [Sophomore's Dream](mathematical-analysis.html#sophomore-s-dream), which appears equally implausible yet holds genuinely in $\mathbb{R}$.
+
 # Polynomials
 
 For a field $F$, the <span style="color: red;">polynomial ring</span> $F[x] = \{a_n x^n + \cdots + a_1 x + a_0 \mid a_i \in F\}$, with $\deg f = n$.
@@ -822,7 +908,7 @@ $$f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k,\qquad \frac{f'(x)}{f(x)}=\sum_{
 
 Real roots.
 - Intermediate values: if $f\in\mathbb R[x]$ and $f(a)f(b)<0$, then $f$ has a root in $(a,b)$.
-- Rolle: between two real roots of $f$ lies a root of $f'$. Hence if all $n$ roots of $f$ are real, so are all $n-1$ roots of $f'$. Applied to $\prod(x-x_i)$ and repeated, this proves Newton's inequalities of [Symmetric Inequalities](mathematical-analysis.html#symmetric-inequalities).
+- Rolle: between two real roots of $f$ lies a root of $f'$. Hence if all $n$ roots of $f$ are real, so are all $n-1$ roots of $f'$. Applied to $\prod(x-x_i)$ and repeated, this proves Newton's inequalities for elementary symmetric means.
 - <span style="color: red;">Descartes' rule of signs</span>: the number of positive roots of $f\in\mathbb R[x]$, counted with multiplicity, is at most the number of sign changes in its sequence of nonzero coefficients, and differs from it by an even number. For negative roots apply the rule to $f(-x)$.
 
 Complex roots.
@@ -894,7 +980,53 @@ The general theory of best uniform approximation is in [Best Uniform Approximati
 - Over $\mathbb F_p$ this fails: $x^p-x$ vanishes everywhere. Every function $\mathbb F_p^n\to\mathbb F_p$ is given by a unique polynomial of degree less than $p$ in each variable.
 - $f$ is <span style="color: red;">homogeneous</span> of degree $d$ if $f(tx_1,\dots,tx_n)=t^df(x_1,\dots,x_n)$. Every polynomial is uniquely a sum of homogeneous parts, and every factor of a homogeneous polynomial is homogeneous.
 
+> [!EXAMPLE]
+> (IMO 2017) Call an integer pair $(x,y)$ primitive if $\gcd(x,y)=1$. For any finite set $S$ of primitive points, there exist a positive integer $n$ and a homogeneous polynomial $P(x,y)=\sum_{i=0}^na_ix^{n-i}y^i\in\mathbb Z[x,y]$ such that $P(x,y)=1$ for every $(x,y)\in S$.
+>
+> *Proof.* We construct $P$ of even positive degree $n$. For $S=\emptyset$ take $P=x^2$. Since $P(-x,-y)=(-1)^nP(x,y)=P(x,y)$ when $n$ is even, and two proportional primitive points differ only by a sign, we may keep one point from each antipodal pair $\{(x,y),(-x,-y)\}$ and assume no two points of $S$ are proportional. Induct on $k=|S|$. For $k=1$, Bézout's identity ([Bézout's Identity](number-theory.html#b-zout-s-identity)) gives $u,v\in\mathbb Z$ with $ux_1+vy_1=1$, and $P(x,y)=(ux+vy)^2$ works.
+>
+> For $k\ge2$, write $S=\{(x_1,y_1),\dots,(x_k,y_k)\}$; by induction there is a homogeneous $Q\in\mathbb Z[x,y]$ of even degree $d\ge2$ with $Q(x_i,y_i)=1$ for $1\le i\le k-1$. Pick $u,v\in\mathbb Z$ with $ux_k+vy_k=1$ and apply the unimodular change of coordinates
+> $$X=ux+vy,\qquad Y=-y_kx+x_ky$$
+> (with inverse $x=x_kX-vY$, $y=y_kX+uY$, preserving homogeneous integer polynomials of every degree). Then $(x_k,y_k)$ maps to $(1,0)$, and each $(x_i,y_i)$ ($1\le i\le k-1$) maps to $(X_i,Y_i)$ with $Y_i=x_ky_i-y_kx_i\ne0$. Let $\tilde Q(X,Y)=Q(x_kX-vY,y_kX+uY)\in\mathbb Z[X,Y]$ (so $\tilde Q(X_i,Y_i)=1$ for $i<k$) and set
+> $$L(X,Y)=\prod_{i=1}^{k-1}(Y_iX-X_iY)\in\mathbb Z[X,Y],$$
+> homogeneous of degree $k-1$, with $L(X_i,Y_i)=0$ for $i<k$ and $M=L(1,0)=\prod_{i=1}^{k-1}Y_i\ne0$. For any prime $p\mid M$, we have $p\mid Y_i$ for some $i<k$; homogeneity of $\tilde Q$ gives $1=\tilde Q(X_i,Y_i)\equiv\tilde Q(1,0)\,X_i^d\pmod p$, so $p\nmid\tilde Q(1,0)$. Hence $\gcd(\tilde Q(1,0),M)=1$. Setting $m=(k-1)\varphi(|M|)$ (so $md\ge2(k-1)>k-1$), Euler's theorem ([Euler's Theorem and Fermat's Little Theorem](number-theory.html#euler-s-theorem-and-fermat-s-little-theorem)) gives $\tilde Q(1,0)^m\equiv1\pmod{|M|}$, so $c=\frac{1-\tilde Q(1,0)^m}M\in\mathbb Z$. Then
+> $$\tilde P(X,Y)=\tilde Q(X,Y)^m+c\,X^{md-(k-1)}L(X,Y)\in\mathbb Z[X,Y]$$
+> is homogeneous of even degree $n=md$, with $\tilde P(X_i,Y_i)=1^m+0=1$ for $i<k$ and $\tilde P(1,0)=\tilde Q(1,0)^m+cM=1$; substituting back $X=ux+vy$, $Y=-y_kx+x_ky$ yields $P(x,y)$. $\square$
+
 The Combinatorial Nullstellensatz, which replaces the degrees $d_i$ by the exponents of a single monomial of maximal total degree, and the Chevalley–Warning theorem are in [Combinatorial Number Theory](number-theory.html#combinatorial-number-theory).
+
+## Hilbert's Fourteenth Problem
+
+Let $k$ be a field and $K$ an intermediate field between $k$ and the rational function field $k(x_1, \dots, x_n)$ ($k \subseteq K \subseteq k(x_1, \dots, x_n)$). Hilbert's fourteenth problem asks whether the intersection ring
+$$R = K \cap k[x_1, \dots, x_n]$$
+is always finitely generated as a $k$-algebra. The motivating case is invariant theory: for a subgroup $G \le \mathrm{GL}_n(k)$ acting linearly on $k[x_1, \dots, x_n]$ (see [Group Actions](#group-actions)), taking $K = k(x_1, \dots, x_n)^G$ gives the <span style="color: red;">invariant ring</span> $R = k[x_1, \dots, x_n]^G$ (when $G$ has no nontrivial rational characters, e.g. $G \le \mathrm{SL}_n(k)$).
+
+Hilbert's own basis theorem and Reynolds operator (1890–1893) proved finite generation when $G$ is finite or linearly reductive in characteristic $0$ (such as $\mathrm{SL}_m(\mathbb{C})$), and Zariski (1954) proved affirmative answers whenever $\operatorname{tr.deg}_k K \le 2$. However, the general answer is negative:
+
+> [!THEOREM] Nagata's Counterexample (1958)
+> There exists an algebraic subgroup $G \le \mathrm{GL}_{32}(\mathbb{C})$ (a $13$-dimensional unipotent additive group $\mathbb{G}_a^{13}$ acting on $16$ pairs of variables) whose invariant ring $\mathbb{C}[x_1, \dots, x_{32}]^G$ is not finitely generated over $\mathbb{C}$.
+
+Geometrically, Nagata reduced finite generation of this invariant ring to bounding the minimal degree of plane curves vanishing to prescribed orders at $16$ very general points in $\mathbb{P}^2$, and showed that finite generation would contradict an explicit degree-multiplicity bound (leading to the Nagata conjecture on Seshadri constants of $\ge 10$ points in $\mathbb{P}^2$).
+
+Status and subsequent developments: resolved negatively in general (Nagata, 1958). Later work sharpened both the counterexamples and the positive boundaries:
+- Smaller counterexamples: Roberts (1990), Freudenburg (2000), and Mukai (2001, $G = \mathbb{G}_a^3$ acting on a $6$-variable polynomial ring; Totaro 2008) constructed counterexamples in much lower dimensions, showing failure already occurs for $\mathbb{G}_a$-actions on $\mathbb{C}[x_1, \dots, x_5]$ (Daigle–Freudenburg, 1999), whereas Weitzenböck's theorem guarantees finite generation for linear $\mathbb{G}_a$-actions.
+- Positive characterization: Mumford's Geometric Invariant Theory and Haboush's theorem (1975) established that $k[x_1, \dots, x_n]^G$ is finitely generated for every reductive algebraic group $G$ over any field $k$ of arbitrary characteristic; Popov and Grosshans further characterized finite generation for unipotent subgroups via the Grosshans principle.
+
+## Hilbert's Seventeenth Problem
+
+A real polynomial $f \in \mathbb{R}[x_1, \dots, x_n]$ is positive semidefinite (PSD) if $f(\mathbf{a}) \ge 0$ for all $\mathbf{a} \in \mathbb{R}^n$. Hilbert (1888) proved non-constructively that a PSD polynomial need not be a sum of squares (SOS) of *polynomials* — the two cones coincide only for univariate polynomials ($n = 1$), quadratic forms ($\deg f = 2$), and ternary quartics ($n = 2$ affine / $3$ homogeneous, $\deg f = 4$). The simplest explicit counterexample is the <span style="color: red;">Motzkin polynomial</span> (1967):
+$$M(x, y, z) = x^4 y^2 + x^2 y^4 + z^6 - 3x^2 y^2 z^2 \ge 0,$$
+which is nonnegative by AM–GM ([Means](mathematical-analysis.html#means)), yet cannot be written as $\sum_i p_i(x, y, z)^2$ with $p_i \in \mathbb{R}[x, y, z]$. Hilbert's seventeenth problem asks whether allowing denominators resolves the obstruction.
+
+> [!THEOREM] Artin's Theorem (1927)
+> Every positive semidefinite polynomial $f \in \mathbb{R}[x_1, \dots, x_n]$ (or more generally over any real-closed field $R$, or $f \in \mathbb{Q}[x_1, \dots, x_n]$ nonnegative on $\mathbb{R}^n$) is a sum of squares of rational functions:
+> $$\boxed{f(\mathbf{x}) = \sum_{i=1}^{m} \left(\frac{p_i(\mathbf{x})}{q_i(\mathbf{x})}\right)^2, \qquad p_i, q_i \in \mathbb{R}[x_1, \dots, x_n].}$$
+
+*Proof mechanism.* Artin and Schreier developed the theory of formally real fields and real-closed fields: an element $f$ of a field $F$ fails to be a sum of squares in $F$ if and only if there exists a field ordering on $F$ making $f < 0$. If $f \in \mathbb{R}[x_1, \dots, x_n]$ were not a sum of squares in $\mathbb{R}(x_1, \dots, x_n)$, an ordering making $f < 0$ would extend to a real-closed extension of $\mathbb{R}(x_1, \dots, x_n)$ containing a point where $f < 0$; by Sturm/Tarski transfer (quantifier elimination for real-closed fields), there would already exist a point $\mathbf{a} \in \mathbb{R}^n$ with $f(\mathbf{a}) < 0$, contradiction. $\square$
+
+Status and quantitative developments: solved affirmatively (Artin, 1927). Subsequent breakthroughs quantified the representation and turned it into real algebraic geometry and polynomial optimization:
+- Number of squares (Pfister's theorem, 1967): every PSD polynomial in $n$ variables over $\mathbb{R}$ is a sum of at most $2^n$ squares of rational functions (sharp for $n \le 2$; for $n \ge 3$ the exact Pythagoras number lies between $n + 2$ and $2^n$, with $4$ needed already for $n = 2$ by Cassels–Ellison–Pfister on the Motzkin polynomial).
+- Constructive bounds and Positivstellensätze: effective degree bounds on $p_i, q_i$ were obtained by Delzell (1984, continuous SOS representations) and Lombardi–Perrucci–Roy (2020, five-fold exponential tower bound in general); Stengle's Positivstellensatz (1974), Schmüdgen's theorem (1991), and Putinar's theorem (1993) characterize positivity on compact semialgebraic sets and underpin Lasserre's sum-of-squares semidefinite programming hierarchy.
 
 # Solving Polynomial Equations by Radicals
 
@@ -1131,6 +1263,36 @@ These formulas are for theory. The permutation sum has $n!$ terms, whereas elimi
 
 Geometrically, $|\det A|$ is the factor by which the linear map $\mathbf x\mapsto A\mathbf x$ scales volumes, and the sign of $\det A$ tells whether orientation is preserved.
 
+### Permanent
+
+For $A\in\mathbb C^{n\times n}$, the <span style="color: red;">permanent</span> is defined like the determinant without the permutation signs:
+$$\boxed{\operatorname{perm}A=\sum_{\sigma\in S_n}\prod_{i=1}^na_{i\sigma(i)}}$$
+(also written $|A|_{\text{perm}}$). For $n=2$ this is $a_{11}a_{22}+a_{12}a_{21}$.
+
+- Multilinearity and symmetry: $\operatorname{perm}A$ is linear in each row (and each column) and invariant under any permutation of rows or columns, so $\operatorname{perm}(PAQ)=\operatorname{perm}A$ for permutation matrices $P,Q$ and $\operatorname{perm}A^\top=\operatorname{perm}A$.
+- Triangular matrices: for a diagonal or triangular matrix, $\operatorname{perm}A=\prod_{i=1}^na_{ii}$.
+- Laplace expansion: expanding along row $i$ without alternating signs gives
+  $$\operatorname{perm}A=\sum_{j=1}^na_{ij}\operatorname{perm}A^{(i,j)},$$
+  where $A^{(i,j)}$ is obtained from $A$ by deleting row $i$ and column $j$.
+- Failures compared with the determinant: adding a multiple of one row to another generally changes $\operatorname{perm}A$ (so Gaussian elimination does not apply); equal rows do not make $\operatorname{perm}A$ vanish (e.g. $\operatorname{perm}J_n=n!$ for the all-ones matrix $J_n$); and $\operatorname{perm}$ is neither multiplicative ($\operatorname{perm}(AB)\ne\operatorname{perm}A\operatorname{perm}B$ in general) nor similarity-invariant.
+
+> [!THEOREM] Ryser's Formula
+> $$\boxed{\operatorname{perm}A=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}a_{ij}}$$
+> *Proof.* Expand $\prod_{i=1}^n\sum_{j\in S}a_{ij}=\sum_{f:[n]\to S}\prod_{i=1}^na_{i,f(i)}$. A function $f:[n]\to[n]$ with $|\operatorname{im}f|=k$ contributes with total coefficient $\sum_{\operatorname{im}f\subseteq S\subseteq[n]}(-1)^{n-|S|}=\sum_{r=0}^{n-k}\binom{n-k}{r}(-1)^{n-k-r}=(1-1)^{n-k}$, which equals $1$ if $k=n$ ($f\in S_n$) and $0$ otherwise. $\square$
+
+Whereas $\det A$ takes $O(n^3)$ operations via [LU Decomposition](#lu-decomposition), computing $\operatorname{perm}A$ is `#P`-complete even for $\{0,1\}$-matrices; Ryser's inclusion–exclusion formula (cf. [Inclusion–Exclusion](combinatorics.html#inclusion-exclusion)) reduces the naive $O(n\cdot n!)$ sum to $O(n^22^n)$ (or $O(n2^n)$ using Gray codes).
+
+- Combinatorics: if $A\in\{0,1\}^{n\times n}$ is the biadjacency matrix of a bipartite graph on $n+n$ vertices, $\operatorname{perm}A$ counts its perfect matchings; in particular, $\operatorname{perm}(J_n-I)=D_n$, the number of derangements in [Classical Applications](combinatorics.html#classical-applications).
+- Quantum mechanics: while antisymmetric many-fermion wave functions are written as Slater determinants, symmetric many-boson wave functions are written as permanents ([Identical Particles and Symmetrization](../physics/quantum-physics.html#identical-particles-and-symmetrization)).
+
+| Property | $\det A$ | $\operatorname{perm}A$ |
+| --- | --- | --- |
+| Row or column swap | Flips sign | Unchanged |
+| Row addition $R_i\leftarrow R_i+cR_j$ | Unchanged | Changes in general |
+| Multiplicativity | $\det(AB)=\det A\det B$ | Fails in general |
+| Exact computation | $O(n^3)$ (Gaussian elimination) | `#P`-complete ($O(n2^n)$ via Ryser) |
+| Identical particles | Fermions (Slater determinant) | Bosons (symmetric permanent) |
+
 ## Trace and Cyclicity
 
 For a square matrix $A\in\mathbb C^{n\times n}$, the <span style="color: red;">trace</span> is the sum of its diagonal entries:
@@ -1244,6 +1406,30 @@ $A$ is diagonalizable if $A=P\Lambda P^{-1}$ with $\Lambda$ diagonal. The column
 > Let $A\mathbf v=\lambda\mathbf v$ and choose $i$ with $|v_i|=\max_j|v_j|>0$. Row $i$ gives $(\lambda-a_{ii})v_i=\sum_{j\ne i}a_{ij}v_j$, and dividing by $|v_i|$ yields $|\lambda-a_{ii}|\le\sum_{j\ne i}|a_{ij}|$. $\square$
 
 For $n\ge5$ the roots of $p_A$ cannot in general be expressed by radicals, as explained in [Field Extensions and Galois Groups](#field-extensions-and-galois-groups), so every eigenvalue algorithm is iterative.
+
+## Similarity Invariants
+
+A scalar function $f$ on $\mathbb C^{n\times n}$ is a <span style="color: red;">similarity invariant</span> if
+$$f(S^{-1}AS)=f(A)\qquad\text{for all }S\in\mathrm{GL}_n(\mathbb C).$$
+Since similar matrices share the same characteristic polynomial
+$$p_A(\lambda)=\det(\lambda I-A)=\lambda^n-I_1(A)\lambda^{n-1}+I_2(A)\lambda^{n-2}-\cdots+(-1)^n I_n(A),$$
+all $n$ coefficients $I_1(A),\dots,I_n(A)$ are similarity invariants, called the <span style="color: red;">principal invariants</span> of $A$ (with convention $I_0(A)=1$).
+
+Expanding $p_A(\lambda)=\prod_{i=1}^n(\lambda-\lambda_i)$ and comparing with the determinant expansion gives
+$$I_k(A)=S_k(\lambda_1,\dots,\lambda_n)=\sum_{1\le i_1<\cdots<i_k\le n}\lambda_{i_1}\cdots\lambda_{i_k}=\sum_{\substack{J\subset\{1,\dots,n\}\\|J|=k}}\det A_{JJ},\qquad k=1,\dots,n,$$
+where $S_k$ is the $k$-th elementary symmetric polynomial of [Symmetric Polynomials](#symmetric-polynomials) and $A_{JJ}$ denotes the $k\times k$ principal submatrix indexed by $J$. In particular, $I_1(A)=\operatorname{Tr}A$ and $I_n(A)=\det A$.
+
+The power-sum traces $t_k=\operatorname{Tr}(A^k)=\sum_{i=1}^n\lambda_i^k$ are likewise similarity invariants, because $(S^{-1}AS)^k=S^{-1}A^kS$ and the trace is similarity-invariant ([Trace and Cyclicity](#trace-and-cyclicity)). Newton's identities in [Symmetric Polynomials](#symmetric-polynomials) give the recursion
+$$k\,I_k(A)=\sum_{j=1}^k(-1)^{j-1}I_{k-j}(A)\operatorname{Tr}(A^j),$$
+so the first three principal invariants can be evaluated directly from traces without finding eigenvalues:
+$$\boxed{\begin{aligned}
+I_1(A)&=\operatorname{Tr}A,\\
+I_2(A)&=\frac12\big[(\operatorname{Tr}A)^2-\operatorname{Tr}(A^2)\big],\\
+I_3(A)&=\frac16\big[(\operatorname{Tr}A)^3-3(\operatorname{Tr}A)\operatorname{Tr}(A^2)+2\operatorname{Tr}(A^3)\big].
+\end{aligned}}$$
+For $n=3$, the third invariant simplifies to $I_3(A)=\det A$, and $p_A(\lambda)=\lambda^3-I_1\lambda^2+I_2\lambda-I_3$.
+
+Equality of all principal invariants is equivalent to sharing the same characteristic polynomial (and the same eigenvalues with algebraic multiplicities). In general this is necessary but not sufficient for similarity — for instance $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $0$ share all principal invariants yet are not similar. For diagonalizable matrices (in particular real symmetric and Hermitian matrices, which are orthogonally/unitarily diagonalizable), the principal invariants completely determine the similarity class.
 
 ## Power Method
 
@@ -1410,6 +1596,22 @@ The <span style="color: red;">pseudoinverse</span> of $A$ is
 $$A^+=V\Sigma^+U^\top=\sum_{i=1}^r\frac{1}{\sigma_i}\mathbf v_i\mathbf u_i^\top,$$
 where $\Sigma^+\in\mathbb R^{n\times m}$ has the diagonal entries $1/\sigma_i$. For any $\mathbf b$, $\mathbf x=A^+\mathbf b$ minimizes $\|A\mathbf x-\mathbf b\|_2$, and among all minimizers it has the smallest $\|\mathbf x\|_2$. If $A$ has full column rank, $A^+=(A^\top A)^{-1}A^\top$; if $A$ is square and invertible, $A^+=A^{-1}$.
 
+## Spectral Norm of Symmetric Matrices
+
+The <span style="color: red;">spectral norm</span> is the induced Euclidean norm. By the SVD,
+$$\|A\|_2=\max_{\|\mathbf x\|_2=1}\|A\mathbf x\|_2=\sqrt{\lambda_{\max}(A^\top A)}.$$
+
+> [!COROLLARY]
+> If $A\in\mathbb R^{n\times n}$ is symmetric with eigenvalues $\lambda_1,\dots,\lambda_n$, its singular values are $|\lambda_1|,\dots,|\lambda_n|$ (up to ordering), and
+> $$\boxed{\|A\|_2=\max_i|\lambda_i|=\rho(A),}$$
+> where $\rho(A)$ is the spectral radius, the largest absolute value of an eigenvalue.
+
+> [!PROOF]
+> By the spectral theorem in [Hermitian Operators](#hermitian-operators), $A=Q\Lambda Q^\top$ with $Q$ orthogonal and $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$ real. Since $A^\top=A$,
+> $$A^\top A=A^2=Q\Lambda^2Q^\top.$$
+> Thus the eigenvalues of $A^\top A$ are $\lambda_1^2,\dots,\lambda_n^2$, so its nonnegative square roots, the singular values of $A$, are $|\lambda_1|,\dots,|\lambda_n|$. Therefore
+> $$\|A\|_2=\sqrt{\lambda_{\max}(A^\top A)}=\sqrt{\max_i\lambda_i^2}=\max_i|\lambda_i|=\rho(A).\qquad\square$$
+
 ## Eckart-Young-Mirsky Theorem
 
 Truncating the sum after $k<r$ terms gives a matrix of rank $k$,
@@ -1431,174 +1633,9 @@ Here $\|M\|_2=\max_{\|\mathbf x\|_2=1}\|M\mathbf x\|_2$ is the largest singular 
 > Frobenius norm. First, for any matrices $X,Y$ of the same size, Weyl's inequality $\sigma_{i+j-1}(X+Y)\le\sigma_i(X)+\sigma_j(Y)$ holds: by the spectral norm case, $\sigma_i(X)=\|X-X_{i-1}\|_2$ and $\sigma_j(Y)=\|Y-Y_{j-1}\|_2$, and $X_{i-1}+Y_{j-1}$ has rank at most $i+j-2$, so
 > $$\sigma_{i+j-1}(X+Y)\le\|X+Y-X_{i-1}-Y_{j-1}\|_2\le\sigma_i(X)+\sigma_j(Y).$$
 > Take $X=A-B$, $Y=B$ and $j=k+1$. Since $\sigma_{k+1}(B)=0$, $\sigma_{i+k}(A)\le\sigma_i(A-B)$ for all $i\ge1$. Hence
-> $$\|A-B\|_F^2=\sum_i\sigma_i(A-B)^2\ge\sum_i\sigma_{i+k}(A)^2=\sigma_{k+1}^2+\cdots+\sigma_r^2.\qquad\square$$
+> $$\|A-B\|_F^2=\sum_i\sigma_i(A-B)^2\ge\sum_i\sigma_{i+k}(A)^2=\sigma_{k+1}^2+\cdots+\sigma_r^2.$$
 
 The best approximation is unique in the Frobenius norm when $\sigma_k>\sigma_{k+1}$. Storing $A_k$ takes $k(m+n+1)$ numbers instead of $mn$, and the relative error $\|A-A_k\|_F/\|A\|_F$ is small whenever the singular values decay quickly. This is the basis of low-rank compression, of principal component analysis (the leading right singular vectors of the centered data matrix are the principal directions), and of truncated-SVD regularization of ill-conditioned least-squares problems.
-
-# Norm
-
-## Vector Norm
-
-For vector $\mathbf{X}\in\mathbb{R}^n$, a <span style="color: red;">vector norm</span> $\left \| \mathbf{X} \right \|$ should have the following properties: 
-1. $\left \| \mathbf{X} \right \|\ge 0$ and $\left \| \mathbf{X} \right \|= 0$ iff $\mathbf{X}=0$
-2. $\forall \alpha \in \mathbb{R}$, $\left \| \alpha \mathbf{X} \right \|=\left | \alpha \right | \left \|  \mathbf{X} \right \|$
-3. $\left \|  \mathbf{X}+\mathbf{Y} \right \|\le\left \|  \mathbf{X} \right \|+\left \|  \mathbf{Y} \right \|$
-
-A common norm is $L_p$ norm / Hölder norm, which is defined as
-$$\left \| \mathbf{X} \right \|_p=\big(\sum_{i=1}^n \left | x_i \right |^p \big)^{\frac{1}{p}},1\le p<+\infty$$
-The three most commonly used $L_p$ vector norms are
-- $p=1$ (Manhattan Norm) 
-  $$\left \| \mathbf{X} \right \|_1=\sum_{i=1}^n \left | x_i \right |$$
-- $p=2$ (Euclidean Norm) 
-  $$\left \| \mathbf{X} \right \|_2=\sqrt{\sum_{i=1}^n  x_i^2}$$
-- $p=+\infty$ (Chebyshev Norm) 
-  $$\left \| \mathbf{X} \right \|_\infty=\lim_{p\to+\infty}\big(\sum_{i=1}^n  \left | x_i \right |^p\big)^{\frac{1}{p}}=\max\{\left | x_i \right |\}$$
-
-For $p=2$ the triangle inequality follows from the Cauchy–Schwarz inequality in [Inner Product Spaces](#inner-product-spaces). For general $p$ it is Minkowski's inequality, a consequence of Hölder's inequality
-$$\sum_{i=1}^n|x_iy_i|\le\|\mathbf X\|_p\|\mathbf Y\|_q,\qquad \frac1p+\frac1q=1.$$
-For $0<p<1$ the same formula does not define a norm: with $\mathbf X=(1,0)$, $\mathbf Y=(0,1)$, the left side of the triangle inequality is $2^{1/p}>2$.
-
-> [!THEOREM] Equivalence of Norms
-> Any two norms $\|\cdot\|_\alpha$ and $\|\cdot\|_\beta$ on $\mathbb R^n$ are equivalent: there are constants $0<c\le C$ with
-> $$c\|\mathbf X\|_\beta\le\|\mathbf X\|_\alpha\le C\|\mathbf X\|_\beta\qquad\text{for all }\mathbf X.$$
-
-> [!PROOF]
-> It suffices to take $\|\cdot\|_\beta=\|\cdot\|_\infty$. With the standard basis $\mathbf e_i$,
-> $$\|\mathbf X\|_\alpha=\Big\|\sum_ix_i\mathbf e_i\Big\|_\alpha\le\sum_i|x_i|\,\|\mathbf e_i\|_\alpha\le C\|\mathbf X\|_\infty,\qquad C=\sum_i\|\mathbf e_i\|_\alpha.$$
-> Hence $\big|\|\mathbf X\|_\alpha-\|\mathbf Y\|_\alpha\big|\le\|\mathbf X-\mathbf Y\|_\alpha\le C\|\mathbf X-\mathbf Y\|_\infty$, so $\|\cdot\|_\alpha$ is continuous. On the compact set $\{\|\mathbf X\|_\infty=1\}$ it attains a minimum $c$, and $c>0$ because the norm vanishes only at $\mathbf 0$. By homogeneity $\|\mathbf X\|_\alpha\ge c\|\mathbf X\|_\infty$ for all $\mathbf X$. $\square$
-
-For the common norms the constants are explicit:
-$$\|\mathbf X\|_\infty\le\|\mathbf X\|_2\le\|\mathbf X\|_1\le\sqrt n\,\|\mathbf X\|_2\le n\|\mathbf X\|_\infty.$$
-Consequently convergence of a sequence of vectors does not depend on the norm: $\mathbf X^{(k)}\to\mathbf X$ in one norm if and only if it does in every norm, if and only if every component converges.
-## Matrix Norm
-
-For matrix $\mathbf{A}\in\mathbb{R}^{n\times n}$, a <span style="color: red;">matrix norm</span> $\left \| \mathbf{A} \right \|$ should have the following properties: 
-1. $\left \| \mathbf{A} \right \|\ge 0$ and $\left \| \mathbf{A} \right \|= 0$ iff $\mathbf{A}=0$
-2. $\forall \lambda \in \mathbb{R}$, $\left \| \lambda \mathbf{A} \right \|=\left | \lambda \right | \left \|  \mathbf{A} \right \|$
-3. For any two matrices $\mathbf{A}$ and $\mathbf{B}$ of the same order, $\left \|  \mathbf{A}+\mathbf{B} \right \|\le\left \|  \mathbf{A} \right \|+\left \|  \mathbf{B} \right \|$
-4. For any two matrices $\mathbf{A}$ and $\mathbf{B}$ of the same order, $\left \|  \mathbf{A}\mathbf{B} \right \|\le\left \|  \mathbf{A} \right \|\left \|  \mathbf{B} \right \|$
-
-A matrix norm is compatible with a vector norm if, in addition,
-
-5. For any vector $\mathbf{X}\in \mathbb{R}^n$, $\left \|  \mathbf{A}\mathbf{X} \right \|\le\left \|  \mathbf{A} \right \|\left \|  \mathbf{X} \right \|$
-
-Given a vector norm, the <span style="color: red;">induced matrix norm</span> (operator norm) is defined as:
-$$\left \|  \mathbf{A} \right \|=\sup_{\mathbf{X}\in\mathbb{R}^n,\mathbf{X}\ne0}\frac{\left \|  \mathbf{A}\mathbf{X} \right \|}{\left \|  \mathbf{X} \right \|}=\sup_{\mathbf{X}\in\mathbb{R}^n,\left \|  \mathbf{X} \right \|=1}\left \|  \mathbf{A}\mathbf{X} \right \|$$
-The supremum is attained, because $\mathbf X\mapsto\|\mathbf A\mathbf X\|$ is continuous on the compact unit sphere. Properties 1–3 follow from those of the vector norm, property 5 holds by definition, and property 4 follows from it: $\|\mathbf A\mathbf B\mathbf X\|\le\|\mathbf A\|\,\|\mathbf B\mathbf X\|\le\|\mathbf A\|\,\|\mathbf B\|\,\|\mathbf X\|$. Every induced norm satisfies $\|\mathbf I\|=1$, and it is the smallest matrix norm compatible with the given vector norm.
-
-Correspondingly, the common norm:
-- $p=1$ 
-  $$\left \| \mathbf{A} \right \|_1=\max_j\sum_{i=1}^n \left | a_{ij} \right |$$
-- $p=2$ 
-  $$\left \| \mathbf{A} \right \|_2=\sqrt{\lambda_1}$$
-  where $\lambda_1$ is the largest eigenvalue of $\mathbf{A}^{\top}\mathbf{A}$
-- $p=+\infty$ 
-  $$\left \| \mathbf{A} \right \|_\infty=\max_i\sum_{j=1}^n \left | a_{ij} \right |$$
-
-So $\|\mathbf A\|_1$ is the largest absolute column sum, $\|\mathbf A\|_\infty$ the largest absolute row sum, and $\|\mathbf A\|_2$ the largest singular value of $\mathbf A$, as in [SVD Decomposition](#svd-decomposition).
-
->[!PROOF]
->$p=1$. Let $\mathbf a_j$ be the columns of $\mathbf A$ and $M=\max_j\|\mathbf a_j\|_1$. Then
->$$\|\mathbf A\mathbf X\|_1=\Big\|\sum_jx_j\mathbf a_j\Big\|_1\le\sum_j|x_j|\,\|\mathbf a_j\|_1\le M\|\mathbf X\|_1,$$
->and equality holds for $\mathbf X=\mathbf e_k$, where $k$ is a column with $\|\mathbf a_k\|_1=M$.
->
->$p=+\infty$. Let $M=\max_i\sum_j|a_{ij}|$. Then
->$$\|\mathbf A\mathbf X\|_\infty=\max_i\Big|\sum_ja_{ij}x_j\Big|\le\max_i\sum_j|a_{ij}|\,\|\mathbf X\|_\infty=M\|\mathbf X\|_\infty.$$
->If row $k$ attains the maximum, the vector with $x_j=\operatorname{sgn}(a_{kj})$ (and $x_j=1$ where $a_{kj}=0$) has $\|\mathbf X\|_\infty=1$ and $(\mathbf A\mathbf X)_k=M$.
->
->$p=2$. $\mathbf A^\top\mathbf A$ is symmetric positive semidefinite, so it has an orthonormal eigenbasis $\mathbf v_i$ with eigenvalues $\lambda_1\ge\cdots\ge\lambda_n\ge0$. For $\mathbf X=\sum_ic_i\mathbf v_i$,
->$$\|\mathbf A\mathbf X\|_2^2=\mathbf X^\top\mathbf A^\top\mathbf A\mathbf X=\sum_i\lambda_ic_i^2\le\lambda_1\sum_ic_i^2=\lambda_1\|\mathbf X\|_2^2,$$
->with equality for $\mathbf X=\mathbf v_1$. $\square$
-
-Another common norm is Frobenius norm:
-$$\left \|  \mathbf{A} \right \|_F=\big(\sum_{i=1}^n\sum_{j=1}^n\left| a_{ij} \right |^2\big)^{\frac{1}{2}}=\sqrt{\operatorname{Tr}(\mathbf A^\top\mathbf A)}$$
-It satisfies properties 1–4 and is compatible with the Euclidean vector norm, by the Cauchy–Schwarz inequality applied to each row, but it is not an induced norm for $n\ge2$, since $\|\mathbf I\|_F=\sqrt n$. Since $\|\mathbf A\|_F^2$ is the sum of the squared singular values,
-$$\|\mathbf A\|_2\le\|\mathbf A\|_F\le\sqrt n\,\|\mathbf A\|_2.$$
-Other useful comparisons are
-$$\frac{1}{\sqrt n}\|\mathbf A\|_\infty\le\|\mathbf A\|_2\le\sqrt n\,\|\mathbf A\|_\infty,\qquad \frac{1}{\sqrt n}\|\mathbf A\|_1\le\|\mathbf A\|_2\le\sqrt n\,\|\mathbf A\|_1,\qquad \|\mathbf A\|_2^2\le\|\mathbf A\|_1\|\mathbf A\|_\infty.$$
-
-For an eigenvalue $\lambda$ of the matrix $\mathbf{A}$ with eigenvector $\mathbf X\ne0$, and a matrix norm compatible with a vector norm,
-$$\left | \lambda \right | \left \|  \mathbf{X} \right \|= \left \|  \lambda \mathbf{X} \right \|=\left \|  \mathbf{A} \mathbf{X} \right \|\le\left \|  \mathbf{A} \right \|\left \|  \mathbf{X} \right \|$$
-As a result, 
-$$\left | \lambda \right |\le\left \|  \mathbf{A} \right \|$$
-If $\lambda$ is not real, $\mathbf X$ is complex and the norm is understood on $\mathbb C^n$. So we define the <span style="color: red;">spectral radius</span> $\rho (\mathbf{A})$ of the matrix $\mathbf{A}$ as 
-$$\rho (\mathbf{A})=\max \left | \lambda_i \right |$$
-and we have shown
-$$\boxed{\rho(\mathbf A)\le\|\mathbf A\|}$$
-Moreover,
-$$\left \| \mathbf{A} \right \|_2=\sqrt{\rho (\mathbf{A}^{\top}\mathbf{A})}$$
-and if $\mathbf A$ is symmetric, $\|\mathbf A\|_2=\rho(\mathbf A)$. The spectral radius itself is not a norm: $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ is nonzero but has $\rho=0$. It is, however, the greatest lower bound of all induced norms:
-
->[!LEMMA]
->For every $\mathbf A$ and every $\varepsilon>0$ there is an induced matrix norm with $\|\mathbf A\|\le\rho(\mathbf A)+\varepsilon$.
-
->[!PROOF]
->Let $\mathbf A=\mathbf P\mathbf J\mathbf P^{-1}$ be the Jordan form, with the eigenvalues on the diagonal of $\mathbf J$ and entries $0$ or $1$ on the superdiagonal. With $\mathbf D=\operatorname{diag}(1,\varepsilon,\dots,\varepsilon^{n-1})$, the matrix $\mathbf D^{-1}\mathbf J\mathbf D$ has the same diagonal and the superdiagonal entries multiplied by $\varepsilon$, so $\|\mathbf D^{-1}\mathbf J\mathbf D\|_\infty\le\rho(\mathbf A)+\varepsilon$. Put $\mathbf S=\mathbf P\mathbf D$. Then $\|\mathbf X\|_S=\|\mathbf S^{-1}\mathbf X\|_\infty$ is a vector norm, and the matrix norm it induces is
->$$\|\mathbf A\|_S=\|\mathbf S^{-1}\mathbf A\mathbf S\|_\infty=\|\mathbf D^{-1}\mathbf J\mathbf D\|_\infty\le\rho(\mathbf A)+\varepsilon.\qquad\square$$
-
-A <span style="color: red;">convergent matrix</span> $\mathbf{A}$ is defined as 
-$$\lim_{k\to +\infty}\mathbf{A}^k=0$$
->[!THEOREM]
->A matrix $\mathbf{A}$ is convergent matrix iff $\rho(\mathbf{A})<1$
-
->[!PROOF]
->If $\mathbf A^k\to0$ and $\mathbf A\mathbf X=\lambda\mathbf X$ with $\mathbf X\ne0$, then $\lambda^k\mathbf X=\mathbf A^k\mathbf X\to0$, so $|\lambda|<1$. Hence $\rho(\mathbf A)<1$.
->
->Conversely, if $\rho(\mathbf A)<1$, the lemma with $\varepsilon=\frac{1-\rho(\mathbf A)}{2}$ gives an induced norm with $\|\mathbf A\|<1$. Then $\|\mathbf A^k\|\le\|\mathbf A\|^k\to0$, and by the equivalence of norms every entry of $\mathbf A^k$ tends to $0$. $\square$
-
->[!COROLLARY]
->If $\left \|  \mathbf{A} \right \|<1$ for some matrix norm, then $\mathbf{A}$ is a convergent matrix. Conversely, if $\mathbf A$ is convergent, then $\|\mathbf A\|<1$ for some induced norm, though not necessarily for a given one.
-
->[!PROOF]
->If $\|\mathbf A\|<1$, then $\|\mathbf A^k\|\le\|\mathbf A\|^k\to0$. The converse is the lemma, as in the proof above. A fixed norm can fail: $\mathbf A=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ has $\mathbf A^2=0$ but $\|\mathbf A\|_1=\|\mathbf A\|_2=\|\mathbf A\|_\infty=2$. $\square$
-
->[!THEOREM] Neumann Series
->If $\rho(\mathbf A)<1$, then $\mathbf I-\mathbf A$ is invertible and
->$$(\mathbf I-\mathbf A)^{-1}=\sum_{k=0}^\infty\mathbf A^k.$$
->If moreover $\|\mathbf A\|<1$ for an induced norm, then $\|(\mathbf I-\mathbf A)^{-1}\|\le\dfrac{1}{1-\|\mathbf A\|}$.
-
->[!PROOF]
->The eigenvalues of $\mathbf I-\mathbf A$ are $1-\lambda_i\ne0$, so it is invertible. From
->$$(\mathbf I-\mathbf A)(\mathbf I+\mathbf A+\cdots+\mathbf A^k)=\mathbf I-\mathbf A^{k+1}\to\mathbf I$$
->the partial sums converge to $(\mathbf I-\mathbf A)^{-1}$. The bound follows from $\big\|\sum_k\mathbf A^k\big\|\le\sum_k\|\mathbf A\|^k$. $\square$
-
-## Condition Number
-
-For a system of equations
-$$\mathbf{A}\mathbf{x}=\mathbf{b}$$
-with $\mathbf A$ nonsingular and $\mathbf b\ne0$, if the constant term $\mathbf{b}$ has a small disturbance, then
-$$\mathbf{A}(\mathbf{x}+\delta \mathbf{x})=\mathbf{b}+\delta \mathbf{b}$$
-Then 
-$$\delta \mathbf{x}=\mathbf{A}^{-1}(\mathbf{b}+\delta \mathbf{b})-\mathbf{x}=\mathbf{A}^{-1}\delta \mathbf{b}$$
-Hence,
-$$\left \|  \delta \mathbf{x} \right \|=\left \|  \mathbf{A}^{-1}\delta \mathbf{b} \right \|\le\left \|  \mathbf{A}^{-1} \right \|\left \| \delta \mathbf{b} \right \|$$
-$$\left \|  \mathbf{b} \right \|=\left \|  \mathbf{A}\mathbf{x} \right \|\le \left \|  \mathbf{A} \right \| \left \|  \mathbf{x} \right \|$$
-$$\frac{\left \|  \delta \mathbf{x} \right \|}{\left \|\mathbf{x}\right \|}\le\left \|  \mathbf{A}^{-1} \right \|\left \|  \mathbf{A} \right \|\frac{\left \|  \delta \mathbf{b} \right \|}{\left \|\mathbf{b}\right \|}$$
-Define $\left \|  \mathbf{A}^{-1} \right \|\left \|  \mathbf{A} \right \|$ as the <span style="color: red;">condition number</span> $\operatorname{Cond}(\mathbf{A})$ of the matrix $\mathbf{A}$. It bounds the factor by which a relative error in the data is amplified in the solution, and the bound is attained for suitable $\mathbf b$ and $\delta\mathbf b$.
-
-We can find that
-$$\operatorname{Cond}(\mathbf{A})=\left \|  \mathbf{A}^{-1} \right \|\left \|  \mathbf{A} \right \|\ge\left \|  \mathbf{A}^{-1}\mathbf{A} \right \|=\left \|  \mathbf{I} \right \|=1$$
-The value depends on the norm. In the $2$-norm,
-$$\operatorname{Cond}_2(\mathbf A)=\frac{\sigma_1}{\sigma_n},$$
-the ratio of the largest to the smallest singular value; for a symmetric positive definite matrix this is $\lambda_{\max}/\lambda_{\min}$, and for an orthogonal matrix it is $1$. Also $\operatorname{Cond}(c\mathbf A)=\operatorname{Cond}(\mathbf A)$ for $c\ne0$, so the condition number is not related to the size of $\det\mathbf A$: the matrix $0.1\,\mathbf I$ has determinant $10^{-n}$ and condition number $1$.
-
-If the matrix $\mathbf{A}$ has a small disturbance $\delta \mathbf{A}$ with $\|\mathbf A^{-1}\|\|\delta\mathbf A\|<1$, we can also find that 
-$$\frac{\left \|  \delta \mathbf{x} \right \|}{\left \|\mathbf{x}\right \|}\le\frac{\operatorname{Cond}(\mathbf{A})\frac{\left \|  \delta \mathbf{A} \right \|}{\left \|\mathbf{A}\right \|}}{1-\operatorname{Cond}(\mathbf{A})\frac{\left \|  \delta \mathbf{A} \right \|}{\left \|\mathbf{A}\right \|}}$$
-
->[!PROOF]
->Subtracting $\mathbf A\mathbf x=\mathbf b$ from $(\mathbf A+\delta\mathbf A)(\mathbf x+\delta\mathbf x)=\mathbf b$ gives $\mathbf A\,\delta\mathbf x=-\delta\mathbf A(\mathbf x+\delta\mathbf x)$, so
->$$\|\delta\mathbf x\|\le\|\mathbf A^{-1}\|\,\|\delta\mathbf A\|\left(\|\mathbf x\|+\|\delta\mathbf x\|\right).$$
->Writing $\|\mathbf A^{-1}\|\|\delta\mathbf A\|=\operatorname{Cond}(\mathbf A)\dfrac{\|\delta\mathbf A\|}{\|\mathbf A\|}<1$ and solving for $\|\delta\mathbf x\|/\|\mathbf x\|$ gives the bound. The perturbed matrix is nonsingular, since $\mathbf A+\delta\mathbf A=\mathbf A(\mathbf I+\mathbf A^{-1}\delta\mathbf A)$ and $\rho(\mathbf A^{-1}\delta\mathbf A)<1$. $\square$
-
-A computed solution $\tilde{\mathbf x}$ is usually judged by its residual $\mathbf r=\mathbf b-\mathbf A\tilde{\mathbf x}$. Taking $\delta\mathbf b=-\mathbf r$ above,
-$$\frac{\|\mathbf x-\tilde{\mathbf x}\|}{\|\mathbf x\|}\le\operatorname{Cond}(\mathbf A)\frac{\|\mathbf r\|}{\|\mathbf b\|},$$
-so a small residual guarantees a small error only when the matrix is well conditioned.
-
->[!EXAMPLE]
->$$\mathbf A=\begin{pmatrix}1&1\\1&1.0001\end{pmatrix},\qquad \mathbf A^{-1}=\begin{pmatrix}10001&-10000\\-10000&10000\end{pmatrix},\qquad \operatorname{Cond}_\infty(\mathbf A)=2.0001\times20001\approx4.0\times10^4.$$
->For $\mathbf b=(2,2.0001)^\top$ the solution is $(1,1)^\top$; for $\mathbf b=(2,2.0002)^\top$ it is $(0,2)^\top$. A relative change of $5\times10^{-5}$ in $\mathbf b$ changes the solution by $100\%$.
-
-As a rule of thumb, solving a system with $\operatorname{Cond}(\mathbf A)\approx10^k$ in floating-point arithmetic loses about $k$ significant digits. The Hilbert matrix $\big(\frac{1}{i+j-1}\big)$ is the classical ill-conditioned example, with $\operatorname{Cond}_2\approx1.6\times10^{13}$ already for $n=10$.
 
 # The Hierarchy of Rings
 
@@ -1607,6 +1644,209 @@ $$\text{Field} \subsetneq \text{ED} \subsetneq \text{PID} \subsetneq \text{UFD} 
 
 > [!NOTE] Planned Sections
 > Similarity and congruence of matrices, and algebraic number theory (headings only in the source).
+
+# Rotation Groups and Quaternions
+
+## Orthogonal and Rotation Groups
+
+With the standard real inner product $\mathbf{u}^\top\mathbf{v}$ of [Inner Product Spaces](#inner-product-spaces), the linear isometries of $\mathbb{R}^n$ form the <span style="color: red;">orthogonal group</span>
+
+$$
+\mathrm{O}(n)=\{R\in\mathbb{R}^{n\times n}\mid R^\top R=I\}.
+$$
+
+By [Determinant](#determinant), $\det(R^\top R)=(\det R)^2=1$, so $\det R=\pm1$. The map $\det:\mathrm{O}(n)\to\{\pm1\}$ is a surjective group homomorphism whose kernel is the <span style="color: red;">special orthogonal group</span> (rotation group)
+
+$$
+\mathrm{SO}(n)=\{R\in\mathrm{O}(n)\mid\det R=1\}\trianglelefteq\mathrm{O}(n),
+$$
+
+of index $2$ in $\mathrm{O}(n)$, consisting of orientation-preserving isometries. Over $\mathbb{C}^n$, preserving $\langle u|v\rangle$ analogously defines the unitary group $\mathrm{U}(n)=\{U\in\mathbb{C}^{n\times n}\mid U^\dagger U=I\}$ and the special unitary group $\mathrm{SU}(n)=\{U\in\mathrm{U}(n)\mid\det U=1\}$.
+
+In two dimensions, $\mathrm{SO}(2)$ is Abelian ($\mathrm{SO}(2)\cong S^1$), parametrized by
+
+$$
+R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},\qquad R(\theta_2)R(\theta_1)=R(\theta_1+\theta_2).
+$$
+
+In three dimensions, every element of $\mathrm{SO}(3)$ is a rotation about a fixed axis.
+
+> [!THEOREM] Euler's Rotation Theorem
+> Every $R\in\mathrm{SO}(3)$ has $\lambda=1$ as an eigenvalue. Consequently, every non-identity $R\in\mathrm{SO}(3)$ fixes a unique line (spanned by a unit vector $\hat{n}$) and acts as a rotation by some angle $\theta$ in the orthogonal plane $\hat{n}^\perp$.
+
+> [!PROOF]
+> Since $R^\top R=I$ and $\det R=1$, using $\det M^\top=\det M$ and $\det(-M)=(-1)^3\det M=-\det M$ for $3\times3$ matrices from [Determinant](#determinant),
+> $$\det(R-I)=\det(R-RR^\top)=\det R\cdot\det(I-R^\top)=\det(I-R)=-\det(R-I),$$
+> so $\det(R-I)=0$. Thus there exists a unit eigenvector $\hat{n}$ with $R\hat{n}=\hat{n}$. Since $R$ is orthogonal, it maps $\hat{n}^\perp$ isometrically onto itself with determinant $+1$, hence acts there as an element of $\mathrm{SO}(2)$. $\square$
+
+Decomposing any $\mathbf{r}\in\mathbb{R}^3$ into $\mathbf{r}_\parallel=(\hat{n}\cdot\mathbf{r})\hat{n}$ and $\mathbf{r}_\perp=\mathbf{r}-(\hat{n}\cdot\mathbf{r})\hat{n}$, the parallel part is fixed while $\mathbf{r}_\perp$ rotates by $\theta$ toward $\hat{n}\times\mathbf{r}$ in the right-handed sense, yielding <span style="color: red;">Rodrigues' rotation formula</span>:
+
+$$
+\boxed{R(\hat{n},\theta)\mathbf{r}=\mathbf{r}\cos\theta+(\hat{n}\times\mathbf{r})\sin\theta+\hat{n}(\hat{n}\cdot\mathbf{r})(1-\cos\theta)}
+$$
+
+In matrix form, define the skew-symmetric matrix $N$ by $N_{ij}=-\varepsilon_{ijk}n_k$, so that $N\mathbf{r}=\hat{n}\times\mathbf{r}$ and $N^2\mathbf{r}=\hat{n}(\hat{n}\cdot\mathbf{r})-\mathbf{r}$, hence $N^3=-N$. Expanding the matrix exponential of [Matrix Exponential and Linear Evolution](#matrix-exponential-and-linear-evolution) gives
+
+$$
+\boxed{R(\hat{n},\theta)=I+N\sin\theta+N^2(1-\cos\theta)=e^{\theta N}}
+$$
+
+with $\operatorname{Tr}R(\hat{n},\theta)=1+2\cos\theta$ (since $\operatorname{Tr}N=0$ and $\operatorname{Tr}N^2=-2|\hat{n}|^2=-2$).
+
+For $n\ge3$, $\mathrm{SO}(n)$ is non-Abelian: rotations about distinct axes do not commute in general, $R_2R_1\ne R_1R_2$. Only rotations sharing a common axis $\hat{n}$ form an Abelian subgroup ($\cong\mathrm{SO}(2)$) satisfying $R(\hat{n},\theta_2)R(\hat{n},\theta_1)=R(\hat{n},\theta_1+\theta_2)$.
+
+> [!EXAMPLE]
+> The right-handed $\pi/2$ rotations about the $x$- and $y$-axes in $\mathrm{SO}(3)$ are
+> $$R_x\!\left(\frac\pi2\right)=\begin{pmatrix}1&0&0\\0&0&-1\\0&1&0\end{pmatrix},\qquad R_y\!\left(\frac\pi2\right)=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix}.$$
+> Their products in opposite orders are
+> $$R_y\!\left(\frac\pi2\right)R_x\!\left(\frac\pi2\right)=\begin{pmatrix}0&1&0\\0&0&-1\\-1&0&0\end{pmatrix}\ne\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}=R_x\!\left(\frac\pi2\right)R_y\!\left(\frac\pi2\right).$$
+> The first sends $\hat{e}_x\mapsto-\hat{e}_z$ and is a $2\pi/3$ rotation about $\frac{1}{\sqrt3}(1,1,-1)$; the second sends $\hat{e}_x\mapsto\hat{e}_y$ and is a $2\pi/3$ rotation about $\frac{1}{\sqrt3}(1,1,1)$. Neither matches the other, nor the vector sum $\frac\pi2\hat{e}_x+\frac\pi2\hat{e}_y$ (axis $\frac{1}{\sqrt2}(1,1,0)$, angle $\frac{\pi}{\sqrt2}$).
+
+## Infinitesimal Rotations and the Lie Algebra so(3)
+
+Differentiating $R(t)^\top R(t)=I$ at $t=0$ for any smooth curve $R(t)\in\mathrm{SO}(3)$ with $R(0)=I$ (equivalently, expanding $R=I+\mathrm{d}\Omega+O(\mathrm{d}\varphi^2)$ in $R^\top R=I$) yields $\Omega^\top=-\Omega$. The tangent space to $\mathrm{SO}(3)$ at the identity is therefore the $3$-dimensional real <span style="color: red;">Lie algebra</span>
+
+$$
+\mathfrak{so}(3)=\{\Omega\in\mathbb{R}^{3\times3}\mid\Omega^\top=-\Omega\},
+$$
+
+a real vector space closed under the matrix commutator $[\Omega_1,\Omega_2]=\Omega_1\Omega_2-\Omega_2\Omega_1$.
+
+Every $\Omega\in\mathfrak{so}(3)$ is uniquely parametrized by a vector $\mathbf{\varphi}=(\varphi_1,\varphi_2,\varphi_3)\in\mathbb{R}^3$ via the linear isomorphism
+
+$$
+\Omega_{ij}=-\varepsilon_{ijk}\varphi_k\;\Longleftrightarrow\;\varphi_k=-\frac12\varepsilon_{kij}\Omega_{ij},\qquad
+\Omega=\begin{pmatrix}0&-\varphi_3&\varphi_2\\\varphi_3&0&-\varphi_1\\-\varphi_2&\varphi_1&0\end{pmatrix}.
+$$
+
+Its action on $\mathbf{r}\in\mathbb{R}^3$ is $(\Omega\mathbf{r})_i=-\varepsilon_{ijk}\varphi_kr_j=\varepsilon_{ikj}\varphi_kr_j=(\mathbf{\varphi}\times\mathbf{r})_i$, matching the first-order expansion of Rodrigues' rotation formula in [Orthogonal and Rotation Groups](#orthogonal-and-rotation-groups) with $\mathrm{d}\mathbf{\varphi}=\mathrm{d}\varphi\,\hat{n}$. Moreover, by the Jacobi identity,
+
+$$
+[\Omega_1,\Omega_2]\mathbf{r}=\mathbf{\varphi}_1\times(\mathbf{\varphi}_2\times\mathbf{r})-\mathbf{\varphi}_2\times(\mathbf{\varphi}_1\times\mathbf{r})=(\mathbf{\varphi}_1\times\mathbf{\varphi}_2)\times\mathbf{r},
+$$
+
+so $(\mathbb{R}^3,\times)\cong(\mathfrak{so}(3),[\cdot,\cdot])$ as Lie algebras.
+
+> [!THEOREM] Infinitesimal Commutativity and Adjoint Action on so(3)
+> 1. Two infinitesimal rotations $R_1=e^{\mathrm{d}\Omega_1}$ and $R_2=e^{\mathrm{d}\Omega_2}$ commute to first order and add linearly in $\mathfrak{so}(3)\cong\mathbb{R}^3$:
+>    $$R_2R_1=I+(\mathrm{d}\Omega_1+\mathrm{d}\Omega_2)+O(\mathrm{d}\varphi^2)=R_1R_2+O(\mathrm{d}\varphi^2),$$
+>    corresponding to $\mathrm{d}\mathbf{\varphi}=\mathrm{d}\mathbf{\varphi}_1+\mathrm{d}\mathbf{\varphi}_2$, while the commutator enters only at second order: $(R_2R_1-R_1R_2)\mathbf{r}=(\mathrm{d}\mathbf{\varphi}_2\times\mathrm{d}\mathbf{\varphi}_1)\times\mathbf{r}+O(\mathrm{d}\varphi^3)$.
+> 2. Under conjugation $\Omega'=A\Omega A^\top$ by any $A\in\mathrm{O}(3)$, the associated vector $\mathbf{\varphi}\in\mathbb{R}^3$ transforms as
+>    $$\boxed{\mathbf{\varphi}'=(\det A)\,A\mathbf{\varphi}}$$
+>    Thus $\mathbf{\varphi}$ transforms as an ordinary vector under $\mathrm{SO}(3)$ ($\det A=+1$) and as an <span style="color: red;">axial vector</span> (pseudovector) under $\mathrm{O}(3)$ ($\det A=-1$).
+> 3. Along any smooth curve $R(t)\in\mathrm{SO}(3)$, the matrices $\Omega(t)=\dot R(t)R(t)^\top$ and $\Omega_{\mathrm{b}}(t)=R(t)^\top\dot R(t)=R(t)^\top\Omega(t)R(t)$ belong to $\mathfrak{so}(3)$ identically. If $R(t+\Delta t)=R_2(\Delta t)R_1(\Delta t)R(t)$ with $R_a(\Delta t)=I+\Omega_a\Delta t+O(\Delta t^2)$, then in the limit $\Delta t\to0$ the $O((\Delta t)^2)$ commutator vanishes upon dividing by $\Delta t$, giving exact addition $\Omega=\Omega_1+\Omega_2$, i.e. $\mathbf{\omega}=\mathbf{\omega}_1+\mathbf{\omega}_2$.
+
+> [!PROOF]
+> 1. Expanding $R_a=I+\mathrm{d}\Omega_a+\frac12\mathrm{d}\Omega_a^2+O(\mathrm{d}\varphi^3)$ for $a=1,2$ gives
+>    $$R_2R_1=I+(\mathrm{d}\Omega_1+\mathrm{d}\Omega_2)+\frac12\mathrm{d}\Omega_1^2+\frac12\mathrm{d}\Omega_2^2+\mathrm{d}\Omega_2\mathrm{d}\Omega_1+O(\mathrm{d}\varphi^3).$$
+>    Matrix addition is commutative, so to first order $R_2R_1=I+(\mathrm{d}\Omega_1+\mathrm{d}\Omega_2)+O(\mathrm{d}\varphi^2)=R_1R_2+O(\mathrm{d}\varphi^2)$, and $\mathrm{d}\Omega_{1,ij}+\mathrm{d}\Omega_{2,ij}=-\varepsilon_{ijk}(\mathrm{d}\varphi_{1,k}+\mathrm{d}\varphi_{2,k})$. Subtracting $R_1R_2$ cancels $\frac12\mathrm{d}\Omega_1^2+\frac12\mathrm{d}\Omega_2^2$, leaving $R_2R_1-R_1R_2=[\mathrm{d}\Omega_2,\mathrm{d}\Omega_1]+O(\mathrm{d}\varphi^3)$, whose action on $\mathbf{r}$ is $(\mathrm{d}\mathbf{\varphi}_2\times\mathrm{d}\mathbf{\varphi}_1)\times\mathbf{r}+O(\mathrm{d}\varphi^3)$.
+> 2. Write $\Omega'_{ij}=A_{ip}A_{jq}\Omega_{pq}=-A_{ip}A_{jq}\varepsilon_{pqs}\varphi_s$. By the permutation definition of the determinant in [Determinant](#determinant), $(\det A)\,\varepsilon_{pqr}=\varepsilon_{lmn}A_{lp}A_{mq}A_{nr}$. Contracting with $A_{kr}$ and using $A_{nr}A_{kr}=\delta_{nk}$ gives $\varepsilon_{kij}A_{ip}A_{jq}=(\det A)\,\varepsilon_{pqr}A_{kr}$. Using $\varepsilon_{pqr}\varepsilon_{pqs}=2\delta_{rs}$,
+>    $$\varphi'_k=-\frac12\varepsilon_{kij}\Omega'_{ij}=\frac12\varepsilon_{kij}A_{ip}A_{jq}\varepsilon_{pqs}\varphi_s=\frac12(\det A)\,\varepsilon_{pqr}\varepsilon_{pqs}A_{kr}\varphi_s=(\det A)\,A_{ks}\varphi_s,$$
+>    i.e. $\mathbf{\varphi}'=(\det A)\,A\mathbf{\varphi}$.
+> 3. Differentiating $R(t)R(t)^\top=I$ gives $\dot RR^\top+R\dot R^\top=0$, so $\Omega^\top=-\Omega$; similarly $R^\top R=I$ gives $\Omega_{\mathrm{b}}^\top=-\Omega_{\mathrm{b}}$. For $R(t+\Delta t)R(t)^\top=(I+\Omega_2\Delta t)(I+\Omega_1\Delta t)+O(\Delta t^2)=I+(\Omega_1+\Omega_2)\Delta t+O(\Delta t^2)$, subtracting $I$, dividing by $\Delta t$, and letting $\Delta t\to0$ yields $\Omega=\Omega_1+\Omega_2$ exactly. 
+
+## Quaternions and the Double Cover of SO(3)
+
+The <span style="color: red;">quaternions</span> $\mathbb{H}$ form a $4$-dimensional real associative, non-commutative division algebra (cf. [Modules and Algebras](#modules-and-algebras)). Every element is written
+
+$$
+q=q_0+q_1i+q_2j+q_3k=(q_0,\mathbf{q}),\qquad q_0\in\mathbb{R},\quad \mathbf{q}=(q_1,q_2,q_3)\in\mathbb{R}^3,
+$$
+
+with scalar part $q_0$, vector part $\mathbf{q}$, and basis units obeying Hamilton's relations (extending the finite quaternion group $Q_8\subset\mathbb{H}^\times$ of [Some Common Groups](#some-common-groups)):
+
+$$
+i^2=j^2=k^2=ijk=-1\;\Longrightarrow\;ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j.
+$$
+
+For $p=(p_0,\mathbf{p})$ and $q=(q_0,\mathbf{q})$, quaternion multiplication takes the Grassmann form
+
+$$
+\boxed{pq=\big(p_0q_0-\mathbf{p}\cdot\mathbf{q},\;p_0\mathbf{q}+q_0\mathbf{p}+\mathbf{p}\times\mathbf{q}\big)}
+$$
+
+which fails to commute whenever $\mathbf{p}\times\mathbf{q}\ne\mathbf{0}$. Conjugate, norm, and inverse are defined by
+
+$$
+q^*=(q_0,-\mathbf{q}),\qquad |q|^2=q^*q=qq^*=q_0^2+|\mathbf{q}|^2,\qquad q^{-1}=\frac{q^*}{|q|^2}\quad(q\ne0),
+$$
+
+with $(pq)^*=q^*p^*$ and $|pq|=|p||q|$.
+
+The unit quaternions $S^3=\{q\in\mathbb{H}\mid|q|=1\}$ form a subgroup of $\mathbb{H}^\times$ with $q^{-1}=q^*$. Since $|q_0|\le1$ and $|\mathbf{q}|=\sqrt{1-q_0^2}$, every $q\in S^3$ has the polar form
+
+$$
+q=\left(\cos\frac\theta2,\;\hat{n}\sin\frac\theta2\right)=e^{\frac\theta2\hat{n}},
+$$
+
+where $|\hat{n}|=1$ and $\hat{n}$ denotes the pure unit quaternion $(0,\hat{n})$ satisfying $\hat{n}^2=-1$. Writing $\mathrm{i}=\sqrt{-1}\in\mathbb{C}$ and letting $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices, the map
+
+$$
+q\longmapsto U(q)=q_0I-\mathrm{i}(q_1\sigma_1+q_2\sigma_2+q_3\sigma_3)=\begin{pmatrix}q_0-\mathrm{i}q_3 & -q_2-\mathrm{i}q_1\\q_2-\mathrm{i}q_1 & q_0+\mathrm{i}q_3\end{pmatrix}
+$$
+
+satisfies $U(q)^\dagger U(q)=|q|^2I$ and $\det U(q)=|q|^2$, giving a group isomorphism $S^3\cong\mathrm{SU}(2)$.
+
+Identify $\mathbb{R}^3$ with the subspace of pure quaternions $\operatorname{Im}\mathbb{H}=\{r=(0,\mathbf{r})\mid r^*=-r\}$.
+
+> [!THEOREM] Double Cover of SO(3) by Unit Quaternions
+> For every $q=\big(\cos(\theta/2),\;\hat{n}\sin(\theta/2)\big)\in S^3$, the conjugation map
+> $$\boxed{\Phi_q(r)=qrq^*}$$
+> preserves $\operatorname{Im}\mathbb{H}$ and acts on $\mathbf{r}\in\mathbb{R}^3$ as the rotation $R(\hat{n},\theta)\in\mathrm{SO}(3)$ of [Orthogonal and Rotation Groups](#orthogonal-and-rotation-groups). The assignment $\Phi:S^3\to\mathrm{SO}(3)$, $q\mapsto\Phi_q$, is a surjective $2$-to-$1$ group homomorphism with $\ker\Phi=\{\pm1\}$, so
+> $$\boxed{\mathrm{SO}(3)\cong S^3/\{\pm1\}\cong\mathrm{SU}(2)/\{\pm I\}\cong\mathbb{R}P^3}$$
+
+> [!PROOF]
+> Write $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$, so $q=(c,s\hat{n})$ and $q^*=(c,-s\hat{n})$. Then $qr=(-s\,\hat{n}\cdot\mathbf{r},\;c\mathbf{r}+s\,\hat{n}\times\mathbf{r})$, and multiplying on the right by $q^*$ gives scalar part
+> $$-cs(\hat{n}\cdot\mathbf{r})+cs(\mathbf{r}\cdot\hat{n})+s^2(\hat{n}\times\mathbf{r})\cdot\hat{n}=0,$$
+> so $\Phi_q(r)\in\operatorname{Im}\mathbb{H}$, and vector part
+> $$\begin{aligned}
+> \mathbf{r}'&=s^2(\hat{n}\cdot\mathbf{r})\hat{n}+c^2\mathbf{r}+cs(\hat{n}\times\mathbf{r})-cs(\mathbf{r}\times\hat{n})-s^2(\hat{n}\times\mathbf{r})\times\hat{n}\\
+> &=(c^2-s^2)\mathbf{r}+2cs(\hat{n}\times\mathbf{r})+2s^2\hat{n}(\hat{n}\cdot\mathbf{r})\\
+> &=\mathbf{r}\cos\theta+(\hat{n}\times\mathbf{r})\sin\theta+\hat{n}(\hat{n}\cdot\mathbf{r})(1-\cos\theta),
+> \end{aligned}$$
+> using $-\mathbf{r}\times\hat{n}=\hat{n}\times\mathbf{r}$, $-(\hat{n}\times\mathbf{r})\times\hat{n}=\hat{n}(\hat{n}\cdot\mathbf{r})-\mathbf{r}$, and double-angle identities. This is Rodrigues' rotation formula for $R(\hat{n},\theta)$.
+>
+> For any $q_1,q_2\in S^3$, $\Phi_{q_2q_1}(r)=(q_2q_1)r(q_2q_1)^*=q_2(q_1rq_1^*)q_2^*=\Phi_{q_2}(\Phi_{q_1}(r))$, so $\Phi$ is a group homomorphism. Surjectivity onto $\mathrm{SO}(3)$ follows from Euler's rotation theorem in [Orthogonal and Rotation Groups](#orthogonal-and-rotation-groups), as every $R(\hat{n},\theta)$ has preimages $\pm(\cos\frac\theta2,\hat{n}\sin\frac\theta2)$. Finally, $q\in\ker\Phi$ iff $qrq^*=r$ for all $r=(0,\mathbf{r})$, i.e. $qr=rq$, which by the Grassmann product means $2(\mathbf{q}\times\mathbf{r})=\mathbf{0}$ for all $\mathbf{r}\in\mathbb{R}^3$, forcing $\mathbf{q}=\mathbf{0}$ and hence $q=\pm1$ since $|q|=1$. The quotient isomorphism $\mathrm{SO}(3)\cong S^3/\{\pm1\}$ then follows from the First Isomorphism Theorem in [Quotient Groups](#quotient-groups); identifying antipodal points of $S^3$ gives real projective $3$-space $\mathbb{R}P^3$. 
+
+Expanding $\mathbf{r}'=(q_0^2-|\mathbf{q}|^2)\mathbf{r}+2q_0(\mathbf{q}\times\mathbf{r})+2(\mathbf{q}\cdot\mathbf{r})\mathbf{q}$ with $q_0^2+q_1^2+q_2^2+q_3^2=1$ gives the explicit matrix of $\Phi_q\in\mathrm{SO}(3)$:
+
+$$
+R(q)=
+\begin{pmatrix}
+1-2(q_2^2+q_3^2) & 2(q_1q_2-q_0q_3) & 2(q_1q_3+q_0q_2)\\
+2(q_1q_2+q_0q_3) & 1-2(q_1^2+q_3^2) & 2(q_2q_3-q_0q_1)\\
+2(q_1q_3-q_0q_2) & 2(q_2q_3+q_0q_1) & 1-2(q_1^2+q_2^2)
+\end{pmatrix}.
+$$
+
+Because $\mathrm{SO}(3)\cong\mathbb{R}P^3$ is not homeomorphic to an open subset of $\mathbb{R}^3$, no single three-parameter coordinate chart can cover $\mathrm{SO}(3)$ without singularities. Lifting paths from $\mathrm{SO}(3)$ to its simply connected double cover $S^3$ removes coordinate singularities globally at the cost of one redundant parameter subject to $|q|^2=1$.
+
+Differential on $S^3$. For a smooth path $q(t)\in S^3$ and $r(t)=q(t)r_0q(t)^*$, differentiating $qq^*=1$ gives $q\dot q^*=-\dot qq^*=(\dot qq^*)^*$, so $\dot qq^*=(0,\mathbf{u})\in\operatorname{Im}\mathbb{H}$ is pure. Substituting $r_0=q^*rq$ into $\dot r=\dot qr_0q^*+qr_0\dot q^*$ yields
+
+$$
+\dot r=(\dot qq^*)r-r(\dot qq^*)=(0,\;2\mathbf{u}\times\mathbf{r}).
+$$
+
+Comparing with $\dot{\mathbf{r}}=\mathbf{\omega}_{\mathrm{s}}\times\mathbf{r}$ from [Infinitesimal Rotations and the Lie Algebra so(3)](#infinitesimal-rotations-and-the-lie-algebra-so-3) gives $2\mathbf{u}=\mathbf{\omega}_{\mathrm{s}}$. Writing $\omega_{\mathrm{s}}=(0,\mathbf{\omega}_{\mathrm{s}})$ and $\omega_{\mathrm{b}}=q^*\omega_{\mathrm{s}}q=(0,R(q)^\top\mathbf{\omega}_{\mathrm{s}})$, the lifted differential equation on $S^3$ is
+
+$$
+\boxed{\dot q=\frac12\omega_{\mathrm{s}}\,q=\frac12q\,\omega_{\mathrm{b}}}
+$$
+
+which is bilinear and nonsingular everywhere on $S^3$ and preserves $|q|^2=1$ automatically.
+
+## Hilbert's Fifth Problem
+
+A <span style="color: red;">Lie group</span> (such as $\mathrm{SO}(3)$ and $\mathrm{SU}(2) \cong S^3$ above, see [Infinitesimal Rotations and the Lie Algebra so(3)](#infinitesimal-rotations-and-the-lie-algebra-so-3)) is a group equipped with a smooth manifold structure making multiplication and inversion smooth (even real-analytic). Hilbert's fifth problem asks whether smoothness is redundant: must every locally Euclidean topological group — a topological group that is locally homeomorphic to $\mathbb{R}^n$ — automatically carry a unique compatible real-analytic Lie group structure?
+
+> [!THEOREM] Gleason (1952) and Montgomery–Zippin (1952)
+> Every locally Euclidean topological group $G$ is isomorphic (as a topological group) to a real Lie group. More generally, a locally compact topological group $G$ is a Lie group if and only if it has no small subgroups (NSS): there exists a neighborhood $U$ of the identity containing no nontrivial subgroup of $G$.
+
+Key steps and related structure theory:
+- Early special cases: Brouwer (1909–1910) proved dimensions $1$ and $2$; von Neumann (1933) solved compact groups using the Haar measure and Peter–Weyl theorem; Pontryagin (1934) solved locally compact abelian groups via Pontryagin duality.
+- General resolution (Gleason, Montgomery–Zippin, 1952; Yamabe, 1953): Gleason proved that every finite-dimensional locally compact group with NSS is a Lie group by constructing one-parameter subgroups and an approximate Lie algebra; Montgomery and Zippin showed every locally Euclidean group satisfies NSS. Yamabe strengthened this to the Gleason–Yamabe theorem: every connected locally compact group is a projective limit of Lie groups (approximable by Lie groups modulo arbitrarily small compact normal subgroups). Later, Goldbring (2010) resolved the local-group variant, and Tao (2014) gave a modern exposition linking Hilbert's fifth problem to approximate groups and additive combinatorics (Breuillard–Green–Tao).
+
+Status and open descendant: the group formulation is solved affirmatively (1952). However, Hilbert's broader transformation-group interpretation lives on in the <span style="color: red;">Hilbert–Smith conjecture</span>: if a locally compact group $G$ acts continuously and faithfully on a connected topological $n$-manifold, must $G$ be a Lie group? By Newman's theorem and Gleason–Yamabe, this reduces to ruling out any faithful continuous action of the $p$-adic integers $\mathbb{Z}_p$ on a connected $n$-manifold. It is proved for smooth/bi-Lipschitz actions (Repovš–Ščepin, 1997) and for all topological actions in dimensions $n \le 3$ (Pardon, 2013), and remains open in dimensions $n \ge 4$.
 
 # Appendix
 

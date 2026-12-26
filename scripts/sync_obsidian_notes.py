@@ -112,18 +112,18 @@ NOTE_TARGETS: Tuple[NoteTarget, ...] = (
     NoteTarget("cs", "Computer Science", "Computer Network", "computer_network.html", "Computer Science", "Computer Network.md"),
     NoteTarget("cs", "Computer Science", "Artificial Intelligence", "artificial_intelligence.html", "Computer Science", "Artificial Intelligence.md"),
     NoteTarget("cs", "Computer Science", "Parallel Computing", "Parallel_Computing.html", "Computer Science", "Parallel Computing.md"),
-    NoteTarget("geoscience", "Geoscience", "Astronomy", "astronomy.html", "Geophysics", "Astronomy.md"),
-    NoteTarget("geoscience", "Geoscience", "Geology", "geology.html", "Geophysics", "Geology.md"),
-    NoteTarget("geoscience", "Geoscience", "Geomagnetism and Geoelectricity", "geomagnetism_and_geoelectricity.html", "Geophysics", "Geomagnetism and Geoelectricity.md", ("Geomagnetism & Geoelectricity",)),
-    NoteTarget("geoscience", "Geoscience", "Seismology", "seismology.html", "Geophysics", "Seismology.md"),
-    NoteTarget("geoscience", "Geoscience", "The Gravity and The Tide of Earth", "The_Gravity_and_The_Tide_of_Earth.html", "Geophysics", "The Gravity and the Tide of Earth.md", ("The Gravity & the Tide of Earth",)),
+    NoteTarget("geoscience", "Geoscience", "Astronomy", "astronomy.html", "Geoscience", "Astronomy.md"),
+    NoteTarget("geoscience", "Geoscience", "Geology", "geology.html", "Geoscience", "Geology.md"),
+    NoteTarget("geoscience", "Geoscience", "Geomagnetism and Geoelectricity", "geomagnetism_and_geoelectricity.html", "Geoscience", "Geomagnetism and Geoelectricity.md", ("Geomagnetism & Geoelectricity",)),
+    NoteTarget("geoscience", "Geoscience", "Seismology", "seismology.html", "Geoscience", "Seismology.md"),
+    NoteTarget("geoscience", "Geoscience", "The Gravity and The Tide of Earth", "The_Gravity_and_The_Tide_of_Earth.html", "Geoscience", "The Gravity and the Tide of Earth.md", ("The Gravity & the Tide of Earth",)),
     NoteTarget(
-        "geoscience", "Geoscience", "Geodynamics", "geodynamics.html", "Geophysics", "Geodynamics.md",
+        "geoscience", "Geoscience", "Geodynamics", "geodynamics.html", "Geoscience", "Geodynamics.md",
         excerpt="Stress and strain in the lithosphere, heat transfer in the Earth, rheology, lithospheric flexure, surface deformation from buried sources, viscous mantle flow, and mantle convection...",
         tags=("Lithosphere", "Rheology", "Mantle Convection"),
     ),
     NoteTarget(
-        "geoscience", "Geoscience", "Remote Sensing", "remote-sensing.html", "Geophysics", "Remote Sensing.md",
+        "geoscience", "Geoscience", "Remote Sensing", "remote-sensing.html", "Geoscience", "Remote Sensing.md",
         excerpt="Radiometric quantities, thermal infrared and reflectance spectroscopy, radar and interferometry, neutron and gamma-ray spectroscopy, and how an instrument's footprint averages a mixed scene...",
         tags=("Thermal Infrared", "Radar", "Spectroscopy"),
     ),
@@ -564,6 +564,13 @@ def prepare_markdown(
     text = strip_frontmatter(read_text(vault_path))
     text = convert_obsidian_images(text, picture_index, used_images, missing_images, publisher)
     text = convert_wikilinks(text, target, link_map)
+    # Keep the labels of links to files on the author's machine.
+    local_path = r"(?:file://|/Volumes/|/Users/)"
+    text = re.sub(
+        rf"(?<!!)\[([^\]\n]+)\]\((?:<{local_path}[^>\n]+>|{local_path}[^)\s]+)\)",
+        r"\1",
+        text,
+    )
     return text.replace("\r\n", "\n").replace("\r", "\n")
 
 

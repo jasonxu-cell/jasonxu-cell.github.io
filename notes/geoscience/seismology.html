@@ -52,7 +52,7 @@
                     <span>Seismic Waves</span>
                     <span>Earth Interior</span>
                 </div>
-                <time datetime="2026-12-03">Dec 3, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -103,18 +103,82 @@
 <p><span class="obsidian-red">Seismic Moment </span> $$M_0=\mu \bar{D} A$$ where $\mu$ is the shear modulus, $\bar{D}$ is the average slip when it is broken, and $A$ is the area of the fracture surface</p>
 <p>Assume that $\sigma$ is the stress of the fracture surface, then $$\bar{\sigma}=\sigma/2$$ As a result, $$\Delta W\approx \bar{\sigma}\bar{D}A=\frac{\sigma}{2}\bar{D} A=\frac{\Delta\sigma M_0}{2\mu}$$ Estimate that, $$\Delta \sigma \approx 4 \times 10^6 Pa$$</p>
 <p>$$\mu \approx 4 \times 10^{10} Pa$$ Therefore, we can solve the Moment magnitude $$M_W=\frac{2}{3}(\lg \Delta W-4.8)=\frac{2}{3}(\lg \frac{\Delta\sigma M_0}{2\mu}-4.8)=\frac{2}{3}\lg M_0-6.07$$</p>
-<h2 id="transportation-of-the-seismic-wave-and-tectonics-of-the-earth-inside">Transportation of the Seismic Wave and Tectonics of the Earth Inside</h2>
-<p><img src="../attachments/Screenshot%202026-05-12%20at%2013.13.07-optimized.webp" alt="Screenshot 2026-05-12 at 13.13.07" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
-<p>In <a href="../physics/mechanism.html#p-wave-and-s-wave">P Wave and S Wave</a>, we have $$v_p=\sqrt{\frac{\kappa +4\mu/3}{\rho}}$$</p>
-<p>$$v_s=\sqrt{\frac{\mu}{\rho}}$$ <span class="obsidian-red">Seismic rays</span> travel along great circles.</p>
-<p><img src="../attachments/Screenshot%202026-05-12%20at%2013.18.13-optimized.webp" alt="Screenshot 2026-05-12 at 13.18.13" loading="lazy" decoding="async" style="width: min(100%, 438px);"></p>
-<p><img src="../attachments/Screenshot%202026-05-12%20at%2013.19.10-optimized.webp" alt="Screenshot 2026-05-12 at 13.19.10" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
-<p><a href="https://www.isc.ac.uk/standards/phases/" target="_blank" rel="noopener noreferrer">Seismic phase</a></p>
-<p>Scattering and finite-frequency effects</p>
+<h3 id="seismic-intensity">Seismic Intensity</h3>
+<p>Magnitude measures the size of the source and has one value per earthquake. <span class="obsidian-red">Seismic intensity</span> measures the strength of shaking at one place, judged from its effects on people, buildings and the ground, so one earthquake has many intensities. It is written in Roman numerals. The Modified Mercalli scale has twelve degrees:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Degree</th><th>Shaking</th><th>Typical effects</th></tr></thead><tbody><tr><td>I</td><td>Not felt</td><td>Recorded by instruments only</td></tr><tr><td>II–III</td><td>Weak</td><td>Felt indoors by a few people at rest, mostly on upper floors; hanging objects swing</td></tr><tr><td>IV</td><td>Light</td><td>Felt indoors by many; windows and dishes rattle</td></tr><tr><td>V</td><td>Moderate</td><td>Felt by nearly everyone; sleepers wake; unstable objects overturn</td></tr><tr><td>VI</td><td>Strong</td><td>Felt by all; furniture moves; plaster cracks</td></tr><tr><td>VII</td><td>Very strong</td><td>Hard to stand; damage slight in well-built structures, considerable in poor ones</td></tr><tr><td>VIII</td><td>Severe</td><td>Partial collapse of ordinary buildings; chimneys and walls fall</td></tr><tr><td>IX</td><td>Violent</td><td>Buildings shifted off foundations; ground cracks; underground pipes break</td></tr><tr><td>X</td><td>Extreme</td><td>Most masonry and frame structures destroyed; rails bent; landslides</td></tr><tr><td>XI–XII</td><td>Extreme</td><td>Few or no structures standing; ground surface visibly distorted</td></tr></tbody></table></div>
+<p>Intensity depends on magnitude, on distance from the fault, on focal depth and on local ground conditions. Soft sediments amplify shaking, and saturated sand may lose its strength altogether (liquefaction), so intensity on a filled basin can exceed that on nearby bedrock by two degrees. Lines joining points of equal intensity are isoseismals; the innermost one encloses the meizoseismal area and locates the epicentre of earthquakes that predate instruments. For shallow earthquakes the epicentral intensity $I_0$ and the magnitude are related roughly by $$M\approx\frac{2}{3}I_0+1.$$ Other scales in use are the European Macroseismic Scale and the Chinese scale, both with twelve degrees, and the Japanese scale, which runs from 0 to 7.</p>
+<h2 id="seismic-waves">Seismic Waves</h2>
+<p>The general properties of waves, their energy, reflection and interference, are in <a href="../physics/mechanism.html#mechanical-waves">Mechanical Waves</a>; this section derives the wave equations of elastic media. The following types of elastic waves commonly occur in the Earth. <img src="../attachments/Screenshot%202026-05-12%20at%2013.13.07-optimized.webp" alt="Screenshot 2026-05-12 at 13.13.07" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
+<p>For a specified vertical plane of propagation,</p>
+<ul>
+<li>SV wave: shear motion polarized within that plane, perpendicular to the propagation direction.</li>
+<li>SH wave: shear motion polarized horizontally, perpendicular to that plane.</li>
+</ul>
+<p><img src="../attachments/zlhfnzfZlawAjP7d0eO-7WWVyfdd68jUMMqJbwyt4JOr4fwAoGknFpdi85g7nveP6meAffdyEhkhcw0K0UGEdBQGVmSh65DhbhHus2hdlfsyqjaxC7Vx-DIZDWcP5aAdn29GmAQ6kATePI_md_nTiNCSGv72XzBzDsQ4R079azHHjki9MrN_dEyog8XtWI52.jpeg" alt="zlhfnzfZlawAjP7d0eO-7WWVyfdd68jUMMqJbwyt4JOr4fwAoGknFpdi85g7nveP6meAffdyEhkhcw0K0UGEdBQGVmSh65DhbhHus2hdlfsyqjaxC7Vx-DIZDWcP5aAdn29GmAQ6kATePI_md_nTiNCSGv72XzBzDsQ4R079azHHjki9MrN_dEyog8XtWI52" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
+<h3 id="p-wave-and-s-wave">P Wave and S Wave</h3>
+<p>Consider the Lamé–Navier Equations $$\rho\ddot{\mathbf{u}}=(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u}+\mathbf{f}$$ In an unbounded homogeneous isotropic solid with $\mathbf{f}=0$, assume sufficient smoothness and suitable decay at infinity for the Helmholtz decomposition</p>
+<p>$$\mathbf{u}=\mathbf{u}_p+\mathbf{u}_s=\nabla \varphi+\nabla \times \mathbf{\Psi},\nabla \cdot \mathbf{\Psi}=0$$ $$\rho\frac{\partial^2\nabla \varphi}{\partial t^2}+\rho\frac{\partial^2 \nabla \times \mathbf{\Psi}}{\partial t^2}= (\lambda+2\mu)\nabla(\nabla^2\varphi)-\mu \nabla\times\nabla\times\nabla \times \mathbf{\Psi},\nabla \cdot \mathbf{\Psi}=0$$ Because $$\nabla\times\nabla\times\nabla \times \mathbf{\Psi}=\nabla(\nabla \cdot \nabla \times \mathbf{\Psi}) -\nabla^2(\nabla \times \mathbf{\Psi}) = -\nabla \times (\nabla^2 \mathbf{\Psi})$$ We have $$\rho\frac{\partial^2\nabla \varphi}{\partial t^2}+\rho\frac{\partial^2 \nabla \times \mathbf{\Psi}}{\partial t^2}= (\lambda+2\mu)\nabla(\nabla^2\varphi)+\mu \nabla \times (\nabla^2 \mathbf{\Psi}),\nabla \cdot \mathbf{\Psi}=0$$</p>
+<p>$$\nabla(\rho\frac{\partial^2 \varphi}{\partial t^2}-(\lambda+2\mu)\nabla^2\varphi)+\nabla \times (\rho\frac{\partial^2 \mathbf{\Psi}}{\partial t^2}-\mu\nabla^2 \mathbf{\Psi})=0,\nabla \cdot \mathbf{\Psi}=0$$ For the propagating P and S components, the potentials may be chosen to satisfy $$\begin{cases} \rho\dfrac{\partial^2\varphi}{\partial t^2}=(\lambda+2\mu)\nabla^2\varphi,\\ \rho\dfrac{\partial^2\mathbf{\Psi}}{\partial t^2}=\mu\nabla^2\mathbf{\Psi},\\ \nabla\cdot\mathbf{\Psi}=0. \end{cases}$$ The potentials are not unique; gauge terms that leave $\nabla\varphi+\nabla\times\mathbf{\Psi}$ unchanged have no effect on the displacement.</p>
+<p>As a result, the P and S wave speeds are $$\left\{\begin{matrix} \alpha=\sqrt{\frac{\lambda+2\mu}{\rho}}\\ \beta=\sqrt{\frac{\mu}{\rho}} \end{matrix}\right.$$ $$\frac{\alpha}{\beta}=\sqrt{\frac{\lambda+2\mu}{\mu}}=\sqrt{\frac{2(1-\nu)}{1-2\nu}}$$</p>
+<h3 id="rayleigh-surface-waves">Rayleigh Surface Waves</h3>
+<p>Rayleigh waves couple P and SV motion near a traction-free surface. Consider a homogeneous, isotropic, lossless, mechanically stable half-space $z\ge0$, with $z$ increasing into the solid, $\rho&gt;0$, $\mu&gt;0$, and $K=\lambda+2\mu/3&gt;0$. Propagation is along $x$. Introduce scalar displacement potentials: $$u=\frac{\partial\phi}{\partial x}-\frac{\partial\psi}{\partial z},\qquad w=\frac{\partial\phi}{\partial z}+\frac{\partial\psi}{\partial x}$$ Then we can find that $$\mathbf{u}=(u,0,w)=\nabla \phi+\nabla \times (\psi\hat{e}_y)$$ Consider the Lamé–Navier Equations $$\rho\ddot{\mathbf{u}}=(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u}+\mathbf{f}$$ With $\mathbf{f}=0$, the equation in the interior of the half-space gives $$\rho\ddot{\mathbf{u}}=\rho\nabla \ddot\phi+\rho\nabla \times (\ddot\psi\hat{e}_y)$$ $$(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})=(\lambda+\mu)\nabla(\nabla\cdot(\nabla \phi+\nabla \times (\psi\hat{e}_y)))=(\lambda+\mu)\nabla(\nabla^2 \phi)$$ $$\mu\nabla^2\mathbf{u}=\mu\nabla^2(\nabla \phi+\nabla \times (\psi\hat{e}_y))=\mu\nabla( \nabla^2\phi)+\mu\nabla \times (( \nabla^2\psi)\hat{e}_y)$$</p>
+<p>As a result, $$\rho\nabla \ddot\phi+\rho\nabla \times (\ddot\psi\hat{e}_y)=(\lambda+2\mu)\nabla(\nabla^2 \phi)+\mu\nabla \times (( \nabla^2\psi)\hat{e}_y)$$ Choose potentials that separately satisfy the longitudinal and transverse wave equations. Then the gradient and curl parts satisfy $$\left\{\begin{matrix} \rho\nabla \ddot\phi=(\lambda+2\mu)\nabla(\nabla^2 \phi)\\ \rho\nabla \times (\ddot\psi\hat{e}_y)=\mu\nabla \times (( \nabla^2\psi)\hat{e}_y) \end{matrix}\right.$$ $$\left\{\begin{matrix} \rho\ddot\phi=(\lambda+2\mu)\nabla^2 \phi\\ \rho\ddot\psi=\mu \nabla^2\psi \end{matrix}\right.$$</p>
+<p>Let $c_R$ denote the Rayleigh-wave phase velocity and take $k&gt;0$.</p>
+<p>To obtain a mode that decays with depth, take $$ \left\{\begin{matrix} \phi = A e^{-pz}e^{i(kx-\omega t)}\\ \psi = B e^{-qz}e^{i(kx-\omega t)} \end{matrix}\right. $$ Here $p,q&gt;0$ ensure decay into the solid, requiring $0&lt;c_R&lt;\beta&lt;\alpha$. The physical displacement is the real part of the complex expression, with $\omega&gt;0$.</p>
+<p>We can find that $$c_R=\frac{\omega}{k}$$ $$\left\{\begin{matrix} p=k\sqrt{1-\frac{c_R^2}{\alpha^2}}\\ q=k\sqrt{1-\frac{c_R^2}{\beta^2}} \end{matrix}\right.$$ Substitute the potential function $$ \left\{\begin{matrix} u_x = (ikAe^{-pz}+qBe^{-qz})e^{i(kx-\omega t)}\\ u_z = (-pAe^{-pz}+ikBe^{-qz})e^{i(kx-\omega t)} \end{matrix}\right. $$ Because the surface $z=0$ is free, we can find that $$ \left\{\begin{matrix} \sigma_{xz} = \mu(\frac{\partial u_x}{\partial z}+\frac{\partial u_z}{\partial x})=0\\ \sigma_{zz} = \lambda(\frac{\partial u_x}{\partial x}+\frac{\partial u_z}{\partial z})+2\mu\frac{\partial u_z}{\partial z}=0 \end{matrix}\right. $$</p>
+<p>Substitution into the surface-traction conditions, followed by removal of common factors, gives $$ \begin{pmatrix} 2ikp &amp; k^2+q^2\\ k^2+q^2 &amp; -2ikq \end{pmatrix} \begin{pmatrix} A\\ B \end{pmatrix} =0. $$ For non-zero solutions $A, B$ to exist, it is necessary that $$ \det\begin{pmatrix} 2ikp &amp; k^2+q^2\\ k^2+q^2 &amp; -2ikq \end{pmatrix}=0 $$ $$(k^2+q^2)^2=4k^2pq$$ Define $$\xi=\frac{c_R}{\beta},\qquad\kappa=\frac{\beta^2}{\alpha^2}=\frac{1-2\nu}{2(1-\nu)}$$ Then $$\left\{\begin{matrix} \frac{p}{k}=\sqrt{1-\kappa\xi^2}\\ \frac{q}{k}=\sqrt{1-\xi^2} \end{matrix}\right.$$ As a result, the Rayleigh equation is $$(2-\xi^2)^2=4\sqrt{1-\xi^2}\sqrt{1-\kappa\xi^2}$$ The physical surface-wave root satisfies $0&lt;\xi&lt;1$; the zero root gives a vanishing displacement for this potential ansatz. With constant $\alpha$ and $\beta$, this equation gives a frequency-independent $c_R$: Rayleigh waves in this homogeneous half-space model are nondispersive.</p>
+<h3 id="love-surface-waves">Love Surface Waves</h3>
+<p>Love waves are SH waves trapped by a layered structure. Classical Love waves do not exist in a homogeneous isotropic half-space. Consider a homogeneous low-velocity layer $0\le z\le H$ over a homogeneous high-velocity half-space $z\ge H$, with a traction-free surface at $z=0$ and a perfectly bonded interface at $z=H$. The shear-wave speeds satisfy $$\beta_j=\sqrt{\frac{\mu_j}{\rho_j}},\qquad \rho_j&gt;0,\quad\mu_j&gt;0,\quad j=1,2,\qquad\beta_1&lt;\beta_2.$$ Here $\mathbf{u}=(0,v,0)$, and the equations below hold in each medium with its corresponding $\rho_j$, $\mu_j$, and $\beta_j$. Thus $$ \rho\frac{\partial^2v}{\partial t^2} = \mu \left( \frac{\partial^2v}{\partial x^2} + \frac{\partial^2v}{\partial z^2} \right) $$ $$v_{tt}=\beta^2(v_{xx}+v_{zz})$$</p>
+<p>Seek a solution of the form $$v(x,z,t)=V(z)e^{i(kx-\omega t)}$$ and define the Love-wave phase velocity by $$c_L=\frac{\omega}{k}$$ Then $$V&#039;&#039; + k^2 \left( \frac{c_L^2}{\beta^2}-1 \right)V =0$$</p>
+<p>For a trapped Love wave, the phase velocity must satisfy $$\beta_1&lt;c_L&lt;\beta_2$$ For the upper layer, define $$s=k\sqrt{\frac{c_L^2}{\beta_1^2}-1}&gt;0,\qquad k&gt;0.$$ Then $$ V_1=C\cos(sz)+D_1\sin(sz). $$ At the free surface $z=0$, the surface shear stress $\sigma_{yz}$ must vanish: $$\sigma_{yz}=\mu_1\frac{\partial v}{\partial z}=0$$ Thus $D_1=0$, yielding $$ V_1=C\cos(sz) $$</p>
+<p>For the lower layer, the field must decay with depth; therefore, we define $$r=\sqrt{ k^2-\frac{\omega^2}{\beta_2^2} }=k\sqrt{1-\frac{c_L^2}{\beta_2^2}} $$ If the interface is at $z=H$, we set $$ V_2=De^{-r(z-H)} $$ Then we have displacement continuity and continuity of shear stress: $$V_1(H)=V_2(H),\qquad\mu_1V_1&#039;(H)=\mu_2V_2&#039;(H)$$ As a result, we can get $$D=C\cos(sH),$$ and the Love-wave dispersion equation: $$ \boxed{ \tan\left[ kH \sqrt{\frac{c_L^2}{\beta_1^2}-1} \right] = \frac{ \mu_2 \sqrt{1-\frac{c_L^2}{\beta_2^2}} }{ \mu_1 \sqrt{\frac{c_L^2}{\beta_1^2}-1} } } $$</p>
+<p>For each mode, $c_L$ depends on $kH$, so this layered Love-wave model is dispersive. The integer branch of the tangent relation distinguishes the fundamental and higher modes; the inequalities on $c_L$ alone do not determine a mode.</p>
+<h3 id="reflection-and-refraction-of-sh-waves">Reflection and Refraction of SH Waves</h3>
+<p>Two homogeneous isotropic half-spaces are welded along the plane $z=0$. Medium 1, with $\rho_1$, $\mu_1$, $\beta_1$, occupies $z&lt;0$ and medium 2 occupies $z&gt;0$. A plane SH wave of unit amplitude arrives from medium 1, travelling in the $xz$ plane at the angle $j_1$ to the normal. The displacement is $\mathbf{u}=(0,v,0)$ with $v$ independent of $y$, and $v_{tt}=\beta^2(v_{xx}+v_{zz})$ in each medium, as in <a href="#love-surface-waves">Love Surface Waves</a>. Such a motion has $\nabla\cdot\mathbf{u}=0$ and $\sigma_{xz}=\sigma_{zz}=0$, so it exerts on the interface only the traction $\sigma_{yz}=\mu\,\partial v/\partial z$ and cannot excite P or SV motion. Only SH waves are reflected and transmitted: $$v_1=\big(e^{i\eta_1z}+R\,e^{-i\eta_1z}\big)e^{i(kx-\omega t)},\qquad v_2=T\,e^{i\eta_2z}\,e^{i(kx-\omega t)}.$$ The conditions at $z=0$ hold for all $x$ and $t$, so the three waves have the same $\omega$ and the same horizontal wavenumber $k$. With $j_2$ the angle of the transmitted wave, $$\frac k\omega=\frac{\sin j_1}{\beta_1}=\frac{\sin j_2}{\beta_2},\qquad\eta_1=\sqrt{\frac{\omega^2}{\beta_1^2}-k^2}=\frac{\omega}{\beta_1}\cos j_1,\qquad\eta_2=\frac{\omega}{\beta_2}\cos j_2.$$ The reflected wave leaves at the angle of incidence, and the transmitted wave obeys the law of refraction of <a href="../physics/mechanism.html#reflection-and-transmission">Reflection and Transmission</a>. The common value $k/\omega$ is the <span class="obsidian-red">ray parameter</span>, the reciprocal of the speed at which the wave pattern sweeps along the interface.</p>
+<p>At a welded interface the displacement and the traction are continuous: $$1+R=T,\qquad\mu_1\eta_1(1-R)=\mu_2\eta_2T.$$ Since $\mu\eta=\omega\,\rho\beta\cos j$, $$\boxed{R=\frac{\rho_1\beta_1\cos j_1-\rho_2\beta_2\cos j_2}{\rho_1\beta_1\cos j_1+\rho_2\beta_2\cos j_2},\qquad T=\frac{2\rho_1\beta_1\cos j_1}{\rho_1\beta_1\cos j_1+\rho_2\beta_2\cos j_2}}$$ These are the coefficients $r$ and $t$ of <a href="../physics/mechanism.html#reflection-and-transmission">Reflection and Transmission</a> with the impedance $Z=\rho\beta\cos j$; at normal incidence $Z=\rho\beta$. The intensity of <a href="../physics/mechanism.html#energy-and-intensity">Energy and Intensity</a> is $\frac12\rho\beta\,\omega^2|v|^2$ along the ray, and a beam meets unit area of the interface with the factor $\cos j$, so the conservation of energy reads $$\rho_1\beta_1\cos j_1\big(1-R^2\big)=\rho_2\beta_2\cos j_2\,T^2,$$ which the coefficients satisfy identically.</p>
+<ul>
+<li>Free surface, $\mu_2=0$: $R=1$ at every angle. The wave is reflected without change of phase and the displacement at the surface is twice that of the incident wave.</li>
+<li>Rigid boundary, $\mu_2\to\infty$: $R=-1$.</li>
+<li>No reflection occurs at the angle where $\rho_1\beta_1\cos j_1=\rho_2\beta_2\cos j_2$, if there is one.</li>
+</ul>
+<p>If $\beta_2&gt;\beta_1$ the transmitted ray is bent away from the normal and reaches $j_2=90^\circ$ at the <span class="obsidian-red">critical angle</span> $$\sin j_c=\frac{\beta_1}{\beta_2}.$$ For $j_1&gt;j_c$ no real $j_2$ exists and $\eta_2=ir$ with $r=\sqrt{k^2-\omega^2/\beta_2^2}&gt;0$. The field in medium 2 is $T\,e^{-rz}e^{i(kx-\omega t)}$: it runs along the interface, decays away from it and carries no mean energy across. The reflection coefficient becomes $$R=\frac{\mu_1\eta_1-i\mu_2r}{\mu_1\eta_1+i\mu_2r}=e^{-2i\chi},\qquad\tan\chi=\frac{\mu_2r}{\mu_1\eta_1},$$ of unit modulus. The reflection is total, with a change of phase that depends on the angle.</p>
+<p>This explains the Love wave. In a layer $0\le z\le H$ over a faster half-space, an SH wave beyond the critical angle is reflected totally at the bottom, with the phase $-2\chi$, and at the free surface, with no change of phase. It is trapped, and it reinforces itself if the phase gained in one passage down and up is a multiple of $2\pi$: $$2\eta_1H-2\chi=2n\pi\quad\Longrightarrow\quad\tan(\eta_1H)=\frac{\mu_2r}{\mu_1\eta_1}.$$ This is the dispersion equation of <a href="#love-surface-waves">Love Surface Waves</a>, where $\eta_1$ is called $s$, and $n$ numbers the modes.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A sediment with $\rho_1=2400$ kg/m³, $\beta_1=1.6$ km/s lies on rock with $\rho_2=2700$ kg/m³, $\beta_2=2.6$ km/s. For an SH wave arriving at the interface from the sediment at normal incidence $R=-0.29$, and $8.6\%$ of the energy is reflected. As the angle increases the reflection weakens and vanishes at $j_1=33.2^\circ$; at the critical angle $j_c=38.0^\circ$ it becomes total and remains so.</p></div></div>
+<h3 id="reflection-and-refraction-of-sv-p-waves">Reflection and Refraction of SV, P Waves</h3>
+<p>P and SV motions both lie in the plane of propagation, and at a boundary they are coupled: neither alone can satisfy the boundary conditions. An incident P wave gives rise to reflected and transmitted waves of both kinds, and so does an incident SV wave. This is <span class="obsidian-red">mode conversion</span>.</p>
+<p>Use the potentials of <a href="#rayleigh-surface-waves">Rayleigh Surface Waves</a>, $u=\phi_x-\psi_z$ and $w=\phi_z+\psi_x$, where $\phi$ obeys the wave equation with speed $\alpha$ and $\psi$ with speed $\beta$. All the waves at a boundary share $\omega$ and $k$, so with $i$ the angle of a P ray to the normal and $j$ that of an S ray, the ray parameter is the same for every wave in every medium: $$\boxed{\frac k\omega=\frac{\sin i_1}{\alpha_1}=\frac{\sin j_1}{\beta_1}=\frac{\sin i_2}{\alpha_2}=\frac{\sin j_2}{\beta_2}}$$ In one medium $\beta&lt;\alpha$ gives $j&lt;i$: the S ray is the steeper. The vertical wavenumbers are $$\eta_\alpha=\sqrt{\frac{\omega^2}{\alpha^2}-k^2}=\frac\omega\alpha\cos i,\qquad\eta_\beta=\sqrt{\frac{\omega^2}{\beta^2}-k^2}=\frac\omega\beta\cos j.$$ From Hooke&#039;s law the tractions on a plane $z=\text{const}$ are $$\sigma_{xz}=\mu\big(2\phi_{xz}+\psi_{xx}-\psi_{zz}\big),\qquad\sigma_{zz}=\lambda\nabla^2\phi+2\mu\big(\phi_{zz}+\psi_{xz}\big).$$ For plane waves $\nabla^2\phi=-\dfrac{\omega^2}{\alpha^2}\phi$ and $\phi_{zz}=-\eta_\alpha^2\phi$, and with $\lambda+2\mu=\rho\alpha^2$, $\mu=\rho\beta^2$, $$\lambda\nabla^2\phi+2\mu\phi_{zz}=-\mu\gamma\,\phi,\qquad\psi_{xx}-\psi_{zz}=\gamma\,\psi,\qquad\gamma=\frac{\omega^2}{\beta^2}-2k^2=\frac{\omega^2}{\beta^2}\cos2j.$$</p>
+<p>Reflection at a free surface. Let the solid occupy $z\ge0$ with the free surface at $z=0$, and let a P wave come up from below. The factor $e^{i(kx-\omega t)}$ is omitted: $$\phi=A_0e^{-i\eta_\alpha z}+A_1e^{i\eta_\alpha z},\qquad\psi=B_1e^{i\eta_\beta z}.$$ The conditions $\sigma_{xz}=0$ and $\sigma_{zz}=0$ at $z=0$ are $$2k\eta_\alpha(A_0-A_1)+\gamma B_1=0,\qquad\gamma(A_0+A_1)+2k\eta_\beta B_1=0.$$ Solving, and dividing through by $\omega^4/\beta^4$ with $\kappa=\beta^2/\alpha^2$, $$\boxed{R_{PP}=\frac{A_1}{A_0}=\frac{\kappa\sin2i\sin2j-\cos^22j}{\kappa\sin2i\sin2j+\cos^22j},\qquad R_{PS}=\frac{B_1}{A_0}=\frac{-2\kappa\sin2i\cos2j}{\kappa\sin2i\sin2j+\cos^22j}}$$ These are ratios of potentials. The displacement amplitudes of a P and an SV wave are $\dfrac\omega\alpha|A|$ and $\dfrac\omega\beta|B|$, so the SV displacement is $\dfrac\alpha\beta|R_{PS}|$ times that of the incident P wave. The mean energy carried across unit area of a plane $z=\text{const}$ is $\frac12\rho\omega^3\eta_\alpha|A|^2$ for a P wave and $\frac12\rho\omega^3\eta_\beta|B|^2$ for an SV wave, and the coefficients satisfy $$R_{PP}^2+\frac{\tan i}{\tan j}\,R_{PS}^2=1.$$</p>
+<ul>
+<li>Normal incidence: $R_{PS}=0$ and $R_{PP}=-1$. The displacement $w=\phi_z$ of the reflected wave has the sign of the incident one, so the motion of the surface is doubled.</li>
+<li>Grazing incidence, $i\to90^\circ$: again $R_{PP}\to-1$ and $R_{PS}\to0$.</li>
+<li>$R_{PP}=0$ where $\kappa\sin2i\sin2j=\cos^22j$: the P wave is converted completely into SV. For $\nu=\frac14$, where $\alpha/\beta=\sqrt3$, this happens at $i=60^\circ$ and at $i=77.2^\circ$.</li>
+</ul>
+<p>For an incident SV wave, $\psi=B_0e^{-i\eta_\beta z}+B_1e^{i\eta_\beta z}$ and $\phi=A_1e^{i\eta_\alpha z}$, the same steps give $$R_{SS}=\frac{B_1}{B_0}=R_{PP},\qquad R_{SP}=\frac{A_1}{B_0}=\frac{\sin4j}{\kappa\sin2i\sin2j+\cos^22j}.$$ The reflected P ray is the flatter and reaches $i=90^\circ$ at the critical angle $\sin j_c=\dfrac\beta\alpha$, which is $35.3^\circ$ for $\nu=\frac14$. Beyond it $\eta_\alpha=ip$ with $p=\sqrt{k^2-\omega^2/\alpha^2}$: the P motion is confined to the surface as $e^{-pz}$, $|R_{SS}|=1$, and the SV wave is reflected totally with a change of phase. At $j=45^\circ$, $\gamma=0$ and the SV wave is reflected as SV alone.</p>
+<p>The denominator $4k^2\eta_\alpha\eta_\beta+\gamma^2$ of the coefficients has no zero for real angles. If both waves are confined to the surface, $\eta_\alpha=ip$ and $\eta_\beta=iq$, then $\gamma=-(k^2+q^2)$ and the denominator vanishes when $$(k^2+q^2)^2=4k^2pq,$$ the equation of <a href="#rayleigh-surface-waves">Rayleigh Surface Waves</a>. The Rayleigh wave is a pair of reflected waves that exists with no incident wave.</p>
+<p>Reflection and refraction at a welded interface. Let medium 1 occupy $z&lt;0$ and medium 2 occupy $z&gt;0$, and let a P wave arrive from medium 1: $$\phi_1=A_0e^{i\eta_{\alpha1}z}+A_1e^{-i\eta_{\alpha1}z},\quad\psi_1=B_1e^{-i\eta_{\beta1}z},\qquad\phi_2=A_2e^{i\eta_{\alpha2}z},\quad\psi_2=B_2e^{i\eta_{\beta2}z}.$$ Continuity of $u$, $w$, $\sigma_{zz}$ and $\sigma_{xz}$ at $z=0$ gives four linear equations for the four unknown amplitudes, the <span class="obsidian-red">Zoeppritz equations</span> $$\begin{pmatrix}k&amp;\eta_{\beta1}&amp;-k&amp;\eta_{\beta2}\\-\eta_{\alpha1}&amp;k&amp;-\eta_{\alpha2}&amp;-k\\-\mu_1\gamma_1&amp;2\mu_1k\eta_{\beta1}&amp;\mu_2\gamma_2&amp;2\mu_2k\eta_{\beta2}\\2\mu_1k\eta_{\alpha1}&amp;\mu_1\gamma_1&amp;2\mu_2k\eta_{\alpha2}&amp;-\mu_2\gamma_2\end{pmatrix}\begin{pmatrix}A_1\\B_1\\A_2\\B_2\end{pmatrix}=A_0\begin{pmatrix}-k\\-\eta_{\alpha1}\\\mu_1\gamma_1\\2\mu_1k\eta_{\alpha1}\end{pmatrix}.$$ The solution is a function of the ray parameter and of the densities and speeds of the two media; it is evaluated numerically. The energy carried to the interface is shared among the four waves: $$\rho_1\eta_{\alpha1}\big(|A_0|^2-|A_1|^2\big)=\rho_1\eta_{\beta1}|B_1|^2+\rho_2\operatorname{Re}(\eta_{\alpha2})\,|A_2|^2+\rho_2\operatorname{Re}(\eta_{\beta2})\,|B_2|^2.$$</p>
+<ul>
+<li>Normal incidence, $k=0$: the first and last equations give $B_1=B_2=0$, so there is no conversion, and the other two, with $\mu\gamma=\rho\omega^2$, give $\dfrac{A_1}{A_0}=\dfrac{Z_2-Z_1}{Z_2+Z_1}$ with $Z=\rho\alpha$. The ratio of the displacements has the opposite sign and is the coefficient $r$ of <a href="../physics/mechanism.html#reflection-and-transmission">Reflection and Transmission</a>.</li>
+<li>If $\alpha_2&gt;\alpha_1$ the transmitted P wave disappears beyond the critical angle $\sin i_c=\dfrac{\alpha_1}{\alpha_2}$, and if $\beta_2&gt;\alpha_1$ the transmitted SV wave disappears beyond $\sin i=\dfrac{\alpha_1}{\beta_2}$. The corresponding $\eta$ is then imaginary and that wave carries no energy away from the interface.</li>
+<li>At the critical angle the transmitted P wave runs along the interface with the speed $\alpha_2$ and sends energy back into medium 1 along rays at the angle $i_c$. This is the head wave. At large distances it arrives before the direct wave, which is the basis of seismic refraction surveys.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For the media of the SH example, with $\alpha_1=3.0$ km/s and $\alpha_2=4.5$ km/s, a P wave arrives from medium 1. The fractions of the incident energy carried by the four waves are</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>$i_1$</th><th>Reflected P</th><th>Reflected SV</th><th>Transmitted P</th><th>Transmitted SV</th></tr></thead><tbody><tr><td>$0^\circ$</td><td>$6.5\%$</td><td>$0$</td><td>$93.5\%$</td><td>$0$</td></tr><tr><td>$30^\circ$</td><td>$3.1\%$</td><td>$2.7\%$</td><td>$87.3\%$</td><td>$6.9\%$</td></tr><tr><td>$60^\circ$</td><td>$53.2\%$</td><td>$23.2\%$</td><td>$0$</td><td>$23.6\%$</td></tr></tbody></table></div>
+<p>At $30^\circ$ the other rays are at $j_1=15.5^\circ$, $i_2=48.6^\circ$ and $j_2=25.7^\circ$. The critical angle is $i_c=41.8^\circ$; at $60^\circ$ there is no transmitted P wave, and nearly half of the energy has been converted into SV.</p></div></div>
 <h2 id="physical-property-and-chemical-composition-of-the-earth-inside">Physical Property and Chemical Composition of the Earth Inside</h2>
 <p>crust-mantle boundary / <span class="obsidian-red">Moho boundary</span> (Andrija Mohorovičić) <img src="../attachments/Screenshot%202026-05-12%20at%2013.29.03-optimized.webp" alt="Screenshot 2026-05-12 at 13.29.03" loading="lazy" decoding="async" style="width: min(100%, 450px);"> mantle-core boundary / <span class="obsidian-red">Gutenberg boundary</span> (Beno Gutenberg) <img src="../attachments/Screenshot%202026-05-12%20at%2013.30.20-optimized.webp" alt="Screenshot 2026-05-12 at 13.30.20" loading="lazy" decoding="async" style="width: min(100%, 343px);"></p>
 <p><img src="../attachments/Screenshot%202026-05-11%20at%2022.08.55-optimized.webp" alt="Screenshot 2026-05-11 at 22.08.55" loading="lazy" decoding="async" style="width: min(100%, 450px);"></p>
 <p>Seismic Discontinuities <img src="../attachments/Screenshot%202026-05-27%20at%2022.54.52-optimized.webp" alt="Screenshot 2026-05-27 at 22.54.52" loading="lazy" decoding="async" style="width: min(100%, 450px);">(Deuss &amp; Woodhouse, 2002)</p>
+<h3 id="layered-structure-and-shadow-zones">Layered Structure and Shadow Zones</h3>
+<p>Two classifications of the interior are in use. By composition the Earth is divided into crust, mantle and core; by mechanical behaviour into lithosphere, asthenosphere, mesosphere, outer core and inner core.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Layer</th><th>Depth (km)</th><th>State and composition</th><th>$V_P$ (km/s)</th><th>$V_S$ (km/s)</th></tr></thead><tbody><tr><td>Crust</td><td>$0$–$7$ (oceanic), $0$–$35$ (continental, up to $70$)</td><td>Solid; basaltic or granitic</td><td>$6$–$7$</td><td>$3.5$–$4$</td></tr><tr><td>Upper mantle</td><td>Moho–$410$</td><td>Solid peridotite; includes the low-velocity zone at about $100$–$250$ km</td><td>$8.0$–$9.0$</td><td>$4.4$–$4.8$</td></tr><tr><td>Transition zone</td><td>$410$–$660$</td><td>Solid; high-pressure forms of olivine</td><td>$9.1$–$10.3$</td><td>$4.9$–$5.6$</td></tr><tr><td>Lower mantle</td><td>$660$–$2891$</td><td>Solid; bridgmanite and ferropericlase</td><td>$10.8$–$13.7$</td><td>$5.9$–$7.3$</td></tr><tr><td>Outer core</td><td>$2891$–$5150$</td><td>Liquid iron–nickel with light elements</td><td>$8.1$–$10.4$</td><td>$0$</td></tr><tr><td>Inner core</td><td>$5150$–$6371$</td><td>Solid iron–nickel</td><td>$11.0$–$11.3$</td><td>$3.5$–$3.7$</td></tr></tbody></table></div>
+<p>The <span class="obsidian-red">lithosphere</span> is the cold, rigid outer shell, made of the crust and the uppermost mantle, about $100$ km thick on average and forming the plates. Beneath it the <span class="obsidian-red">asthenosphere</span> is solid but close to its melting point and flows on geological time scales; its top coincides with the low-velocity zone.</p>
+<p>Evidence for a liquid outer core comes from two <span class="obsidian-red">shadow zones</span>:</p>
+<ul>
+<li>S-wave shadow zone: direct S waves are not recorded beyond an angular distance of about $104°$ from the epicentre. Shear waves do not propagate through a fluid, so the outer core is liquid (Oldham 1906, Gutenberg 1913).</li>
+<li>P-wave shadow zone: direct P waves are missing between about $104°$ and $140°$. At the core–mantle boundary $V_P$ drops from $13.7$ to $8.1$ km/s, so rays entering the core are refracted toward the normal and emerge beyond $140°$.</li>
+<li>Weak P arrivals inside the P-wave shadow zone are reflections from, and refractions through, a faster inner core (Lehmann 1936). Its solidity was confirmed later from normal modes and from the phase PKJKP, which crosses the inner core as an S wave.</li>
+</ul>
+<p>The angle $104°$ follows from geometry: the ray that just grazes the core at radius $r_c=3480$ km in a constant-velocity mantle would emerge at $2\arccos(r_c/R)=2\arccos(3480/6371)=114°$, and the upward curvature of real rays, caused by velocity increasing with depth, shortens this to $104°$.</p>
 <h2 id="earthquake-location-ray-tracing-and-tomography">Earthquake Location, Ray Tracing, and Tomography</h2>
 <p>Everything inferred from an earthquake recording rests on a model of how the waves travelled from the source to the stations. Travel times give the location, the direction in which each ray leaves the source gives the focal mechanism, and the misfit of the predicted travel times gives the velocity structure.</p>
 <h3 id="ray-parameter-and-snell-s-law">Ray Parameter and Snell&#039;s Law</h3>
@@ -149,6 +213,8 @@
 </ul>
 <p>The <span class="obsidian-red">fast marching method</span> (FMM) is the standard eikonal solver. It advances a narrow band of trial nodes outward from the source, always accepting the trial node with the smallest travel time, exactly as <a href="../cs/data_structure_and_algorithm.html#dijkstra-algorithm">Dijkstra Algorithm</a> accepts the closest vertex. Causality makes this valid: the travel time at a node depends only on neighbours with smaller travel times. Each trial value is computed from an upwind difference approximation of the eikonal equation; in two dimensions with grid spacing $\Delta$, $$\max\left(\frac{T-T_x}{\Delta},0\right)^2+\max\left(\frac{T-T_z}{\Delta},0\right)^2=u^2,$$ where $T_x$ and $T_z$ are the smaller of the two neighbouring values in each direction. If both neighbours contribute, this is a quadratic equation, $$T=\frac{T_x+T_z+\sqrt{2u^2\Delta^2-(T_x-T_z)^2}}{2}.$$ With a heap for the narrow band the cost is $O(N\log N)$ for $N$ nodes. FMM is unconditionally stable and always returns the first arrival, including diffracted and head waves. Its error is first order in $\Delta$ and is largest near the source, where the wavefront curvature is high, so the source neighbourhood is usually refined. Because takeoff angles depend on $\nabla T$ at the source, they converge more slowly than the travel times, and convergence under grid refinement has to be checked on the angles, or on the quantities derived from them, and not on the travel times alone.</p>
 <h3 id="earthquake-location">Earthquake Location</h3>
+<p>The simplest location uses the <span class="obsidian-red">S–P time</span> at three stations. For straight rays in a uniform medium, a station at distance $d$ records $t_S-t_P=d/V_S-d/V_P$, so $$\boxed{d=\frac{V_PV_S}{V_P-V_S}(t_S-t_P).}$$ With crustal values $V_P=6.0$ km/s and $V_S=3.5$ km/s the factor is $8.4$ km/s: each second of S–P time corresponds to about $8$ km. The origin time is not needed, since it cancels in the difference. A circle of radius $d$ is drawn around each station; three circles meet at the epicentre, and if they overlap in a small triangle instead of a point, the focus has a depth, or the velocities are wrong. At regional and teleseismic distances the rays are curved and $d$ is read from a travel-time curve of $t_S-t_P$ against distance.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Three stations record S–P times of $12.0$ s, $18.5$ s and $25.0$ s. With the factor $8.4$ km/s the distances are $101$ km, $155$ km and $210$ km. At the first station the P wave arrived at 08:15:42.0; its travel time is $101/6.0=16.8$ s, so the origin time is 08:15:25.2.</p></div></div>
 <p>A hypocentre has four unknowns $\mathbf m=(x,y,z,\tau)$, the position and the origin time. For station $k$ the residual is $$r_k=t_k^{\text{obs}}-\tau-T_k(x,y,z).$$ The problem is nonlinear in the position. <span class="obsidian-red">Geiger&#039;s method</span> linearizes about a trial solution and iterates: $$r_k=\Delta\tau+\frac{\partial T_k}{\partial x}\Delta x+\frac{\partial T_k}{\partial y}\Delta y+\frac{\partial T_k}{\partial z}\Delta z,\qquad \mathbf r=G\Delta\mathbf m.$$ The derivatives are given by the ray leaving the source: $\nabla_{\text{src}}T_k=-u(\mathbf x_{\text{src}})\hat{\mathbf s}_k$, where $\hat{\mathbf s}_k$ is its unit direction. Each step is the least-squares problem of <a href="../math/numerical_analysis.html#fitting">Fitting</a>, $\Delta\mathbf m=(G^\top WG)^{-1}G^\top W\mathbf r$, with weights $W$ from the pick uncertainties.</p>
 <p>The geometry of the network decides which parameters are resolved:</p>
 <ul>
@@ -195,7 +261,7 @@
 <p>A proportion of strike-slip events defined by such thresholds changes discontinuously when a mechanism crosses a boundary, whereas the B-axis plunge itself is a continuous measure of how close a mechanism is to vertical strike-slip.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For strike $30°$, dip $60°$, rake $-40°$: $\sin\delta_B=\sin60°\cos40°=0.663$, so $\delta_B=41.6°$. The eigenvectors of $M$ give $\delta_P=48.4°$ and $\delta_T=2.3°$, and $\sin^248.4°+\sin^241.6°+\sin^22.3°=1$. No plunge reaches its threshold: the mechanism is oblique, between normal and strike-slip.</p></div></div>
 <h3 id="radiation-pattern">Radiation Pattern</h3>
-<p>Let $\hat{\mathbf{r}}$ be the unit vector from the source to the receiver at distance $r$ in a homogeneous medium with density $\rho$ and wave speeds $\alpha$, $\beta$ (<a href="../physics/mechanism.html#p-wave-and-s-wave">P Wave and S Wave</a>). The far-field displacements of a point moment tensor with time function $M_0(t)$ are $$\mathbf u^P=\frac{\mathcal R^P}{4\pi\rho\alpha^3r}\,\dot M_0\!\left(t-\frac r\alpha\right)\hat{\mathbf{r}},\qquad \mathbf u^S=\frac{\mathbf{R}^S}{4\pi\rho\beta^3r}\,\dot M_0\!\left(t-\frac r\beta\right),$$ with the <span class="obsidian-red">radiation patterns</span>, for a double couple with unit moment $\hat M_{ij}=n_id_j+n_jd_i$, $$\mathcal R^P=\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}}=2(\hat{\mathbf{r}}\cdot\mathbf n)(\hat{\mathbf{r}}\cdot\mathbf d),\qquad \mathbf{R}^S=\hat M\hat{\mathbf{r}}-(\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}})\hat{\mathbf{r}}.$$ Consequences:</p>
+<p>Let $\hat{\mathbf{r}}$ be the unit vector from the source to the receiver at distance $r$ in a homogeneous medium with density $\rho$ and wave speeds $\alpha$, $\beta$ (<a href="#p-wave-and-s-wave">P Wave and S Wave</a>). The far-field displacements of a point moment tensor with time function $M_0(t)$ are $$\mathbf u^P=\frac{\mathcal R^P}{4\pi\rho\alpha^3r}\,\dot M_0\!\left(t-\frac r\alpha\right)\hat{\mathbf{r}},\qquad \mathbf u^S=\frac{\mathbf{R}^S}{4\pi\rho\beta^3r}\,\dot M_0\!\left(t-\frac r\beta\right),$$ with the <span class="obsidian-red">radiation patterns</span>, for a double couple with unit moment $\hat M_{ij}=n_id_j+n_jd_i$, $$\mathcal R^P=\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}}=2(\hat{\mathbf{r}}\cdot\mathbf n)(\hat{\mathbf{r}}\cdot\mathbf d),\qquad \mathbf{R}^S=\hat M\hat{\mathbf{r}}-(\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}})\hat{\mathbf{r}}.$$ Consequences:</p>
 <ul>
 <li>The pulse shape is the moment rate $\dot M_0(t)$, and the amplitude decays as $1/r$.</li>
 <li>P motion is radial. $\mathcal R^P$ vanishes on the two nodal planes $\hat{\mathbf{r}}\cdot\mathbf n=0$ and $\hat{\mathbf{r}}\cdot\mathbf d=0$ and changes sign across them, giving four quadrants. It reaches $+1$ along $\mathbf t$ and $-1$ along $\mathbf p$.</li>
@@ -279,7 +345,7 @@
 <p>Velocity weakening is necessary but not sufficient. A slipping patch is loaded by the surrounding elastic medium, which acts as a spring of stiffness $k$ (stress per unit slip). Linear stability analysis of a spring–slider gives instability only if $$k&lt;k_c=\frac{(b-a)\sigma_n&#039;}{D_c}.$$ An elastic crack of size $h$ has stiffness of order $G/h$, with $G$ the shear modulus, so a velocity-weakening patch can nucleate an earthquake only if it is larger than $$h^*\sim\frac{GD_c}{(b-a)\sigma_n&#039;}.$$ With $a=0.010$, $b=0.015$, $\sigma_n&#039;=50$ MPa, $D_c=10\ \mu$m and $G=30$ GPa, $h^*$ is of order $1$ m.</p>
 <p>The dependence on $\sigma_n&#039;$ links friction to fluids. High pore pressure lowers the effective normal stress, which lowers the strength, the stress drop available, and $k_c$, and raises $h^*$. A fault segment with nearly lithostatic fluid pressure, or one made dilatant and velocity-strengthening by damage, tends to slip in swarms of small earthquakes, slow slip and creep, and can stop a rupture arriving from a neighbouring locked segment. The earthquake cycle of a fault then appears as a pattern of velocity-weakening asperities separated by such barriers.</p>
 <h3 id="vp-vs-ratio-and-fluids">Vp/Vs Ratio and Fluids</h3>
-<p>Fluid in a fault zone cannot be seen directly, but it changes the elastic wave speeds. The ratio of the P and S speeds of <a href="../physics/mechanism.html#p-wave-and-s-wave">P Wave and S Wave</a> depends only on Poisson&#039;s ratio $\nu$: $$\frac{V_P}{V_S}=\sqrt{\frac{2(1-\nu)}{1-2\nu}},\qquad \nu=\frac{(V_P/V_S)^2-2}{2\left[(V_P/V_S)^2-1\right]}.$$ A Poisson solid, $\nu=0.25$, has $V_P/V_S=\sqrt3\approx1.73$; $V_P/V_S=1.6$ corresponds to $\nu=0.18$ and $V_P/V_S=2.0$ to $\nu=0.33$.</p>
+<p>Fluid in a fault zone cannot be seen directly, but it changes the elastic wave speeds. The ratio of the P and S speeds of <a href="#p-wave-and-s-wave">P Wave and S Wave</a> depends only on Poisson&#039;s ratio $\nu$: $$\frac{V_P}{V_S}=\sqrt{\frac{2(1-\nu)}{1-2\nu}},\qquad \nu=\frac{(V_P/V_S)^2-2}{2\left[(V_P/V_S)^2-1\right]}.$$ A Poisson solid, $\nu=0.25$, has $V_P/V_S=\sqrt3\approx1.73$; $V_P/V_S=1.6$ corresponds to $\nu=0.18$ and $V_P/V_S=2.0$ to $\nu=0.33$.</p>
 <p>Cracks and pores lower both speeds, and the ratio tells what fills them. A fluid has no shear rigidity but resists compression.</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Pore space</th><th>Effect on $V_P$</th><th>Effect on $V_S$</th><th>$V_P/V_S$</th></tr></thead><tbody><tr><td>Thin cracks, liquid-saturated</td><td>Small decrease</td><td>Large decrease</td><td>Increases</td></tr><tr><td>Thin cracks, dry or gas-filled</td><td>Large decrease</td><td>Decrease</td><td>Decreases</td></tr><tr><td>Equant pores, liquid-saturated</td><td>Decrease</td><td>Decrease</td><td>Little change</td></tr><tr><td>Serpentinization</td><td>Decrease</td><td>Larger decrease</td><td>Increases</td></tr><tr><td>Partial melt</td><td>Decrease</td><td>Larger decrease</td><td>Increases</td></tr></tbody></table></div>
 <p>The effect of a given porosity depends strongly on the aspect ratio of the pores: thin cracks are compliant and change the moduli far more than the same volume of round pores. The interpretation is therefore not unique, and a high $V_P/V_S$ may reflect fluid-filled cracks, altered mineralogy, or both.</p>
@@ -318,7 +384,7 @@
 <h2 id="prediction-of-the-earthquake">Prediction of the Earthquake</h2>
 <p><span class="obsidian-red">Elastic Rebound Theory</span> <img src="../attachments/Screenshot%202026-05-11%20at%2022.50.15-optimized.webp" alt="Screenshot 2026-05-11 at 22.50.15" loading="lazy" decoding="async" style="width: min(100%, 450px);"><img src="../attachments/Screenshot%202026-05-27%20at%2022.16.43-optimized.webp" alt="Screenshot 2026-05-27 at 22.16.43" loading="lazy" decoding="async" style="width: min(100%, 483px);"></p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"macroseismic-observation","level":1,"text":"Macroseismic Observation"},{"id":"earthquake-magnitude","level":2,"text":"Earthquake Magnitude"},{"id":"seismic-moment","level":2,"text":"Seismic Moment"},{"id":"transportation-of-the-seismic-wave-and-tectonics-of-the-earth-inside","level":1,"text":"Transportation of the Seismic Wave and Tectonics of the Earth Inside"},{"id":"physical-property-and-chemical-composition-of-the-earth-inside","level":1,"text":"Physical Property and Chemical Composition of the Earth Inside"},{"id":"earthquake-location-ray-tracing-and-tomography","level":1,"text":"Earthquake Location, Ray Tracing, and Tomography"},{"id":"ray-parameter-and-snell-s-law","level":2,"text":"Ray Parameter and Snell's Law"},{"id":"eikonal-equation-and-fermat-s-principle","level":2,"text":"Eikonal Equation and Fermat's Principle"},{"id":"traveltime-tables-and-takeoff-angles","level":2,"text":"Travel-Time Tables and Takeoff Angles"},{"id":"ray-tracing-in-threedimensional-models","level":2,"text":"Ray Tracing in Three-Dimensional Models"},{"id":"earthquake-location","level":2,"text":"Earthquake Location"},{"id":"doubledifference-location","level":2,"text":"Double-Difference Location"},{"id":"seismic-tomography-and-resolution","level":2,"text":"Seismic Tomography and Resolution"},{"id":"seismic-wave-excitation-and-focal-mechanism","level":1,"text":"Seismic Wave Excitation and Focal Mechanism"},{"id":"equivalent-body-forces-and-the-double-couple","level":2,"text":"Equivalent Body Forces and the Double Couple"},{"id":"moment-tensor","level":2,"text":"Moment Tensor"},{"id":"fault-geometry-and-principal-axes","level":2,"text":"Fault Geometry and Principal Axes"},{"id":"radiation-pattern","level":2,"text":"Radiation Pattern"},{"id":"focal-sphere-and-beach-ball","level":2,"text":"Focal Sphere and Beach Ball"},{"id":"firstmotion-polarity-method","level":2,"text":"First-Motion Polarity Method"},{"id":"s-p-amplitude-ratios","level":2,"text":"S/P Amplitude Ratios"},{"id":"stress-inversion-and-fault-mechanics","level":1,"text":"Stress Inversion and Fault Mechanics"},{"id":"stress-inversion-from-focal-mechanisms","level":2,"text":"Stress Inversion from Focal Mechanisms"},{"id":"coulomb-failure-and-pore-pressure","level":2,"text":"Coulomb Failure and Pore Pressure"},{"id":"stress-drop","level":2,"text":"Stress Drop"},{"id":"rateandstate-friction","level":2,"text":"Rate-and-State Friction"},{"id":"vp-vs-ratio-and-fluids","level":2,"text":"Vp/Vs Ratio and Fluids"},{"id":"main-features-and-causal-hypothesis-of-the-earthquake","level":1,"text":"Main Features and Causal Hypothesis of the Earthquake"},{"id":"prediction-of-the-earthquake","level":1,"text":"Prediction of the Earthquake"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"macroseismic-observation","level":1,"text":"Macroseismic Observation"},{"id":"earthquake-magnitude","level":2,"text":"Earthquake Magnitude"},{"id":"seismic-moment","level":2,"text":"Seismic Moment"},{"id":"seismic-intensity","level":2,"text":"Seismic Intensity"},{"id":"seismic-waves","level":1,"text":"Seismic Waves"},{"id":"p-wave-and-s-wave","level":2,"text":"P Wave and S Wave"},{"id":"rayleigh-surface-waves","level":2,"text":"Rayleigh Surface Waves"},{"id":"love-surface-waves","level":2,"text":"Love Surface Waves"},{"id":"reflection-and-refraction-of-sh-waves","level":2,"text":"Reflection and Refraction of SH Waves"},{"id":"reflection-and-refraction-of-sv-p-waves","level":2,"text":"Reflection and Refraction of SV, P Waves"},{"id":"physical-property-and-chemical-composition-of-the-earth-inside","level":1,"text":"Physical Property and Chemical Composition of the Earth Inside"},{"id":"layered-structure-and-shadow-zones","level":2,"text":"Layered Structure and Shadow Zones"},{"id":"earthquake-location-ray-tracing-and-tomography","level":1,"text":"Earthquake Location, Ray Tracing, and Tomography"},{"id":"ray-parameter-and-snell-s-law","level":2,"text":"Ray Parameter and Snell's Law"},{"id":"eikonal-equation-and-fermat-s-principle","level":2,"text":"Eikonal Equation and Fermat's Principle"},{"id":"traveltime-tables-and-takeoff-angles","level":2,"text":"Travel-Time Tables and Takeoff Angles"},{"id":"ray-tracing-in-threedimensional-models","level":2,"text":"Ray Tracing in Three-Dimensional Models"},{"id":"earthquake-location","level":2,"text":"Earthquake Location"},{"id":"doubledifference-location","level":2,"text":"Double-Difference Location"},{"id":"seismic-tomography-and-resolution","level":2,"text":"Seismic Tomography and Resolution"},{"id":"seismic-wave-excitation-and-focal-mechanism","level":1,"text":"Seismic Wave Excitation and Focal Mechanism"},{"id":"equivalent-body-forces-and-the-double-couple","level":2,"text":"Equivalent Body Forces and the Double Couple"},{"id":"moment-tensor","level":2,"text":"Moment Tensor"},{"id":"fault-geometry-and-principal-axes","level":2,"text":"Fault Geometry and Principal Axes"},{"id":"radiation-pattern","level":2,"text":"Radiation Pattern"},{"id":"focal-sphere-and-beach-ball","level":2,"text":"Focal Sphere and Beach Ball"},{"id":"firstmotion-polarity-method","level":2,"text":"First-Motion Polarity Method"},{"id":"s-p-amplitude-ratios","level":2,"text":"S/P Amplitude Ratios"},{"id":"stress-inversion-and-fault-mechanics","level":1,"text":"Stress Inversion and Fault Mechanics"},{"id":"stress-inversion-from-focal-mechanisms","level":2,"text":"Stress Inversion from Focal Mechanisms"},{"id":"coulomb-failure-and-pore-pressure","level":2,"text":"Coulomb Failure and Pore Pressure"},{"id":"stress-drop","level":2,"text":"Stress Drop"},{"id":"rateandstate-friction","level":2,"text":"Rate-and-State Friction"},{"id":"vp-vs-ratio-and-fluids","level":2,"text":"Vp/Vs Ratio and Fluids"},{"id":"main-features-and-causal-hypothesis-of-the-earthquake","level":1,"text":"Main Features and Causal Hypothesis of the Earthquake"},{"id":"prediction-of-the-earthquake","level":1,"text":"Prediction of the Earthquake"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -395,23 +461,287 @@ $$\Delta \sigma \approx 4 \times 10^6 Pa$$
 $$\mu \approx 4 \times 10^{10} Pa$$
 Therefore, we can solve the Moment magnitude
 $$M_W=\frac{2}{3}(\lg \Delta W-4.8)=\frac{2}{3}(\lg \frac{\Delta\sigma M_0}{2\mu}-4.8)=\frac{2}{3}\lg M_0-6.07$$
-# Transportation of the Seismic Wave and Tectonics of the Earth Inside
+## Seismic Intensity
 
+Magnitude measures the size of the source and has one value per earthquake. <span style="color: red;">Seismic intensity</span> measures the strength of shaking at one place, judged from its effects on people, buildings and the ground, so one earthquake has many intensities. It is written in Roman numerals. The Modified Mercalli scale has twelve degrees:
+
+| Degree | Shaking | Typical effects |
+| --- | --- | --- |
+| I | Not felt | Recorded by instruments only |
+| II–III | Weak | Felt indoors by a few people at rest, mostly on upper floors; hanging objects swing |
+| IV | Light | Felt indoors by many; windows and dishes rattle |
+| V | Moderate | Felt by nearly everyone; sleepers wake; unstable objects overturn |
+| VI | Strong | Felt by all; furniture moves; plaster cracks |
+| VII | Very strong | Hard to stand; damage slight in well-built structures, considerable in poor ones |
+| VIII | Severe | Partial collapse of ordinary buildings; chimneys and walls fall |
+| IX | Violent | Buildings shifted off foundations; ground cracks; underground pipes break |
+| X | Extreme | Most masonry and frame structures destroyed; rails bent; landslides |
+| XI–XII | Extreme | Few or no structures standing; ground surface visibly distorted |
+
+Intensity depends on magnitude, on distance from the fault, on focal depth and on local ground conditions. Soft sediments amplify shaking, and saturated sand may lose its strength altogether (liquefaction), so intensity on a filled basin can exceed that on nearby bedrock by two degrees. Lines joining points of equal intensity are isoseismals; the innermost one encloses the meizoseismal area and locates the epicentre of earthquakes that predate instruments. For shallow earthquakes the epicentral intensity $I_0$ and the magnitude are related roughly by
+$$M\approx\frac{2}{3}I_0+1.$$
+Other scales in use are the European Macroseismic Scale and the Chinese scale, both with twelve degrees, and the Japanese scale, which runs from 0 to 7.
+# Seismic Waves
+
+The general properties of waves, their energy, reflection and interference, are in [Mechanical Waves](../physics/mechanism.html#mechanical-waves); this section derives the wave equations of elastic media. The following types of elastic waves commonly occur in the Earth.
 ![Screenshot 2026-05-12 at 13.13.07](../attachments/Screenshot%202026-05-12%20at%2013.13.07-optimized.webp){width=450}
 
-In [P Wave and S Wave](../physics/mechanism.html#p-wave-and-s-wave), we have
-$$v_p=\sqrt{\frac{\kappa +4\mu/3}{\rho}}$$
+For a specified vertical plane of propagation,
+- SV wave: shear motion polarized within that plane, perpendicular to the propagation direction.
+- SH wave: shear motion polarized horizontally, perpendicular to that plane.
 
-$$v_s=\sqrt{\frac{\mu}{\rho}}$$
-<span style="color: red;">Seismic rays</span> travel along great circles.
+![zlhfnzfZlawAjP7d0eO-7WWVyfdd68jUMMqJbwyt4JOr4fwAoGknFpdi85g7nveP6meAffdyEhkhcw0K0UGEdBQGVmSh65DhbhHus2hdlfsyqjaxC7Vx-DIZDWcP5aAdn29GmAQ6kATePI_md_nTiNCSGv72XzBzDsQ4R079azHHjki9MrN_dEyog8XtWI52](../attachments/zlhfnzfZlawAjP7d0eO-7WWVyfdd68jUMMqJbwyt4JOr4fwAoGknFpdi85g7nveP6meAffdyEhkhcw0K0UGEdBQGVmSh65DhbhHus2hdlfsyqjaxC7Vx-DIZDWcP5aAdn29GmAQ6kATePI_md_nTiNCSGv72XzBzDsQ4R079azHHjki9MrN_dEyog8XtWI52.jpeg){width=450}
 
-![Screenshot 2026-05-12 at 13.18.13](../attachments/Screenshot%202026-05-12%20at%2013.18.13-optimized.webp){width=438}
+## P Wave and S Wave
 
-![Screenshot 2026-05-12 at 13.19.10](../attachments/Screenshot%202026-05-12%20at%2013.19.10-optimized.webp){width=450}
+Consider the Lamé–Navier Equations
+$$\rho\ddot{\mathbf{u}}=(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u}+\mathbf{f}$$
+In an unbounded homogeneous isotropic solid with $\mathbf{f}=0$, assume sufficient smoothness and suitable decay at infinity for the Helmholtz decomposition
 
-[Seismic phase](https://www.isc.ac.uk/standards/phases/)
+$$\mathbf{u}=\mathbf{u}_p+\mathbf{u}_s=\nabla \varphi+\nabla \times \mathbf{\Psi},\nabla \cdot \mathbf{\Psi}=0$$
+$$\rho\frac{\partial^2\nabla \varphi}{\partial t^2}+\rho\frac{\partial^2 \nabla \times \mathbf{\Psi}}{\partial t^2}= (\lambda+2\mu)\nabla(\nabla^2\varphi)-\mu \nabla\times\nabla\times\nabla \times \mathbf{\Psi},\nabla \cdot \mathbf{\Psi}=0$$
+Because
+$$\nabla\times\nabla\times\nabla \times \mathbf{\Psi}=\nabla(\nabla \cdot \nabla \times \mathbf{\Psi}) -\nabla^2(\nabla \times \mathbf{\Psi}) = -\nabla \times (\nabla^2 \mathbf{\Psi})$$
+We have
+$$\rho\frac{\partial^2\nabla \varphi}{\partial t^2}+\rho\frac{\partial^2 \nabla \times \mathbf{\Psi}}{\partial t^2}= (\lambda+2\mu)\nabla(\nabla^2\varphi)+\mu \nabla \times (\nabla^2 \mathbf{\Psi}),\nabla \cdot \mathbf{\Psi}=0$$
 
-Scattering and finite-frequency effects
+$$\nabla(\rho\frac{\partial^2 \varphi}{\partial t^2}-(\lambda+2\mu)\nabla^2\varphi)+\nabla \times (\rho\frac{\partial^2 \mathbf{\Psi}}{\partial t^2}-\mu\nabla^2 \mathbf{\Psi})=0,\nabla \cdot \mathbf{\Psi}=0$$
+For the propagating P and S components, the potentials may be chosen to satisfy
+$$\begin{cases}
+\rho\dfrac{\partial^2\varphi}{\partial t^2}=(\lambda+2\mu)\nabla^2\varphi,\\
+\rho\dfrac{\partial^2\mathbf{\Psi}}{\partial t^2}=\mu\nabla^2\mathbf{\Psi},\\
+\nabla\cdot\mathbf{\Psi}=0.
+\end{cases}$$
+The potentials are not unique; gauge terms that leave $\nabla\varphi+\nabla\times\mathbf{\Psi}$ unchanged have no effect on the displacement.
+
+As a result, the P and S wave speeds are
+$$\left\{\begin{matrix}
+ \alpha=\sqrt{\frac{\lambda+2\mu}{\rho}}\\
+\beta=\sqrt{\frac{\mu}{\rho}}
+\end{matrix}\right.$$
+$$\frac{\alpha}{\beta}=\sqrt{\frac{\lambda+2\mu}{\mu}}=\sqrt{\frac{2(1-\nu)}{1-2\nu}}$$
+## Rayleigh Surface Waves
+
+Rayleigh waves couple P and SV motion near a traction-free surface. Consider a homogeneous, isotropic, lossless, mechanically stable half-space $z\ge0$, with $z$ increasing into the solid, $\rho>0$, $\mu>0$, and $K=\lambda+2\mu/3>0$. Propagation is along $x$. Introduce scalar displacement potentials:
+$$u=\frac{\partial\phi}{\partial x}-\frac{\partial\psi}{\partial z},\qquad w=\frac{\partial\phi}{\partial z}+\frac{\partial\psi}{\partial x}$$
+Then we can find that
+$$\mathbf{u}=(u,0,w)=\nabla \phi+\nabla \times (\psi\hat{e}_y)$$
+Consider the Lamé–Navier Equations
+$$\rho\ddot{\mathbf{u}}=(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\mu\nabla^2\mathbf{u}+\mathbf{f}$$
+With $\mathbf{f}=0$, the equation in the interior of the half-space gives
+$$\rho\ddot{\mathbf{u}}=\rho\nabla \ddot\phi+\rho\nabla \times (\ddot\psi\hat{e}_y)$$
+$$(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})=(\lambda+\mu)\nabla(\nabla\cdot(\nabla \phi+\nabla \times (\psi\hat{e}_y)))=(\lambda+\mu)\nabla(\nabla^2 \phi)$$
+$$\mu\nabla^2\mathbf{u}=\mu\nabla^2(\nabla \phi+\nabla \times (\psi\hat{e}_y))=\mu\nabla( \nabla^2\phi)+\mu\nabla \times (( \nabla^2\psi)\hat{e}_y)$$
+
+As a result,
+$$\rho\nabla \ddot\phi+\rho\nabla \times (\ddot\psi\hat{e}_y)=(\lambda+2\mu)\nabla(\nabla^2 \phi)+\mu\nabla \times (( \nabla^2\psi)\hat{e}_y)$$
+Choose potentials that separately satisfy the longitudinal and transverse wave equations. Then the gradient and curl parts satisfy
+$$\left\{\begin{matrix}
+ \rho\nabla \ddot\phi=(\lambda+2\mu)\nabla(\nabla^2 \phi)\\
+\rho\nabla \times (\ddot\psi\hat{e}_y)=\mu\nabla \times (( \nabla^2\psi)\hat{e}_y)
+\end{matrix}\right.$$
+$$\left\{\begin{matrix}
+ \rho\ddot\phi=(\lambda+2\mu)\nabla^2 \phi\\
+\rho\ddot\psi=\mu \nabla^2\psi
+\end{matrix}\right.$$
+
+Let $c_R$ denote the Rayleigh-wave phase velocity and take $k>0$.
+
+To obtain a mode that decays with depth, take
+$$
+\left\{\begin{matrix}
+ \phi = A e^{-pz}e^{i(kx-\omega t)}\\
+\psi = B e^{-qz}e^{i(kx-\omega t)}
+\end{matrix}\right.
+$$
+Here $p,q>0$ ensure decay into the solid, requiring $0<c_R<\beta<\alpha$. The physical displacement is the real part of the complex expression, with $\omega>0$.
+
+We can find that
+$$c_R=\frac{\omega}{k}$$
+$$\left\{\begin{matrix}
+ p=k\sqrt{1-\frac{c_R^2}{\alpha^2}}\\
+q=k\sqrt{1-\frac{c_R^2}{\beta^2}}
+\end{matrix}\right.$$
+Substitute the potential function
+$$
+\left\{\begin{matrix}
+ u_x = (ikAe^{-pz}+qBe^{-qz})e^{i(kx-\omega t)}\\
+u_z = (-pAe^{-pz}+ikBe^{-qz})e^{i(kx-\omega t)}
+\end{matrix}\right.
+$$
+Because the surface $z=0$ is free, we can find that
+$$
+\left\{\begin{matrix}
+ \sigma_{xz} = \mu(\frac{\partial u_x}{\partial z}+\frac{\partial u_z}{\partial x})=0\\
+\sigma_{zz} = \lambda(\frac{\partial u_x}{\partial x}+\frac{\partial u_z}{\partial z})+2\mu\frac{\partial u_z}{\partial z}=0
+\end{matrix}\right.
+$$
+
+Substitution into the surface-traction conditions, followed by removal of common factors, gives
+$$
+\begin{pmatrix}
+2ikp & k^2+q^2\\
+k^2+q^2 & -2ikq
+\end{pmatrix}
+\begin{pmatrix}
+A\\
+B
+\end{pmatrix}
+=0.
+$$
+For non-zero solutions $A, B$ to exist, it is necessary that
+$$
+\det\begin{pmatrix}
+2ikp & k^2+q^2\\
+k^2+q^2 & -2ikq
+\end{pmatrix}=0
+$$
+$$(k^2+q^2)^2=4k^2pq$$
+Define
+$$\xi=\frac{c_R}{\beta},\qquad\kappa=\frac{\beta^2}{\alpha^2}=\frac{1-2\nu}{2(1-\nu)}$$
+Then
+$$\left\{\begin{matrix}
+ \frac{p}{k}=\sqrt{1-\kappa\xi^2}\\
+\frac{q}{k}=\sqrt{1-\xi^2}
+\end{matrix}\right.$$
+As a result, the Rayleigh equation is
+$$(2-\xi^2)^2=4\sqrt{1-\xi^2}\sqrt{1-\kappa\xi^2}$$
+The physical surface-wave root satisfies $0<\xi<1$; the zero root gives a vanishing displacement for this potential ansatz. With constant $\alpha$ and $\beta$, this equation gives a frequency-independent $c_R$: Rayleigh waves in this homogeneous half-space model are nondispersive.
+## Love Surface Waves
+
+Love waves are SH waves trapped by a layered structure. Classical Love waves do not exist in a homogeneous isotropic half-space. Consider a homogeneous low-velocity layer $0\le z\le H$ over a homogeneous high-velocity half-space $z\ge H$, with a traction-free surface at $z=0$ and a perfectly bonded interface at $z=H$. The shear-wave speeds satisfy
+$$\beta_j=\sqrt{\frac{\mu_j}{\rho_j}},\qquad \rho_j>0,\quad\mu_j>0,\quad j=1,2,\qquad\beta_1<\beta_2.$$
+Here $\mathbf{u}=(0,v,0)$, and the equations below hold in each medium with its corresponding $\rho_j$, $\mu_j$, and $\beta_j$. Thus
+$$ \rho\frac{\partial^2v}{\partial t^2} = \mu \left( \frac{\partial^2v}{\partial x^2} + \frac{\partial^2v}{\partial z^2} \right) $$
+$$v_{tt}=\beta^2(v_{xx}+v_{zz})$$
+
+Seek a solution of the form
+$$v(x,z,t)=V(z)e^{i(kx-\omega t)}$$
+and define the Love-wave phase velocity by
+$$c_L=\frac{\omega}{k}$$
+Then
+$$V'' + k^2 \left( \frac{c_L^2}{\beta^2}-1 \right)V =0$$
+
+For a trapped Love wave, the phase velocity must satisfy
+$$\beta_1<c_L<\beta_2$$
+For the upper layer, define
+$$s=k\sqrt{\frac{c_L^2}{\beta_1^2}-1}>0,\qquad k>0.$$
+Then
+$$
+V_1=C\cos(sz)+D_1\sin(sz).
+$$
+At the free surface $z=0$, the surface shear stress $\sigma_{yz}$ must vanish:
+$$\sigma_{yz}=\mu_1\frac{\partial v}{\partial z}=0$$
+Thus $D_1=0$, yielding
+$$
+V_1=C\cos(sz)
+$$
+
+For the lower layer, the field must decay with depth; therefore, we define
+$$r=\sqrt{
+k^2-\frac{\omega^2}{\beta_2^2}
+}=k\sqrt{1-\frac{c_L^2}{\beta_2^2}}
+$$
+If the interface is at $z=H$, we set
+$$
+V_2=De^{-r(z-H)}
+$$
+Then we have displacement continuity and continuity of shear stress:
+$$V_1(H)=V_2(H),\qquad\mu_1V_1'(H)=\mu_2V_2'(H)$$
+As a result, we can get
+$$D=C\cos(sH),$$
+and the Love-wave dispersion equation:
+$$ \boxed{ \tan\left[ kH \sqrt{\frac{c_L^2}{\beta_1^2}-1} \right] = \frac{ \mu_2 \sqrt{1-\frac{c_L^2}{\beta_2^2}} }{ \mu_1 \sqrt{\frac{c_L^2}{\beta_1^2}-1} } } $$
+
+For each mode, $c_L$ depends on $kH$, so this layered Love-wave model is dispersive. The integer branch of the tangent relation distinguishes the fundamental and higher modes; the inequalities on $c_L$ alone do not determine a mode.
+## Reflection and Refraction of SH Waves
+
+Two homogeneous isotropic half-spaces are welded along the plane $z=0$. Medium 1, with $\rho_1$, $\mu_1$, $\beta_1$, occupies $z<0$ and medium 2 occupies $z>0$. A plane SH wave of unit amplitude arrives from medium 1, travelling in the $xz$ plane at the angle $j_1$ to the normal. The displacement is $\mathbf{u}=(0,v,0)$ with $v$ independent of $y$, and $v_{tt}=\beta^2(v_{xx}+v_{zz})$ in each medium, as in [Love Surface Waves](#love-surface-waves). Such a motion has $\nabla\cdot\mathbf{u}=0$ and $\sigma_{xz}=\sigma_{zz}=0$, so it exerts on the interface only the traction $\sigma_{yz}=\mu\,\partial v/\partial z$ and cannot excite P or SV motion. Only SH waves are reflected and transmitted:
+$$v_1=\big(e^{i\eta_1z}+R\,e^{-i\eta_1z}\big)e^{i(kx-\omega t)},\qquad v_2=T\,e^{i\eta_2z}\,e^{i(kx-\omega t)}.$$
+The conditions at $z=0$ hold for all $x$ and $t$, so the three waves have the same $\omega$ and the same horizontal wavenumber $k$. With $j_2$ the angle of the transmitted wave,
+$$\frac k\omega=\frac{\sin j_1}{\beta_1}=\frac{\sin j_2}{\beta_2},\qquad\eta_1=\sqrt{\frac{\omega^2}{\beta_1^2}-k^2}=\frac{\omega}{\beta_1}\cos j_1,\qquad\eta_2=\frac{\omega}{\beta_2}\cos j_2.$$
+The reflected wave leaves at the angle of incidence, and the transmitted wave obeys the law of refraction of [Reflection and Transmission](../physics/mechanism.html#reflection-and-transmission). The common value $k/\omega$ is the <span style="color: red;">ray parameter</span>, the reciprocal of the speed at which the wave pattern sweeps along the interface.
+
+At a welded interface the displacement and the traction are continuous:
+$$1+R=T,\qquad\mu_1\eta_1(1-R)=\mu_2\eta_2T.$$
+Since $\mu\eta=\omega\,\rho\beta\cos j$,
+$$\boxed{R=\frac{\rho_1\beta_1\cos j_1-\rho_2\beta_2\cos j_2}{\rho_1\beta_1\cos j_1+\rho_2\beta_2\cos j_2},\qquad T=\frac{2\rho_1\beta_1\cos j_1}{\rho_1\beta_1\cos j_1+\rho_2\beta_2\cos j_2}}$$
+These are the coefficients $r$ and $t$ of [Reflection and Transmission](../physics/mechanism.html#reflection-and-transmission) with the impedance $Z=\rho\beta\cos j$; at normal incidence $Z=\rho\beta$. The intensity of [Energy and Intensity](../physics/mechanism.html#energy-and-intensity) is $\frac12\rho\beta\,\omega^2|v|^2$ along the ray, and a beam meets unit area of the interface with the factor $\cos j$, so the conservation of energy reads
+$$\rho_1\beta_1\cos j_1\big(1-R^2\big)=\rho_2\beta_2\cos j_2\,T^2,$$
+which the coefficients satisfy identically.
+
+- Free surface, $\mu_2=0$: $R=1$ at every angle. The wave is reflected without change of phase and the displacement at the surface is twice that of the incident wave.
+- Rigid boundary, $\mu_2\to\infty$: $R=-1$.
+- No reflection occurs at the angle where $\rho_1\beta_1\cos j_1=\rho_2\beta_2\cos j_2$, if there is one.
+
+If $\beta_2>\beta_1$ the transmitted ray is bent away from the normal and reaches $j_2=90^\circ$ at the <span style="color: red;">critical angle</span>
+$$\sin j_c=\frac{\beta_1}{\beta_2}.$$
+For $j_1>j_c$ no real $j_2$ exists and $\eta_2=ir$ with $r=\sqrt{k^2-\omega^2/\beta_2^2}>0$. The field in medium 2 is $T\,e^{-rz}e^{i(kx-\omega t)}$: it runs along the interface, decays away from it and carries no mean energy across. The reflection coefficient becomes
+$$R=\frac{\mu_1\eta_1-i\mu_2r}{\mu_1\eta_1+i\mu_2r}=e^{-2i\chi},\qquad\tan\chi=\frac{\mu_2r}{\mu_1\eta_1},$$
+of unit modulus. The reflection is total, with a change of phase that depends on the angle.
+
+This explains the Love wave. In a layer $0\le z\le H$ over a faster half-space, an SH wave beyond the critical angle is reflected totally at the bottom, with the phase $-2\chi$, and at the free surface, with no change of phase. It is trapped, and it reinforces itself if the phase gained in one passage down and up is a multiple of $2\pi$:
+$$2\eta_1H-2\chi=2n\pi\quad\Longrightarrow\quad\tan(\eta_1H)=\frac{\mu_2r}{\mu_1\eta_1}.$$
+This is the dispersion equation of [Love Surface Waves](#love-surface-waves), where $\eta_1$ is called $s$, and $n$ numbers the modes.
+
+>[!EXAMPLE]
+>A sediment with $\rho_1=2400$ kg/m³, $\beta_1=1.6$ km/s lies on rock with $\rho_2=2700$ kg/m³, $\beta_2=2.6$ km/s. For an SH wave arriving at the interface from the sediment at normal incidence $R=-0.29$, and $8.6\%$ of the energy is reflected. As the angle increases the reflection weakens and vanishes at $j_1=33.2^\circ$; at the critical angle $j_c=38.0^\circ$ it becomes total and remains so.
+
+## Reflection and Refraction of SV, P Waves
+
+P and SV motions both lie in the plane of propagation, and at a boundary they are coupled: neither alone can satisfy the boundary conditions. An incident P wave gives rise to reflected and transmitted waves of both kinds, and so does an incident SV wave. This is <span style="color: red;">mode conversion</span>.
+
+Use the potentials of [Rayleigh Surface Waves](#rayleigh-surface-waves), $u=\phi_x-\psi_z$ and $w=\phi_z+\psi_x$, where $\phi$ obeys the wave equation with speed $\alpha$ and $\psi$ with speed $\beta$. All the waves at a boundary share $\omega$ and $k$, so with $i$ the angle of a P ray to the normal and $j$ that of an S ray, the ray parameter is the same for every wave in every medium:
+$$\boxed{\frac k\omega=\frac{\sin i_1}{\alpha_1}=\frac{\sin j_1}{\beta_1}=\frac{\sin i_2}{\alpha_2}=\frac{\sin j_2}{\beta_2}}$$
+In one medium $\beta<\alpha$ gives $j<i$: the S ray is the steeper. The vertical wavenumbers are
+$$\eta_\alpha=\sqrt{\frac{\omega^2}{\alpha^2}-k^2}=\frac\omega\alpha\cos i,\qquad\eta_\beta=\sqrt{\frac{\omega^2}{\beta^2}-k^2}=\frac\omega\beta\cos j.$$
+From Hooke's law the tractions on a plane $z=\text{const}$ are
+$$\sigma_{xz}=\mu\big(2\phi_{xz}+\psi_{xx}-\psi_{zz}\big),\qquad\sigma_{zz}=\lambda\nabla^2\phi+2\mu\big(\phi_{zz}+\psi_{xz}\big).$$
+For plane waves $\nabla^2\phi=-\dfrac{\omega^2}{\alpha^2}\phi$ and $\phi_{zz}=-\eta_\alpha^2\phi$, and with $\lambda+2\mu=\rho\alpha^2$, $\mu=\rho\beta^2$,
+$$\lambda\nabla^2\phi+2\mu\phi_{zz}=-\mu\gamma\,\phi,\qquad\psi_{xx}-\psi_{zz}=\gamma\,\psi,\qquad\gamma=\frac{\omega^2}{\beta^2}-2k^2=\frac{\omega^2}{\beta^2}\cos2j.$$
+
+Reflection at a free surface. Let the solid occupy $z\ge0$ with the free surface at $z=0$, and let a P wave come up from below. The factor $e^{i(kx-\omega t)}$ is omitted:
+$$\phi=A_0e^{-i\eta_\alpha z}+A_1e^{i\eta_\alpha z},\qquad\psi=B_1e^{i\eta_\beta z}.$$
+The conditions $\sigma_{xz}=0$ and $\sigma_{zz}=0$ at $z=0$ are
+$$2k\eta_\alpha(A_0-A_1)+\gamma B_1=0,\qquad\gamma(A_0+A_1)+2k\eta_\beta B_1=0.$$
+Solving, and dividing through by $\omega^4/\beta^4$ with $\kappa=\beta^2/\alpha^2$,
+$$\boxed{R_{PP}=\frac{A_1}{A_0}=\frac{\kappa\sin2i\sin2j-\cos^22j}{\kappa\sin2i\sin2j+\cos^22j},\qquad R_{PS}=\frac{B_1}{A_0}=\frac{-2\kappa\sin2i\cos2j}{\kappa\sin2i\sin2j+\cos^22j}}$$
+These are ratios of potentials. The displacement amplitudes of a P and an SV wave are $\dfrac\omega\alpha|A|$ and $\dfrac\omega\beta|B|$, so the SV displacement is $\dfrac\alpha\beta|R_{PS}|$ times that of the incident P wave. The mean energy carried across unit area of a plane $z=\text{const}$ is $\frac12\rho\omega^3\eta_\alpha|A|^2$ for a P wave and $\frac12\rho\omega^3\eta_\beta|B|^2$ for an SV wave, and the coefficients satisfy
+$$R_{PP}^2+\frac{\tan i}{\tan j}\,R_{PS}^2=1.$$
+
+- Normal incidence: $R_{PS}=0$ and $R_{PP}=-1$. The displacement $w=\phi_z$ of the reflected wave has the sign of the incident one, so the motion of the surface is doubled.
+- Grazing incidence, $i\to90^\circ$: again $R_{PP}\to-1$ and $R_{PS}\to0$.
+- $R_{PP}=0$ where $\kappa\sin2i\sin2j=\cos^22j$: the P wave is converted completely into SV. For $\nu=\frac14$, where $\alpha/\beta=\sqrt3$, this happens at $i=60^\circ$ and at $i=77.2^\circ$.
+
+For an incident SV wave, $\psi=B_0e^{-i\eta_\beta z}+B_1e^{i\eta_\beta z}$ and $\phi=A_1e^{i\eta_\alpha z}$, the same steps give
+$$R_{SS}=\frac{B_1}{B_0}=R_{PP},\qquad R_{SP}=\frac{A_1}{B_0}=\frac{\sin4j}{\kappa\sin2i\sin2j+\cos^22j}.$$
+The reflected P ray is the flatter and reaches $i=90^\circ$ at the critical angle $\sin j_c=\dfrac\beta\alpha$, which is $35.3^\circ$ for $\nu=\frac14$. Beyond it $\eta_\alpha=ip$ with $p=\sqrt{k^2-\omega^2/\alpha^2}$: the P motion is confined to the surface as $e^{-pz}$, $|R_{SS}|=1$, and the SV wave is reflected totally with a change of phase. At $j=45^\circ$, $\gamma=0$ and the SV wave is reflected as SV alone.
+
+The denominator $4k^2\eta_\alpha\eta_\beta+\gamma^2$ of the coefficients has no zero for real angles. If both waves are confined to the surface, $\eta_\alpha=ip$ and $\eta_\beta=iq$, then $\gamma=-(k^2+q^2)$ and the denominator vanishes when
+$$(k^2+q^2)^2=4k^2pq,$$
+the equation of [Rayleigh Surface Waves](#rayleigh-surface-waves). The Rayleigh wave is a pair of reflected waves that exists with no incident wave.
+
+Reflection and refraction at a welded interface. Let medium 1 occupy $z<0$ and medium 2 occupy $z>0$, and let a P wave arrive from medium 1:
+$$\phi_1=A_0e^{i\eta_{\alpha1}z}+A_1e^{-i\eta_{\alpha1}z},\quad\psi_1=B_1e^{-i\eta_{\beta1}z},\qquad\phi_2=A_2e^{i\eta_{\alpha2}z},\quad\psi_2=B_2e^{i\eta_{\beta2}z}.$$
+Continuity of $u$, $w$, $\sigma_{zz}$ and $\sigma_{xz}$ at $z=0$ gives four linear equations for the four unknown amplitudes, the <span style="color: red;">Zoeppritz equations</span>
+$$\begin{pmatrix}k&\eta_{\beta1}&-k&\eta_{\beta2}\\-\eta_{\alpha1}&k&-\eta_{\alpha2}&-k\\-\mu_1\gamma_1&2\mu_1k\eta_{\beta1}&\mu_2\gamma_2&2\mu_2k\eta_{\beta2}\\2\mu_1k\eta_{\alpha1}&\mu_1\gamma_1&2\mu_2k\eta_{\alpha2}&-\mu_2\gamma_2\end{pmatrix}\begin{pmatrix}A_1\\B_1\\A_2\\B_2\end{pmatrix}=A_0\begin{pmatrix}-k\\-\eta_{\alpha1}\\\mu_1\gamma_1\\2\mu_1k\eta_{\alpha1}\end{pmatrix}.$$
+The solution is a function of the ray parameter and of the densities and speeds of the two media; it is evaluated numerically. The energy carried to the interface is shared among the four waves:
+$$\rho_1\eta_{\alpha1}\big(|A_0|^2-|A_1|^2\big)=\rho_1\eta_{\beta1}|B_1|^2+\rho_2\operatorname{Re}(\eta_{\alpha2})\,|A_2|^2+\rho_2\operatorname{Re}(\eta_{\beta2})\,|B_2|^2.$$
+
+- Normal incidence, $k=0$: the first and last equations give $B_1=B_2=0$, so there is no conversion, and the other two, with $\mu\gamma=\rho\omega^2$, give $\dfrac{A_1}{A_0}=\dfrac{Z_2-Z_1}{Z_2+Z_1}$ with $Z=\rho\alpha$. The ratio of the displacements has the opposite sign and is the coefficient $r$ of [Reflection and Transmission](../physics/mechanism.html#reflection-and-transmission).
+- If $\alpha_2>\alpha_1$ the transmitted P wave disappears beyond the critical angle $\sin i_c=\dfrac{\alpha_1}{\alpha_2}$, and if $\beta_2>\alpha_1$ the transmitted SV wave disappears beyond $\sin i=\dfrac{\alpha_1}{\beta_2}$. The corresponding $\eta$ is then imaginary and that wave carries no energy away from the interface.
+- At the critical angle the transmitted P wave runs along the interface with the speed $\alpha_2$ and sends energy back into medium 1 along rays at the angle $i_c$. This is the head wave. At large distances it arrives before the direct wave, which is the basis of seismic refraction surveys.
+
+>[!EXAMPLE]
+>For the media of the SH example, with $\alpha_1=3.0$ km/s and $\alpha_2=4.5$ km/s, a P wave arrives from medium 1. The fractions of the incident energy carried by the four waves are
+>
+>| $i_1$ | Reflected P | Reflected SV | Transmitted P | Transmitted SV |
+>| --- | --- | --- | --- | --- |
+>| $0^\circ$ | $6.5\%$ | $0$ | $93.5\%$ | $0$ |
+>| $30^\circ$ | $3.1\%$ | $2.7\%$ | $87.3\%$ | $6.9\%$ |
+>| $60^\circ$ | $53.2\%$ | $23.2\%$ | $0$ | $23.6\%$ |
+>
+>At $30^\circ$ the other rays are at $j_1=15.5^\circ$, $i_2=48.6^\circ$ and $j_2=25.7^\circ$. The critical angle is $i_c=41.8^\circ$; at $60^\circ$ there is no transmitted P wave, and nearly half of the energy has been converted into SV.
 
 # Physical Property and Chemical Composition of the Earth Inside
 
@@ -425,6 +755,29 @@ mantle-core boundary / <span style="color: red;">Gutenberg boundary</span> (Beno
 
 Seismic Discontinuities
 ![Screenshot 2026-05-27 at 22.54.52](../attachments/Screenshot%202026-05-27%20at%2022.54.52-optimized.webp){width=450}(Deuss & Woodhouse, 2002)
+
+## Layered Structure and Shadow Zones
+
+Two classifications of the interior are in use. By composition the Earth is divided into crust, mantle and core; by mechanical behaviour into lithosphere, asthenosphere, mesosphere, outer core and inner core.
+
+| Layer | Depth (km) | State and composition | $V_P$ (km/s) | $V_S$ (km/s) |
+| --- | --- | --- | --- | --- |
+| Crust | $0$–$7$ (oceanic), $0$–$35$ (continental, up to $70$) | Solid; basaltic or granitic | $6$–$7$ | $3.5$–$4$ |
+| Upper mantle | Moho–$410$ | Solid peridotite; includes the low-velocity zone at about $100$–$250$ km | $8.0$–$9.0$ | $4.4$–$4.8$ |
+| Transition zone | $410$–$660$ | Solid; high-pressure forms of olivine | $9.1$–$10.3$ | $4.9$–$5.6$ |
+| Lower mantle | $660$–$2891$ | Solid; bridgmanite and ferropericlase | $10.8$–$13.7$ | $5.9$–$7.3$ |
+| Outer core | $2891$–$5150$ | Liquid iron–nickel with light elements | $8.1$–$10.4$ | $0$ |
+| Inner core | $5150$–$6371$ | Solid iron–nickel | $11.0$–$11.3$ | $3.5$–$3.7$ |
+
+The <span style="color: red;">lithosphere</span> is the cold, rigid outer shell, made of the crust and the uppermost mantle, about $100$ km thick on average and forming the plates. Beneath it the <span style="color: red;">asthenosphere</span> is solid but close to its melting point and flows on geological time scales; its top coincides with the low-velocity zone.
+
+Evidence for a liquid outer core comes from two <span style="color: red;">shadow zones</span>:
+
+- S-wave shadow zone: direct S waves are not recorded beyond an angular distance of about $104°$ from the epicentre. Shear waves do not propagate through a fluid, so the outer core is liquid (Oldham 1906, Gutenberg 1913).
+- P-wave shadow zone: direct P waves are missing between about $104°$ and $140°$. At the core–mantle boundary $V_P$ drops from $13.7$ to $8.1$ km/s, so rays entering the core are refracted toward the normal and emerge beyond $140°$.
+- Weak P arrivals inside the P-wave shadow zone are reflections from, and refractions through, a faster inner core (Lehmann 1936). Its solidity was confirmed later from normal modes and from the phase PKJKP, which crosses the inner core as an S wave.
+
+The angle $104°$ follows from geometry: the ray that just grazes the core at radius $r_c=3480$ km in a constant-velocity mantle would emerge at $2\arccos(r_c/R)=2\arccos(3480/6371)=114°$, and the upward curvature of real rays, caused by velocity increasing with depth, shortens this to $104°$.
 
 
 
@@ -498,6 +851,13 @@ $$T=\frac{T_x+T_z+\sqrt{2u^2\Delta^2-(T_x-T_z)^2}}{2}.$$
 With a heap for the narrow band the cost is $O(N\log N)$ for $N$ nodes. FMM is unconditionally stable and always returns the first arrival, including diffracted and head waves. Its error is first order in $\Delta$ and is largest near the source, where the wavefront curvature is high, so the source neighbourhood is usually refined. Because takeoff angles depend on $\nabla T$ at the source, they converge more slowly than the travel times, and convergence under grid refinement has to be checked on the angles, or on the quantities derived from them, and not on the travel times alone.
 
 ## Earthquake Location
+
+The simplest location uses the <span style="color: red;">S–P time</span> at three stations. For straight rays in a uniform medium, a station at distance $d$ records $t_S-t_P=d/V_S-d/V_P$, so
+$$\boxed{d=\frac{V_PV_S}{V_P-V_S}(t_S-t_P).}$$
+With crustal values $V_P=6.0$ km/s and $V_S=3.5$ km/s the factor is $8.4$ km/s: each second of S–P time corresponds to about $8$ km. The origin time is not needed, since it cancels in the difference. A circle of radius $d$ is drawn around each station; three circles meet at the epicentre, and if they overlap in a small triangle instead of a point, the focus has a depth, or the velocities are wrong. At regional and teleseismic distances the rays are curved and $d$ is read from a travel-time curve of $t_S-t_P$ against distance.
+
+>[!EXAMPLE]
+>Three stations record S–P times of $12.0$ s, $18.5$ s and $25.0$ s. With the factor $8.4$ km/s the distances are $101$ km, $155$ km and $210$ km. At the first station the P wave arrived at 08:15:42.0; its travel time is $101/6.0=16.8$ s, so the origin time is 08:15:25.2.
 
 A hypocentre has four unknowns $\mathbf m=(x,y,z,\tau)$, the position and the origin time. For station $k$ the residual is
 $$r_k=t_k^{\text{obs}}-\tau-T_k(x,y,z).$$
@@ -601,7 +961,7 @@ A proportion of strike-slip events defined by such thresholds changes discontinu
 
 ## Radiation Pattern
 
-Let $\hat{\mathbf{r}}$ be the unit vector from the source to the receiver at distance $r$ in a homogeneous medium with density $\rho$ and wave speeds $\alpha$, $\beta$ ([P Wave and S Wave](../physics/mechanism.html#p-wave-and-s-wave)). The far-field displacements of a point moment tensor with time function $M_0(t)$ are
+Let $\hat{\mathbf{r}}$ be the unit vector from the source to the receiver at distance $r$ in a homogeneous medium with density $\rho$ and wave speeds $\alpha$, $\beta$ ([P Wave and S Wave](#p-wave-and-s-wave)). The far-field displacements of a point moment tensor with time function $M_0(t)$ are
 $$\mathbf u^P=\frac{\mathcal R^P}{4\pi\rho\alpha^3r}\,\dot M_0\!\left(t-\frac r\alpha\right)\hat{\mathbf{r}},\qquad \mathbf u^S=\frac{\mathbf{R}^S}{4\pi\rho\beta^3r}\,\dot M_0\!\left(t-\frac r\beta\right),$$
 with the <span style="color: red;">radiation patterns</span>, for a double couple with unit moment $\hat M_{ij}=n_id_j+n_jd_i$,
 $$\mathcal R^P=\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}}=2(\hat{\mathbf{r}}\cdot\mathbf n)(\hat{\mathbf{r}}\cdot\mathbf d),\qquad \mathbf{R}^S=\hat M\hat{\mathbf{r}}-(\hat{\mathbf{r}}^\top\hat M\hat{\mathbf{r}})\hat{\mathbf{r}}.$$
@@ -765,7 +1125,7 @@ The dependence on $\sigma_n'$ links friction to fluids. High pore pressure lower
 
 ## Vp/Vs Ratio and Fluids
 
-Fluid in a fault zone cannot be seen directly, but it changes the elastic wave speeds. The ratio of the P and S speeds of [P Wave and S Wave](../physics/mechanism.html#p-wave-and-s-wave) depends only on Poisson's ratio $\nu$:
+Fluid in a fault zone cannot be seen directly, but it changes the elastic wave speeds. The ratio of the P and S speeds of [P Wave and S Wave](#p-wave-and-s-wave) depends only on Poisson's ratio $\nu$:
 $$\frac{V_P}{V_S}=\sqrt{\frac{2(1-\nu)}{1-2\nu}},\qquad \nu=\frac{(V_P/V_S)^2-2}{2\left[(V_P/V_S)^2-1\right]}.$$
 A Poisson solid, $\nu=0.25$, has $V_P/V_S=\sqrt3\approx1.73$; $V_P/V_S=1.6$ corresponds to $\nu=0.18$ and $V_P/V_S=2.0$ to $\nu=0.33$.
 

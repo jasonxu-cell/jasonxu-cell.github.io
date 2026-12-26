@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="418" viewBox="0 0 1060 418">
+  <rect width="1060" height="418" fill="#ffffff"/>
+  <line x1="353.3" y1="20" x2="353.3" y2="398" stroke="#dce4ec" stroke-width="1.2"/>
+  <line x1="706.7" y1="20" x2="706.7" y2="398" stroke="#dce4ec" stroke-width="1.2"/>
+  <text x="176.5" y="30.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.4" fill="#1a2536" text-anchor="middle">(a) Hydrostatic paradox</text>
+  <polygon points="61.80,148.00 134.20,148.00 114.00,262.00 174.00,262.00 174.00,148.00 194.00,148.00 194.00,262.00 240.00,262.00 273.19,148.00 301.19,148.00 268.00,262.00 288.00,262.00 288.00,284.00 72.00,284.00 72.00,262.00 82.00,262.00" fill="#cfe8fb" stroke="none"/>
+  <line x1="61.8" y1="148.0" x2="134.2" y2="148.0" stroke="#3b82c4" stroke-width="1.8"/>
+  <line x1="174.0" y1="148.0" x2="194.0" y2="148.0" stroke="#3b82c4" stroke-width="1.8"/>
+  <line x1="273.2" y1="148.0" x2="301.2" y2="148.0" stroke="#3b82c4" stroke-width="1.8"/>
+  <line x1="38.0" y1="148.0" x2="322.0" y2="148.0" stroke="#1f6aa5" stroke-width="1.05" stroke-dasharray="4,3"/>
+  <polyline points="54.00,104.00 82.00,262.00 72.00,262.00 72.00,284.00 288.00,284.00 288.00,262.00 268.00,262.00 314.00,104.00" fill="none" stroke="#1a2536" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="142.00,104.00 114.00,262.00 174.00,262.00 174.00,104.00" fill="none" stroke="#1a2536" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="194.00,104.00 194.00,262.00 240.00,262.00 286.00,104.00" fill="none" stroke="#1a2536" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="98.00" y1="74.00" x2="98.00" y2="93.63" stroke="#c46d1b" stroke-width="1.35" stroke-linecap="round"/>
+  <polygon points="98.00,98.00 95.70,92.40 98.00,93.86 100.30,92.40" fill="#c46d1b"/>
+  <line x1="184.00" y1="74.00" x2="184.00" y2="93.63" stroke="#c46d1b" stroke-width="1.35" stroke-linecap="round"/>
+  <polygon points="184.00,98.00 181.70,92.40 184.00,93.86 186.30,92.40" fill="#c46d1b"/>
+  <line x1="300.00" y1="74.00" x2="300.00" y2="93.63" stroke="#c46d1b" stroke-width="1.35" stroke-linecap="round"/>
+  <polygon points="300.00,98.00 297.70,92.40 300.00,93.86 302.30,92.40" fill="#c46d1b"/>
+  <text x="98.0" y="68.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="2.2" font-size="8.2">0</tspan></text>
+  <text x="184.0" y="68.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="2.2" font-size="8.2">0</tspan></text>
+  <text x="300.0" y="68.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="2.2" font-size="8.2">0</tspan></text>
+  <line x1="38.0" y1="284.0" x2="70.0" y2="284.0" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>
+  <line x1="44.00" y1="153.87" x2="44.00" y2="278.13" stroke="#1a2536" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="44.00,282.50 41.70,276.90 44.00,278.36 46.30,276.90" fill="#1a2536"/>
+  <polygon points="44.00,149.50 41.70,155.10 44.00,153.64 46.30,155.10" fill="#1a2536"/>
+  <text x="33.0" y="220.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.4" fill="#1a2536" text-anchor="end"><tspan font-style="italic">h</tspan></text>
+  <circle cx="98.0" cy="274.0" r="3.2" fill="#c0392b"/>
+  <circle cx="184.0" cy="274.0" r="3.2" fill="#c0392b"/>
+  <circle cx="254.0" cy="274.0" r="3.2" fill="#c0392b"/>
+  <text x="180.0" y="307.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle">same base pressure:  <tspan font-style="italic" fill="#c0392b">p</tspan><tspan fill="#c0392b"> = </tspan><tspan font-style="italic" fill="#c0392b">p</tspan><tspan dy="2.2" font-size="8.2" fill="#c0392b">0</tspan><tspan dy="-2.2" fill="#c0392b"> + </tspan><tspan font-style="italic" fill="#c0392b">&#961;gh</tspan></text>
+  <path d="M 24.00 326.00 L 329.00 326.00 A 8.00 8.00 0 0 1 337.00 334.00 L 337.00 388.00 A 8.00 8.00 0 0 1 329.00 396.00 L 24.00 396.00 A 8.00 8.00 0 0 1 16.00 388.00 L 16.00 334.00 A 8.00 8.00 0 0 1 24.00 326.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="176.5" y="353.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle">Connected branches stand at equal level <tspan font-style="italic">h</tspan></text>
+  <text x="176.5" y="380.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#5e6e7e" text-anchor="middle">Pressure depends on depth <tspan font-style="italic">h</tspan> alone, not vessel shape</text>
+  <text x="530.0" y="30.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.4" fill="#1a2536" text-anchor="middle">(b) Pascal&#8217;s law (hydraulic press)</text>
+  <polygon points="406.00,182.00 450.00,182.00 450.00,248.00 536.00,248.00 536.00,182.00 654.00,182.00 654.00,286.00 406.00,286.00" fill="#cfe8fb" stroke="none"/>
+  <line x1="392.0" y1="182.0" x2="668.0" y2="182.0" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3.5,3"/>
+  <rect x="407.0" y="166.0" width="42.0" height="16.0" fill="#94a3b8" stroke="#1a2536" stroke-width="1.4"/>
+  <rect x="537.0" y="166.0" width="116.0" height="16.0" fill="#94a3b8" stroke="#1a2536" stroke-width="1.4"/>
+  <rect x="423.5" y="122.0" width="9.0" height="44.0" fill="#cbd5e1" stroke="#1a2536" stroke-width="1.2"/>
+  <rect x="590.5" y="122.0" width="9.0" height="44.0" fill="#cbd5e1" stroke="#1a2536" stroke-width="1.2"/>
+  <rect x="414.0" y="116.0" width="28.0" height="6.0" fill="#94a3b8" stroke="#1a2536" stroke-width="1.2"/>
+  <rect x="566.0" y="116.0" width="58.0" height="6.0" fill="#94a3b8" stroke="#1a2536" stroke-width="1.2"/>
+  <polyline points="406.00,128.00 406.00,286.00 654.00,286.00 654.00,128.00" fill="none" stroke="#1a2536" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="450.00,128.00 450.00,248.00 536.00,248.00 536.00,128.00" fill="none" stroke="#1a2536" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="428.00" y1="62.00" x2="428.00" y2="106.76" stroke="#c0392b" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="428.00,113.00 424.80,105.00 428.00,107.08 431.20,105.00" fill="#c0392b"/>
+  <text x="414.0" y="89.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.0" fill="#c0392b" text-anchor="end"><tspan font-style="italic">F</tspan><tspan dy="2.4" font-size="8.6">1</tspan></text>
+  <line x1="595.00" y1="113.00" x2="595.00" y2="65.02" stroke="#1a8a5a" stroke-width="2.8" stroke-linecap="round"/>
+  <polygon points="595.00,58.00 598.60,67.00 595.00,64.66 591.40,67.00" fill="#1a8a5a"/>
+  <text x="612.0" y="88.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">F</tspan><tspan dy="2.4" font-size="8.6">2</tspan></text>
+  <line x1="428.00" y1="198.00" x2="428.00" y2="227.79" stroke="#c0392b" stroke-width="1.3" stroke-linecap="round"/>
+  <polygon points="428.00,232.00 425.80,226.60 428.00,228.00 430.20,226.60" fill="#c0392b"/>
+  <line x1="462.00" y1="267.00" x2="509.48" y2="267.00" stroke="#c0392b" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="514.00,267.00 508.20,269.30 509.71,267.00 508.20,264.70" fill="#c0392b"/>
+  <line x1="558.00" y1="224.00" x2="558.00" y2="190.37" stroke="#1a8a5a" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="558.00,186.00 560.30,191.60 558.00,190.14 555.70,191.60" fill="#1a8a5a"/>
+  <line x1="595.00" y1="224.00" x2="595.00" y2="190.37" stroke="#1a8a5a" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="595.00,186.00 597.30,191.60 595.00,190.14 592.70,191.60" fill="#1a8a5a"/>
+  <line x1="632.00" y1="224.00" x2="632.00" y2="190.37" stroke="#1a8a5a" stroke-width="1.4" stroke-linecap="round"/>
+  <polygon points="632.00,186.00 634.30,191.60 632.00,190.14 629.70,191.60" fill="#1a8a5a"/>
+  <text x="397.0" y="178.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="end"><tspan font-style="italic">A</tspan><tspan dy="2.4" font-size="8.4">1</tspan></text>
+  <text x="663.0" y="178.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="start"><tspan font-style="italic">A</tspan><tspan dy="2.4" font-size="8.4">2</tspan></text>
+  <text x="562.0" y="271.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#c0392b" text-anchor="start">&#916;<tspan font-style="italic">p</tspan> everywhere</text>
+  <text x="530.0" y="307.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="middle">&#916;<tspan font-style="italic">p</tspan> = <tspan font-style="italic" fill="#c0392b">F</tspan><tspan dy="2.2" font-size="8.2" fill="#c0392b">1</tspan><tspan dy="-2.2">/</tspan><tspan font-style="italic">A</tspan><tspan dy="2.2" font-size="8.2">1</tspan><tspan dy="-2.2"> = </tspan><tspan font-style="italic" fill="#1a8a5a">F</tspan><tspan dy="2.2" font-size="8.2" fill="#1a8a5a">2</tspan><tspan dy="-2.2">/</tspan><tspan font-style="italic">A</tspan><tspan dy="2.2" font-size="8.2">2</tspan></text>
+  <path d="M 377.00 326.00 L 683.00 326.00 A 8.00 8.00 0 0 1 691.00 334.00 L 691.00 388.00 A 8.00 8.00 0 0 1 683.00 396.00 L 377.00 396.00 A 8.00 8.00 0 0 1 369.00 388.00 L 369.00 334.00 A 8.00 8.00 0 0 1 377.00 326.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="530.0" y="353.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle">Applied pressure transmits undiminished to all parts</text>
+  <text x="530.0" y="380.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#5e6e7e" text-anchor="middle">Force ratio equals area ratio:  <tspan font-style="italic">F</tspan><tspan dy="2.2" font-size="8.2">2</tspan><tspan dy="-2.2">/</tspan><tspan font-style="italic">F</tspan><tspan dy="2.2" font-size="8.2">1</tspan><tspan dy="-2.2"> = </tspan><tspan font-style="italic">A</tspan><tspan dy="2.2" font-size="8.2">2</tspan><tspan dy="-2.2">/</tspan><tspan font-style="italic">A</tspan><tspan dy="2.2" font-size="8.2">1</tspan></text>
+  <text x="883.5" y="30.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.4" fill="#1a2536" text-anchor="middle">(c) Atmospheric pressure &amp; barometer</text>
+  <rect x="765.0" y="258.0" width="174.0" height="29.0" fill="#c5d0dc" stroke="none"/>
+  <rect x="838.0" y="122.0" width="28.0" height="140.0" fill="#c5d0dc" stroke="none"/>
+  <polygon points="838.00,122.00 839.40,121.37 840.80,120.76 842.20,120.18 843.60,119.65 845.00,119.17 846.40,118.76 847.80,118.44 849.20,118.20 850.60,118.05 852.00,118.00 853.40,118.05 854.80,118.20 856.20,118.44 857.60,118.76 859.00,119.17 860.40,119.65 861.80,120.18 863.20,120.76 864.60,121.37 866.00,122.00 866.00,124.00 838.00,124.00" fill="#c5d0dc" stroke="none"/>
+  <polyline points="838.00,122.00 839.40,121.37 840.80,120.76 842.20,120.18 843.60,119.65 845.00,119.17 846.40,118.76 847.80,118.44 849.20,118.20 850.60,118.05 852.00,118.00 853.40,118.05 854.80,118.20 856.20,118.44 857.60,118.76 859.00,119.17 860.40,119.65 861.80,120.18 863.20,120.76 864.60,121.37 866.00,122.00" fill="none" stroke="#5c6f82" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="765.0" y1="258.0" x2="837.0" y2="258.0" stroke="#5c6f82" stroke-width="1.6"/>
+  <line x1="867.0" y1="258.0" x2="939.0" y2="258.0" stroke="#5c6f82" stroke-width="1.6"/>
+  <polyline points="764.00,240.00 764.00,288.00 940.00,288.00 940.00,240.00" fill="none" stroke="#1a2536" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="867.00,276.00 867.00,93.00 866.87,91.04 866.49,89.12 865.86,87.26 864.99,85.50 863.90,83.87 862.61,82.39 861.13,81.10 859.50,80.01 857.74,79.14 855.88,78.51 853.96,78.13 852.00,78.00 850.04,78.13 848.12,78.51 846.26,79.14 844.50,80.01 842.87,81.10 841.39,82.39 840.10,83.87 839.01,85.50 838.14,87.26 837.51,89.12 837.13,91.04 837.00,93.00 837.00,276.00" fill="none" stroke="#1a2536" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="798.0" y1="98.0" x2="844.0" y2="100.0" stroke="#5e6e7e" stroke-width="1.05" stroke-dasharray="3,2.5"/>
+  <text x="793.0" y="94.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#5e6e7e" text-anchor="end">vacuum</text>
+  <text x="793.0" y="109.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#5e6e7e" text-anchor="end">(<tspan font-style="italic">p</tspan> &#8776; 0)</text>
+  <line x1="798.00" y1="212.00" x2="798.00" y2="248.85" stroke="#c46d1b" stroke-width="1.75" stroke-linecap="round"/>
+  <polygon points="798.00,254.00 795.40,247.40 798.00,249.12 800.60,247.40" fill="#c46d1b"/>
+  <line x1="906.00" y1="212.00" x2="906.00" y2="248.85" stroke="#c46d1b" stroke-width="1.75" stroke-linecap="round"/>
+  <polygon points="906.00,254.00 903.40,247.40 906.00,249.12 908.60,247.40" fill="#c46d1b"/>
+  <text x="798.0" y="203.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="2.2" font-size="8.2">atm</tspan></text>
+  <text x="906.0" y="203.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">p</tspan><tspan dy="2.2" font-size="8.2">atm</tspan></text>
+  <line x1="869.0" y1="122.0" x2="964.0" y2="122.0" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,2.5"/>
+  <line x1="942.0" y1="258.0" x2="964.0" y2="258.0" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,2.5"/>
+  <line x1="956.00" y1="128.02" x2="956.00" y2="251.98" stroke="#1f6aa5" stroke-width="1.35" stroke-linecap="round"/>
+  <polygon points="956.00,256.50 953.70,250.70 956.00,252.21 958.30,250.70" fill="#1f6aa5"/>
+  <polygon points="956.00,123.50 953.70,129.30 956.00,127.79 958.30,129.30" fill="#1f6aa5"/>
+  <text x="966.0" y="186.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1f6aa5" text-anchor="start"><tspan font-style="italic">h</tspan> = 760 mm</text>
+  <text x="966.0" y="202.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e" text-anchor="start">(mercury)</text>
+  <text x="852.0" y="194.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="middle">Hg</text>
+  <circle cx="798.0" cy="258.0" r="2.8" fill="#c0392b"/>
+  <circle cx="852.0" cy="258.0" r="2.8" fill="#c0392b"/>
+  <line x1="798.0" y1="258.0" x2="852.0" y2="258.0" stroke="#c0392b" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>
+  <text x="852.0" y="307.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" fill="#1a2536" text-anchor="middle">base level:  <tspan font-style="italic" fill="#c0392b">p</tspan><tspan dy="2.2" font-size="8.2" fill="#c0392b">atm</tspan><tspan dy="-2.2" fill="#c0392b"> = </tspan><tspan font-style="italic" fill="#c0392b">&#961;gh</tspan></text>
+  <path d="M 731.00 326.00 L 1036.00 326.00 A 8.00 8.00 0 0 1 1044.00 334.00 L 1044.00 388.00 A 8.00 8.00 0 0 1 1036.00 396.00 L 731.00 396.00 A 8.00 8.00 0 0 1 723.00 388.00 L 723.00 334.00 A 8.00 8.00 0 0 1 731.00 326.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="883.5" y="353.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.7" fill="#1a2536" text-anchor="middle">1 atm = 1.013 &#215; 10<tspan dy="-3.5" font-size="8.4">5</tspan><tspan dy="3.5"> Pa &#8776; 760 mm Hg &#8776; 10.3 m H</tspan><tspan dy="2.2" font-size="8.2">2</tspan><tspan dy="-2.2">O</tspan></text>
+  <text x="883.5" y="380.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#5e6e7e" text-anchor="middle">Water pressure rises by +1 atm per ~10 m depth</text>
+</svg>

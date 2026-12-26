@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="474" viewBox="0 0 980 474">
+  <rect width="980" height="474" fill="#ffffff"/>
+  <line x1="490" y1="24" x2="490" y2="450" stroke="#dce4ec" stroke-width="1.2"/>
+  <text x="245.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.2" fill="#1a2536" text-anchor="middle">(a) Centrifugal acceleration across latitudes</text>
+  <circle cx="192.0" cy="234.0" r="112.0" fill="#e7f1fa" stroke="#4a6b8a" stroke-width="1.8"/>
+  <polyline points="304.00,234.00 303.57,232.17 302.30,230.35 300.18,228.56 297.25,226.82 293.51,225.13 288.99,223.50 283.75,221.95 277.80,220.50 271.20,219.15 263.99,217.91 256.24,216.80 248.00,215.81 239.33,214.97 230.31,214.27 220.99,213.72 211.45,213.32 201.76,213.08 192.00,213.00 182.24,213.08 172.55,213.32 163.01,213.72 153.69,214.27 144.67,214.97 136.00,215.81 127.76,216.80 120.01,217.91 112.80,219.15 106.20,220.50 100.25,221.95 95.01,223.50 90.49,225.13 86.75,226.82 83.82,228.56 81.70,230.35 80.43,232.17 80.00,234.00" fill="none" stroke="#9ab3ca" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3.5"/>
+  <polyline points="80.00,234.00 80.43,235.83 81.70,237.65 83.82,239.44 86.75,241.18 90.49,242.87 95.01,244.50 100.25,246.05 106.20,247.50 112.80,248.85 120.01,250.09 127.76,251.20 136.00,252.19 144.67,253.03 153.69,253.73 163.01,254.28 172.55,254.68 182.24,254.92 192.00,255.00 201.76,254.92 211.45,254.68 220.99,254.28 230.31,253.73 239.33,253.03 248.00,252.19 256.24,251.20 263.99,250.09 271.20,248.85 277.80,247.50 283.75,246.05 288.99,244.50 293.51,242.87 297.25,241.18 300.18,239.44 302.30,237.65 303.57,235.83 304.00,234.00" fill="none" stroke="#7d9ab5" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="132.0" y="267.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#5e6e7e" text-anchor="middle">equator</text>
+  <line x1="192.0" y1="368.0" x2="192.0" y2="346.0" stroke="#4a6b8a" stroke-width="1.45"/>
+  <line x1="192.0" y1="346.0" x2="192.0" y2="122.0" stroke="#4a6b8a" stroke-width="1.2" stroke-dasharray="4.5,3.5"/>
+  <line x1="192.00" y1="122.00" x2="192.00" y2="74.71" stroke="#1a2536" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="192.00,68.00 195.50,76.60 192.00,74.54 188.50,76.60" fill="#1a2536"/>
+  <text x="181.0" y="78.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.5" fill="#1a2536" text-anchor="end"><tspan font-weight="bold">&#937;</tspan></text>
+  <polyline points="176.03,94.02 175.29,94.93 175.00,95.87 175.17,96.82 175.79,97.74 176.84,98.62 178.29,99.43 180.11,100.15 182.25,100.75 184.65,101.23 187.24,101.57 189.97,101.76 192.74,101.79 195.50,101.68 198.16,101.41 200.66,100.99 202.93,100.44 204.90,99.78 206.53,99.01 207.78,98.16 208.60,97.26 208.97,96.32 208.90,95.37 208.37,94.44 207.41,93.55" fill="none" stroke="#1f6aa5" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="206.52,92.74 215.31,96.48 211.54,97.35 210.97,101.19" fill="#1f6aa5"/>
+  <circle cx="192.0" cy="234.0" r="3.0" fill="#1a2536"/>
+  <text x="181.0" y="249.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1a2536" text-anchor="end"><tspan font-style="italic">O</tspan></text>
+  <line x1="192.00" y1="122.00" x2="192.00" y2="161.45" stroke="#1f6aa5" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="192.00,168.00 188.60,159.60 192.00,161.62 195.40,159.60" fill="#1f6aa5"/>
+  <circle cx="192.0" cy="122.0" r="3.8" fill="#1f6aa5" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="220.0" y="94.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="start">Pole (<tspan font-style="italic">&#966;</tspan> = 90&#176;):  <tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">cf</tspan><tspan dy="-3"> = 0</tspan></text>
+  <text x="220.0" y="110.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1f6aa5" text-anchor="start"><tspan font-style="italic">g</tspan> = 9.832 m/s<tspan dy="-4" font-size="8.5">2</tspan></text>
+  <line x1="192.0" y1="234.0" x2="304.0" y2="234.0" stroke="#5e6e7e" stroke-width="1.1" stroke-dasharray="3.5,3"/>
+  <line x1="192.0" y1="234.0" x2="271.20" y2="154.80" stroke="#5e6e7e" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polyline points="226.00,234.00 225.97,232.67 225.90,231.33 225.76,230.00 225.58,228.68 225.35,227.37 225.06,226.06 224.72,224.77 224.34,223.49 223.90,222.23 223.41,220.99 222.88,219.77 222.29,218.56 221.66,217.39 220.99,216.24 220.27,215.11 219.51,214.02 218.70,212.95 217.85,211.92 216.97,210.92 216.04,209.96" fill="none" stroke="#1a2536" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="237.0" y="219.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.2" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">&#966;</tspan></text>
+  <line x1="192.0" y1="154.80" x2="271.20" y2="154.80" stroke="#c46d1b" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <text x="235.6" y="146.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="8.8">&#8853;</tspan><tspan dy="-3"> cos </tspan><tspan font-style="italic">&#966;</tspan></text>
+  <line x1="223.11" y1="202.89" x2="261.11" y2="202.89" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="309.20" y1="154.80" x2="261.11" y2="202.89" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="271.20" y1="154.80" x2="227.64" y2="198.36" stroke="#1f6aa5" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="223.11,202.89 226.58,194.76 227.52,198.48 231.24,199.42" fill="#1f6aa5"/>
+  <line x1="271.20" y1="154.80" x2="302.80" y2="154.80" stroke="#c46d1b" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="309.20,154.80 301.00,158.10 302.96,154.80 301.00,151.50" fill="#c46d1b"/>
+  <line x1="271.20" y1="154.80" x2="262.49" y2="196.32" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="261.11,202.89 259.45,193.75 262.45,196.49 266.30,195.19" fill="#c0392b"/>
+  <circle cx="271.20" cy="154.80" r="4.0" fill="#c0392b" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="277.2" y="144.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#c0392b" text-anchor="start"><tspan font-style="italic">P</tspan></text>
+  <text x="315.2" y="158.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#c46d1b" text-anchor="start"><tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9">cf</tspan><tspan dy="-3"> = &#937;</tspan><tspan dy="-4.5" font-size="9">2</tspan><tspan dy="4.5" font-style="italic">R</tspan><tspan dy="3" font-size="8.8">&#8853;</tspan><tspan dy="-3"> cos </tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="215.1" y="198.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.0" fill="#1f6aa5" text-anchor="end"><tspan font-weight="bold">g</tspan><tspan dy="3" font-size="9">0</tspan></text>
+  <text x="271.1" y="213.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.5" fill="#c0392b" text-anchor="start"><tspan font-weight="bold">g</tspan></text>
+  <line x1="304.00" y1="234.00" x2="252.40" y2="234.00" stroke="#1f6aa5" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="246.00,234.00 254.20,230.70 252.23,234.00 254.20,237.30" fill="#1f6aa5"/>
+  <line x1="304.00" y1="234.00" x2="343.29" y2="234.00" stroke="#c46d1b" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="350.00,234.00 341.40,237.50 343.46,234.00 341.40,230.50" fill="#c46d1b"/>
+  <circle cx="304.0" cy="234.0" r="4.0" fill="#c46d1b" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="316.0" y="256.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="start">Equator (<tspan font-style="italic">&#966;</tspan> = 0&#176;):</text>
+  <text x="316.0" y="272.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c46d1b" text-anchor="start"><tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">cf</tspan><tspan dy="-3"> = &#937;</tspan><tspan dy="-4" font-size="8.8">2</tspan><tspan dy="4" font-style="italic">R</tspan><tspan dy="3" font-size="8.5">&#8853;</tspan><tspan dy="-3"> &#8776; </tspan><tspan font-style="italic">g</tspan>/290</text>
+  <text x="316.0" y="288.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="start"><tspan font-style="italic">g</tspan> = 9.780 m/s<tspan dy="-4" font-size="8.5">2</tspan></text>
+  <path d="M 26.00 386.00 L 464.00 386.00 A 8.00 8.00 0 0 1 472.00 394.00 L 472.00 446.00 A 8.00 8.00 0 0 1 464.00 454.00 L 26.00 454.00 A 8.00 8.00 0 0 1 18.00 446.00 L 18.00 394.00 A 8.00 8.00 0 0 1 26.00 386.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="245.0" y="412.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.5" fill="#1a2536" text-anchor="middle">Effective gravity:  <tspan fill="#c0392b" font-weight="bold">g</tspan> = <tspan fill="#1f6aa5" font-weight="bold">g</tspan><tspan dy="3" font-size="9.5" fill="#1f6aa5">0</tspan><tspan dy="-3"> &#8722; </tspan><tspan font-weight="bold">&#937;</tspan> &#215; (<tspan font-weight="bold">&#937;</tspan> &#215; <tspan font-weight="bold">r</tspan>),   <tspan fill="#c46d1b" font-style="italic">a</tspan><tspan dy="3" font-size="9.5" fill="#c46d1b">cf</tspan><tspan dy="-3" fill="#c46d1b"> = &#937;</tspan><tspan dy="-4.5" font-size="9.5" fill="#c46d1b">2</tspan><tspan dy="4.5" fill="#c46d1b" font-style="italic">R</tspan><tspan dy="3" font-size="9" fill="#c46d1b">&#8853;</tspan><tspan dy="-3" fill="#c46d1b"> cos </tspan><tspan fill="#c46d1b" font-style="italic">&#966;</tspan></text>
+  <text x="245.0" y="439.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#5e6e7e" text-anchor="middle">Pole (9.832) vs. Equator (9.780 m/s<tspan dy="-4" font-size="9">2</tspan><tspan dy="4">): 0.034 centrifugal + 0.018 flattening</tspan></text>
+  <text x="735.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.2" fill="#1a2536" text-anchor="middle">(b) Vector balance at latitude <tspan font-style="italic">&#966;</tspan> (plumb-line deviation <tspan font-style="italic">&#945;</tspan>)</text>
+  <line x1="782.0" y1="104.0" x2="577.0" y2="309.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4.5,3.5"/>
+  <text x="581.0" y="324.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#5e6e7e" text-anchor="start">toward centre <tspan font-style="italic">O</tspan></text>
+  <line x1="687.1" y1="106.8" x2="830.8" y2="149.8" stroke="#c0392b" stroke-width="1.35" stroke-dasharray="5,3.5" stroke-opacity="0.7"/>
+  <text x="683.1" y="100.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#c0392b" text-anchor="end">level surface (&#8869; <tspan font-weight="bold">g</tspan>)</text>
+  <line x1="755.42" y1="136.62" x2="746.80" y2="134.04" stroke="#c0392b" stroke-width="1.0" stroke-opacity="0.7"/>
+  <line x1="746.80" y1="134.04" x2="749.38" y2="125.42" stroke="#c0392b" stroke-width="1.0" stroke-opacity="0.7"/>
+  <polygon points="609.5,276.5 661.5,224.5 713.5,276.5" fill="#f4fbf8" stroke="none"/>
+  <line x1="862.00" y1="128.00" x2="713.51" y2="276.49" stroke="#cbd5e1" stroke-width="1.15" stroke-dasharray="3.5,3"/>
+  <line x1="661.51" y1="224.49" x2="708.98" y2="271.97" stroke="#1a8a5a" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="713.51,276.49 705.38,273.03 709.10,272.09 710.04,268.36" fill="#1a8a5a"/>
+  <line x1="609.51" y1="276.49" x2="661.51" y2="224.49" stroke="#c46d1b" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <line x1="655.14" y1="230.86" x2="661.51" y2="237.22" stroke="#1a8a5a" stroke-width="1.15"/>
+  <line x1="661.51" y1="237.22" x2="667.87" y2="230.86" stroke="#1a8a5a" stroke-width="1.15"/>
+  <line x1="758.00" y1="128.00" x2="614.75" y2="271.25" stroke="#1f6aa5" stroke-width="2.7" stroke-linecap="round"/>
+  <polygon points="609.51,276.49 613.47,267.02 614.61,271.39 618.98,272.53" fill="#1f6aa5"/>
+  <line x1="758.00" y1="128.00" x2="855.29" y2="128.00" stroke="#c46d1b" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="862.00,128.00 853.40,131.50 855.46,128.00 853.40,124.50" fill="#c46d1b"/>
+  <line x1="609.51" y1="276.49" x2="706.64" y2="276.49" stroke="#c46d1b" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="713.51,276.49 704.71,280.09 706.82,276.49 704.71,272.89" fill="#c46d1b"/>
+  <line x1="758.00" y1="128.00" x2="715.79" y2="268.87" stroke="#c0392b" stroke-width="3.0" stroke-linecap="round"/>
+  <polygon points="713.51,276.49 712.41,265.52 715.73,269.07 720.46,267.93" fill="#c0392b"/>
+  <line x1="713.5" y1="276.5" x2="707.2" y2="297.6" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3,2.5"/>
+  <circle cx="705.5" cy="303.3" r="4.8" fill="#c0392b" stroke="#1a2536" stroke-width="1.2"/>
+  <text x="715.5" y="309.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="start">plumb line</text>
+  <polyline points="641.51,276.49 641.47,274.92 641.35,273.36 641.16,271.80 640.89,270.25 640.55,268.72 640.13,267.20 639.64,265.71 639.07,264.25 638.44,262.81 637.73,261.41 636.95,260.04 636.11,258.71 635.21,257.43 634.24,256.19 633.22,255.00 632.13,253.87" fill="none" stroke="#1a2536" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="652.5" y="265.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.5" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">&#966;</tspan></text>
+  <polyline points="704.26,181.74 705.76,183.20 707.29,184.61 708.86,185.98 710.47,187.31 712.12,188.59 713.80,189.83 715.52,191.02 717.26,192.16 719.04,193.25 720.85,194.30 722.68,195.29 724.54,196.24 726.43,197.13 728.34,197.97 730.27,198.76 732.22,199.50 734.20,200.18 736.19,200.80" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="710.8" y="211.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.0" fill="#c0392b" text-anchor="middle"><tspan font-style="italic">&#945;</tspan></text>
+  <circle cx="758.0" cy="128.0" r="4.0" fill="#1a2536" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="748.0" y="115.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.6" fill="#1a2536" text-anchor="end"><tspan font-style="italic">P</tspan></text>
+  <text x="868.0" y="132.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.0" fill="#c46d1b" text-anchor="start"><tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9.5">cf</tspan></text>
+  <text x="814.0" y="119.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#c46d1b" text-anchor="middle">&#937;<tspan dy="-4" font-size="9">2</tspan><tspan dy="4" font-style="italic">R</tspan><tspan dy="3" font-size="8.8">&#8853;</tspan><tspan dy="-3"> cos </tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="663.8" y="190.2" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.2" fill="#1f6aa5" text-anchor="end"><tspan font-weight="bold">g</tspan><tspan dy="3" font-size="9.5">0</tspan></text>
+  <text x="753.8" y="196.2" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.5" fill="#c0392b" text-anchor="start"><tspan font-weight="bold">g</tspan></text>
+  <text x="663.5" y="295.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#c46d1b" text-anchor="middle"><tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">cf</tspan></text>
+  <line x1="691.5" y1="250.5" x2="808.0" y2="258.0" stroke="#1a8a5a" stroke-width="1.0" stroke-dasharray="3,2.5"/>
+  <text x="814.0" y="255.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">cf</tspan><tspan dy="-3"> sin </tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="814.0" y="273.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" fill="#1a8a5a" text-anchor="start">= &#189;&#937;<tspan dy="-4" font-size="8.5">2</tspan><tspan dy="4" font-style="italic">R</tspan><tspan dy="2.5" font-size="8.5">&#8853;</tspan><tspan dy="-2.5"> sin 2</tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="621.5" y="246.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#c46d1b" text-anchor="end"><tspan font-style="italic">a</tspan><tspan dy="3" font-size="9">cf</tspan><tspan dy="-3"> cos </tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="882.0" y="366.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e" text-anchor="middle">(<tspan font-style="italic">a</tspan><tspan dy="2.5" font-size="8.5">cf</tspan><tspan dy="-2.5"> exaggerated)</tspan></text>
+  <path d="M 516.00 386.00 L 954.00 386.00 A 8.00 8.00 0 0 1 962.00 394.00 L 962.00 446.00 A 8.00 8.00 0 0 1 954.00 454.00 L 516.00 454.00 A 8.00 8.00 0 0 1 508.00 446.00 L 508.00 394.00 A 8.00 8.00 0 0 1 516.00 386.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="735.0" y="412.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1a2536" text-anchor="middle">Radial: <tspan font-style="italic">g</tspan> &#8776; <tspan font-style="italic">g</tspan><tspan dy="3" font-size="9.5">0</tspan><tspan dy="-3"> &#8722; &#937;</tspan><tspan dy="-4.5" font-size="9">2</tspan><tspan dy="4.5" font-style="italic">R</tspan><tspan dy="3" font-size="8.8">&#8853;</tspan><tspan dy="-3"> cos</tspan><tspan dy="-4.5" font-size="9">2</tspan><tspan dy="4.5" font-style="italic">&#966;</tspan>   |   Tangential: &#189;&#937;<tspan dy="-4.5" font-size="9">2</tspan><tspan dy="4.5" font-style="italic">R</tspan><tspan dy="3" font-size="8.8">&#8853;</tspan><tspan dy="-3"> sin 2</tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="735.0" y="439.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#5e6e7e" text-anchor="middle">Plumb-line deviation:  <tspan fill="#c0392b" font-style="italic">&#945;</tspan><tspan fill="#c0392b"> &#8776; (&#937;</tspan><tspan dy="-4.5" font-size="9" fill="#c0392b">2</tspan><tspan dy="4.5" fill="#c0392b" font-style="italic">R</tspan><tspan dy="3" font-size="8.8" fill="#c0392b">&#8853;</tspan><tspan dy="-3" fill="#c0392b"> sin 2</tspan><tspan fill="#c0392b" font-style="italic">&#966;</tspan><tspan fill="#c0392b">) / (2</tspan><tspan fill="#c0392b" font-style="italic">g</tspan><tspan fill="#c0392b">)</tspan>   (6&#8242; at 45&#176;)</text>
+</svg>

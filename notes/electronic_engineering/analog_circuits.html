@@ -49,7 +49,7 @@
                     <span>Semiconductors</span>
                     <span>Analog</span>
                 </div>
-                <time datetime="2026-07-30">Jul 30, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -63,6 +63,10 @@
 <h2 id="semiconductor-components-todo">Semiconductor Components (TODO)</h2>
 <h3 id="diode-todo">Diode (TODO)</h3>
 <h3 id="mosfet-todo">MOSFET (TODO)</h3>
+<p>A MOSFET&#039;s drive strength is controlled by its channel width-to-length <span class="obsidian-red">aspect ratio</span> $W/L$, where $W$ is the channel width and $L$ is the channel length. Under the long-channel square-law model, the transconductance parameter is $k=\mu C_{\mathrm{ox}}(W/L)$ (with carrier mobility $\mu$ and gate-oxide capacitance per unit area $C_{\mathrm{ox}}$), so on-current scales as $I_D\propto\mu C_{\mathrm{ox}}(W/L)$ and equivalent on-resistance scales as $R_{\mathrm{on}}\propto L/W$: a wider or shorter channel conducts more strongly at the cost of larger layout area and parasitic capacitance. Although $W/L$ is fixed for a given fabricated device, IC layout sizes transistors individually within the same die to balance relative drive strengths.</p>
+<ul>
+<li>TODO: operating regions (cutoff, triode/linear, saturation), $I_D\text{–}V_{DS}$ equations, threshold voltage, body effect, and channel-length modulation.</li>
+</ul>
 <h4 id="nmos-todo">NMOS (TODO)</h4>
 <h4 id="pmos-todo">PMOS (TODO)</h4>
 <h3 id="bjt-todo">BJT (TODO)</h3>
@@ -71,8 +75,122 @@
 <ul>
 <li>TODO: NMOS and PMOS switching behavior, complementary pull-up and pull-down networks, and CMOS implementations of basic logic gates.</li>
 </ul>
+<h3 id="digital-logic-electrical-characteristics-and-interfaces">Digital Logic Electrical Characteristics and Interfaces</h3>
+<p>Ideal Boolean gates map voltages instantaneously to exact <code>0</code> and <code>1</code> levels; real gates operate over continuous voltages with finite current drive, load capacitance, and noise.</p>
+<p>Voltage transfer characteristic (VTC) and noise margins: four static voltage thresholds specify valid logic levels for a family:</p>
+<ul>
+<li>$V_{OH}$: minimum guaranteed output voltage representing logic <code>1</code>.</li>
+<li>$V_{OL}$: maximum guaranteed output voltage representing logic <code>0</code>.</li>
+<li>$V_{IH}$: minimum input voltage guaranteed to be interpreted as logic <code>1</code>.</li>
+<li>$V_{IL}$: maximum input voltage guaranteed to be interpreted as logic <code>0</code>.</li>
+</ul>
+<p>On an inverter&#039;s VTC $V_{\mathrm{out}}(V_{\mathrm{in}})$, $V_{IL}$ and $V_{IH}$ are defined by the unity-gain points $\dfrac{\mathrm{d}V_{\mathrm{out}}}{\mathrm{d}V_{\mathrm{in}}}=-1$; between them lies the undefined transition region where $\left|\dfrac{\mathrm{d}V_{\mathrm{out}}}{\mathrm{d}V_{\mathrm{in}}}\right|&gt;1$ provides signal regeneration that restores degraded logic levels. The high-level and low-level <span class="obsidian-red">noise margins</span> measure the maximum additive voltage noise tolerated between a driver and receiver without misinterpretation:</p>
+<p>$$\boxed{\mathrm{NM}_H=V_{OH}-V_{IH},\qquad \mathrm{NM}_L=V_{IL}-V_{OL}.}$$</p>
+<p>Reliable communication requires $\mathrm{NM}_H&gt;0$ and $\mathrm{NM}_L&gt;0$ ($V_{OL}&lt;V_{IL}&lt;V_{IH}&lt;V_{OH}$).</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Logic Family</th><th>Supply $V_{DD}/V_{CC}$</th><th>$V_{OH}$ (min)</th><th>$V_{OL}$ (max)</th><th>$V_{IH}$ (min)</th><th>$V_{IL}$ (max)</th><th>$\mathrm{NM}_H$ / $\mathrm{NM}_L$</th></tr></thead><tbody><tr><td>5 V Standard TTL</td><td>$5.0\text{ V}$</td><td>$2.4\text{ V}$</td><td>$0.4\text{ V}$</td><td>$2.0\text{ V}$</td><td>$0.8\text{ V}$</td><td>$0.4\text{ V}$ / $0.4\text{ V}$</td></tr><tr><td>5 V CMOS (74HC)</td><td>$5.0\text{ V}$</td><td>$4.4\text{ V}$</td><td>$0.1\text{ V}$</td><td>$3.5\text{ V}$</td><td>$1.5\text{ V}$</td><td>$0.9\text{ V}$ / $1.4\text{ V}$</td></tr><tr><td>5 V TTL-CMOS (74HCT)</td><td>$5.0\text{ V}$</td><td>$4.4\text{ V}$</td><td>$0.1\text{ V}$</td><td>$2.0\text{ V}$</td><td>$0.8\text{ V}$</td><td>$2.4\text{ V}$ / $0.7\text{ V}$</td></tr><tr><td>3.3 V LVCMOS</td><td>$3.3\text{ V}$</td><td>$2.4\text{ V}$</td><td>$0.4\text{ V}$</td><td>$2.0\text{ V}$</td><td>$0.8\text{ V}$</td><td>$0.4\text{ V}$ / $0.4\text{ V}$</td></tr><tr><td>1.8 V LVCMOS</td><td>$1.8\text{ V}$</td><td>$1.35\text{ V}$</td><td>$0.45\text{ V}$</td><td>$1.17\text{ V}$</td><td>$0.63\text{ V}$</td><td>$0.18\text{ V}$ / $0.18\text{ V}$</td></tr></tbody></table></div>
+<p>Level compatibility: a standard 5 V TTL output ($V_{OH}=2.4\text{ V}$) cannot reliably drive a 5 V 74HC CMOS input ($V_{IH}=3.5\text{ V}$, giving $\mathrm{NM}_H=-1.1\text{ V}$); use 74HCT inputs (CMOS outputs with TTL input thresholds), a pull-up resistor, or a level translator. Conversely, driving a 3.3 V input from a 5 V output risks forward-biasing the input ESD protection diode unless the receiver is 5 V-tolerant or protected by a level shifter.</p>
+<p><span class="obsidian-red">Fan-in</span> is the number of inputs to a single gate. Increasing fan-in places more transistors in series in either the pull-up or pull-down stack, raising on-resistance and internal capacitance so delay grows rapidly with stack depth; wide gates are therefore factored into trees of 2- to 4-input gates.</p>
+<p><span class="obsidian-red">Fan-out</span> is the number of standard gate inputs driven by one output:</p>
+<ul>
+<li>DC current-limited fan-out (critical in bipolar TTL):</li>
+</ul>
+<p>$$\mathrm{FO}_{\mathrm{DC}}=\min\!\left(\left\lfloor\frac{|I_{OH,\max}|}{|I_{IH}|}\right\rfloor,\ \left\lfloor\frac{|I_{OL,\max}|}{|I_{IL}|}\right\rfloor\right).$$</p>
+<ul>
+<li>AC capacitive-limited fan-out (dominant in CMOS): CMOS inputs draw negligible DC gate current, so fan-out is bounded by speed. With total load capacitance $C_L=C_{\mathrm{wire}}+N_{\mathrm{FO}}C_{\mathrm{in}}$ and equivalent driver resistance $R_{\mathrm{eq}}$, the 50% propagation delay scales linearly with load as $t_p\approx (\ln 2)\,R_{\mathrm{eq}}C_L\approx 0.69\,R_{\mathrm{eq}}C_L$. High-fanout nets (clocks, resets) require balanced buffer trees.</li>
+</ul>
+<p>CMOS power dissipation consists of three components:</p>
+<ul>
+<li>Dynamic switching power: charging $C_L$ from $0$ to $V_{DD}$ draws $C_L V_{DD}^2$ from the supply (half stored on $C_L$, half dissipated in the pull-up network), and discharging to ground dissipates the stored $\frac12 C_L V_{DD}^2$ in the pull-down network. With clock frequency $f$ and activity factor $\alpha\in[0,1]$ (average $0\to1$ transitions per clock cycle),</li>
+</ul>
+<p>$$\boxed{P_{\mathrm{dyn}}=\alpha C_L V_{DD}^2 f.}$$ Quadratic dependence on $V_{DD}$ makes voltage scaling (including dynamic voltage and frequency scaling, DVFS) the primary lever for lowering active power.</p>
+<ul>
+<li>Short-circuit (crowbar) power: during finite input transition edges where $V_{tn}&lt;V_{\mathrm{in}}&lt;V_{DD}-|V_{tp}|$, both pull-up and pull-down networks conduct briefly from $V_{DD}$ to ground; kept small by maintaining sharp input edges.</li>
+<li>Static leakage power: $P_{\mathrm{stat}}=I_{\mathrm{leak}}V_{DD}$, dominated in deep-submicron processes by subthreshold channel leakage (rising exponentially as threshold voltage drops or temperature increases) and gate-oxide tunneling.</li>
+</ul>
+<p>Special digital interface stages solve bus sharing, wired logic, and noisy-edge problems:</p>
+<ul>
+<li><span class="obsidian-red">Tri-state buffer</span>: outputs logic <code>0</code>, logic <code>1</code>, or high-impedance (<code>Hi-Z</code>, with both pull-up and pull-down devices turned off, disconnecting the pin). Multiple tri-state drivers can share one bus—as on the 74x373 (<a href="digital_circuits.html#d-latch">D Latch</a>) and 74x374 (<a href="digital_circuits.html#register">Register</a>)—provided control logic ensures at most one driver is enabled at a time; simultaneous opposing drivers cause bus contention (a low-resistance short between $V_{DD}$ and ground).</li>
+<li><span class="obsidian-red">Open-drain</span> (CMOS) / open-collector (BJT) output: omits the active pull-up transistor and pulls only toward ground, relying on an external pull-up resistor $R_p$ to $V_{DD}$. Multiple devices can share one wire safely without contention to implement wired-AND logic (the line stays high only when every driver releases it), used in $\mathrm{I^2C}$ buses, shared active-low interrupts, and passive voltage-level shifting. Sizing $R_p$ balances static current against rise time:</li>
+</ul>
+<p>$$\frac{V_{DD}-V_{OL,\max}}{I_{OL,\max}}\le R_p\le\frac{t_{r,\max}}{2.2\,C_{\mathrm{bus}}},$$ where $t_r\approx(\ln 9)\,R_p C_{\mathrm{bus}}\approx 2.2\,R_p C_{\mathrm{bus}}$ is the 10%–90% RC rise time.</p>
+<ul>
+<li>Schmitt trigger: an input stage with positive feedback that produces two distinct switching thresholds—a higher rising threshold $V_{T+}$ and a lower falling threshold $V_{T-}$, with hysteresis width $\Delta V_H=V_{T+}-V_{T-}&gt;0$. Noise smaller than $\Delta V_H$ around the switching point cannot re-trigger the output, making Schmitt triggers (e.g. 74x14) standard for squaring slow ramps, rejecting line noise, and debouncing mechanical switches with an RC filter.</li>
+</ul>
+<h3 id="schmitt-trigger">Schmitt Trigger</h3>
+<p>A <span class="obsidian-red">Schmitt trigger</span> is a regenerative comparator that uses positive feedback to shift its input switching point according to the current output state, replacing the single threshold of an ordinary comparator with two distinct thresholds—an upper (rising) threshold $V_{T+}$ and a lower (falling) threshold $V_{T-}$. The separation between them is the <span class="obsidian-red">hysteresis</span> width $\Delta V_H$, centered at $V_M$:</p>
+<p>$$\boxed{\Delta V_H=V_{T+}-V_{T-}&gt;0,\qquad V_M=\frac{V_{T+}+V_{T-}}{2}.}$$</p>
+<p>Because the output depends on the direction of approach whenever $V_{T-}&lt;V_{\mathrm{in}}&lt;V_{T+}$, the voltage transfer characteristic (VTC) forms a bistable loop of either polarity:</p>
+<ul>
+<li>Inverting (clockwise VTC, e.g., 74x14): $V_{\mathrm{out}}$ switches $V_{OH}\to V_{OL}$ when $V_{\mathrm{in}}$ rises past $V_{T+}$, and switches $V_{OL}\to V_{OH}$ when $V_{\mathrm{in}}$ falls below $V_{T-}$.</li>
+<li>Non-inverting (counterclockwise VTC): $V_{\mathrm{out}}$ switches $V_{OL}\to V_{OH}$ when $V_{\mathrm{in}}$ rises past $V_{T+}$, and switches $V_{OH}\to V_{OL}$ when $V_{\mathrm{in}}$ falls below $V_{T-}$.</li>
+</ul>
+<p><img src="../attachments/Schmitt%20Trigger%20Hysteresis.svg" alt="Schmitt Trigger Hysteresis" loading="lazy" decoding="async" style="width: min(100%, 720px);"></p>
+<p>Once an input transition crosses one threshold and flips the output, the active threshold immediately jumps by $\Delta V_H$ away from the input. Additive noise with peak-to-peak amplitude $V_{\mathrm{noise,pp}}&lt;\Delta V_H$ therefore cannot push the input back across the opposite threshold, eliminating multiple output transitions (chatter). At the same time, regenerative positive feedback accelerates the transition across the intermediate region, preventing prolonged short-circuit (crowbar) current when a slowly varying signal drives CMOS logic (<a href="#digital-logic-electrical-characteristics-and-interfaces">Digital Logic Electrical Characteristics and Interfaces</a>).</p>
+<p>In op-amp and comparator realizations, an amplifier saturating at output levels $V_{OH}$ and $V_{OL}$ (symmetrically $\pm V_{\mathrm{sat}}$ under dual supplies) is combined with a reference voltage $V_{\mathrm{ref}}$ and a positive-feedback resistor network $(R_1,R_2)$:</p>
+<p><img src="../attachments/Schmitt%20Trigger%20Circuits.svg" alt="Schmitt Trigger Circuits" loading="lazy" decoding="async" style="width: min(100%, 720px);"></p>
+<ul>
+<li>Inverting topology: $V_{\mathrm{in}}$ drives the inverting terminal $(-)$, while $R_1$ (to $V_{\mathrm{ref}}$) and $R_2$ (to $V_{\mathrm{out}}$) form a positive-feedback divider at $(+)$ with feedback factor $\beta=\dfrac{R_1}{R_1+R_2}$:</li>
+</ul>
+<p>$$V_+=(1-\beta)V_{\mathrm{ref}}+\beta V_{\mathrm{out}}.$$ Switching occurs at $V_{\mathrm{in}}=V_+$, giving $V_{T+}$ when $V_{\mathrm{out}}=V_{OH}$ and $V_{T-}$ when $V_{\mathrm{out}}=V_{OL}$.</p>
+<ul>
+<li>Non-inverting topology: $V_{\mathrm{ref}}$ drives $(-)$, while $V_{\mathrm{in}}$ (through $R_1$) and $V_{\mathrm{out}}$ (through $R_2$) superpose at $(+)$:</li>
+</ul>
+<p>$$V_+=\frac{R_2}{R_1+R_2}V_{\mathrm{in}}+\frac{R_1}{R_1+R_2}V_{\mathrm{out}}.$$ Setting $V_+=V_{\mathrm{ref}}$ yields $V_{\mathrm{in}}=\left(1+\dfrac{R_1}{R_2}\right)V_{\mathrm{ref}}-\dfrac{R_1}{R_2}V_{\mathrm{out}}$, giving $V_{T+}$ when $V_{\mathrm{out}}=V_{OL}$ and $V_{T-}$ when $V_{\mathrm{out}}=V_{OH}$.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Topology</th><th>$V_{T+}$</th><th>$V_{T-}$</th><th>$\Delta V_H$</th><th>Symmetric ($V_{\mathrm{ref}}=0$, $\pm V_{\mathrm{sat}}$)</th><th>Input Loading</th></tr></thead><tbody><tr><td>Inverting</td><td>$(1-\beta)V_{\mathrm{ref}}+\beta V_{OH}$</td><td>$(1-\beta)V_{\mathrm{ref}}+\beta V_{OL}$</td><td>$\beta(V_{OH}-V_{OL})$</td><td>$V_{T\pm}=\pm\dfrac{R_1}{R_1+R_2}V_{\mathrm{sat}}$</td><td>High impedance (drives $(-)$ directly); $\Delta V_H&lt;V_{OH}-V_{OL}$</td></tr><tr><td>Non-inverting</td><td>$\left(1+\dfrac{R_1}{R_2}\right)V_{\mathrm{ref}}-\dfrac{R_1}{R_2}V_{OL}$</td><td>$\left(1+\dfrac{R_1}{R_2}\right)V_{\mathrm{ref}}-\dfrac{R_1}{R_2}V_{OH}$</td><td>$\dfrac{R_1}{R_2}(V_{OH}-V_{OL})$</td><td>$V_{T\pm}=\pm\dfrac{R_1}{R_2}V_{\mathrm{sat}}$</td><td>Source resistance adds to $R_1$ and shifts thresholds; requires $R_1&lt;R_2$ in rails</td></tr></tbody></table></div>
+<p>For fast edges, dedicated voltage comparators are preferred over general-purpose op-amps because op-amps suffer from deep-saturation recovery delay and slew-rate limits; when using an open-drain/open-collector comparator with pull-up resistor $R_p$ (<a href="#digital-logic-electrical-characteristics-and-interfaces">Digital Logic Electrical Characteristics and Interfaces</a>), $R_p$ adds in series with $R_2$ when the output is high ($R_{2,\mathrm{eff}}=R_2+R_p$). Adding back-to-back Zener clamps at the output decouples the thresholds from supply-rail variations.</p>
+<p>At the transistor level, two classic topologies implement hysteresis directly without an op-amp:</p>
+<ul>
+<li>6-transistor (6T) CMOS Schmitt trigger (used in standard logic gates such as 74HC14): splits the inverter pull-down path into stacked NMOS devices $M_{n1}$ (output side) and $M_{n2}$ (ground side) sharing intermediate node $X$, with a feedback NMOS $M_{n3}$ (gate to $V_{\mathrm{out}}$, drain to $V_{DD}$, source to $X$); symmetrically, stacked PMOS devices $M_{p1}$ (output side) and $M_{p2}$ ($V_{DD}$ side) share node $Y$ with feedback PMOS $M_{p3}$ (gate to $V_{\mathrm{out}}$, drain to ground, source to $Y$). All four stacked gates connect to $V_{\mathrm{in}}$.</li>
+<li>Starting from $V_{\mathrm{in}}=0, V_{\mathrm{out}}=V_{DD}$, $M_{n3}$ is on and holds $X$ near $V_{DD}-V_{tn}$, keeping $M_{n1}$ off even after $V_{\mathrm{in}}$ exceeds $V_{tn}$ and turns on $M_{n2}$. Switching initiates when $M_{n2}$ pulls $V_X$ down to the turn-on boundary of $M_{n1}$, $V_X=V_{T+}-V_{tn}$. Under the long-channel square-law model (neglecting body effect and channel-length modulation), $M_{n2}$ and $M_{n3}$ carry equal saturation current at this boundary, $\tfrac12 k_{n2}(V_{T+}-V_{tn})^2=\tfrac12 k_{n3}(V_{DD}-V_X-V_{tn})^2=\tfrac12 k_{n3}(V_{DD}-V_{T+})^2$, where $k=\mu C_{\mathrm{ox}}(W/L)$ (<a href="#mosfet-todo">MOSFET (TODO)</a>). Once $M_{n1}$ conducts, $V_{\mathrm{out}}$ drops, weakening $M_{n3}$ and regeneratively snapping $V_{\mathrm{out}}$ to $0$.</li>
+<li>By symmetry, when $V_{\mathrm{in}}$ falls from $V_{DD}$ with $V_{\mathrm{out}}=0$, $M_{p3}$ holds $Y$ low until $V_Y=V_{T-}+|V_{tp}|$, where equating saturation currents in $M_{p2}$ and $M_{p3}$ gives $V_{T-}$:</li>
+</ul>
+<p>$$\boxed{V_{T+}=\frac{V_{DD}+\sqrt{k_{n2}/k_{n3}}\,V_{tn}}{1+\sqrt{k_{n2}/k_{n3}}},\qquad V_{T-}=\frac{\sqrt{k_{p2}/k_{p3}}\,(V_{DD}-|V_{tp}|)}{1+\sqrt{k_{p2}/k_{p3}}}.}$$ Strengthening the feedback transistors (increasing $k_{n3}/k_{n2}$ or $k_{p3}/k_{p2}$) pushes $V_{T+}$ toward $V_{DD}$ and pulls $V_{T-}$ toward $0$, widening $\Delta V_H$.</p>
+<ul>
+<li>Emitter-coupled BJT Schmitt trigger: two BJTs $Q_1,Q_2$ share an emitter resistor $R_E$, with $Q_1$&#039;s collector driving $Q_2$&#039;s base through a resistive divider. When $Q_1$ is off and $Q_2$ conducts, the common emitter sits at $V_{E2}=I_{E2}R_E$, setting $V_{T+}\approx V_{E2}+V_{BE,\mathrm{on}}$; once $Q_1$ turns on and cuts off $Q_2$, choosing collector loads so that $I_{E1}&lt;I_{E2}$ drops the emitter voltage to $V_{E1}&lt;V_{E2}$, lowering the turn-off threshold to $V_{T-}&lt;V_{T+}$.</li>
+</ul>
+<p>Core circuit applications include:</p>
+<ul>
+<li>Waveform squaring and noise rejection: converts slowly varying sinusoids, sensor outputs, or noisy bus lines into steep logic pulses without chatter as long as $V_{\mathrm{noise,pp}}&lt;\Delta V_H$.</li>
+<li>Mechanical switch debouncing: an RC low-pass filter (<a href="../physics/electromagnetism.html#transients-in-rc-and-rl-circuits">Transients in RC and RL Circuits</a>) ahead of a Schmitt trigger integrates millisecond contact bounces into a monotonic ramp, which the trigger shapes into a single clean transition.</li>
+<li>RC relaxation oscillator (astable multivibrator): connecting an inverting Schmitt trigger&#039;s output back to its input through a negative-feedback $RC$ network (right panel above) creates a self-starting square-wave generator. When $V_{\mathrm{out}}=V_{OH}$, $C$ charges exponentially through $R$ from $V_{T-}$ to $V_{T+}$; the output then flips to $V_{OL}$, and $C$ discharges from $V_{T+}$ back to $V_{T-}$ (<a href="../physics/electromagnetism.html#transients-in-rc-and-rl-circuits">Transients in RC and RL Circuits</a>):</li>
+</ul>
+<p>$$t_H=RC\ln\!\left(\frac{V_{OH}-V_{T-}}{V_{OH}-V_{T+}}\right),\qquad t_L=RC\ln\!\left(\frac{V_{T+}-V_{OL}}{V_{T-}-V_{OL}}\right),$$ $$\boxed{T=t_H+t_L=RC\ln\!\left(\frac{(V_{OH}-V_{T-})(V_{T+}-V_{OL})}{(V_{OH}-V_{T+})(V_{T-}-V_{OL})}\right).}$$ For a symmetric inverting op-amp stage ($V_{\mathrm{ref}}=0$, $V_{OH}=-V_{OL}=V_{\mathrm{sat}}$, $V_{T\pm}=\pm\beta V_{\mathrm{sat}}$), the output has a 50% duty cycle and a period independent of $V_{\mathrm{sat}}$: $$\boxed{T=2RC\ln\!\left(\frac{1+\beta}{1-\beta}\right)=2RC\ln\!\left(1+\frac{2R_1}{R_2}\right),\qquad f=\frac{1}{T}.}$$</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Design an inverting rail-to-rail Schmitt trigger ($V_{OH}=5.0\text{ V}$, $V_{OL}=0\text{ V}$) with thresholds $V_{T+}=3.0\text{ V}$ and $V_{T-}=2.0\text{ V}$, then find the oscillation frequency when configured as an RC relaxation oscillator with $R=10\text{ k}\Omega$ and $C=10\text{ nF}$.</p>
+<ul>
+<li>Hysteresis ratio: $\Delta V_H=3.0-2.0=1.0\text{ V}=\beta(V_{OH}-V_{OL})=5.0\beta\implies\beta=\dfrac{R_1}{R_1+R_2}=0.2$, so $R_2=4R_1$ (e.g., $R_1=10\text{ k}\Omega$, $R_2=40\text{ k}\Omega$).</li>
+<li>Reference voltage: $V_{T-}=(1-\beta)V_{\mathrm{ref}}+\beta V_{OL}=0.8\,V_{\mathrm{ref}}=2.0\text{ V}\implies V_{\mathrm{ref}}=2.5\text{ V}$ (check: $V_{T+}=0.8\times 2.5+0.2\times 5.0=3.0\text{ V}$).</li>
+<li>Relaxation oscillator: $RC=0.1\text{ ms}$, giving $t_H=RC\ln\!\left(\dfrac{5.0-2.0}{5.0-3.0}\right)=RC\ln(1.5)\approx 40.55\,\mu\text{s}$ and $t_L=RC\ln\!\left(\dfrac{3.0-0}{2.0-0}\right)=RC\ln(1.5)\approx 40.55\,\mu\text{s}$. Thus $T=t_H+t_L\approx 81.1\,\mu\text{s}$, $f=1/T\approx 12.3\text{ kHz}$, with a 50% duty cycle.</li>
+</ul></div></div>
+<h3 id="crystalstabilized-pulse-generation">Crystal-Stabilized Pulse Generation</h3>
+<p>An RC relaxation oscillator built from a <a href="#schmitt-trigger">Schmitt trigger</a> alone drifts by several percent with temperature, supply voltage, and threshold tolerance, whereas a quartz crystal oscillator delivers $10\text{–}100\text{ ppm}$ frequency stability but outputs a near-sinusoid or ~50%-duty clock rather than a narrow pulse train. Cascading a quartz crystal oscillator, Schmitt-trigger stages, and an RC differentiator decouples the pulse parameters: the crystal fixes the repetition frequency $f_0=1/T$, the RC transient sets an independent pulse width $t_p$, and the Schmitt triggers ensure steep, chatter-free edges.</p>
+<p><img src="../attachments/Crystal%20RC%20Schmitt%20Pulse%20Generator.svg" alt="Crystal RC Schmitt Pulse Generator" loading="lazy" decoding="async" style="width: min(100%, 720px);"></p>
+<p>The four stages play complementary roles:</p>
+<ol>
+<li>Quartz crystal oscillator (frequency reference): near its fundamental mechanical mode, a piezoelectric quartz crystal behaves as a high-$Q$ motional series branch $(R_m,L_m,C_m)$ ($Q\sim 10^4\text{–}10^6$, cf. <a href="../physics/electromagnetism.html#resonance">Resonance</a>) in parallel with electrode shunt capacitance $C_0$, with closely spaced series-resonant and parallel-antiresonant frequencies</li>
+</ol>
+<p>$$f_s=\frac{1}{2\pi\sqrt{L_m C_m}},\qquad f_p=f_s\sqrt{1+\frac{C_m}{C_0}}\qquad (C_m\ll C_0).$$ In the standard <span class="obsidian-red">Pierce oscillator</span>, an unbuffered linear CMOS inverter (e.g., 74HCU04) is self-biased into its high-gain transition region by a feedback resistor $R_f\sim 1\text{–}10\text{ M}\Omega$ (providing $180^\circ$ inversion), while the crystal operates in its inductive band ($f_s&lt;f&lt;f_p$) with load capacitors $C_1,C_2$ and optional drive-limiting resistor $R_s$ to contribute the remaining $180^\circ$ phase shift at $$f_0\approx f_s\!\left(1+\frac{C_m}{2(C_0+C_L)}\right),\qquad C_L=\frac{C_1 C_2}{C_1+C_2}+C_{\mathrm{stray}}.$$ A Schmitt-trigger inverter is generally unsuitable as the core Pierce inverter because hysteresis prevents stable DC biasing in the linear gain region and can stall startup or revert to uncontrolled RC relaxation.</p>
+<ol>
+<li>Schmitt-trigger squarer and buffer: isolates the high-impedance crystal node from downstream loading (preventing frequency pulling) and converts the low-swing quasi-sinusoid into a rail-to-rail square wave $V_{\mathrm{clk}}(t)$ of period $T=1/f_0$ without transition chatter.</li>
+<li>RC differentiator and clamp diode (edge-to-pulse timing): $V_{\mathrm{clk}}(t)$ drives a high-pass RC network (<a href="../physics/electromagnetism.html#transients-in-rc-and-rl-circuits">Transients in RC and RL Circuits</a>). Provided the capacitor resets fully within each half-period ($T/2\gtrsim 5RC$):</li>
+</ol>
+<ul>
+<li>On each rising edge ($0\to V_{DD}$), capacitor voltage cannot jump, so $v_R(t)$ steps to $V_{DD}$ (above $V_{T+}$) and decays exponentially as $v_R(t)=V_{DD}e^{-t/RC}$.</li>
+<li>On each falling edge ($V_{DD}\to 0$), $v_R(t)$ tries to step to $-V_{DD}$, forward-biasing the antiparallel clamp diode $D$ (typically a Schottky diode, or the gate&#039;s input ESD diode with series current limiting). The diode clamps the undershoot at $-V_D$ (avoiding false triggering) and rapidly resets $C$.</li>
+</ul>
+<ol>
+<li>Schmitt-trigger pulse shaper (half-monostable output): the output snaps high on the rising step and drops low when $v_R(t)$ crosses $V_{T-}$:</li>
+</ol>
+<p>$$\boxed{t_p=RC\ln\!\left(\frac{V_{DD}}{V_{T-}}\right),\qquad D=\frac{t_p}{T}=f_0\,t_p.}$$ Using the complementary arrangement—pull-up resistor $R$ and clamp diode tied to $V_{DD}$ feeding an inverting Schmitt trigger (such as 74HC14)—triggers a positive pulse on every falling edge of $V_{\mathrm{clk}}$ as $v_R(t)=V_{DD}(1-e^{-t/RC})$ recovers toward $V_{T+}$: $$\boxed{t_p=RC\ln\!\left(\frac{V_{DD}}{V_{DD}-V_{T+}}\right).}$$</p>
+<p>When crystal-level frequency accuracy is unnecessary, an asymmetric pulse wave (PWM) can be generated with a single inverting Schmitt trigger by inserting two antiparallel steering diodes in the RC relaxation feedback loop so charging passes through $R_c$ and discharging through $R_d$: $$t_H\approx R_c C\ln\!\left(\frac{V_{OH}-V_{T-}}{V_{OH}-V_{T+}}\right),\qquad t_L\approx R_d C\ln\!\left(\frac{V_{T+}-V_{OL}}{V_{T-}-V_{OL}}\right),$$ giving duty cycle $D\approx\dfrac{R_c}{R_c+R_d}$ for symmetric thresholds (neglecting diode drops) and nearly constant period when $R_c,R_d$ are formed by a potentiometer.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Architecture</th><th>Frequency Stability</th><th>Pulse-Width / Duty Control</th><th>Typical Use</th></tr></thead><tbody><tr><td>Diode-steered RC–Schmitt relaxation</td><td>Low (few %, temperature/$V_{DD}$ drift)</td><td>Wide continuous range via $R_c,R_d$</td><td>Simple PWM, low-cost timing without crystal</td></tr><tr><td>Crystal + Schmitt squarer + RC + Schmitt</td><td>High ($10\text{–}100\text{ ppm}$)</td><td>Independent analog width $t_p\ll T/2$ via $RC$</td><td>Fixed-rate narrow trigger/strobe pulses</td></tr><tr><td>Crystal + Schmitt squarer + digital counter</td><td>High ($10\text{–}100\text{ ppm}$)</td><td>Quantized to integer clock cycles (<a href="digital_circuits.html#counter">Counter</a>)</td><td>Precision timing requiring both exact $T$ and exact $t_p$</td></tr></tbody></table></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Generate a $1\text{ MHz}$ ($T=1.0\,\mu\text{s}$) positive pulse train with pulse width $t_p=100\text{ ns}$ ($D=10\%$) from a $1\text{ MHz}$ Pierce crystal oscillator using $5.0\text{ V}$ Schmitt triggers ($V_{T+}=3.0\text{ V}$, $V_{T-}=2.0\text{ V}$).</p>
+<ul>
+<li>With the pull-down RC differentiator and non-inverting Schmitt pulse shaper: $t_p=RC\ln(V_{DD}/V_{T-})=RC\ln(2.5)\approx 0.916\,RC$, requiring $RC=100\text{ ns}/\ln(2.5)\approx 109\text{ ns}$.</li>
+<li>Choosing $C=100\text{ pF}$ gives $R\approx 1.09\text{ k}\Omega$ (standard $1.1\text{ k}\Omega$ yields $t_p\approx 101\text{ ns}$; the complementary pull-up + 74HC14 stage gives the same $RC$ because $V_{DD}-V_{T+}=2.0\text{ V}$).</li>
+<li>Reset check: half-period $T/2=500\text{ ns}\approx 4.55\,RC$, so before each falling edge $v_R$ has decayed to $V_{DD}e^{-4.55}\approx 0.05\text{ V}$, ensuring consistent pulse width from cycle to cycle.</li>
+</ul></div></div>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"semiconductor-components-todo","level":1,"text":"Semiconductor Components (TODO)"},{"id":"diode-todo","level":2,"text":"Diode (TODO)"},{"id":"mosfet-todo","level":2,"text":"MOSFET (TODO)"},{"id":"nmos-todo","level":3,"text":"NMOS (TODO)"},{"id":"pmos-todo","level":3,"text":"PMOS (TODO)"},{"id":"bjt-todo","level":2,"text":"BJT (TODO)"},{"id":"circuit-applications-todo","level":1,"text":"Circuit Applications (TODO)"},{"id":"cmos-logic-gates-todo","level":2,"text":"CMOS Logic Gates (TODO)"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"semiconductor-components-todo","level":1,"text":"Semiconductor Components (TODO)"},{"id":"diode-todo","level":2,"text":"Diode (TODO)"},{"id":"mosfet-todo","level":2,"text":"MOSFET (TODO)"},{"id":"nmos-todo","level":3,"text":"NMOS (TODO)"},{"id":"pmos-todo","level":3,"text":"PMOS (TODO)"},{"id":"bjt-todo","level":2,"text":"BJT (TODO)"},{"id":"circuit-applications-todo","level":1,"text":"Circuit Applications (TODO)"},{"id":"cmos-logic-gates-todo","level":2,"text":"CMOS Logic Gates (TODO)"},{"id":"digital-logic-electrical-characteristics-and-interfaces","level":2,"text":"Digital Logic Electrical Characteristics and Interfaces"},{"id":"schmitt-trigger","level":2,"text":"Schmitt Trigger"},{"id":"crystalstabilized-pulse-generation","level":2,"text":"Crystal-Stabilized Pulse Generation"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -92,6 +210,10 @@
 
 ## MOSFET (TODO)
 
+A MOSFET's drive strength is controlled by its channel width-to-length <span style="color: red;">aspect ratio</span> $W/L$, where $W$ is the channel width and $L$ is the channel length. Under the long-channel square-law model, the transconductance parameter is $k=\mu C_{\mathrm{ox}}(W/L)$ (with carrier mobility $\mu$ and gate-oxide capacitance per unit area $C_{\mathrm{ox}}$), so on-current scales as $I_D\propto\mu C_{\mathrm{ox}}(W/L)$ and equivalent on-resistance scales as $R_{\mathrm{on}}\propto L/W$: a wider or shorter channel conducts more strongly at the cost of larger layout area and parasitic capacitance. Although $W/L$ is fixed for a given fabricated device, IC layout sizes transistors individually within the same die to balance relative drive strengths.
+
+- TODO: operating regions (cutoff, triode/linear, saturation), $I_D\text{–}V_{DS}$ equations, threshold voltage, body effect, and channel-length modulation.
+
 ### NMOS (TODO)
 
 ### PMOS (TODO)
@@ -103,6 +225,153 @@
 ## CMOS Logic Gates (TODO)
 
 - TODO: NMOS and PMOS switching behavior, complementary pull-up and pull-down networks, and CMOS implementations of basic logic gates.
+
+## Digital Logic Electrical Characteristics and Interfaces
+
+Ideal Boolean gates map voltages instantaneously to exact `0` and `1` levels; real gates operate over continuous voltages with finite current drive, load capacitance, and noise.
+
+Voltage transfer characteristic (VTC) and noise margins: four static voltage thresholds specify valid logic levels for a family:
+
+- $V_{OH}$: minimum guaranteed output voltage representing logic `1`.
+- $V_{OL}$: maximum guaranteed output voltage representing logic `0`.
+- $V_{IH}$: minimum input voltage guaranteed to be interpreted as logic `1`.
+- $V_{IL}$: maximum input voltage guaranteed to be interpreted as logic `0`.
+
+On an inverter's VTC $V_{\mathrm{out}}(V_{\mathrm{in}})$, $V_{IL}$ and $V_{IH}$ are defined by the unity-gain points $\dfrac{\mathrm{d}V_{\mathrm{out}}}{\mathrm{d}V_{\mathrm{in}}}=-1$; between them lies the undefined transition region where $\left|\dfrac{\mathrm{d}V_{\mathrm{out}}}{\mathrm{d}V_{\mathrm{in}}}\right|>1$ provides signal regeneration that restores degraded logic levels. The high-level and low-level <span style="color: red;">noise margins</span> measure the maximum additive voltage noise tolerated between a driver and receiver without misinterpretation:
+
+$$\boxed{\mathrm{NM}_H=V_{OH}-V_{IH},\qquad \mathrm{NM}_L=V_{IL}-V_{OL}.}$$
+
+Reliable communication requires $\mathrm{NM}_H>0$ and $\mathrm{NM}_L>0$ ($V_{OL}<V_{IL}<V_{IH}<V_{OH}$).
+
+| Logic Family         | Supply $V_{DD}/V_{CC}$ | $V_{OH}$ (min) | $V_{OL}$ (max) | $V_{IH}$ (min) | $V_{IL}$ (max) | $\mathrm{NM}_H$ / $\mathrm{NM}_L$ |
+| -------------------- | ---------------------- | -------------- | -------------- | -------------- | -------------- | --------------------------------- |
+| 5 V Standard TTL     | $5.0\text{ V}$         | $2.4\text{ V}$ | $0.4\text{ V}$ | $2.0\text{ V}$ | $0.8\text{ V}$ | $0.4\text{ V}$ / $0.4\text{ V}$   |
+| 5 V CMOS (74HC)      | $5.0\text{ V}$         | $4.4\text{ V}$ | $0.1\text{ V}$ | $3.5\text{ V}$ | $1.5\text{ V}$ | $0.9\text{ V}$ / $1.4\text{ V}$   |
+| 5 V TTL-CMOS (74HCT) | $5.0\text{ V}$         | $4.4\text{ V}$ | $0.1\text{ V}$ | $2.0\text{ V}$ | $0.8\text{ V}$ | $2.4\text{ V}$ / $0.7\text{ V}$   |
+| 3.3 V LVCMOS         | $3.3\text{ V}$         | $2.4\text{ V}$ | $0.4\text{ V}$ | $2.0\text{ V}$ | $0.8\text{ V}$ | $0.4\text{ V}$ / $0.4\text{ V}$   |
+| 1.8 V LVCMOS         | $1.8\text{ V}$         | $1.35\text{ V}$ | $0.45\text{ V}$ | $1.17\text{ V}$ | $0.63\text{ V}$ | $0.18\text{ V}$ / $0.18\text{ V}$ |
+
+Level compatibility: a standard 5 V TTL output ($V_{OH}=2.4\text{ V}$) cannot reliably drive a 5 V 74HC CMOS input ($V_{IH}=3.5\text{ V}$, giving $\mathrm{NM}_H=-1.1\text{ V}$); use 74HCT inputs (CMOS outputs with TTL input thresholds), a pull-up resistor, or a level translator. Conversely, driving a 3.3 V input from a 5 V output risks forward-biasing the input ESD protection diode unless the receiver is 5 V-tolerant or protected by a level shifter.
+
+<span style="color: red;">Fan-in</span> is the number of inputs to a single gate. Increasing fan-in places more transistors in series in either the pull-up or pull-down stack, raising on-resistance and internal capacitance so delay grows rapidly with stack depth; wide gates are therefore factored into trees of 2- to 4-input gates.
+
+<span style="color: red;">Fan-out</span> is the number of standard gate inputs driven by one output:
+
+- DC current-limited fan-out (critical in bipolar TTL):
+  $$\mathrm{FO}_{\mathrm{DC}}=\min\!\left(\left\lfloor\frac{|I_{OH,\max}|}{|I_{IH}|}\right\rfloor,\ \left\lfloor\frac{|I_{OL,\max}|}{|I_{IL}|}\right\rfloor\right).$$
+- AC capacitive-limited fan-out (dominant in CMOS): CMOS inputs draw negligible DC gate current, so fan-out is bounded by speed. With total load capacitance $C_L=C_{\mathrm{wire}}+N_{\mathrm{FO}}C_{\mathrm{in}}$ and equivalent driver resistance $R_{\mathrm{eq}}$, the 50% propagation delay scales linearly with load as $t_p\approx (\ln 2)\,R_{\mathrm{eq}}C_L\approx 0.69\,R_{\mathrm{eq}}C_L$. High-fanout nets (clocks, resets) require balanced buffer trees.
+
+CMOS power dissipation consists of three components:
+
+- Dynamic switching power: charging $C_L$ from $0$ to $V_{DD}$ draws $C_L V_{DD}^2$ from the supply (half stored on $C_L$, half dissipated in the pull-up network), and discharging to ground dissipates the stored $\frac12 C_L V_{DD}^2$ in the pull-down network. With clock frequency $f$ and activity factor $\alpha\in[0,1]$ (average $0\to1$ transitions per clock cycle),
+  $$\boxed{P_{\mathrm{dyn}}=\alpha C_L V_{DD}^2 f.}$$
+  Quadratic dependence on $V_{DD}$ makes voltage scaling (including dynamic voltage and frequency scaling, DVFS) the primary lever for lowering active power.
+- Short-circuit (crowbar) power: during finite input transition edges where $V_{tn}<V_{\mathrm{in}}<V_{DD}-|V_{tp}|$, both pull-up and pull-down networks conduct briefly from $V_{DD}$ to ground; kept small by maintaining sharp input edges.
+- Static leakage power: $P_{\mathrm{stat}}=I_{\mathrm{leak}}V_{DD}$, dominated in deep-submicron processes by subthreshold channel leakage (rising exponentially as threshold voltage drops or temperature increases) and gate-oxide tunneling.
+
+Special digital interface stages solve bus sharing, wired logic, and noisy-edge problems:
+
+- <span style="color: red;">Tri-state buffer</span>: outputs logic `0`, logic `1`, or high-impedance (`Hi-Z`, with both pull-up and pull-down devices turned off, disconnecting the pin). Multiple tri-state drivers can share one bus—as on the 74x373 ([D Latch](digital_circuits.html#d-latch)) and 74x374 ([Register](digital_circuits.html#register))—provided control logic ensures at most one driver is enabled at a time; simultaneous opposing drivers cause bus contention (a low-resistance short between $V_{DD}$ and ground).
+- <span style="color: red;">Open-drain</span> (CMOS) / open-collector (BJT) output: omits the active pull-up transistor and pulls only toward ground, relying on an external pull-up resistor $R_p$ to $V_{DD}$. Multiple devices can share one wire safely without contention to implement wired-AND logic (the line stays high only when every driver releases it), used in $\mathrm{I^2C}$ buses, shared active-low interrupts, and passive voltage-level shifting. Sizing $R_p$ balances static current against rise time:
+  $$\frac{V_{DD}-V_{OL,\max}}{I_{OL,\max}}\le R_p\le\frac{t_{r,\max}}{2.2\,C_{\mathrm{bus}}},$$
+  where $t_r\approx(\ln 9)\,R_p C_{\mathrm{bus}}\approx 2.2\,R_p C_{\mathrm{bus}}$ is the 10%–90% RC rise time.
+- Schmitt trigger: an input stage with positive feedback that produces two distinct switching thresholds—a higher rising threshold $V_{T+}$ and a lower falling threshold $V_{T-}$, with hysteresis width $\Delta V_H=V_{T+}-V_{T-}>0$. Noise smaller than $\Delta V_H$ around the switching point cannot re-trigger the output, making Schmitt triggers (e.g. 74x14) standard for squaring slow ramps, rejecting line noise, and debouncing mechanical switches with an RC filter.
+
+## Schmitt Trigger
+
+A <span style="color: red;">Schmitt trigger</span> is a regenerative comparator that uses positive feedback to shift its input switching point according to the current output state, replacing the single threshold of an ordinary comparator with two distinct thresholds—an upper (rising) threshold $V_{T+}$ and a lower (falling) threshold $V_{T-}$. The separation between them is the <span style="color: red;">hysteresis</span> width $\Delta V_H$, centered at $V_M$:
+
+$$\boxed{\Delta V_H=V_{T+}-V_{T-}>0,\qquad V_M=\frac{V_{T+}+V_{T-}}{2}.}$$
+
+Because the output depends on the direction of approach whenever $V_{T-}<V_{\mathrm{in}}<V_{T+}$, the voltage transfer characteristic (VTC) forms a bistable loop of either polarity:
+
+- Inverting (clockwise VTC, e.g., 74x14): $V_{\mathrm{out}}$ switches $V_{OH}\to V_{OL}$ when $V_{\mathrm{in}}$ rises past $V_{T+}$, and switches $V_{OL}\to V_{OH}$ when $V_{\mathrm{in}}$ falls below $V_{T-}$.
+- Non-inverting (counterclockwise VTC): $V_{\mathrm{out}}$ switches $V_{OL}\to V_{OH}$ when $V_{\mathrm{in}}$ rises past $V_{T+}$, and switches $V_{OH}\to V_{OL}$ when $V_{\mathrm{in}}$ falls below $V_{T-}$.
+
+![Schmitt Trigger Hysteresis](../attachments/Schmitt%20Trigger%20Hysteresis.svg){width=720}
+
+Once an input transition crosses one threshold and flips the output, the active threshold immediately jumps by $\Delta V_H$ away from the input. Additive noise with peak-to-peak amplitude $V_{\mathrm{noise,pp}}<\Delta V_H$ therefore cannot push the input back across the opposite threshold, eliminating multiple output transitions (chatter). At the same time, regenerative positive feedback accelerates the transition across the intermediate region, preventing prolonged short-circuit (crowbar) current when a slowly varying signal drives CMOS logic ([Digital Logic Electrical Characteristics and Interfaces](#digital-logic-electrical-characteristics-and-interfaces)).
+
+In op-amp and comparator realizations, an amplifier saturating at output levels $V_{OH}$ and $V_{OL}$ (symmetrically $\pm V_{\mathrm{sat}}$ under dual supplies) is combined with a reference voltage $V_{\mathrm{ref}}$ and a positive-feedback resistor network $(R_1,R_2)$:
+
+![Schmitt Trigger Circuits](../attachments/Schmitt%20Trigger%20Circuits.svg){width=720}
+
+- Inverting topology: $V_{\mathrm{in}}$ drives the inverting terminal $(-)$, while $R_1$ (to $V_{\mathrm{ref}}$) and $R_2$ (to $V_{\mathrm{out}}$) form a positive-feedback divider at $(+)$ with feedback factor $\beta=\dfrac{R_1}{R_1+R_2}$:
+  $$V_+=(1-\beta)V_{\mathrm{ref}}+\beta V_{\mathrm{out}}.$$
+  Switching occurs at $V_{\mathrm{in}}=V_+$, giving $V_{T+}$ when $V_{\mathrm{out}}=V_{OH}$ and $V_{T-}$ when $V_{\mathrm{out}}=V_{OL}$.
+- Non-inverting topology: $V_{\mathrm{ref}}$ drives $(-)$, while $V_{\mathrm{in}}$ (through $R_1$) and $V_{\mathrm{out}}$ (through $R_2$) superpose at $(+)$:
+  $$V_+=\frac{R_2}{R_1+R_2}V_{\mathrm{in}}+\frac{R_1}{R_1+R_2}V_{\mathrm{out}}.$$
+  Setting $V_+=V_{\mathrm{ref}}$ yields $V_{\mathrm{in}}=\left(1+\dfrac{R_1}{R_2}\right)V_{\mathrm{ref}}-\dfrac{R_1}{R_2}V_{\mathrm{out}}$, giving $V_{T+}$ when $V_{\mathrm{out}}=V_{OL}$ and $V_{T-}$ when $V_{\mathrm{out}}=V_{OH}$.
+
+| Topology      | $V_{T+}$                                                          | $V_{T-}$                                                          | $\Delta V_H$                               | Symmetric ($V_{\mathrm{ref}}=0$, $\pm V_{\mathrm{sat}}$) | Input Loading                                                                      |
+| ------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Inverting     | $(1-\beta)V_{\mathrm{ref}}+\beta V_{OH}$                          | $(1-\beta)V_{\mathrm{ref}}+\beta V_{OL}$                          | $\beta(V_{OH}-V_{OL})$                     | $V_{T\pm}=\pm\dfrac{R_1}{R_1+R_2}V_{\mathrm{sat}}$       | High impedance (drives $(-)$ directly); $\Delta V_H<V_{OH}-V_{OL}$                 |
+| Non-inverting | $\left(1+\dfrac{R_1}{R_2}\right)V_{\mathrm{ref}}-\dfrac{R_1}{R_2}V_{OL}$ | $\left(1+\dfrac{R_1}{R_2}\right)V_{\mathrm{ref}}-\dfrac{R_1}{R_2}V_{OH}$ | $\dfrac{R_1}{R_2}(V_{OH}-V_{OL})$          | $V_{T\pm}=\pm\dfrac{R_1}{R_2}V_{\mathrm{sat}}$           | Source resistance adds to $R_1$ and shifts thresholds; requires $R_1<R_2$ in rails |
+
+For fast edges, dedicated voltage comparators are preferred over general-purpose op-amps because op-amps suffer from deep-saturation recovery delay and slew-rate limits; when using an open-drain/open-collector comparator with pull-up resistor $R_p$ ([Digital Logic Electrical Characteristics and Interfaces](#digital-logic-electrical-characteristics-and-interfaces)), $R_p$ adds in series with $R_2$ when the output is high ($R_{2,\mathrm{eff}}=R_2+R_p$). Adding back-to-back Zener clamps at the output decouples the thresholds from supply-rail variations.
+
+At the transistor level, two classic topologies implement hysteresis directly without an op-amp:
+
+- 6-transistor (6T) CMOS Schmitt trigger (used in standard logic gates such as 74HC14): splits the inverter pull-down path into stacked NMOS devices $M_{n1}$ (output side) and $M_{n2}$ (ground side) sharing intermediate node $X$, with a feedback NMOS $M_{n3}$ (gate to $V_{\mathrm{out}}$, drain to $V_{DD}$, source to $X$); symmetrically, stacked PMOS devices $M_{p1}$ (output side) and $M_{p2}$ ($V_{DD}$ side) share node $Y$ with feedback PMOS $M_{p3}$ (gate to $V_{\mathrm{out}}$, drain to ground, source to $Y$). All four stacked gates connect to $V_{\mathrm{in}}$.
+  - Starting from $V_{\mathrm{in}}=0, V_{\mathrm{out}}=V_{DD}$, $M_{n3}$ is on and holds $X$ near $V_{DD}-V_{tn}$, keeping $M_{n1}$ off even after $V_{\mathrm{in}}$ exceeds $V_{tn}$ and turns on $M_{n2}$. Switching initiates when $M_{n2}$ pulls $V_X$ down to the turn-on boundary of $M_{n1}$, $V_X=V_{T+}-V_{tn}$. Under the long-channel square-law model (neglecting body effect and channel-length modulation), $M_{n2}$ and $M_{n3}$ carry equal saturation current at this boundary, $\tfrac12 k_{n2}(V_{T+}-V_{tn})^2=\tfrac12 k_{n3}(V_{DD}-V_X-V_{tn})^2=\tfrac12 k_{n3}(V_{DD}-V_{T+})^2$, where $k=\mu C_{\mathrm{ox}}(W/L)$ ([MOSFET (TODO)](#mosfet-todo)). Once $M_{n1}$ conducts, $V_{\mathrm{out}}$ drops, weakening $M_{n3}$ and regeneratively snapping $V_{\mathrm{out}}$ to $0$.
+  - By symmetry, when $V_{\mathrm{in}}$ falls from $V_{DD}$ with $V_{\mathrm{out}}=0$, $M_{p3}$ holds $Y$ low until $V_Y=V_{T-}+|V_{tp}|$, where equating saturation currents in $M_{p2}$ and $M_{p3}$ gives $V_{T-}$:
+    $$\boxed{V_{T+}=\frac{V_{DD}+\sqrt{k_{n2}/k_{n3}}\,V_{tn}}{1+\sqrt{k_{n2}/k_{n3}}},\qquad V_{T-}=\frac{\sqrt{k_{p2}/k_{p3}}\,(V_{DD}-|V_{tp}|)}{1+\sqrt{k_{p2}/k_{p3}}}.}$$
+    Strengthening the feedback transistors (increasing $k_{n3}/k_{n2}$ or $k_{p3}/k_{p2}$) pushes $V_{T+}$ toward $V_{DD}$ and pulls $V_{T-}$ toward $0$, widening $\Delta V_H$.
+- Emitter-coupled BJT Schmitt trigger: two BJTs $Q_1,Q_2$ share an emitter resistor $R_E$, with $Q_1$'s collector driving $Q_2$'s base through a resistive divider. When $Q_1$ is off and $Q_2$ conducts, the common emitter sits at $V_{E2}=I_{E2}R_E$, setting $V_{T+}\approx V_{E2}+V_{BE,\mathrm{on}}$; once $Q_1$ turns on and cuts off $Q_2$, choosing collector loads so that $I_{E1}<I_{E2}$ drops the emitter voltage to $V_{E1}<V_{E2}$, lowering the turn-off threshold to $V_{T-}<V_{T+}$.
+
+Core circuit applications include:
+
+- Waveform squaring and noise rejection: converts slowly varying sinusoids, sensor outputs, or noisy bus lines into steep logic pulses without chatter as long as $V_{\mathrm{noise,pp}}<\Delta V_H$.
+- Mechanical switch debouncing: an RC low-pass filter ([Transients in RC and RL Circuits](../physics/electromagnetism.html#transients-in-rc-and-rl-circuits)) ahead of a Schmitt trigger integrates millisecond contact bounces into a monotonic ramp, which the trigger shapes into a single clean transition.
+- RC relaxation oscillator (astable multivibrator): connecting an inverting Schmitt trigger's output back to its input through a negative-feedback $RC$ network (right panel above) creates a self-starting square-wave generator. When $V_{\mathrm{out}}=V_{OH}$, $C$ charges exponentially through $R$ from $V_{T-}$ to $V_{T+}$; the output then flips to $V_{OL}$, and $C$ discharges from $V_{T+}$ back to $V_{T-}$ ([Transients in RC and RL Circuits](../physics/electromagnetism.html#transients-in-rc-and-rl-circuits)):
+  $$t_H=RC\ln\!\left(\frac{V_{OH}-V_{T-}}{V_{OH}-V_{T+}}\right),\qquad t_L=RC\ln\!\left(\frac{V_{T+}-V_{OL}}{V_{T-}-V_{OL}}\right),$$
+  $$\boxed{T=t_H+t_L=RC\ln\!\left(\frac{(V_{OH}-V_{T-})(V_{T+}-V_{OL})}{(V_{OH}-V_{T+})(V_{T-}-V_{OL})}\right).}$$
+  For a symmetric inverting op-amp stage ($V_{\mathrm{ref}}=0$, $V_{OH}=-V_{OL}=V_{\mathrm{sat}}$, $V_{T\pm}=\pm\beta V_{\mathrm{sat}}$), the output has a 50% duty cycle and a period independent of $V_{\mathrm{sat}}$:
+  $$\boxed{T=2RC\ln\!\left(\frac{1+\beta}{1-\beta}\right)=2RC\ln\!\left(1+\frac{2R_1}{R_2}\right),\qquad f=\frac{1}{T}.}$$
+
+>[!EXAMPLE]
+>Design an inverting rail-to-rail Schmitt trigger ($V_{OH}=5.0\text{ V}$, $V_{OL}=0\text{ V}$) with thresholds $V_{T+}=3.0\text{ V}$ and $V_{T-}=2.0\text{ V}$, then find the oscillation frequency when configured as an RC relaxation oscillator with $R=10\text{ k}\Omega$ and $C=10\text{ nF}$.
+>- Hysteresis ratio: $\Delta V_H=3.0-2.0=1.0\text{ V}=\beta(V_{OH}-V_{OL})=5.0\beta\implies\beta=\dfrac{R_1}{R_1+R_2}=0.2$, so $R_2=4R_1$ (e.g., $R_1=10\text{ k}\Omega$, $R_2=40\text{ k}\Omega$).
+>- Reference voltage: $V_{T-}=(1-\beta)V_{\mathrm{ref}}+\beta V_{OL}=0.8\,V_{\mathrm{ref}}=2.0\text{ V}\implies V_{\mathrm{ref}}=2.5\text{ V}$ (check: $V_{T+}=0.8\times 2.5+0.2\times 5.0=3.0\text{ V}$).
+>- Relaxation oscillator: $RC=0.1\text{ ms}$, giving $t_H=RC\ln\!\left(\dfrac{5.0-2.0}{5.0-3.0}\right)=RC\ln(1.5)\approx 40.55\,\mu\text{s}$ and $t_L=RC\ln\!\left(\dfrac{3.0-0}{2.0-0}\right)=RC\ln(1.5)\approx 40.55\,\mu\text{s}$. Thus $T=t_H+t_L\approx 81.1\,\mu\text{s}$, $f=1/T\approx 12.3\text{ kHz}$, with a 50% duty cycle.
+
+## Crystal-Stabilized Pulse Generation
+
+An RC relaxation oscillator built from a [Schmitt trigger](#schmitt-trigger) alone drifts by several percent with temperature, supply voltage, and threshold tolerance, whereas a quartz crystal oscillator delivers $10\text{–}100\text{ ppm}$ frequency stability but outputs a near-sinusoid or ~50%-duty clock rather than a narrow pulse train. Cascading a quartz crystal oscillator, Schmitt-trigger stages, and an RC differentiator decouples the pulse parameters: the crystal fixes the repetition frequency $f_0=1/T$, the RC transient sets an independent pulse width $t_p$, and the Schmitt triggers ensure steep, chatter-free edges.
+
+![Crystal RC Schmitt Pulse Generator](../attachments/Crystal%20RC%20Schmitt%20Pulse%20Generator.svg){width=720}
+
+The four stages play complementary roles:
+
+1. Quartz crystal oscillator (frequency reference): near its fundamental mechanical mode, a piezoelectric quartz crystal behaves as a high-$Q$ motional series branch $(R_m,L_m,C_m)$ ($Q\sim 10^4\text{–}10^6$, cf. [Resonance](../physics/electromagnetism.html#resonance)) in parallel with electrode shunt capacitance $C_0$, with closely spaced series-resonant and parallel-antiresonant frequencies
+   $$f_s=\frac{1}{2\pi\sqrt{L_m C_m}},\qquad f_p=f_s\sqrt{1+\frac{C_m}{C_0}}\qquad (C_m\ll C_0).$$
+   In the standard <span style="color: red;">Pierce oscillator</span>, an unbuffered linear CMOS inverter (e.g., 74HCU04) is self-biased into its high-gain transition region by a feedback resistor $R_f\sim 1\text{–}10\text{ M}\Omega$ (providing $180^\circ$ inversion), while the crystal operates in its inductive band ($f_s<f<f_p$) with load capacitors $C_1,C_2$ and optional drive-limiting resistor $R_s$ to contribute the remaining $180^\circ$ phase shift at
+   $$f_0\approx f_s\!\left(1+\frac{C_m}{2(C_0+C_L)}\right),\qquad C_L=\frac{C_1 C_2}{C_1+C_2}+C_{\mathrm{stray}}.$$
+   A Schmitt-trigger inverter is generally unsuitable as the core Pierce inverter because hysteresis prevents stable DC biasing in the linear gain region and can stall startup or revert to uncontrolled RC relaxation.
+2. Schmitt-trigger squarer and buffer: isolates the high-impedance crystal node from downstream loading (preventing frequency pulling) and converts the low-swing quasi-sinusoid into a rail-to-rail square wave $V_{\mathrm{clk}}(t)$ of period $T=1/f_0$ without transition chatter.
+3. RC differentiator and clamp diode (edge-to-pulse timing): $V_{\mathrm{clk}}(t)$ drives a high-pass RC network ([Transients in RC and RL Circuits](../physics/electromagnetism.html#transients-in-rc-and-rl-circuits)). Provided the capacitor resets fully within each half-period ($T/2\gtrsim 5RC$):
+   - On each rising edge ($0\to V_{DD}$), capacitor voltage cannot jump, so $v_R(t)$ steps to $V_{DD}$ (above $V_{T+}$) and decays exponentially as $v_R(t)=V_{DD}e^{-t/RC}$.
+   - On each falling edge ($V_{DD}\to 0$), $v_R(t)$ tries to step to $-V_{DD}$, forward-biasing the antiparallel clamp diode $D$ (typically a Schottky diode, or the gate's input ESD diode with series current limiting). The diode clamps the undershoot at $-V_D$ (avoiding false triggering) and rapidly resets $C$.
+4. Schmitt-trigger pulse shaper (half-monostable output): the output snaps high on the rising step and drops low when $v_R(t)$ crosses $V_{T-}$:
+   $$\boxed{t_p=RC\ln\!\left(\frac{V_{DD}}{V_{T-}}\right),\qquad D=\frac{t_p}{T}=f_0\,t_p.}$$
+   Using the complementary arrangement—pull-up resistor $R$ and clamp diode tied to $V_{DD}$ feeding an inverting Schmitt trigger (such as 74HC14)—triggers a positive pulse on every falling edge of $V_{\mathrm{clk}}$ as $v_R(t)=V_{DD}(1-e^{-t/RC})$ recovers toward $V_{T+}$:
+   $$\boxed{t_p=RC\ln\!\left(\frac{V_{DD}}{V_{DD}-V_{T+}}\right).}$$
+
+When crystal-level frequency accuracy is unnecessary, an asymmetric pulse wave (PWM) can be generated with a single inverting Schmitt trigger by inserting two antiparallel steering diodes in the RC relaxation feedback loop so charging passes through $R_c$ and discharging through $R_d$:
+$$t_H\approx R_c C\ln\!\left(\frac{V_{OH}-V_{T-}}{V_{OH}-V_{T+}}\right),\qquad t_L\approx R_d C\ln\!\left(\frac{V_{T+}-V_{OL}}{V_{T-}-V_{OL}}\right),$$
+giving duty cycle $D\approx\dfrac{R_c}{R_c+R_d}$ for symmetric thresholds (neglecting diode drops) and nearly constant period when $R_c,R_d$ are formed by a potentiometer.
+
+| Architecture                                  | Frequency Stability          | Pulse-Width / Duty Control                       | Typical Use                                            |
+| --------------------------------------------- | ---------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
+| Diode-steered RC–Schmitt relaxation           | Low (few %, temperature/$V_{DD}$ drift) | Wide continuous range via $R_c,R_d$              | Simple PWM, low-cost timing without crystal            |
+| Crystal + Schmitt squarer + RC + Schmitt      | High ($10\text{–}100\text{ ppm}$)   | Independent analog width $t_p\ll T/2$ via $RC$   | Fixed-rate narrow trigger/strobe pulses                |
+| Crystal + Schmitt squarer + digital counter   | High ($10\text{–}100\text{ ppm}$)   | Quantized to integer clock cycles ([Counter](digital_circuits.html#counter)) | Precision timing requiring both exact $T$ and exact $t_p$ |
+
+>[!EXAMPLE]
+>Generate a $1\text{ MHz}$ ($T=1.0\,\mu\text{s}$) positive pulse train with pulse width $t_p=100\text{ ns}$ ($D=10\%$) from a $1\text{ MHz}$ Pierce crystal oscillator using $5.0\text{ V}$ Schmitt triggers ($V_{T+}=3.0\text{ V}$, $V_{T-}=2.0\text{ V}$).
+>- With the pull-down RC differentiator and non-inverting Schmitt pulse shaper: $t_p=RC\ln(V_{DD}/V_{T-})=RC\ln(2.5)\approx 0.916\,RC$, requiring $RC=100\text{ ns}/\ln(2.5)\approx 109\text{ ns}$.
+>- Choosing $C=100\text{ pF}$ gives $R\approx 1.09\text{ k}\Omega$ (standard $1.1\text{ k}\Omega$ yields $t_p\approx 101\text{ ns}$; the complementary pull-up + 74HC14 stage gives the same $RC$ because $V_{DD}-V_{T+}=2.0\text{ V}$).
+>- Reset check: half-period $T/2=500\text{ ns}\approx 4.55\,RC$, so before each falling edge $v_R$ has decayed to $V_{DD}e^{-4.55}\approx 0.05\text{ V}$, ensuring consistent pulse width from cycle to cycle.
         </script>
     </main>
 

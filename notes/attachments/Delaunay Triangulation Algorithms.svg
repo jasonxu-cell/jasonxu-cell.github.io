@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="424" viewBox="0 0 1080 424">
+  <rect width="1080" height="424" fill="#ffffff"/>
+  <line x1="360" y1="24" x2="360" y2="402" stroke="#dce4ec" stroke-width="1.2"/>
+  <line x1="720" y1="24" x2="720" y2="402" stroke="#dce4ec" stroke-width="1.2"/>
+  <text x="180.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(a) Flipping (illegal edges)</text>
+  <polygon points="158.16,93.68 251.76,98.88 210.16,131.12" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="107.72,124.88 158.16,93.68 210.16,131.12" fill="#fdedec" fill-opacity="0.72" stroke="#5e6e7e" stroke-width="1.25" stroke-linejoin="round"/>
+  <polygon points="107.72,124.88 210.16,131.12 163.36,163.36" fill="#fdedec" fill-opacity="0.72" stroke="#5e6e7e" stroke-width="1.25" stroke-linejoin="round"/>
+  <circle cx="157.65" cy="149.22" r="55.55" fill="none" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="107.72" y1="124.88" x2="210.16" y2="131.12" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="107.72" cy="124.88" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="96.72" y="128.88" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">A</text>
+  <circle cx="158.16" cy="93.68" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="156.16" y="84.68" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">B</text>
+  <circle cx="210.16" cy="131.12" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="221.16" y="140.12" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">C</text>
+  <circle cx="163.36" cy="163.36" r="3.6" fill="#c0392b" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="173.86" y="167.36" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#c0392b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">D</text>
+  <circle cx="251.76" cy="98.88" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="261.76" y="96.88" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">E</text>
+  <text x="26.0" y="74.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#c0392b" text-anchor="start">illegal <tspan font-style="italic">AC</tspan></text>
+  <text x="26.0" y="88.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#5e6e7e" text-anchor="start">(<tspan font-style="italic">D</tspan> in circle)</text>
+  <line x1="180.0" y1="207.0" x2="180.0" y2="232.0" stroke="#1a2536" stroke-width="1.6"/>
+  <polygon points="180.0,238.0 175.5,229.5 184.5,229.5" fill="#1a2536"/>
+  <text x="192.0" y="220.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#1a2536" text-anchor="start">flip <tspan font-style="italic">AC</tspan> → <tspan font-style="italic">BD</tspan></text>
+  <text x="192.0" y="233.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#1a8a5a" text-anchor="start">min <tspan font-style="italic">α</tspan>: 31.2° → 50.0°</text>
+  <polygon points="158.16,251.68 251.76,256.88 210.16,289.12" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="107.72,282.88 163.36,321.36 158.16,251.68" fill="#d5f5e3" fill-opacity="0.72" stroke="#5e6e7e" stroke-width="1.25" stroke-linejoin="round"/>
+  <polygon points="158.16,251.68 163.36,321.36 210.16,289.12" fill="#d5f5e3" fill-opacity="0.72" stroke="#5e6e7e" stroke-width="1.25" stroke-linejoin="round"/>
+  <line x1="107.72" y1="282.88" x2="210.16" y2="289.12" stroke="#c0392b" stroke-width="1.05" stroke-dasharray="3,3" stroke-opacity="0.45"/>
+  <line x1="158.16" y1="251.68" x2="163.36" y2="321.36" stroke="#1a8a5a" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="107.72" cy="282.88" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="96.72" y="286.88" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">A</text>
+  <circle cx="158.16" cy="251.68" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="156.16" y="242.68" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">B</text>
+  <circle cx="210.16" cy="289.12" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="221.16" y="298.12" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">C</text>
+  <circle cx="163.36" cy="321.36" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="173.86" y="325.36" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">D</text>
+  <circle cx="251.76" cy="256.88" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="261.76" y="254.88" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" font-style="italic" fill="#1a2536" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round">E</text>
+  <text x="26.0" y="256.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#1a8a5a" text-anchor="start">legal <tspan font-style="italic">BD</tspan></text>
+  <text x="26.0" y="270.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#5e6e7e" text-anchor="start">(all Delaunay)</text>
+  <line x1="70" y1="364" x2="90" y2="364" stroke="#c0392b" stroke-width="2.2"/>
+  <text x="95" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#5e6e7e">illegal edge</text>
+  <line x1="170" y1="364" x2="190" y2="364" stroke="#1a8a5a" stroke-width="2.2"/>
+  <text x="195" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#5e6e7e">flipped edge</text>
+  <text x="180.0" y="396.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.5" fill="#5e6e7e" text-anchor="middle"><tspan font-style="italic">O</tspan>(<tspan font-style="italic">n</tspan>²) flips worst-case; sorted angles ↑</text>
+  <text x="540.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(b) Incremental insertion (Bowyer–Watson)</text>
+  <polygon points="402.40,239.68 472.80,287.68 495.20,207.68" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="677.60,210.88 613.60,114.88 584.80,198.08" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="600.80,284.48 677.60,210.88 584.80,198.08" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="472.80,118.08 402.40,239.68 495.20,207.68" fill="#f4f7fa" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="584.80,198.08 613.60,114.88 540.00,201.28" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="472.80,287.68 600.80,284.48 540.00,201.28" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="600.80,284.48 584.80,198.08 540.00,201.28" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="495.20,207.68 472.80,287.68 540.00,201.28" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="613.60,114.88 472.80,118.08 540.00,201.28" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="472.80,118.08 495.20,207.68 540.00,201.28" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <line x1="495.20" y1="207.68" x2="584.80" y2="198.08" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3,3" stroke-opacity="0.80"/>
+  <line x1="600.80" y1="284.48" x2="495.20" y2="207.68" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3,3" stroke-opacity="0.80"/>
+  <line x1="472.80" y1="118.08" x2="584.80" y2="198.08" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="3,3" stroke-opacity="0.80"/>
+  <line x1="540.00" y1="201.28" x2="584.80" y2="198.08" stroke="#1a8a5a" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="540.00" y1="201.28" x2="613.60" y2="114.88" stroke="#1a8a5a" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="540.00" y1="201.28" x2="472.80" y2="287.68" stroke="#1a8a5a" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="540.00" y1="201.28" x2="600.80" y2="284.48" stroke="#1a8a5a" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="540.00" y1="201.28" x2="495.20" y2="207.68" stroke="#1a8a5a" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="540.00" y1="201.28" x2="472.80" y2="118.08" stroke="#1a8a5a" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="584.80" y1="198.08" x2="613.60" y2="114.88" stroke="#2471a3" stroke-width="2.25" stroke-linecap="round"/>
+  <line x1="472.80" y1="287.68" x2="600.80" y2="284.48" stroke="#2471a3" stroke-width="2.25" stroke-linecap="round"/>
+  <line x1="600.80" y1="284.48" x2="584.80" y2="198.08" stroke="#2471a3" stroke-width="2.25" stroke-linecap="round"/>
+  <line x1="495.20" y1="207.68" x2="472.80" y2="287.68" stroke="#2471a3" stroke-width="2.25" stroke-linecap="round"/>
+  <line x1="613.60" y1="114.88" x2="472.80" y2="118.08" stroke="#2471a3" stroke-width="2.25" stroke-linecap="round"/>
+  <line x1="472.80" y1="118.08" x2="495.20" y2="207.68" stroke="#2471a3" stroke-width="2.25" stroke-linecap="round"/>
+  <circle cx="402.40" cy="239.68" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="472.80" cy="287.68" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="600.80" cy="284.48" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="677.60" cy="210.88" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="613.60" cy="114.88" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="472.80" cy="118.08" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="495.20" cy="207.68" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="584.80" cy="198.08" r="3.8" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="540.00" cy="201.28" r="7.2" fill="#c0392b" fill-opacity="0.16" stroke="none"/>
+  <circle cx="540.00" cy="201.28" r="4.5" fill="#c0392b" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="549.00" y="192.78" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" font-style="italic" fill="#c0392b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round">p</text>
+  <text x="540.0" y="330.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#5e6e7e" text-anchor="middle">star-shaped cavity (4 bad tris removed, 6 added)</text>
+  <line x1="388" y1="364" x2="408" y2="364" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="413" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#5e6e7e">deleted</text>
+  <line x1="468" y1="364" x2="488" y2="364" stroke="#2471a3" stroke-width="2.2"/>
+  <text x="493" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#5e6e7e">cavity boundary</text>
+  <line x1="585" y1="364" x2="605" y2="364" stroke="#1a8a5a" stroke-width="2.0"/>
+  <text x="610" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#5e6e7e">new edges</text>
+  <text x="540.0" y="396.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.5" fill="#5e6e7e" text-anchor="middle"><tspan font-style="italic">O</tspan>(<tspan font-style="italic">n</tspan> log <tspan font-style="italic">n</tspan>) expected (random order)</text>
+  <text x="900.0" y="34.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(c) Divide and conquer</text>
+  <rect x="742" y="62" width="154.70" height="248" fill="#eaf2f8" fill-opacity="0.38" rx="4"/>
+  <rect x="896.70" y="62" width="161.30" height="248" fill="#fdebd0" fill-opacity="0.34" rx="4"/>
+  <polygon points="835.32,196.04 803.64,268.64 872.28,283.16" fill="#d6eaf8" fill-opacity="0.58" stroke="none"/>
+  <polygon points="963.36,202.64 921.12,280.52 999.66,267.32" fill="#fdebd0" fill-opacity="0.62" stroke="none"/>
+  <polygon points="835.32,196.04 872.28,283.16 921.12,280.52" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="929.04,119.48 835.32,196.04 963.36,202.64" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="765.36,217.82 803.64,268.64 835.32,196.04" fill="#d6eaf8" fill-opacity="0.58" stroke="none"/>
+  <polygon points="963.36,202.64 1034.64,209.24 1009.56,137.96" fill="#fdebd0" fill-opacity="0.62" stroke="none"/>
+  <polygon points="799.68,136.64 835.32,196.04 869.64,116.84" fill="#d6eaf8" fill-opacity="0.58" stroke="none"/>
+  <polygon points="869.64,116.84 835.32,196.04 929.04,119.48" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="799.68,136.64 765.36,217.82 835.32,196.04" fill="#d6eaf8" fill-opacity="0.58" stroke="none"/>
+  <polygon points="929.04,119.48 963.36,202.64 1009.56,137.96" fill="#fdebd0" fill-opacity="0.62" stroke="none"/>
+  <polygon points="835.32,196.04 921.12,280.52 963.36,202.64" fill="#d5f5e3" fill-opacity="0.72" stroke="none"/>
+  <polygon points="963.36,202.64 999.66,267.32 1034.64,209.24" fill="#fdebd0" fill-opacity="0.62" stroke="none"/>
+  <line x1="896.70" y1="56" x2="896.70" y2="314" stroke="#5e6e7e" stroke-width="1.25" stroke-dasharray="5,4"/>
+  <text x="896.70" y="328" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#5e6e7e" text-anchor="middle">split <tspan font-style="italic">x</tspan></text>
+  <line x1="872.28" y1="283.16" x2="869.64" y2="116.84" stroke="#2471a3" stroke-width="1.5" stroke-dasharray="3,3" stroke-opacity="0.72"/>
+  <line x1="921.12" y1="280.52" x2="929.04" y2="119.48" stroke="#c46d1b" stroke-width="1.5" stroke-dasharray="3,3" stroke-opacity="0.72"/>
+  <line x1="765.36" y1="217.82" x2="803.64" y2="268.64" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="835.32" y1="196.04" x2="872.28" y2="283.16" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="765.36" y1="217.82" x2="835.32" y2="196.04" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="803.64" y1="268.64" x2="872.28" y2="283.16" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="799.68" y1="136.64" x2="835.32" y2="196.04" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="765.36" y1="217.82" x2="799.68" y2="136.64" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="799.68" y1="136.64" x2="869.64" y2="116.84" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="803.64" y1="268.64" x2="835.32" y2="196.04" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="835.32" y1="196.04" x2="869.64" y2="116.84" stroke="#2471a3" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="999.66" y1="267.32" x2="1034.64" y2="209.24" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="1034.64" y1="209.24" x2="1009.56" y2="137.96" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="921.12" y1="280.52" x2="963.36" y2="202.64" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="963.36" y1="202.64" x2="1034.64" y2="209.24" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="963.36" y1="202.64" x2="999.66" y2="267.32" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="963.36" y1="202.64" x2="1009.56" y2="137.96" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="929.04" y1="119.48" x2="1009.56" y2="137.96" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="921.12" y1="280.52" x2="999.66" y2="267.32" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="929.04" y1="119.48" x2="963.36" y2="202.64" stroke="#c46d1b" stroke-width="1.85" stroke-linecap="round"/>
+  <line x1="835.32" y1="196.04" x2="963.36" y2="202.64" stroke="#1a8a5a" stroke-width="2.15" stroke-linecap="round"/>
+  <line x1="835.32" y1="196.04" x2="929.04" y2="119.48" stroke="#1a8a5a" stroke-width="2.15" stroke-linecap="round"/>
+  <line x1="872.28" y1="283.16" x2="921.12" y2="280.52" stroke="#1a8a5a" stroke-width="2.15" stroke-linecap="round"/>
+  <line x1="869.64" y1="116.84" x2="929.04" y2="119.48" stroke="#1a8a5a" stroke-width="2.15" stroke-linecap="round"/>
+  <line x1="835.32" y1="196.04" x2="921.12" y2="280.52" stroke="#1a8a5a" stroke-width="2.15" stroke-linecap="round"/>
+  <text x="819.35" y="79" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" font-style="italic" fill="#2471a3" text-anchor="middle">L</text>
+  <text x="977.35" y="79" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.5" font-style="italic" fill="#c46d1b" text-anchor="middle">R</text>
+  <circle cx="765.36" cy="217.82" r="3.9" fill="#2471a3" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="803.64" cy="268.64" r="3.9" fill="#2471a3" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="799.68" cy="136.64" r="3.9" fill="#2471a3" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="835.32" cy="196.04" r="3.9" fill="#2471a3" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="872.28" cy="283.16" r="3.9" fill="#2471a3" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="869.64" cy="116.84" r="3.9" fill="#2471a3" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="921.12" cy="280.52" r="3.9" fill="#c46d1b" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="929.04" cy="119.48" r="3.9" fill="#c46d1b" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="963.36" cy="202.64" r="3.9" fill="#c46d1b" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="999.66" cy="267.32" r="3.9" fill="#c46d1b" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="1034.64" cy="209.24" r="3.9" fill="#c46d1b" stroke="#ffffff" stroke-width="1.25"/>
+  <circle cx="1009.56" cy="137.96" r="3.9" fill="#c46d1b" stroke="#ffffff" stroke-width="1.25"/>
+  <line x1="744" y1="364" x2="762" y2="364" stroke="#2471a3" stroke-width="2.0"/>
+  <text x="766" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.4" fill="#5e6e7e">left DT</text>
+  <line x1="812" y1="364" x2="830" y2="364" stroke="#c46d1b" stroke-width="2.0"/>
+  <text x="834" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.4" fill="#5e6e7e">right DT</text>
+  <line x1="888" y1="364" x2="906" y2="364" stroke="#1a8a5a" stroke-width="2.2"/>
+  <text x="910" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.4" fill="#5e6e7e">merge</text>
+  <line x1="956" y1="364" x2="974" y2="364" stroke="#5e6e7e" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="978" y="368" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.4" fill="#5e6e7e">dropped</text>
+  <text x="900.0" y="396.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.5" fill="#5e6e7e" text-anchor="middle"><tspan font-style="italic">O</tspan>(<tspan font-style="italic">n</tspan> log <tspan font-style="italic">n</tspan>) worst-case (optimal)</text>
+</svg>

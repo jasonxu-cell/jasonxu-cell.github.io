@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="434" viewBox="0 0 1040 434">
+  <rect width="1040" height="434" fill="#ffffff"/>
+  <line x1="518" y1="22" x2="518" y2="412" stroke="#dce4ec" stroke-width="1.2"/>
+  <defs>
+    <marker id="arr_axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M 0 1.4 L 9.0 5 L 0 8.6 z" fill="#5e6e7e"/>
+    </marker>
+    <marker id="arr_arc" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M 0 1.4 L 9.0 5 L 0 8.6 z" fill="#b96518"/>
+    </marker>
+  </defs>
+
+  <!-- Panel titles -->
+  <text x="259.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(a) 2D Mohr&#8217;s circle (signed shear <tspan font-style="italic">&#964;</tspan>)</text>
+  <text x="779.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.6" fill="#1a2536" text-anchor="middle">(b) 3D Mohr&#8217;s circles (<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="10.2">1</tspan><tspan dy="-2.5">&#8203;</tspan> &gt; <tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="10.2">2</tspan><tspan dy="-2.5">&#8203;</tspan> &gt; <tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="10.2">3</tspan><tspan dy="-2.5">&#8203;</tspan>, <tspan font-style="italic">&#964;</tspan><tspan dy="2.5" font-size="10.2" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan> &#8805; 0)</text>
+
+  <!-- ================= PANEL (a): 2D ================= -->
+  <!-- Mohr circle fill & outline -->
+  <circle cx="261.00" cy="216.00" r="157.50" fill="#eaf2f8" fill-opacity="0.45" stroke="#1a2536" stroke-width="2.0"/>
+
+  <!-- Axes sigma_n and tau -->
+  <line x1="48.0" y1="216.0" x2="466.0" y2="216.0" stroke="#5e6e7e" stroke-width="1.2" marker-end="url(#arr_axis)"/>
+  <line x1="72.0" y1="386.0" x2="72.0" y2="54.0" stroke="#5e6e7e" stroke-width="1.2" marker-end="url(#arr_axis)"/>
+  <text x="474.0" y="220.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#5e6e7e"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.8" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <text x="72.0" y="47.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" font-style="italic" fill="#5e6e7e" text-anchor="middle">&#964;</text>
+  <text x="65.0" y="230.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#5e6e7e" text-anchor="end">0</text>
+
+  <!-- Subtle dashed radius to top tau_max -->
+  <line x1="261.00" y1="216.00" x2="261.00" y2="58.50" stroke="#5e6e7e" stroke-width="1.05" stroke-dasharray="3.5,3"/>
+  <circle cx="261.00" cy="58.50" r="3.4" fill="#5e6e7e" stroke="#ffffff" stroke-width="1.1"/>
+  <text x="268.00" y="51.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e" text-anchor="start"><tspan font-style="italic">&#964;</tspan><tspan dy="2.5" font-size="7.8">max</tspan><tspan dy="-2.5">&#8203;</tspan> = <tspan font-style="italic">R</tspan></text>
+
+  <!-- Dashed construction projections for A(sigma_11, sigma_12) -->
+  <line x1="355.50" y1="90.00" x2="355.50" y2="216.00" stroke="#2471a3" stroke-width="1.15" stroke-dasharray="3,2.5" opacity="0.80"/>
+  <text x="360.50" y="232.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#2471a3" text-anchor="start"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">11</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <text x="361.50" y="156.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#2471a3" text-anchor="start" paint-order="stroke" stroke="#eaf2f8" stroke-width="2.8"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">12</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <text x="313.00" y="231.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.8" fill="#2471a3" text-anchor="middle" opacity="0.92">&#189;(<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.0">11</tspan><tspan dy="-2.5">&#8203;</tspan>&#8722;<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.0">22</tspan><tspan dy="-2.5">&#8203;</tspan>)</text>
+
+  <!-- Diameter AB joining (sigma_11, sigma_12) and (sigma_22, -sigma_12) -->
+  <line x1="166.50" y1="342.00" x2="355.50" y2="90.00" stroke="#2471a3" stroke-width="1.85"/>
+  <text x="297.25" y="147.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" font-style="italic" fill="#2471a3">R</text>
+
+  <!-- Rotated plane ray CP and clockwise 2*theta arc -->
+  <line x1="261.00" y1="216.00" x2="378.28" y2="321.12" stroke="#b96518" stroke-width="1.8"/>
+  <path d="M 282.60,187.20 A 36.0 36.0 0 0 1 287.81,240.03" fill="none" stroke="#b96518" stroke-width="1.35" marker-end="url(#arr_arc)"/>
+  <text x="311.75" y="209.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#b96518" text-anchor="middle" paint-order="stroke" stroke="#f2f7fb" stroke-width="3.0">2<tspan font-style="italic">&#952;</tspan></text>
+
+  <!-- Right-angle symbol at (sigma_11, 0) -->
+  <polyline points="347.5,216.0 347.5,208.0 355.5,208.0" fill="none" stroke="#2471a3" stroke-width="0.9" opacity="0.65"/>
+
+  <!-- Principal stress points sigma_2, sigma_1 and center C -->
+  <circle cx="103.50" cy="216.00" r="4.0" fill="#1a2536" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="96.50" y="207.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="end"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.0">2</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="418.50" cy="216.00" r="4.0" fill="#1a2536" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="425.50" y="207.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="start"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.0">1</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="261.00" cy="216.00" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="254.00" y="232.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a2536" text-anchor="end"><tspan font-style="italic">C</tspan></text>
+
+  <!-- State points A, B, P -->
+  <circle cx="355.50" cy="90.00" r="4.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="363.50" y="84.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#2471a3"><tspan font-style="italic">A</tspan> (<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">11</tspan><tspan dy="-2.5">&#8203;</tspan>, <tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">12</tspan><tspan dy="-2.5">&#8203;</tspan>)</text>
+  <text x="367.50" y="99.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#5e6e7e">&#952; = 0</text>
+
+  <circle cx="166.50" cy="342.00" r="4.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="158.50" y="357.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#2471a3" text-anchor="end"><tspan font-style="italic">B</tspan> (<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">22</tspan><tspan dy="-2.5">&#8203;</tspan>, &#8722;<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">12</tspan><tspan dy="-2.5">&#8203;</tspan>)</text>
+
+  <circle cx="378.28" cy="321.12" r="4.6" fill="#b96518" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="387.28" y="325.12" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#b96518"><tspan font-style="italic">P</tspan> (<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.8" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan>, <tspan font-style="italic">&#964;</tspan>)</text>
+
+  <!-- Panel (a) summary -->
+  <text x="259.0" y="395.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">C</tspan> = (&#189;(<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">11</tspan><tspan dy="-2.5">&#8203;</tspan>+<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">22</tspan><tspan dy="-2.5">&#8203;</tspan>), 0)   &#183;   <tspan font-style="italic">R</tspan> = &#8730;[(&#189;(<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">11</tspan><tspan dy="-2.5">&#8203;</tspan>&#8722;<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">22</tspan><tspan dy="-2.5">&#8203;</tspan>))&#178; + <tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6">12</tspan><tspan dy="-2.5">&#8203;</tspan>&#178;]</text>
+  <text x="259.0" y="417.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.9" fill="#5e6e7e" text-anchor="middle">rotating <tspan font-style="italic">n&#770;</tspan> CCW by <tspan font-style="italic">&#952;</tspan> moves <tspan font-style="italic">P</tspan> CW by 2<tspan font-style="italic">&#952;</tspan> from <tspan font-style="italic">A</tspan></text>
+
+  <!-- ================= PANEL (b): 3D ================= -->
+  <!-- Shaded feasible arbelos region (n_1^2, n_2^2, n_3^2 >= 0) -->
+  <path d="M 615.50,294.00 A 167.50 167.50 0 0 1 950.50,294.00 A 117.25 117.25 0 0 0 716.00,294.00 A 50.25 50.25 0 0 0 615.50,294.00 Z" fill="#d4e6f1" fill-opacity="0.72" stroke="none"/>
+
+  <!-- Inner semicircle fills (white cutouts already implicit by arbelos, draw crisp colored strokes) -->
+  <path d="M 615.50,294.00 A 50.25 50.25 0 0 1 716.00,294.00" fill="none" stroke="#b96518" stroke-width="2.0"/>
+  <path d="M 716.00,294.00 A 117.25 117.25 0 0 1 950.50,294.00" fill="none" stroke="#1a8a5a" stroke-width="2.0"/>
+  <path d="M 615.50,294.00 A 167.50 167.50 0 0 1 950.50,294.00" fill="none" stroke="#1a2536" stroke-width="2.2"/>
+
+  <!-- Axes sigma_n and tau_n >= 0 -->
+  <line x1="564.0" y1="294.0" x2="990.0" y2="294.0" stroke="#5e6e7e" stroke-width="1.2" marker-end="url(#arr_axis)"/>
+  <line x1="582.0" y1="302.0" x2="582.0" y2="76.0" stroke="#5e6e7e" stroke-width="1.2" marker-end="url(#arr_axis)"/>
+  <text x="998.0" y="298.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#5e6e7e"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.8" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <text x="582.0" y="68.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#5e6e7e" text-anchor="middle"><tspan font-style="italic">&#964;</tspan><tspan dy="2.5" font-size="8.8" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <text x="575.0" y="310.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#5e6e7e" text-anchor="end">0</text>
+
+  <!-- Max shear height dashed line at apex of outer circle C2 -->
+  <line x1="783.00" y1="294.00" x2="783.00" y2="126.50" stroke="#5e6e7e" stroke-width="1.05" stroke-dasharray="3.5,3"/>
+  <circle cx="783.00" cy="126.50" r="3.6" fill="#1a2536" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="783.00" y="115.50" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">&#964;</tspan><tspan dy="2.5" font-size="7.8">max</tspan><tspan dy="-2.5">&#8203;</tspan> = &#189;(<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.8">1</tspan><tspan dy="-2.5">&#8203;</tspan>&#8722;<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.8">3</tspan><tspan dy="-2.5">&#8203;</tspan>)</text>
+
+  <!-- Circle labels n_i = 0 -->
+  <text x="669.15" y="156.68" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a2536" text-anchor="end"><tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="8.0">2</tspan><tspan dy="-2.5">&#8203;</tspan> = 0</text>
+  <text x="667.42" y="233.70" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#b96518" text-anchor="middle"><tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.8">1</tspan><tspan dy="-2.5">&#8203;</tspan> = 0</text>
+  <text x="839.11" y="194.87" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a8a5a" text-anchor="middle"><tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="8.0">3</tspan><tspan dy="-2.5">&#8203;</tspan> = 0</text>
+
+  <!-- Sample feasible 3D traction point P inside arbelos -->
+  <circle cx="722.70" cy="183.45" r="4.6" fill="#2471a3" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="722.70" y="202.45" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#2471a3" text-anchor="middle">(<tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="7.6" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan>, <tspan font-style="italic">&#964;</tspan><tspan dy="2.5" font-size="7.6" font-style="italic">n</tspan><tspan dy="-2.5">&#8203;</tspan>)</text>
+  <text x="722.70" y="216.45" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.8" fill="#2471a3" text-anchor="middle" opacity="0.90"><tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.2" font-style="italic">i</tspan><tspan dy="-2.5">&#8203;</tspan>&#178; &gt; 0</text>
+
+  <!-- Principal stress points sigma_3, sigma_2, sigma_1 -->
+  <circle cx="615.50" cy="294.00" r="4.2" fill="#1a2536" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="615.50" y="313.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.2">3</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="716.00" cy="294.00" r="4.2" fill="#1a2536" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="716.00" y="313.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.2">2</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+  <circle cx="950.50" cy="294.00" r="4.2" fill="#1a2536" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="950.50" y="313.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">&#963;</tspan><tspan dy="2.5" font-size="8.2">1</tspan><tspan dy="-2.5">&#8203;</tspan></text>
+
+  <!-- Panel (b) legend & summary -->
+  <rect x="640.0" y="346.0" width="14.0" height="10.0" rx="1.5" fill="#d4e6f1" fill-opacity="0.72" stroke="#2471a3" stroke-width="1.0"/>
+  <text x="661.0" y="355.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#5e6e7e">feasible 3D states (<tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.6">1</tspan><tspan dy="-2.5">&#8203;</tspan>&#178; &#8805; 0, <tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.6">2</tspan><tspan dy="-2.5">&#8203;</tspan>&#178; &#8805; 0, <tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.6">3</tspan><tspan dy="-2.5">&#8203;</tspan>&#178; &#8805; 0)</text>
+
+  <text x="779.0" y="395.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#1a2536" text-anchor="middle">inside <tspan font-style="italic">C</tspan><tspan dy="2.5" font-size="7.6">2</tspan><tspan dy="-2.5">&#8203;</tspan> (<tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.6">2</tspan><tspan dy="-2.5">&#8203;</tspan>=0)  &#183;  outside <tspan font-style="italic">C</tspan><tspan dy="2.5" font-size="7.6">1</tspan><tspan dy="-2.5">&#8203;</tspan> (<tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.6">1</tspan><tspan dy="-2.5">&#8203;</tspan>=0) &amp; <tspan font-style="italic">C</tspan><tspan dy="2.5" font-size="7.6">3</tspan><tspan dy="-2.5">&#8203;</tspan> (<tspan font-style="italic">n</tspan><tspan dy="2.5" font-size="7.6">3</tspan><tspan dy="-2.5">&#8203;</tspan>=0)</text>
+  <text x="779.0" y="417.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.9" fill="#5e6e7e" text-anchor="middle">each coordinate plane yields a principal-stress upper semicircle</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="365" viewBox="0 0 1140 365">
+  <rect width="1140" height="365" fill="#ffffff"/>
+  <rect x="28.00" y="72.00" width="332.00" height="14" fill="#f5efe2"/>
+  <rect x="28.00" y="266.00" width="332.00" height="14" fill="#f5efe2"/>
+  <rect x="28.00" y="86.00" width="332.00" height="180.00" fill="#eef7fd"/>
+  <path d="M 28.00 86.00 L 360.00 86.00" fill="none" stroke="#1a2536" stroke-width="2.0"/>
+  <path d="M 28.00 266.00 L 360.00 266.00" fill="none" stroke="#1a2536" stroke-width="2.0"/>
+  <path d="M 264.00 128.00 L 306.15 128.00" fill="none" stroke="#86badc" stroke-width="1.55" stroke-linecap="round"/>
+  <polygon points="312.00,128.00 304.50,131.00 305.85,128.00 304.50,125.00" fill="#86badc"/>
+  <path d="M 274.00 218.00 L 316.15 218.00" fill="none" stroke="#86badc" stroke-width="1.55" stroke-linecap="round"/>
+  <polygon points="322.00,218.00 314.50,221.00 315.85,218.00 314.50,215.00" fill="#86badc"/>
+  <path d="M 52.00 94.00 L 52.00 258.00" fill="none" stroke="#1a2536" stroke-width="1.35"/>
+  <polygon points="52.00,264.00 48.80,256.00 55.20,256.00" fill="#1a2536"/>
+  <polygon points="52.00,88.00 48.80,96.00 55.20,96.00" fill="#1a2536"/>
+  <text x="43.00" y="182.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="19" fill="#1a2536" text-anchor="end" font-style="italic">d</text>
+  <text x="288.00" y="118.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.5" fill="#1f6aa5" text-anchor="middle" font-weight="bold">u</text>
+  <path d="M 124.00 266.00 L 124.00 86.00" fill="none" stroke="#5e6e7e" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <path d="M 124.00 266.00 L 242.93 86.00" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <path d="M 134.00 266.00 L 134.00 256.00 L 124.00 256.00" fill="none" stroke="#1a2536" stroke-width="1.25"/>
+  <path d="M 124.00 266.00 L 124.00 162.58" fill="none" stroke="#1a8a5a" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="124.00,154.00 128.40,165.00 124.00,163.02 119.60,165.00" fill="#1a8a5a"/>
+  <path d="M 124.00 154.00 L 189.42 154.00" fill="none" stroke="#1f6aa5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="198.00,154.00 187.00,158.40 188.98,154.00 187.00,149.60" fill="#1f6aa5"/>
+  <path d="M 124.00 266.00 L 193.27 161.16" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="198.00,154.00 195.61,165.60 193.03,161.53 188.27,160.75" fill="#c0392b"/>
+  <circle cx="124.00" cy="266.00" r="3.7" fill="#1a2536"/>
+  <circle cx="124.00" cy="86.00" r="3.3" fill="#5e6e7e"/>
+  <circle cx="242.93" cy="86.00" r="3.7" fill="#c0392b"/>
+  <text x="124.00" y="297.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="18" fill="#1a2536" text-anchor="middle" font-style="italic">O</text>
+  <text x="116.00" y="64.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="17.5" fill="#5e6e7e" text-anchor="end" font-style="italic">O′</text>
+  <text x="250.93" y="64.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="17.5" fill="#c0392b" text-anchor="start" font-style="italic">P</text>
+  <text x="108.00" y="210.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#1a8a5a" text-anchor="middle" font-weight="bold">v</text>
+  <text x="161.00" y="144.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#1f6aa5" text-anchor="middle" font-weight="bold">u</text>
+  <text x="180.70" y="231.68" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#c0392b" text-anchor="middle" font-weight="bold">v<tspan dy="4.5" font-size="14" font-weight="normal" font-style="italic">g</tspan></text>
+  <path d="M 124.00 72.00 L 124.00 46.00" fill="none" stroke="#5e6e7e" stroke-width="1.0"/>
+  <path d="M 242.93 72.00 L 242.93 46.00" fill="none" stroke="#5e6e7e" stroke-width="1.0"/>
+  <path d="M 132.00 52.00 L 234.93 52.00" fill="none" stroke="#1a2536" stroke-width="1.3"/>
+  <polygon points="240.93,52.00 232.93,55.20 232.93,48.80" fill="#1a2536"/>
+  <polygon points="126.00,52.00 134.00,55.20 134.00,48.80" fill="#1a2536"/>
+  <text x="183.46" y="44.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.5" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">x</tspan> = (<tspan font-style="italic">u</tspan>/<tspan font-style="italic">v</tspan>)<tspan font-style="italic">d</tspan></text>
+  <text x="194.00" y="340.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="19" fill="#1a2536" text-anchor="middle">(a) Shortest time</text>
+  <rect x="404.00" y="72.00" width="332.00" height="14" fill="#f5efe2"/>
+  <rect x="404.00" y="266.00" width="332.00" height="14" fill="#f5efe2"/>
+  <rect x="404.00" y="86.00" width="332.00" height="180.00" fill="#eef7fd"/>
+  <path d="M 404.00 86.00 L 736.00 86.00" fill="none" stroke="#1a2536" stroke-width="2.0"/>
+  <path d="M 404.00 266.00 L 736.00 266.00" fill="none" stroke="#1a2536" stroke-width="2.0"/>
+  <path d="M 644.00 134.00 L 686.15 134.00" fill="none" stroke="#86badc" stroke-width="1.55" stroke-linecap="round"/>
+  <polygon points="692.00,134.00 684.50,137.00 685.85,134.00 684.50,131.00" fill="#86badc"/>
+  <path d="M 652.00 218.00 L 694.15 218.00" fill="none" stroke="#86badc" stroke-width="1.55" stroke-linecap="round"/>
+  <polygon points="700.00,218.00 692.50,221.00 693.85,218.00 692.50,215.00" fill="#86badc"/>
+  <path d="M 592.00 266.00 L 592.00 86.00" fill="none" stroke="#c0392b" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <path d="M 582.00 162.31 L 582.00 172.31 L 592.00 172.31" fill="none" stroke="#1a2536" stroke-width="1.25"/>
+  <path d="M 592.00 228.00 A 38.00 38.00 0 0 0 571.16 234.22" fill="none" stroke="#1a2536" stroke-width="1.35"/>
+  <text x="576.55" y="219.26" font-family="STIXGeneral, Georgia, Times, serif" font-size="18" fill="#1a2536" text-anchor="middle" font-style="italic">φ</text>
+  <path d="M 592.00 266.00 L 528.71 169.48" fill="none" stroke="#1a8a5a" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="524.00,162.31 533.71,169.09 528.95,169.85 526.35,173.92" fill="#1a8a5a"/>
+  <path d="M 524.00 162.31 L 583.42 162.31" fill="none" stroke="#1f6aa5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="592.00,162.31 581.00,166.71 582.98,162.31 581.00,157.91" fill="#1f6aa5"/>
+  <path d="M 592.00 266.00 L 592.00 170.89" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="592.00,162.31 596.40,173.31 592.00,171.33 587.60,173.31" fill="#c0392b"/>
+  <circle cx="592.00" cy="266.00" r="3.7" fill="#1a2536"/>
+  <circle cx="592.00" cy="86.00" r="3.7" fill="#c0392b"/>
+  <text x="592.00" y="297.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="18" fill="#1a2536" text-anchor="middle" font-style="italic">O</text>
+  <text x="592.00" y="64.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="17.5" fill="#c0392b" text-anchor="middle"><tspan font-style="italic">O′</tspan> (<tspan font-style="italic">x</tspan> = 0)</text>
+  <text x="540.00" y="220.15" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#1a8a5a" text-anchor="middle" font-weight="bold">v</text>
+  <text x="558.00" y="152.31" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#1f6aa5" text-anchor="middle" font-weight="bold">u</text>
+  <text x="611.00" y="216.23" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#c0392b" text-anchor="middle" font-weight="bold">v<tspan dy="4.5" font-size="14" font-weight="normal" font-style="italic">g</tspan></text>
+  <text x="570.00" y="340" font-family="STIXGeneral, Georgia, Times, serif" font-size="19" fill="#1a2536" text-anchor="middle">(b) Shortest path (<tspan font-style="italic">v</tspan> &gt; <tspan font-style="italic">u</tspan>)</text>
+  <rect x="780.00" y="72.00" width="332.00" height="14" fill="#f5efe2"/>
+  <rect x="780.00" y="266.00" width="332.00" height="14" fill="#f5efe2"/>
+  <rect x="780.00" y="86.00" width="332.00" height="180.00" fill="#eef7fd"/>
+  <path d="M 780.00 86.00 L 1112.00 86.00" fill="none" stroke="#1a2536" stroke-width="2.0"/>
+  <path d="M 780.00 266.00 L 1112.00 266.00" fill="none" stroke="#1a2536" stroke-width="2.0"/>
+  <path d="M 1032.00 192.00 L 1072.15 192.00" fill="none" stroke="#86badc" stroke-width="1.55" stroke-linecap="round"/>
+  <polygon points="1078.00,192.00 1070.50,195.00 1071.85,192.00 1070.50,189.00" fill="#86badc"/>
+  <path d="M 828.00 266.00 L 828.00 86.00" fill="none" stroke="#5e6e7e" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <path d="M 950.00 266.00 L 950.00 170.00" fill="none" stroke="#5e6e7e" stroke-width="1.25" stroke-dasharray="4,4"/>
+  <path d="M 1026.00 266.00 L 1025.95 263.35 L 1025.81 260.70 L 1025.58 258.06 L 1025.26 255.42 L 1024.85 252.80 L 1024.34 250.20 L 1023.74 247.61 L 1023.06 245.05 L 1022.28 242.51 L 1021.42 240.01 L 1020.47 237.53 L 1019.43 235.09 L 1018.31 232.68 L 1017.10 230.32 L 1015.82 228.00 L 1014.45 225.73 L 1013.01 223.50 L 1011.49 221.33 L 1009.89 219.21 L 1008.22 217.15 L 1006.48 215.15 L 1004.67 213.21 L 1002.79 211.33 L 1000.85 209.52 L 998.85 207.78 L 996.79 206.11 L 994.67 204.51 L 992.50 202.99 L 990.27 201.55 L 988.00 200.18 L 985.68 198.90 L 983.32 197.69 L 980.91 196.57 L 978.47 195.53 L 975.99 194.58 L 973.49 193.72 L 970.95 192.94 L 968.39 192.26 L 965.80 191.66 L 963.20 191.15 L 960.58 190.74 L 957.94 190.42 L 955.30 190.19 L 952.65 190.05 L 950.00 190.00 L 947.35 190.05 L 944.70 190.19 L 942.06 190.42 L 939.42 190.74 L 936.80 191.15 L 934.20 191.66 L 931.61 192.26 L 929.05 192.94 L 926.51 193.72 L 924.01 194.58 L 921.53 195.53 L 919.09 196.57 L 916.68 197.69 L 914.32 198.90 L 912.00 200.18 L 909.73 201.55 L 907.50 202.99 L 905.33 204.51 L 903.21 206.11 L 901.15 207.78 L 899.15 209.52 L 897.21 211.33 L 895.33 213.21 L 893.52 215.15 L 891.78 217.15 L 890.11 219.21 L 888.51 221.33 L 886.99 223.50 L 885.55 225.73 L 884.18 228.00 L 882.90 230.32 L 881.69 232.68 L 880.57 235.09 L 879.53 237.53 L 878.58 240.01 L 877.72 242.51 L 876.94 245.05 L 876.26 247.61 L 875.66 250.20 L 875.15 252.80 L 874.74 255.42 L 874.42 258.06 L 874.19 260.70 L 874.05 263.35 L 874.00 266.00" fill="none" stroke="#c47d2b" stroke-width="1.9" stroke-dasharray="5,4"/>
+  <path d="M 828.00 266.00 L 1054.03 86.00" fill="none" stroke="#c0392b" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <path d="M 895.22 212.47 L 901.14 219.90 L 908.57 213.98" fill="none" stroke="#1a2536" stroke-width="1.25"/>
+  <path d="M 852.00 266.00 A 24.00 24.00 0 0 0 846.77 251.05" fill="none" stroke="#1a2536" stroke-width="1.3"/>
+  <text x="861.04" y="259.45" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.5" fill="#1a2536" text-anchor="middle" font-style="italic">φ</text>
+  <path d="M 950.00 236.00 A 30.00 30.00 0 0 0 931.31 242.53" fill="none" stroke="#1a2536" stroke-width="1.3"/>
+  <text x="935.81" y="230.41" font-family="STIXGeneral, Georgia, Times, serif" font-size="17.5" fill="#1a2536" text-anchor="middle" font-style="italic">φ</text>
+  <path d="M 828.00 266.00 L 941.42 266.00" fill="none" stroke="#1f6aa5" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="950.00,266.00 939.00,270.40 940.98,266.00 939.00,261.60" fill="#1f6aa5"/>
+  <path d="M 950.00 266.00 L 908.00 213.26" fill="none" stroke="#1a8a5a" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="902.66,206.55 912.95,212.41 908.27,213.60 906.07,217.89" fill="#1a8a5a"/>
+  <path d="M 828.00 266.00 L 895.94 211.89" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="902.66,206.55 896.79,216.84 895.60,212.17 891.31,209.96" fill="#c0392b"/>
+  <circle cx="828.00" cy="266.00" r="3.7" fill="#1a2536"/>
+  <circle cx="828.00" cy="86.00" r="3.3" fill="#5e6e7e"/>
+  <circle cx="950.00" cy="266.00" r="3.3" fill="#1f6aa5"/>
+  <circle cx="902.66" cy="206.55" r="3.3" fill="#c0392b"/>
+  <circle cx="1054.03" cy="86.00" r="3.7" fill="#c0392b"/>
+  <text x="828.00" y="297.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="18" fill="#1a2536" text-anchor="middle" font-style="italic">O</text>
+  <text x="820.00" y="64.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="17.5" fill="#5e6e7e" text-anchor="end" font-style="italic">O′</text>
+  <text x="1062.03" y="64.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="17.5" fill="#c0392b" text-anchor="start" font-style="italic">P</text>
+  <text x="889.00" y="297.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#1f6aa5" text-anchor="middle" font-weight="bold">u</text>
+  <text x="911.33" y="248.27" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#1a8a5a" text-anchor="middle" font-weight="bold">v</text>
+  <text x="851.33" y="225.27" font-family="STIXGeneral, Georgia, Times, serif" font-size="20" fill="#c0392b" text-anchor="middle" font-weight="bold">v<tspan dy="4.5" font-size="14" font-weight="normal" font-style="italic">g</tspan></text>
+  <text x="1016.72" y="208.56" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.5" fill="#c47d2b" text-anchor="start">radius <tspan font-style="italic">v</tspan></text>
+  <path d="M 828.00 72.00 L 828.00 46.00" fill="none" stroke="#5e6e7e" stroke-width="1.0"/>
+  <path d="M 1054.03 72.00 L 1054.03 46.00" fill="none" stroke="#5e6e7e" stroke-width="1.0"/>
+  <path d="M 836.00 52.00 L 1046.03 52.00" fill="none" stroke="#1a2536" stroke-width="1.3"/>
+  <polygon points="1052.03,52.00 1044.03,55.20 1044.03,48.80" fill="#1a2536"/>
+  <polygon points="830.00,52.00 838.00,55.20 838.00,48.80" fill="#1a2536"/>
+  <text x="941.02" y="44.00" font-family="STIXGeneral, Georgia, Times, serif" font-size="17" fill="#1a2536" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan dy="4" font-size="12">min</tspan></text>
+  <text x="946.00" y="340" font-family="STIXGeneral, Georgia, Times, serif" font-size="19" fill="#1a2536" text-anchor="middle">(c) Shortest path (<tspan font-style="italic">v</tspan> &lt; <tspan font-style="italic">u</tspan>)</text>
+</svg>

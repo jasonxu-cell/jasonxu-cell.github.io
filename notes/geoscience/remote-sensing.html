@@ -49,7 +49,7 @@
                     <span>Radar</span>
                     <span>Spectroscopy</span>
                 </div>
-                <time datetime="2026-12-03">Dec 3, 2026</time>
+                <time datetime="2026-12-26">Dec 26, 2026</time>
             </div>
         </header>
 
@@ -66,6 +66,7 @@
 <li>How deep below the surface does each measurement sense?</li>
 <li>Over what area does one measurement average, and what does that do to a mixed scene?</li>
 <li>Which different surfaces produce the same signal?</li>
+<li>How do cartographic projections, GIS spatial analysis, remote sensing indices, and fieldwork statistics transform raw spatial observations into geographic inference?</li>
 </ul>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Technique</th><th>Wavelength or energy</th><th>Measured quantity</th><th>Sensing depth</th><th>Main ambiguity</th></tr></thead><tbody><tr><td>Reflectance spectroscopy</td><td>$0.3$–$3\ \mu$m</td><td>Reflected sunlight versus wavelength</td><td>Micrometres to millimetres</td><td>Grain size, illumination, thermal emission</td></tr><tr><td>Thermal infrared</td><td>$7$–$400\ \mu$m</td><td>Emitted radiance</td><td>Thermal skin depth, centimetres to decimetres</td><td>Subpixel temperature mixing, emissivity</td></tr><tr><td>Radar</td><td>Centimetres to metres</td><td>Backscattered power and polarization</td><td>About ten wavelengths in dry regolith</td><td>Roughness and rocks versus volume scattering</td></tr><tr><td>Neutron spectroscopy</td><td>Thermal to MeV neutrons</td><td>Leakage neutron flux</td><td>About one metre</td><td>Hydrogen form, composition, wide footprint</td></tr><tr><td>Gamma-ray spectroscopy</td><td>$0.2$–$10$ MeV</td><td>Line intensities</td><td>Tens of centimetres</td><td>Low count rates, wide footprint</td></tr><tr><td>Laser altimetry</td><td>One wavelength, e.g. $1064$ nm</td><td>Range and return energy</td><td>Surface</td><td>Albedo causes other than frost</td></tr></tbody></table></div>
 <h2 id="radiometric-quantities">Radiometric Quantities</h2>
@@ -123,7 +124,7 @@
 </ul>
 <p>High CPR is therefore not diagnostic of ice by itself. The two cases are separated by context: whether the high values are confined to the crater interior or extend over the ejecta, how they vary with incidence angle, the total backscatter, and independent estimates of rock abundance from thermal data. The comparison must be made against terrain of similar roughness where ice cannot exist.</p>
 <h3 id="radar-interferometry">Radar Interferometry</h3>
-<p>A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span class="obsidian-red">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in <a href="../electronic_engineering/signals_and_systems.html#image-registration">Image Registration</a>.</p>
+<p>A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span class="obsidian-red">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in Image Registration.</p>
 <p>After removal of the contributions of the orbit geometry and the topography, the remaining phase is $$\Delta\phi=-\frac{4\pi}{\lambda}d_{\text{LOS}}+\phi_{\text{atm}}+\phi_{\text{noise}},$$ with the sign depending on the convention. One fringe, $2\pi$ of phase, corresponds to $\lambda/2$ of motion along the line of sight: $2.8$ cm at C band and $11.8$ cm at L band. The phase is known only modulo $2\pi$ and must be unwrapped by integrating the phase differences between neighbouring pixels, and the result is relative to a reference pixel assumed stable.</p>
 <p>The radar measures one component of the displacement $\mathbf u=(u_E,u_N,u_U)$, its projection on the <span class="obsidian-red">line of sight</span> (LOS): $$\boxed{d_{\text{LOS}}=\hat{\mathbf l}\cdot\mathbf u=l_Eu_E+l_Nu_N+l_Uu_U}$$ with $\hat{\mathbf l}$ the unit vector from the ground toward the satellite, whose components are the direction cosines with respect to east, north and up. For incidence angle $\theta$, measured from the vertical, $l_U=\cos\theta$. Motion toward the satellite is positive in this convention.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $\hat{\mathbf l}=(0.583,\ -0.107,\ 0.805)$ the incidence angle is $\arccos0.805=36.3^\circ$, and the horizontal part points toward azimuth $100^\circ$: the satellite is east-southeast of the target, as for a right-looking radar on a descending orbit. A subsidence of $10$ mm gives $d_{\text{LOS}}=-8.1$ mm, an eastward motion of $10$ mm gives $+5.8$ mm, and a northward motion of $10$ mm only $-1.1$ mm.</p></div></div>
@@ -165,8 +166,53 @@
 <li>Sampling at a spacing coarser than half the footprint width aliases small-scale structure, by <a href="../electronic_engineering/signals_and_systems.html#sampling-theorem">Sampling Theorem</a>.</li>
 </ul>
 <p>The sensing depth plays the same role vertically. Each instrument has a depth-weighting function, and the table in <a href="#the-core-questions">The Core Questions</a> is a summary of its width. A signal seen by one instrument and absent in another is often a statement about depth and not a contradiction.</p>
+<h2 id="cartography-and-gis">Cartography and GIS</h2>
+<h3 id="map-projections-scale-and-topographic-analysis">Map Projections, Scale, and Topographic Analysis</h3>
+<p>Map scale is expressed as a representative fraction $1:N$ (linear ground distance is $N$ times map distance; ground area is $N^2$ times map area). Large-scale maps (small $N$, e.g. $1:10\,000$) show small areas in fine detail; small-scale maps (large $N$, e.g. $1:25\,000\,000$) show continents or the globe in generalized form.</p>
+<p>Locations are referenced to a geodetic ellipsoid datum (e.g. WGS84) either in spherical geographic coordinates $(\phi, \lambda)$ or in planar metric grids such as the <span class="obsidian-red">UTM coordinate system</span> (Universal Transverse Mercator), which divides Earth between $80^\circ\text{S}$ and $84^\circ\text{N}$ into $60$ north–south zones of $6^\circ$ longitude, each projected on a secant transverse cylinder with scale distortion $&lt;0.04\%$ and coordinates given in easting ($500\,000\text{ m}$ at central meridian) and northing.</p>
+<p>Transforming Earth&#039;s curved ellipsoid onto a flat plane requires a <span class="obsidian-red">map projection</span>. Because a sphere has nonzero Gaussian curvature ($K=1/R^2&gt;0$) while a plane has $K=0$, Gauss&#039;s <em>Theorema Egregium</em> forbids any map from simultaneously preserving area, shape (angles), distance, and direction everywhere.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Preserved property</th><th>Geometric guarantee</th><th>Inevitable distortion</th><th>Representative projections and uses</th></tr></thead><tbody><tr><td>Conformal</td><td>Preserves local angles and shapes ($a=b$ on indicatrix)</td><td>Severely distorts area (Mercator area scales as $\sec^2\phi$)</td><td>Mercator (rhumb lines straight — navigation), Transverse Mercator (UTM), Lambert Conformal Conic</td></tr><tr><td>Equal-area (Equivalent)</td><td>Preserves true area ratios everywhere ($ab=\text{const}$)</td><td>Distorts shapes and angles away from standard lines</td><td>Mollweide, Equal Earth, Gall–Peters, Albers Equal-Area Conic (thematic density/area comparisons)</td></tr><tr><td>Equidistant</td><td>Preserves true distances from one/two points or along meridians</td><td>Distorts both area and shape elsewhere</td><td>Azimuthal Equidistant (airline routes, seismic epicenter maps)</td></tr><tr><td>Compromise</td><td>Balances moderate area and shape distortion</td><td>Preserves neither strictly</td><td>Robinson, Winkel tripel (general world reference atlases)</td></tr></tbody></table></div>
+<p>Distortion across a map is visualized with <span class="obsidian-red">Tissot&#039;s indicatrix</span> — the ellipse into which an infinitesimal circle on the globe projects at each point: circles of varying radius signify a conformal projection, ellipses of constant area signify an equal-area projection, and eccentricity quantifies angular distortion.</p>
+<p>On topographic maps, contour lines join points of equal elevation at a fixed contour interval: closely spaced contours signify steep slopes; widely spaced contours signify gentle slopes; contours form V&#039;s pointing upstream where crossing valleys and U&#039;s pointing downslope on spurs; concentric hachured contours mark closed depressions. Key analytical calculations:</p>
+<ul>
+<li>Average slope gradient between two points separated by vertical relief $\Delta h$ and horizontal distance $\Delta d$: $\text{gradient} = \Delta h/\Delta d$ (expressed as ratio $1:(\Delta d/\Delta h)$, percentage $100\,\Delta h/\Delta d$, or angle $\arctan(\Delta h/\Delta d)$).</li>
+<li><span class="obsidian-red">Vertical exaggeration</span> of a topographic cross-section:</li>
+</ul>
+<p>$$\boxed{\mathrm{VE} = \frac{\text{Vertical scale}}{\text{Horizontal scale}} = \frac{N_{\text{horizontal}}}{N_{\text{vertical}}}.}$$</p>
+<ul>
+<li>Intervisibility: two points $A$ and $B$ are mutually visible if no intervening terrain lies above the straight line of sight connecting them (convex slopes obstruct sightlines between top and bottom; concave slopes allow full intervisibility).</li>
+</ul>
+<p>Positions on a topographic sheet are given by a <span class="obsidian-red">grid reference</span>. Eastings (the vertical lines, numbered eastward) are read before northings (the horizontal lines, numbered northward). A four-figure reference names the grid square by the lines on its west and south sides; a six-figure reference adds tenths of a square to each coordinate and locates a point to $100$ m on a $1$ km grid.</p>
+<p>A <span class="obsidian-red">bearing</span> is the direction from one point to another, measured clockwise from north from $000^\circ$ to $360^\circ$. The back bearing differs by $180^\circ$. Maps show three norths: true north along the meridians, grid north along the eastings, and magnetic north, to which the compass points. The angle from true north to magnetic north is the magnetic declination (<a href="geomagnetism_and_geoelectricity.html#properties">Properties</a>); it varies with place and time and is printed in the map margin. With an easterly declination $D$, true bearing $=$ magnetic bearing $+D$. A position is fixed by resection: bearings are taken to two or three identified landmarks, the back bearings are drawn from them on the map, and the lines cross at the observer.</p>
+<p>Other measurements made on a map:</p>
+<ul>
+<li>Distance: straight-line distance with a ruler, distance along a road or river with a strip of paper or thread, both converted with the scale.</li>
+<li>Area: counting grid squares, with partly covered squares counted as halves. An area of $a\text{ cm}^2$ on a map of scale $1:N$ represents $aN^2\text{ cm}^2$ on the ground.</li>
+<li>Relief: spot heights and triangulation pillars give exact elevations; layer tinting and hill shading give the overall form. A cross-section is drawn by marking where a line crosses each contour on the edge of a strip of paper and plotting the heights above those marks.</li>
+<li>Landforms from contour patterns: a valley has contours pointing upstream; a ridge or spur has contours pointing downhill; a plateau is a flat area bounded by closely spaced contours; a col is a low point between two summits; a floodplain is a flat valley floor crossed by a meandering river; a cliff shows merged contours.</li>
+<li>Human features: settlement form (nucleated around a junction or bridge, linear along a road or valley, dispersed farms), site (wet point, dry point, defensive, gap, bridging point), communications following valleys and avoiding steep gradients, and land use from the symbols for woodland, orchards, marsh and quarries.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>On a $1:50\,000$ sheet, point $A$ is at $120$ m and point $B$ at $420$ m, and they are $6.0$ cm apart on a bearing of $072^\circ$ from $A$.</p>
+<ol>
+<li>Ground distance: $6.0\times50\,000\text{ cm}=3.0$ km.</li>
+<li>Gradient: $300/3000=1:10$, or $10\%$, or $\arctan0.1=5.7^\circ$.</li>
+<li>Back bearing from $B$ to $A$: $072^\circ+180^\circ=252^\circ$.</li>
+<li>With a declination of $4^\circ$ W, the compass bearing to follow from $A$ is $072^\circ+4^\circ=076^\circ$.</li>
+<li>A lake covering $3.5\text{ cm}^2$ on the sheet has an area of $3.5\times(0.5\text{ km})^2=0.88\text{ km}^2$.</li>
+<li>A section drawn with a vertical scale of $1$ cm to $100$ m, that is $1:10\,000$, has a vertical exaggeration of $50\,000/10\,000=5$.</li>
+</ol></div></div>
+<h3 id="thematic-cartography-gis-and-remote-sensing-indices">Thematic Cartography, GIS, and Remote Sensing Indices</h3>
+<p>Matching thematic map symbolization to data measurement level (nominal, ordinal, interval, ratio) prevents visual distortion:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Map type</th><th>Appropriate data</th><th>Key design rules and pitfalls</th></tr></thead><tbody><tr><td><span class="obsidian-red">Choropleth map</span></td><td>Standardized areal rates, ratios, or densities (e.g. GDP/capita, persons/km$^2$)</td><td>Never plot raw totals (area bias); classification scheme (equal interval, quantile, Jenks natural breaks, standard deviation) strongly alters visual narrative; vulnerable to Modifiable Areal Unit Problem (MAUP) and ecological fallacy</td></tr><tr><td>Proportional / graduated symbol</td><td>Raw totals or magnitudes at points or zones (e.g. city population)</td><td>Scale circle area ($\pi r^2$), not radius, proportionally to value</td></tr><tr><td>Dot density</td><td>Spatial distribution of discrete counts</td><td>Uniform dot placement inside polygons can mask intra-unit clustering</td></tr><tr><td>Isoline / isopleth</td><td>Continuous scalar fields (elevation, pressure, temperature, rainfall)</td><td>Smooth interpolation across sample stations; contour lines never cross</td></tr><tr><td>Flow-line / cartogram</td><td>Origin–destination fluxes (trade, migration) / area-scaled attributes</td><td>Line width $\propto$ flow magnitude; contiguous/non-contiguous cartograms sacrifice true geometry to highlight magnitude</td></tr></tbody></table></div>
+<p>A <span class="obsidian-red">geographic information system</span> (GIS) captures, stores, analyzes, and displays georeferenced spatial data across two primary models:</p>
+<ul>
+<li>Vector model: represents discrete geographic features as points, polylines, and polygons linked to relational attribute tables and explicit topology (adjacency, connectivity, containment); ideal for cadastres, administrative boundaries, and transport network analysis (shortest path, service areas).</li>
+<li>Raster model: tessellates space into regular grid cells (pixels), each storing a single numeric value; ideal for continuous surfaces (digital elevation models DEMs, climate grids, satellite imagery) and map-algebra overlay.</li>
+</ul>
+<p>Core GIS spatial operations include attribute/spatial queries, buffering (distance zones around features), vector overlay (intersect, union, clip, symmetrical difference), DEM terrain analysis (slope, aspect, flow direction, flow accumulation, watershed delineation, viewshed), and spatial interpolation from point samples via inverse distance weighting (IDW) or geostatistical Kriging (<a href="../math/mathematical-statistics.html#kriging">Kriging</a>).</p>
+<p>Multispectral satellite imagery (physical basis in <a href="#reflectance-spectroscopy">Reflectance Spectroscopy</a>) enables rapid land-cover monitoring through normalized band ratios, notably the Normalized Difference Vegetation Index (<span class="obsidian-red">NDVI</span>): $$\boxed{\mathrm{NDVI} = \frac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{Red}}} \in [-1, 1].}$$ Healthy green vegetation strongly absorbs red light (chlorophyll photosynthesis) while reflecting near-infrared light (leaf mesophyll cell structure), yielding $\mathrm{NDVI} \approx 0.6$–$0.9$, whereas sparse vegetation gives $0.2$–$0.5$, bare soil/rock $\sim 0.05$–$0.15$, and water $&lt;0$. Analogous indices map open water ($\mathrm{NDWI} = (\rho_{\mathrm{Green}} - \rho_{\mathrm{NIR}})/(\rho_{\mathrm{Green}} + \rho_{\mathrm{NIR}})$) and impervious urban surfaces ($\mathrm{NDBI} = (\rho_{\mathrm{SWIR}} - \rho_{\mathrm{NIR}})/(\rho_{\mathrm{SWIR}} + \rho_{\mathrm{NIR}})$).</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"radiometric-quantities","level":1,"text":"Radiometric Quantities"},{"id":"thermal-infrared-remote-sensing","level":1,"text":"Thermal Infrared Remote Sensing"},{"id":"subpixel-temperature-mixing","level":2,"text":"Subpixel Temperature Mixing"},{"id":"surface-energy-balance-and-thermal-inertia","level":2,"text":"Surface Energy Balance and Thermal Inertia"},{"id":"reflectance-spectroscopy","level":1,"text":"Reflectance Spectroscopy"},{"id":"radar-remote-sensing","level":1,"text":"Radar Remote Sensing"},{"id":"polarization-and-the-circular-polarization-ratio","level":2,"text":"Polarization and the Circular Polarization Ratio"},{"id":"radar-interferometry","level":2,"text":"Radar Interferometry"},{"id":"neutron-and-gammaray-spectroscopy","level":1,"text":"Neutron and Gamma-Ray Spectroscopy"},{"id":"spatial-response-and-footprint","level":1,"text":"Spatial Response and Footprint"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"radiometric-quantities","level":1,"text":"Radiometric Quantities"},{"id":"thermal-infrared-remote-sensing","level":1,"text":"Thermal Infrared Remote Sensing"},{"id":"subpixel-temperature-mixing","level":2,"text":"Subpixel Temperature Mixing"},{"id":"surface-energy-balance-and-thermal-inertia","level":2,"text":"Surface Energy Balance and Thermal Inertia"},{"id":"reflectance-spectroscopy","level":1,"text":"Reflectance Spectroscopy"},{"id":"radar-remote-sensing","level":1,"text":"Radar Remote Sensing"},{"id":"polarization-and-the-circular-polarization-ratio","level":2,"text":"Polarization and the Circular Polarization Ratio"},{"id":"radar-interferometry","level":2,"text":"Radar Interferometry"},{"id":"neutron-and-gammaray-spectroscopy","level":1,"text":"Neutron and Gamma-Ray Spectroscopy"},{"id":"spatial-response-and-footprint","level":1,"text":"Spatial Response and Footprint"},{"id":"cartography-and-gis","level":1,"text":"Cartography and GIS"},{"id":"map-projections-scale-and-topographic-analysis","level":2,"text":"Map Projections, Scale, and Topographic Analysis"},{"id":"thematic-cartography-gis-and-remote-sensing-indices","level":2,"text":"Thematic Cartography, GIS, and Remote Sensing Indices"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -186,6 +232,7 @@
 - How deep below the surface does each measurement sense?
 - Over what area does one measurement average, and what does that do to a mixed scene?
 - Which different surfaces produce the same signal?
+- How do cartographic projections, GIS spatial analysis, remote sensing indices, and fieldwork statistics transform raw spatial observations into geographic inference?
 
 | Technique | Wavelength or energy | Measured quantity | Sensing depth | Main ambiguity |
 | --- | --- | --- | --- | --- |
@@ -309,7 +356,7 @@ High CPR is therefore not diagnostic of ice by itself. The two cases are separat
 
 ## Radar Interferometry
 
-A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span style="color: red;">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in [Image Registration](../electronic_engineering/signals_and_systems.html#image-registration).
+A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span style="color: red;">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in Image Registration.
 
 After removal of the contributions of the orbit geometry and the topography, the remaining phase is
 $$\Delta\phi=-\frac{4\pi}{\lambda}d_{\text{LOS}}+\phi_{\text{atm}}+\phi_{\text{noise}},$$
@@ -380,6 +427,74 @@ Consequences for combining data:
 - Sampling at a spacing coarser than half the footprint width aliases small-scale structure, by [Sampling Theorem](../electronic_engineering/signals_and_systems.html#sampling-theorem).
 
 The sensing depth plays the same role vertically. Each instrument has a depth-weighting function, and the table in [The Core Questions](#the-core-questions) is a summary of its width. A signal seen by one instrument and absent in another is often a statement about depth and not a contradiction.
+
+# Cartography and GIS
+
+## Map Projections, Scale, and Topographic Analysis
+
+Map scale is expressed as a representative fraction $1:N$ (linear ground distance is $N$ times map distance; ground area is $N^2$ times map area). Large-scale maps (small $N$, e.g. $1:10\,000$) show small areas in fine detail; small-scale maps (large $N$, e.g. $1:25\,000\,000$) show continents or the globe in generalized form.
+
+Locations are referenced to a geodetic ellipsoid datum (e.g. WGS84) either in spherical geographic coordinates $(\phi, \lambda)$ or in planar metric grids such as the <span style="color: red;">UTM coordinate system</span> (Universal Transverse Mercator), which divides Earth between $80^\circ\text{S}$ and $84^\circ\text{N}$ into $60$ north–south zones of $6^\circ$ longitude, each projected on a secant transverse cylinder with scale distortion $<0.04\%$ and coordinates given in easting ($500\,000\text{ m}$ at central meridian) and northing.
+
+Transforming Earth's curved ellipsoid onto a flat plane requires a <span style="color: red;">map projection</span>. Because a sphere has nonzero Gaussian curvature ($K=1/R^2>0$) while a plane has $K=0$, Gauss's *Theorema Egregium* forbids any map from simultaneously preserving area, shape (angles), distance, and direction everywhere.
+
+| Preserved property | Geometric guarantee | Inevitable distortion | Representative projections and uses |
+| --- | --- | --- | --- |
+| Conformal | Preserves local angles and shapes ($a=b$ on indicatrix) | Severely distorts area (Mercator area scales as $\sec^2\phi$) | Mercator (rhumb lines straight — navigation), Transverse Mercator (UTM), Lambert Conformal Conic |
+| Equal-area (Equivalent) | Preserves true area ratios everywhere ($ab=\text{const}$) | Distorts shapes and angles away from standard lines | Mollweide, Equal Earth, Gall–Peters, Albers Equal-Area Conic (thematic density/area comparisons) |
+| Equidistant | Preserves true distances from one/two points or along meridians | Distorts both area and shape elsewhere | Azimuthal Equidistant (airline routes, seismic epicenter maps) |
+| Compromise | Balances moderate area and shape distortion | Preserves neither strictly | Robinson, Winkel tripel (general world reference atlases) |
+
+Distortion across a map is visualized with <span style="color: red;">Tissot's indicatrix</span> — the ellipse into which an infinitesimal circle on the globe projects at each point: circles of varying radius signify a conformal projection, ellipses of constant area signify an equal-area projection, and eccentricity quantifies angular distortion.
+
+On topographic maps, contour lines join points of equal elevation at a fixed contour interval: closely spaced contours signify steep slopes; widely spaced contours signify gentle slopes; contours form V's pointing upstream where crossing valleys and U's pointing downslope on spurs; concentric hachured contours mark closed depressions. Key analytical calculations:
+- Average slope gradient between two points separated by vertical relief $\Delta h$ and horizontal distance $\Delta d$: $\text{gradient} = \Delta h/\Delta d$ (expressed as ratio $1:(\Delta d/\Delta h)$, percentage $100\,\Delta h/\Delta d$, or angle $\arctan(\Delta h/\Delta d)$).
+- <span style="color: red;">Vertical exaggeration</span> of a topographic cross-section:
+  $$\boxed{\mathrm{VE} = \frac{\text{Vertical scale}}{\text{Horizontal scale}} = \frac{N_{\text{horizontal}}}{N_{\text{vertical}}}.}$$
+- Intervisibility: two points $A$ and $B$ are mutually visible if no intervening terrain lies above the straight line of sight connecting them (convex slopes obstruct sightlines between top and bottom; concave slopes allow full intervisibility).
+
+Positions on a topographic sheet are given by a <span style="color: red;">grid reference</span>. Eastings (the vertical lines, numbered eastward) are read before northings (the horizontal lines, numbered northward). A four-figure reference names the grid square by the lines on its west and south sides; a six-figure reference adds tenths of a square to each coordinate and locates a point to $100$ m on a $1$ km grid.
+
+A <span style="color: red;">bearing</span> is the direction from one point to another, measured clockwise from north from $000^\circ$ to $360^\circ$. The back bearing differs by $180^\circ$. Maps show three norths: true north along the meridians, grid north along the eastings, and magnetic north, to which the compass points. The angle from true north to magnetic north is the magnetic declination ([Properties](geomagnetism_and_geoelectricity.html#properties)); it varies with place and time and is printed in the map margin. With an easterly declination $D$, true bearing $=$ magnetic bearing $+D$. A position is fixed by resection: bearings are taken to two or three identified landmarks, the back bearings are drawn from them on the map, and the lines cross at the observer.
+
+Other measurements made on a map:
+
+- Distance: straight-line distance with a ruler, distance along a road or river with a strip of paper or thread, both converted with the scale.
+- Area: counting grid squares, with partly covered squares counted as halves. An area of $a\text{ cm}^2$ on a map of scale $1:N$ represents $aN^2\text{ cm}^2$ on the ground.
+- Relief: spot heights and triangulation pillars give exact elevations; layer tinting and hill shading give the overall form. A cross-section is drawn by marking where a line crosses each contour on the edge of a strip of paper and plotting the heights above those marks.
+- Landforms from contour patterns: a valley has contours pointing upstream; a ridge or spur has contours pointing downhill; a plateau is a flat area bounded by closely spaced contours; a col is a low point between two summits; a floodplain is a flat valley floor crossed by a meandering river; a cliff shows merged contours.
+- Human features: settlement form (nucleated around a junction or bridge, linear along a road or valley, dispersed farms), site (wet point, dry point, defensive, gap, bridging point), communications following valleys and avoiding steep gradients, and land use from the symbols for woodland, orchards, marsh and quarries.
+
+>[!EXAMPLE]
+>On a $1:50\,000$ sheet, point $A$ is at $120$ m and point $B$ at $420$ m, and they are $6.0$ cm apart on a bearing of $072^\circ$ from $A$.
+>1. Ground distance: $6.0\times50\,000\text{ cm}=3.0$ km.
+>2. Gradient: $300/3000=1:10$, or $10\%$, or $\arctan0.1=5.7^\circ$.
+>3. Back bearing from $B$ to $A$: $072^\circ+180^\circ=252^\circ$.
+>4. With a declination of $4^\circ$ W, the compass bearing to follow from $A$ is $072^\circ+4^\circ=076^\circ$.
+>5. A lake covering $3.5\text{ cm}^2$ on the sheet has an area of $3.5\times(0.5\text{ km})^2=0.88\text{ km}^2$.
+>6. A section drawn with a vertical scale of $1$ cm to $100$ m, that is $1:10\,000$, has a vertical exaggeration of $50\,000/10\,000=5$.
+
+## Thematic Cartography, GIS, and Remote Sensing Indices
+
+Matching thematic map symbolization to data measurement level (nominal, ordinal, interval, ratio) prevents visual distortion:
+
+| Map type | Appropriate data | Key design rules and pitfalls |
+| --- | --- | --- |
+| <span style="color: red;">Choropleth map</span> | Standardized areal rates, ratios, or densities (e.g. GDP/capita, persons/km$^2$) | Never plot raw totals (area bias); classification scheme (equal interval, quantile, Jenks natural breaks, standard deviation) strongly alters visual narrative; vulnerable to Modifiable Areal Unit Problem (MAUP) and ecological fallacy |
+| Proportional / graduated symbol | Raw totals or magnitudes at points or zones (e.g. city population) | Scale circle area ($\pi r^2$), not radius, proportionally to value |
+| Dot density | Spatial distribution of discrete counts | Uniform dot placement inside polygons can mask intra-unit clustering |
+| Isoline / isopleth | Continuous scalar fields (elevation, pressure, temperature, rainfall) | Smooth interpolation across sample stations; contour lines never cross |
+| Flow-line / cartogram | Origin–destination fluxes (trade, migration) / area-scaled attributes | Line width $\propto$ flow magnitude; contiguous/non-contiguous cartograms sacrifice true geometry to highlight magnitude |
+
+A <span style="color: red;">geographic information system</span> (GIS) captures, stores, analyzes, and displays georeferenced spatial data across two primary models:
+- Vector model: represents discrete geographic features as points, polylines, and polygons linked to relational attribute tables and explicit topology (adjacency, connectivity, containment); ideal for cadastres, administrative boundaries, and transport network analysis (shortest path, service areas).
+- Raster model: tessellates space into regular grid cells (pixels), each storing a single numeric value; ideal for continuous surfaces (digital elevation models DEMs, climate grids, satellite imagery) and map-algebra overlay.
+
+Core GIS spatial operations include attribute/spatial queries, buffering (distance zones around features), vector overlay (intersect, union, clip, symmetrical difference), DEM terrain analysis (slope, aspect, flow direction, flow accumulation, watershed delineation, viewshed), and spatial interpolation from point samples via inverse distance weighting (IDW) or geostatistical Kriging ([Kriging](../math/mathematical-statistics.html#kriging)).
+
+Multispectral satellite imagery (physical basis in [Reflectance Spectroscopy](#reflectance-spectroscopy)) enables rapid land-cover monitoring through normalized band ratios, notably the Normalized Difference Vegetation Index (<span style="color: red;">NDVI</span>):
+$$\boxed{\mathrm{NDVI} = \frac{\rho_{\mathrm{NIR}} - \rho_{\mathrm{Red}}}{\rho_{\mathrm{NIR}} + \rho_{\mathrm{Red}}} \in [-1, 1].}$$
+Healthy green vegetation strongly absorbs red light (chlorophyll photosynthesis) while reflecting near-infrared light (leaf mesophyll cell structure), yielding $\mathrm{NDVI} \approx 0.6$–$0.9$, whereas sparse vegetation gives $0.2$–$0.5$, bare soil/rock $\sim 0.05$–$0.15$, and water $<0$. Analogous indices map open water ($\mathrm{NDWI} = (\rho_{\mathrm{Green}} - \rho_{\mathrm{NIR}})/(\rho_{\mathrm{Green}} + \rho_{\mathrm{NIR}})$) and impervious urban surfaces ($\mathrm{NDBI} = (\rho_{\mathrm{SWIR}} - \rho_{\mathrm{NIR}})/(\rho_{\mathrm{SWIR}} + \rho_{\mathrm{NIR}})$).
         </script>
     </main>
 

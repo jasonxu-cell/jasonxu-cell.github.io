@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="320" viewBox="0 0 1050 320">
+  <rect width="1050" height="320" fill="white"/>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; font-size: 15.5px; fill: #182535; }
+    .title { font-size: 16.5px; font-weight: 600; fill: #182535; }
+    .sign { font-size: 18px; font-weight: 600; fill: #182535; }
+    .wire { stroke: #182535; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .fb { stroke: #c13732; stroke-width: 2.0; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .rc { stroke: #36729a; stroke-width: 2.0; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .opamp { fill: #edf4fa; stroke: #36729a; stroke-width: 2.2; stroke-linejoin: round; }
+    .term { fill: white; stroke: #182535; stroke-width: 1.9; }
+    .dot { fill: #182535; }
+    .dot-fb { fill: #c13732; }
+    .dot-rc { fill: #36729a; }
+    .sep { stroke: #dce3ea; stroke-width: 1.2; }
+    .small { font-size: 13.5px; fill: #4a5a6a; }
+  </style>
+
+  <!-- Panel separators -->
+  <line class="sep" x1="342" y1="18" x2="342" y2="302"/>
+  <line class="sep" x1="688" y1="18" x2="688" y2="302"/>
+
+  <!-- ==================== PANEL 1: INVERTING OP-AMP ==================== -->
+  <text class="title" x="30" y="34">Inverting op-amp</text>
+
+  <!-- Wires -->
+  <line class="wire" x1="58" y1="117" x2="155" y2="117"/>
+  <line class="wire" x1="58" y1="159" x2="70" y2="159"/>
+  <path class="wire" d="M 70.0 159.0 L 77.0 159.0 L 80.2 152.0 L 86.5 166.0 L 92.8 152.0 L 99.2 166.0 L 105.5 152.0 L 111.8 166.0 L 115.0 159.0 L 122.0 159.0"/>
+  <line class="wire" x1="122" y1="159" x2="155" y2="159"/>
+
+  <!-- Positive feedback path -->
+  <polyline class="fb" points="136,159 136,230 164,230"/>
+  <path class="fb" d="M 164.0 230.0 L 171.0 230.0 L 174.5 223.0 L 181.5 237.0 L 188.5 223.0 L 195.5 237.0 L 202.5 223.0 L 209.5 237.0 L 213.0 230.0 L 220.0 230.0"/>
+  <polyline class="fb" points="220,230 264,230 264,138"/>
+
+  <!-- Output wire -->
+  <line class="wire" x1="231" y1="138" x2="294" y2="138"/>
+
+  <!-- Op-amp -->
+  <polygon class="opamp" points="155,95 155,181 231,138"/><text class="sign" x="164" y="122">−</text><text class="sign" x="163" y="164">+</text>
+
+  <!-- Nodes and terminals -->
+  <circle class="term" cx="54" cy="117" r="4"/>
+  <circle class="term" cx="54" cy="159" r="4"/>
+  <circle class="term" cx="298" cy="138" r="4"/>
+  <circle class="dot-fb" cx="136" cy="159" r="3.5"/>
+  <circle class="dot-fb" cx="264" cy="138" r="3.5"/>
+
+  <!-- Labels -->
+  <text x="44" y="122" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">in</tspan></text>
+  <text x="44" y="164" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">ref</tspan></text>
+  <text x="298" y="124" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">out</tspan></text>
+  <text x="96" y="185" text-anchor="middle">R<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text x="192" y="256" text-anchor="middle" style="fill:#c13732">R<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <text class="small" x="192" y="286" text-anchor="middle" style="fill:#c13732">positive feedback</text>
+
+  <!-- ==================== PANEL 2: NON-INVERTING OP-AMP ==================== -->
+  <text class="title" x="372" y="34">Non-inverting op-amp</text>
+
+  <!-- Wires -->
+  <line class="wire" x1="404" y1="117" x2="501" y2="117"/>
+  <line class="wire" x1="404" y1="159" x2="416" y2="159"/>
+  <path class="wire" d="M 416.0 159.0 L 423.0 159.0 L 426.2 152.0 L 432.5 166.0 L 438.8 152.0 L 445.2 166.0 L 451.5 152.0 L 457.8 166.0 L 461.0 159.0 L 468.0 159.0"/>
+  <line class="wire" x1="468" y1="159" x2="501" y2="159"/>
+
+  <!-- Positive feedback path -->
+  <polyline class="fb" points="482,159 482,230 510,230"/>
+  <path class="fb" d="M 510.0 230.0 L 517.0 230.0 L 520.5 223.0 L 527.5 237.0 L 534.5 223.0 L 541.5 237.0 L 548.5 223.0 L 555.5 237.0 L 559.0 230.0 L 566.0 230.0"/>
+  <polyline class="fb" points="566,230 610,230 610,138"/>
+
+  <!-- Output wire -->
+  <line class="wire" x1="577" y1="138" x2="640" y2="138"/>
+
+  <!-- Op-amp -->
+  <polygon class="opamp" points="501,95 501,181 577,138"/><text class="sign" x="510" y="122">−</text><text class="sign" x="509" y="164">+</text>
+
+  <!-- Nodes and terminals -->
+  <circle class="term" cx="400" cy="117" r="4"/>
+  <circle class="term" cx="400" cy="159" r="4"/>
+  <circle class="term" cx="644" cy="138" r="4"/>
+  <circle class="dot-fb" cx="482" cy="159" r="3.5"/>
+  <circle class="dot-fb" cx="610" cy="138" r="3.5"/>
+
+  <!-- Labels -->
+  <text x="390" y="122" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">ref</tspan></text>
+  <text x="390" y="164" text-anchor="end">V<tspan baseline-shift="sub" font-size="11">in</tspan></text>
+  <text x="644" y="124" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">out</tspan></text>
+  <text x="442" y="185" text-anchor="middle">R<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text x="538" y="256" text-anchor="middle" style="fill:#c13732">R<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <text class="small" x="538" y="286" text-anchor="middle" style="fill:#c13732">positive feedback</text>
+
+  <!-- ==================== PANEL 3: RC RELAXATION OSCILLATOR ==================== -->
+  <text class="title" x="714" y="34">RC relaxation oscillator</text>
+
+  <!-- RC negative feedback (top) -->
+  <polyline class="rc" points="758,121 758,70 834,70"/>
+  <path class="rc" d="M 834.0 70.0 L 841.0 70.0 L 844.5 63.0 L 851.5 77.0 L 858.5 63.0 L 865.5 77.0 L 872.5 63.0 L 879.5 77.0 L 883.0 70.0 L 890.0 70.0"/>
+  <polyline class="rc" points="890,70 950,70 950,142"/>
+  <line class="wire" x1="758" y1="121" x2="832" y2="121"/>
+
+  <!-- Capacitor C from (758, 121) to ground at y=284 -->
+  <line class="rc" x1="758" y1="121" x2="758" y2="192"/>
+  <line class="rc" x1="744" y1="192" x2="772" y2="192"/>
+  <line class="rc" x1="744" y1="202" x2="772" y2="202"/>
+  <line class="wire" x1="758" y1="202" x2="758" y2="284"/>
+  <line class="wire" x1="747" y1="284" x2="769" y2="284"/><line class="wire" x1="751" y1="289" x2="765" y2="289"/><line class="wire" x1="755" y1="294" x2="761" y2="294"/>
+
+  <!-- Positive feedback (bottom) -->
+  <polyline class="fb" points="810,163 832,163"/>
+  <polyline class="fb" points="810,163 810,212 840,212"/>
+  <path class="fb" d="M 840.0 212.0 L 847.0 212.0 L 850.5 205.0 L 857.5 219.0 L 864.5 205.0 L 871.5 219.0 L 878.5 205.0 L 885.5 219.0 L 889.0 212.0 L 896.0 212.0"/>
+  <polyline class="fb" points="896,212 950,212 950,142"/>
+
+  <!-- R1 from (810, 212) to ground at y=284 -->
+  <line class="wire" x1="810" y1="212" x2="810" y2="220"/>
+  <path class="wire" d="M 810.0 220.0 L 810.0 227.0 L 803.0 230.2 L 817.0 236.5 L 803.0 242.8 L 817.0 249.2 L 803.0 255.5 L 817.0 261.8 L 810.0 265.0 L 810.0 272.0"/>
+  <line class="wire" x1="810" y1="272" x2="810" y2="284"/>
+  <line class="wire" x1="799" y1="284" x2="821" y2="284"/><line class="wire" x1="803" y1="289" x2="817" y2="289"/><line class="wire" x1="807" y1="294" x2="813" y2="294"/>
+
+  <!-- Output wire -->
+  <line class="wire" x1="908" y1="142" x2="988" y2="142"/>
+
+  <!-- Op-amp -->
+  <polygon class="opamp" points="832,99 832,185 908,142"/><text class="sign" x="841" y="126">−</text><text class="sign" x="840" y="168">+</text>
+
+  <!-- Nodes and terminals -->
+  <circle class="dot-rc" cx="758" cy="121" r="3.5"/>
+  <circle class="dot-fb" cx="810" cy="212" r="3.5"/>
+  <circle class="dot" cx="950" cy="142" r="3.5"/>
+  <circle class="term" cx="992" cy="142" r="4"/>
+
+  <!-- Labels -->
+  <text x="748" y="126" text-anchor="end" style="fill:#36729a">v<tspan baseline-shift="sub" font-size="11">C</tspan>(t)</text>
+  <text x="862" y="57" text-anchor="middle" style="fill:#36729a">R</text>
+  <text x="736" y="202" text-anchor="end" style="fill:#36729a">C</text>
+  <text x="868" y="238" text-anchor="middle" style="fill:#c13732">R<tspan baseline-shift="sub" font-size="11">2</tspan></text>
+  <text x="824" y="252" text-anchor="start">R<tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text x="992" y="127" text-anchor="middle">V<tspan baseline-shift="sub" font-size="11">out</tspan></text>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="476" viewBox="0 0 1180 476">
+  <rect width="1180" height="476" fill="#ffffff"/>
+  <line x1="394" y1="24" x2="394" y2="452" stroke="#dce4ec" stroke-width="1.2"/>
+  <line x1="788" y1="24" x2="788" y2="452" stroke="#dce4ec" stroke-width="1.2"/>
+  <text x="197.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.0" fill="#1a2536" text-anchor="middle">(a) Horizontal motion: <tspan font-style="italic">f</tspan> = 2&#937; sin <tspan font-style="italic">&#966;</tspan></text>
+  <circle cx="178.0" cy="226.0" r="112.0" fill="#e7f1fa" stroke="#4a6b8a" stroke-width="1.8"/>
+  <line x1="178.0" y1="360.0" x2="178.0" y2="338.0" stroke="#4a6b8a" stroke-width="1.45"/>
+  <line x1="178.0" y1="338.0" x2="178.0" y2="114.0" stroke="#4a6b8a" stroke-width="1.05" stroke-dasharray="4,4" stroke-opacity="0.6"/>
+  <line x1="178.00" y1="114.00" x2="178.00" y2="72.55" stroke="#1a2536" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="178.00,66.00 181.40,74.40 178.00,72.38 174.60,74.40" fill="#1a2536"/>
+  <text x="188.0" y="76.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="15.0" fill="#1a2536" text-anchor="start"><tspan font-weight="bold">&#937;</tspan></text>
+  <polyline points="162.03,90.02 161.29,90.93 161.00,91.87 161.17,92.82 161.79,93.74 162.84,94.62 164.29,95.43 166.11,96.15 168.25,96.75 170.65,97.23 173.24,97.57 175.97,97.76 178.74,97.79 181.50,97.68 184.16,97.41 186.66,96.99 188.93,96.44 190.90,95.78 192.53,95.01 193.78,94.16 194.60,93.26 194.97,92.32 194.90,91.37 194.37,90.44 193.41,89.55" fill="none" stroke="#1f6aa5" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="192.52,88.74 201.31,92.48 197.54,93.35 196.97,97.19" fill="#1f6aa5"/>
+  <polyline points="290.00,226.00 289.57,224.43 288.30,222.87 286.18,221.34 283.25,219.84 279.51,218.39 274.99,217.00 269.75,215.68 263.80,214.43 257.20,213.27 249.99,212.21 242.24,211.26 234.00,210.41 225.33,209.69 216.31,209.09 206.99,208.61 197.45,208.27 187.76,208.07 178.00,208.00 168.24,208.07 158.55,208.27 149.01,208.61 139.69,209.09 130.67,209.69 122.00,210.41 113.76,211.26 106.01,212.21 98.80,213.27 92.20,214.43 86.25,215.68 81.01,217.00 76.49,218.39 72.75,219.84 69.82,221.34 67.70,222.87 66.43,224.43 66.00,226.00" fill="none" stroke="#9ab3ca" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3.5"/>
+  <polyline points="66.00,226.00 66.43,227.57 67.70,229.13 69.82,230.66 72.75,232.16 76.49,233.61 81.01,235.00 86.25,236.32 92.20,237.57 98.80,238.73 106.01,239.79 113.76,240.74 122.00,241.59 130.67,242.31 139.69,242.91 149.01,243.39 158.55,243.73 168.24,243.93 178.00,244.00 187.76,243.93 197.45,243.73 206.99,243.39 216.31,242.91 225.33,242.31 234.00,241.59 242.24,240.74 249.99,239.79 257.20,238.73 263.80,237.57 269.75,236.32 274.99,235.00 279.51,233.61 283.25,232.16 286.18,230.66 288.30,229.13 289.57,227.57 290.00,226.00" fill="none" stroke="#6d8ca8" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="298.0" y="230.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#5e6e7e" text-anchor="start">equator (<tspan font-style="italic">f</tspan>=0)</text>
+  <line x1="130.00" y1="200.00" x2="130.00" y2="152.08" stroke="#1a8a5a" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4,2.5"/>
+  <polygon points="130.00,146.00 133.10,153.80 130.00,151.93 126.90,153.80" fill="#1a8a5a"/>
+  <polyline points="130.00,200.00 130.17,198.01 130.39,196.03 130.66,194.07 130.98,192.12 131.35,190.19 131.78,188.28 132.25,186.38 132.78,184.49 133.35,182.62 133.98,180.77 134.66,178.93 135.39,177.10 136.17,175.29 137.00,173.50 137.88,171.72 138.82,169.96 139.80,168.21 140.84,166.48 141.92,164.76 143.06,163.06 144.25,161.38 145.49,159.70 146.78,158.05 148.12,156.41 149.52,154.78 150.96,153.17 152.45,151.58 154.00,150.00" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="154.84,149.14 150.76,158.03 149.97,154.12 146.05,153.41" fill="#c0392b"/>
+  <circle cx="130.0" cy="200.0" r="3.4" fill="#1a2536"/>
+  <text x="122.0" y="156.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1a8a5a" text-anchor="end"><tspan font-weight="bold">v</tspan>&#8242;</text>
+  <line x1="224.00" y1="148.00" x2="224.00" y2="195.92" stroke="#1a8a5a" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4,2.5"/>
+  <polygon points="224.00,202.00 220.90,194.20 224.00,196.07 227.10,194.20" fill="#1a8a5a"/>
+  <polyline points="224.00,148.00 223.83,149.99 223.61,151.97 223.34,153.93 223.02,155.88 222.65,157.81 222.22,159.72 221.75,161.62 221.22,163.51 220.65,165.38 220.02,167.23 219.34,169.07 218.61,170.90 217.83,172.71 217.00,174.50 216.12,176.28 215.18,178.04 214.20,179.79 213.16,181.52 212.08,183.24 210.94,184.94 209.75,186.62 208.51,188.30 207.22,189.95 205.88,191.59 204.48,193.22 203.04,194.83 201.55,196.42 200.00,198.00" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="199.16,198.86 203.24,189.97 204.03,193.88 207.95,194.59" fill="#c0392b"/>
+  <circle cx="224.0" cy="148.0" r="3.4" fill="#1a2536"/>
+  <text x="232.0" y="190.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1a8a5a" text-anchor="start"><tspan font-weight="bold">v</tspan>&#8242;</text>
+  <line x1="156.00" y1="242.00" x2="198.07" y2="242.00" stroke="#1a8a5a" stroke-width="2.0" stroke-linecap="round"/>
+  <polygon points="204.00,242.00 196.40,245.00 198.22,242.00 196.40,239.00" fill="#1a8a5a"/>
+  <circle cx="156.0" cy="242.0" r="3.0" fill="#1a2536"/>
+  <line x1="130.00" y1="258.00" x2="130.00" y2="305.92" stroke="#1a8a5a" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4,2.5"/>
+  <polygon points="130.00,312.00 126.90,304.20 130.00,306.07 133.10,304.20" fill="#1a8a5a"/>
+  <polyline points="130.00,258.00 130.17,259.99 130.39,261.97 130.66,263.93 130.98,265.88 131.35,267.81 131.78,269.72 132.25,271.62 132.78,273.51 133.35,275.38 133.98,277.23 134.66,279.07 135.39,280.90 136.17,282.71 137.00,284.50 137.88,286.28 138.82,288.04 139.80,289.79 140.84,291.52 141.92,293.24 143.06,294.94 144.25,296.62 145.49,298.30 146.78,299.95 148.12,301.59 149.52,303.22 150.96,304.83 152.45,306.42 154.00,308.00" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="154.84,308.86 146.05,304.59 149.97,303.88 150.76,299.97" fill="#c0392b"/>
+  <circle cx="130.0" cy="258.0" r="3.4" fill="#1a2536"/>
+  <text x="122.0" y="302.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1a8a5a" text-anchor="end"><tspan font-weight="bold">v</tspan>&#8242;</text>
+  <line x1="224.00" y1="310.00" x2="224.00" y2="262.08" stroke="#1a8a5a" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4,2.5"/>
+  <polygon points="224.00,256.00 227.10,263.80 224.00,261.93 220.90,263.80" fill="#1a8a5a"/>
+  <polyline points="224.00,310.00 223.83,308.01 223.61,306.03 223.34,304.07 223.02,302.12 222.65,300.19 222.22,298.28 221.75,296.38 221.22,294.49 220.65,292.62 220.02,290.77 219.34,288.93 218.61,287.10 217.83,285.29 217.00,283.50 216.12,281.72 215.18,279.96 214.20,278.21 213.16,276.48 212.08,274.76 210.94,273.06 209.75,271.38 208.51,269.70 207.22,268.05 205.88,266.41 204.48,264.78 203.04,263.17 201.55,261.58 200.00,260.00" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="199.16,259.14 207.95,263.41 204.03,264.12 203.24,268.03" fill="#c0392b"/>
+  <circle cx="224.0" cy="310.0" r="3.4" fill="#1a2536"/>
+  <text x="232.0" y="274.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1a8a5a" text-anchor="start"><tspan font-weight="bold">v</tspan>&#8242;</text>
+  <text x="296.0" y="164.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" fill="#1a2536" text-anchor="start">N. Hemisphere</text>
+  <text x="296.0" y="180.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="start">deflects right</text>
+  <text x="296.0" y="282.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" fill="#1a2536" text-anchor="start">S. Hemisphere</text>
+  <text x="296.0" y="298.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="start">deflects left</text>
+  <line x1="28" y1="68" x2="50" y2="68" stroke="#1a8a5a" stroke-width="2.0" stroke-dasharray="4,2.5"/>
+  <text x="56.0" y="72.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#1a8a5a" text-anchor="start">intended <tspan font-weight="bold">v</tspan>&#8242;</text>
+  <line x1="28" y1="86" x2="50" y2="86" stroke="#c0392b" stroke-width="2.2"/>
+  <text x="56.0" y="90.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#c0392b" text-anchor="start">deflected path</text>
+  <path d="M 26.00 388.00 L 368.00 388.00 A 8.00 8.00 0 0 1 376.00 396.00 L 376.00 448.00 A 8.00 8.00 0 0 1 368.00 456.00 L 26.00 456.00 A 8.00 8.00 0 0 1 18.00 448.00 L 18.00 396.00 A 8.00 8.00 0 0 1 26.00 388.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="197.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.5" fill="#1a2536" text-anchor="middle">Horizontal:  <tspan fill="#c0392b" font-weight="bold">a</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">h</tspan><tspan dy="-3" fill="#c0392b"> = </tspan><tspan fill="#c0392b" font-style="italic">f</tspan><tspan fill="#c0392b"> (</tspan><tspan fill="#c0392b" font-style="italic">v</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">y</tspan><tspan dy="-3" fill="#c0392b">, &#8722;</tspan><tspan fill="#c0392b" font-style="italic">v</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">x</tspan><tspan dy="-3" fill="#c0392b">)</tspan>,   |<tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9.5" font-style="italic">h</tspan><tspan dy="-3">| = </tspan><tspan font-style="italic">fv</tspan></text>
+  <text x="197.0" y="441.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#5e6e7e" text-anchor="middle">Driven solely by vertical spin &#937;<tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> = &#937; sin </tspan><tspan font-style="italic">&#966;</tspan></text>
+  <text x="591.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.0" fill="#1a2536" text-anchor="middle">(b) Vertical motion: east / west deflection</text>
+  <circle cx="488.0" cy="68.0" r="7.8" fill="#ffffff" stroke="#1f6aa5" stroke-width="1.6"/>
+  <line x1="483.16" y1="63.16" x2="492.84" y2="72.84" stroke="#1f6aa5" stroke-width="1.5"/>
+  <line x1="483.16" y1="72.84" x2="492.84" y2="63.16" stroke="#1f6aa5" stroke-width="1.5"/>
+  <text x="504.0" y="72.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1f6aa5" text-anchor="start">&#937;<tspan dy="3" font-size="9.5" font-style="italic">y</tspan><tspan dy="-3"> = &#937; cos </tspan><tspan font-style="italic">&#966;</tspan>  (North, into page)</text>
+  <line x1="422" y1="338.0" x2="760" y2="338.0" stroke="#1a2536" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="428.0" y1="338.0" x2="421.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="441.0" y1="338.0" x2="434.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="454.0" y1="338.0" x2="447.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="467.0" y1="338.0" x2="460.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="480.0" y1="338.0" x2="473.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="493.0" y1="338.0" x2="486.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="506.0" y1="338.0" x2="499.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="519.0" y1="338.0" x2="512.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="532.0" y1="338.0" x2="525.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="545.0" y1="338.0" x2="538.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="558.0" y1="338.0" x2="551.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="571.0" y1="338.0" x2="564.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="584.0" y1="338.0" x2="577.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="597.0" y1="338.0" x2="590.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="610.0" y1="338.0" x2="603.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="623.0" y1="338.0" x2="616.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="636.0" y1="338.0" x2="629.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="649.0" y1="338.0" x2="642.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="662.0" y1="338.0" x2="655.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="675.0" y1="338.0" x2="668.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="688.0" y1="338.0" x2="681.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="701.0" y1="338.0" x2="694.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="714.0" y1="338.0" x2="707.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="727.0" y1="338.0" x2="720.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="740.0" y1="338.0" x2="733.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="753.0" y1="338.0" x2="746.0" y2="347.0" stroke="#94a3b8" stroke-width="1.05"/>
+  <line x1="424.00" y1="114.00" x2="448.70" y2="114.00" stroke="#5e6e7e" stroke-width="1.35" stroke-linecap="round"/>
+  <polygon points="454.00,114.00 447.20,116.70 448.83,114.00 447.20,111.30" fill="#5e6e7e"/>
+  <line x1="424.00" y1="114.00" x2="424.00" y2="89.30" stroke="#5e6e7e" stroke-width="1.35" stroke-linecap="round"/>
+  <polygon points="424.00,84.00 426.70,90.80 424.00,89.17 421.30,90.80" fill="#5e6e7e"/>
+  <text x="459.0" y="118.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#5e6e7e" text-anchor="start">E (<tspan font-style="italic">x</tspan>)</text>
+  <text x="424.0" y="77.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#5e6e7e" text-anchor="middle">Up (<tspan font-style="italic">z</tspan>)</text>
+  <rect x="468.0" y="148.0" width="22" height="190.0" fill="#e7eff7" stroke="#4a6b8a" stroke-width="1.4"/>
+  <line x1="490.0" y1="151.0" x2="506.0" y2="151.0" stroke="#4a6b8a" stroke-width="2.0"/>
+  <text x="460.0" y="247.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.5" fill="#5e6e7e" text-anchor="end"><tspan font-style="italic">h</tspan></text>
+  <line x1="504.0" y1="152.0" x2="504.0" y2="338.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3.5"/>
+  <polyline points="504.00,152.00 504.00,152.12 504.01,152.47 504.02,153.05 504.04,153.86 504.09,154.91 504.15,156.19 504.24,157.70 504.35,159.44 504.50,161.42 504.69,163.62 504.92,166.07 505.19,168.74 505.51,171.65 505.89,174.78 506.32,178.16 506.82,181.76 507.38,185.60 508.01,189.66 508.72,193.97 509.50,198.50 510.37,203.27 511.32,208.27 512.36,213.50 513.50,218.96 514.74,224.66 516.08,230.59 517.53,236.75 519.09,243.14 520.77,249.77 522.56,256.62 524.48,263.72 526.53,271.04 528.71,278.60 531.02,286.38 533.48,294.41 536.08,302.66 538.82,311.15 541.72,319.87 544.78,328.82 548.00,338.00" fill="none" stroke="#1f6aa5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="516.65" y1="233.02" x2="516.65" y2="274.63" stroke="#1a8a5a" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="516.65,281.02 513.35,272.82 516.65,274.79 519.95,272.82" fill="#1a8a5a"/>
+  <line x1="516.65" y1="233.02" x2="552.10" y2="233.02" stroke="#c0392b" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="558.65,233.02 550.25,236.42 552.27,233.02 550.25,229.62" fill="#c0392b"/>
+  <circle cx="516.6" cy="233.0" r="5.0" fill="#1f6aa5" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="504.0" cy="152.0" r="3.4" fill="#ffffff" stroke="#1a2536" stroke-width="1.5"/>
+  <text x="516.6" y="295.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.0" fill="#1a8a5a" text-anchor="middle"><tspan font-weight="bold">v</tspan>&#8242;</text>
+  <text x="562.6" y="237.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#c0392b" text-anchor="start"><tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9">Cor</tspan></text>
+  <text x="540.0" y="140.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="middle">Falling (<tspan font-style="italic">v</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> &lt; 0)</tspan></text>
+  <circle cx="548.0" cy="338.0" r="3.4" fill="#c0392b"/>
+  <text x="528.0" y="362.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="middle">deflects East &#8594;</text>
+  <line x1="716.0" y1="148.0" x2="716.0" y2="338.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3.5"/>
+  <polyline points="716.00,338.00 715.96,328.82 715.85,319.87 715.65,311.15 715.39,302.66 715.06,294.41 714.65,286.38 714.18,278.60 713.65,271.04 713.05,263.72 712.39,256.62 711.67,249.77 710.90,243.14 710.07,236.75 709.18,230.58 708.25,224.66 707.26,218.96 706.23,213.50 705.16,208.26 704.04,203.27 702.88,198.50 701.67,193.97 700.44,189.66 699.16,185.60 697.86,181.76 696.52,178.16 695.15,174.78 693.75,171.65 692.33,168.74 690.89,166.07 689.42,163.62 687.94,161.42 686.43,159.44 684.91,157.70 683.38,156.19 681.83,154.91 680.28,153.86 678.72,153.05 677.15,152.47 675.57,152.12 674.00,152.00" fill="none" stroke="#c46d1b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="705.59" y1="210.33" x2="705.59" y2="168.73" stroke="#1a8a5a" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="705.59,162.33 708.89,170.53 705.59,168.56 702.29,170.53" fill="#1a8a5a"/>
+  <line x1="705.59" y1="210.33" x2="670.14" y2="210.33" stroke="#c0392b" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="663.59,210.33 671.99,206.93 669.98,210.33 671.99,213.73" fill="#c0392b"/>
+  <circle cx="705.6" cy="210.3" r="5.0" fill="#c46d1b" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="716.0" cy="338.0" r="3.4" fill="#1a2536"/>
+  <circle cx="674.0" cy="152.0" r="3.4" fill="#c0392b"/>
+  <text x="715.6" y="176.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1a8a5a" text-anchor="start"><tspan font-weight="bold">v</tspan>&#8242;</text>
+  <text x="659.6" y="214.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#c0392b" text-anchor="end"><tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9">Cor</tspan></text>
+  <text x="698.0" y="138.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="middle">Rising (<tspan font-style="italic">v</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> &gt; 0)</tspan></text>
+  <text x="696.0" y="362.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="middle">&#8592; deflects West</text>
+  <path d="M 420.00 388.00 L 762.00 388.00 A 8.00 8.00 0 0 1 770.00 396.00 L 770.00 448.00 A 8.00 8.00 0 0 1 762.00 456.00 L 420.00 456.00 A 8.00 8.00 0 0 1 412.00 448.00 L 412.00 396.00 A 8.00 8.00 0 0 1 420.00 388.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="591.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.8" fill="#1a2536" text-anchor="middle">Eastward term:  <tspan fill="#c0392b" font-style="italic">a</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">x</tspan><tspan dy="-3" fill="#c0392b"> = &#8722;2&#937;</tspan><tspan fill="#c0392b" font-style="italic">v</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">z</tspan><tspan dy="-3" fill="#c0392b"> cos </tspan><tspan fill="#c0392b" font-style="italic">&#966;</tspan></text>
+  <text x="591.0" y="441.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#5e6e7e" text-anchor="middle">Falling (<tspan font-style="italic">v</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> &lt; 0) &#8658; East;   Rising (</tspan><tspan font-style="italic">v</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> &gt; 0) &#8658; West</tspan></text>
+  <text x="984.0" y="32.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.0" fill="#1a2536" text-anchor="middle">(c) East&#8211;West motion: the E&#246;tv&#246;s effect</text>
+  <circle cx="882.0" cy="68.0" r="7.8" fill="#ffffff" stroke="#1f6aa5" stroke-width="1.6"/>
+  <line x1="877.16" y1="63.16" x2="886.84" y2="72.84" stroke="#1f6aa5" stroke-width="1.5"/>
+  <line x1="877.16" y1="72.84" x2="886.84" y2="63.16" stroke="#1f6aa5" stroke-width="1.5"/>
+  <text x="898.0" y="72.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1f6aa5" text-anchor="start">&#937;<tspan dy="3" font-size="9.5" font-style="italic">y</tspan><tspan dy="-3"> = &#937; cos </tspan><tspan font-style="italic">&#966;</tspan>  (North, into page)</text>
+  <polygon points="814.7,274.9 821.5,272.4 828.3,270.1 835.2,267.9 842.0,265.8 848.9,263.8 855.9,261.9 862.9,260.1 869.8,258.3 876.9,256.7 883.9,255.2 891.0,253.8 898.0,252.5 905.1,251.3 912.3,250.2 919.4,249.2 926.5,248.3 933.7,247.6 940.9,246.9 948.0,246.3 955.2,245.8 962.4,245.5 969.6,245.2 976.8,245.1 984.0,245.0 991.2,245.1 998.4,245.2 1005.6,245.5 1012.8,245.8 1020.0,246.3 1027.1,246.9 1034.3,247.6 1041.5,248.3 1048.6,249.2 1055.7,250.2 1062.9,251.3 1070.0,252.5 1077.0,253.8 1084.1,255.2 1091.1,256.7 1098.2,258.3 1105.1,260.1 1112.1,261.9 1119.1,263.8 1126.0,265.8 1132.8,267.9 1139.7,270.1 1146.5,272.4 1153.3,274.9 1153.3,348.0 814.7,348.0" fill="#e7f1fa" stroke="none"/>
+  <polyline points="814.70,274.85 821.48,272.44 828.30,270.12 835.15,267.91 842.03,265.80 848.94,263.78 855.88,261.87 862.85,260.05 869.85,258.34 876.86,256.73 883.90,255.23 890.96,253.82 898.04,252.52 905.14,251.32 912.26,250.23 919.39,249.23 926.53,248.35 933.69,247.56 940.86,246.88 948.03,246.31 955.22,245.84 962.41,245.47 969.60,245.21 976.80,245.05 984.00,245.00 991.20,245.05 998.40,245.21 1005.59,245.47 1012.78,245.84 1019.97,246.31 1027.14,246.88 1034.31,247.56 1041.47,248.35 1048.61,249.23 1055.74,250.23 1062.86,251.32 1069.96,252.52 1077.04,253.82 1084.10,255.23 1091.14,256.73 1098.15,258.34 1105.15,260.05 1112.12,261.87 1119.06,263.78 1125.97,265.80 1132.85,267.91 1139.70,270.12 1146.52,272.44 1153.30,274.85" fill="none" stroke="#4a6b8a" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="924.00" y1="330.00" x2="1037.92" y2="330.00" stroke="#1f6aa5" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="5,3"/>
+  <polygon points="1044.00,330.00 1036.20,333.10 1038.07,330.00 1036.20,326.90" fill="#1f6aa5"/>
+  <text x="984.0" y="319.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1f6aa5" text-anchor="middle">Earth spins East (&#937;<tspan font-style="italic">R</tspan><tspan dy="2.5" font-size="8.5">&#8853;</tspan><tspan dy="-2.5"> cos </tspan><tspan font-style="italic">&#966;</tspan> &#8594;)</text>
+  <text x="818.0" y="288.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" fill="#5e6e7e" text-anchor="start">W</text>
+  <text x="1150.0" y="288.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" fill="#5e6e7e" text-anchor="end">E</text>
+  <polygon points="877.8,246.3 909.8,246.3 904.8,253.3 881.8,253.3" fill="#334155" stroke="#1a2536" stroke-width="1.0"/>
+  <rect x="888.8" y="240.3" width="10" height="6" fill="#64748b"/>
+  <line x1="877.79" y1="237.29" x2="826.35" y2="237.29" stroke="#1a8a5a" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="819.79,237.29 828.19,233.89 826.18,237.29 828.19,240.69" fill="#1a8a5a"/>
+  <text x="848.8" y="227.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a8a5a" text-anchor="middle"><tspan font-weight="bold">v</tspan>&#8242; (West)</text>
+  <line x1="887.79" y1="255.29" x2="887.79" y2="299.05" stroke="#1f6aa5" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="887.79,305.29 884.59,297.29 887.79,299.21 890.99,297.29" fill="#1f6aa5"/>
+  <line x1="901.79" y1="255.29" x2="901.79" y2="286.74" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+  <polygon points="901.79,293.29 898.39,284.89 901.79,286.90 905.19,284.89" fill="#c0392b"/>
+  <text x="880.8" y="293.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1f6aa5" text-anchor="end"><tspan font-weight="bold">g</tspan></text>
+  <text x="908.8" y="283.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#c0392b" text-anchor="start"><tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> &lt; 0</tspan></text>
+  <text x="883.8" y="148.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="middle">Moving West (<tspan font-style="italic">v</tspan><tspan dy="3" font-size="9" font-style="italic">x</tspan><tspan dy="-3"> &lt; 0)</tspan></text>
+  <text x="883.8" y="166.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#c0392b" text-anchor="middle">apparent gravity increases</text>
+  <text x="883.8" y="182.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="middle">(heavier)</text>
+  <polygon points="1058.2,246.3 1090.2,246.3 1086.2,253.3 1063.2,253.3" fill="#334155" stroke="#1a2536" stroke-width="1.0"/>
+  <rect x="1069.2" y="240.3" width="10" height="6" fill="#64748b"/>
+  <line x1="1090.21" y1="237.29" x2="1141.65" y2="237.29" stroke="#1a8a5a" stroke-width="2.3" stroke-linecap="round"/>
+  <polygon points="1148.21,237.29 1139.81,240.69 1141.82,237.29 1139.81,233.89" fill="#1a8a5a"/>
+  <text x="1119.2" y="227.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a8a5a" text-anchor="middle"><tspan font-weight="bold">v</tspan>&#8242; (East)</text>
+  <line x1="1074.21" y1="255.29" x2="1074.21" y2="299.05" stroke="#1f6aa5" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="1074.21,305.29 1071.01,297.29 1074.21,299.21 1077.41,297.29" fill="#1f6aa5"/>
+  <line x1="1074.21" y1="238.29" x2="1074.21" y2="201.00" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="1074.21,194.29 1077.71,202.89 1074.21,200.82 1070.71,202.89" fill="#c0392b"/>
+  <text x="1084.2" y="293.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.2" fill="#1f6aa5" text-anchor="start"><tspan font-weight="bold">g</tspan></text>
+  <text x="1065.2" y="213.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#c0392b" text-anchor="end"><tspan font-weight="bold">a</tspan><tspan dy="3" font-size="9" font-style="italic">z</tspan><tspan dy="-3"> &gt; 0</tspan></text>
+  <text x="1084.2" y="148.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="middle">Moving East (<tspan font-style="italic">v</tspan><tspan dy="3" font-size="9" font-style="italic">x</tspan><tspan dy="-3"> &gt; 0)</tspan></text>
+  <text x="1084.2" y="166.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#c0392b" text-anchor="middle">apparent gravity decreases</text>
+  <text x="1084.2" y="182.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#c0392b" text-anchor="middle">(lighter)</text>
+  <path d="M 814.00 388.00 L 1154.00 388.00 A 8.00 8.00 0 0 1 1162.00 396.00 L 1162.00 448.00 A 8.00 8.00 0 0 1 1154.00 456.00 L 814.00 456.00 A 8.00 8.00 0 0 1 806.00 448.00 L 806.00 396.00 A 8.00 8.00 0 0 1 814.00 388.00 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="984.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.8" fill="#1a2536" text-anchor="middle">Vertical term:  <tspan fill="#c0392b" font-style="italic">a</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">z</tspan><tspan dy="-3" fill="#c0392b"> = +2&#937;</tspan><tspan fill="#c0392b" font-style="italic">v</tspan><tspan dy="3" font-size="9.5" fill="#c0392b" font-style="italic">x</tspan><tspan dy="-3" fill="#c0392b"> cos </tspan><tspan fill="#c0392b" font-style="italic">&#966;</tspan></text>
+  <text x="984.0" y="441.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#5e6e7e" text-anchor="middle">E&#246;tv&#246;s correction: 7.5 mGal per knot eastward at equator</text>
+</svg>
