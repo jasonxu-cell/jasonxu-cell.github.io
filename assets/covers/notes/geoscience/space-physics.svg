@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#e3eef3"/></linearGradient>
+<radialGradient id="glow" cx="0.85" cy="0.12" r="0.65"><stop offset="0" stop-color="#f6d6e0" stop-opacity="0.9"/><stop offset="1" stop-color="#f6d6e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.1" cy="0.92" r="0.6"><stop offset="0" stop-color="#cfe6ee" stop-opacity="0.9"/><stop offset="1" stop-color="#cfe6ee" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8fb0bc" fill-opacity="0.3"/></pattern>
+<radialGradient id="planet" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#d6eaf0"/><stop offset="1" stop-color="#8cc2d3"/></radialGradient><linearGradient id="cavity" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3e9ef" stop-opacity="0.55"/><stop offset="1" stop-color="#bbdce6" stop-opacity="0.52"/></linearGradient><clipPath id="planet-disk"><circle cx="160" cy="204" r="38"/></clipPath>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<rect width="400" height="400" fill="url(#glow)"/>
+<rect width="400" height="400" fill="url(#glow2)"/>
+<rect width="400" height="400" fill="url(#dots)"/>
+
+<path d="M348 132C248 131 205 102 152 119C77 145 76 262 152 286C212 307 270 274 348 275Z" fill="url(#cavity)" stroke="#3f8597" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 100C12 129 10 280 129 305" fill="none" stroke="#df93aa" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+<g fill="none" stroke="#3f8597" stroke-width="3.3" stroke-linecap="round">
+<path d="M160 172C121 145 105 180 115 203C124 226 135 240 155 234"/>
+<path d="M154 172C177 147 212 142 249 161C283 178 317 180 346 178"/>
+<path d="M153 235C193 273 220 257 255 243C294 225 319 228 346 228"/>
+<path d="M171 177C209 170 233 177 263 191C289 203 320 205 347 204"/>
+</g>
+<circle cx="160" cy="204" r="38" fill="url(#planet)" stroke="#2c5a69" stroke-width="4.5"/>
+<g clip-path="url(#planet-disk)" fill="#3f8597" fill-opacity="0.39">
+<path d="M130 177L151 174L159 188L178 191L169 207L150 213L144 194L132 191Z"/>
+<path d="M163 223L180 214L196 222L190 239H166Z"/>
+</g>
+<path d="M34 141L70 141" stroke="#e0ac58" stroke-width="4" stroke-linecap="round"/><path d="M60.3 146.3L70 141L60.3 135.7" fill="none" stroke="#e0ac58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 182L59 182" stroke="#e0ac58" stroke-width="4" stroke-linecap="round"/><path d="M49.3 187.3L59 182L49.3 176.7" fill="none" stroke="#e0ac58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 223L59 223" stroke="#e0ac58" stroke-width="4" stroke-linecap="round"/><path d="M49.3 228.3L59 223L49.3 217.7" fill="none" stroke="#e0ac58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 263L72 263" stroke="#e0ac58" stroke-width="4" stroke-linecap="round"/><path d="M62.3 268.3L72 263L62.3 257.7" fill="none" stroke="#e0ac58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M319 90Q319 101 330 101Q319 101 319 112Q319 101 308 101Q319 101 319 90Z" fill="#df93aa" fill-opacity="0.8"/>
+
+</svg>

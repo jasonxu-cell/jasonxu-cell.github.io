@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#e3eef3"/></linearGradient>
+<radialGradient id="glow" cx="0.85" cy="0.12" r="0.65"><stop offset="0" stop-color="#f6d6e0" stop-opacity="0.9"/><stop offset="1" stop-color="#f6d6e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.1" cy="0.92" r="0.6"><stop offset="0" stop-color="#cfe6ee" stop-opacity="0.9"/><stop offset="1" stop-color="#cfe6ee" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8fb0bc" fill-opacity="0.3"/></pattern>
+<linearGradient id="display" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc" stop-opacity="1.0"/><stop offset="1" stop-color="#dceef3" stop-opacity="1.0"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<rect width="400" height="400" fill="url(#glow)"/>
+<rect width="400" height="400" fill="url(#glow2)"/>
+<rect width="400" height="400" fill="url(#dots)"/>
+
+<rect x="55" y="92" width="290" height="214" rx="19" fill="url(#display)" stroke="#2c5a69" stroke-width="4.8"/>
+<path d="M73 281L143 189L183 240L234 169L327 281Z" fill="#8cc2d3" fill-opacity="0.64" stroke="#3f8597" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="264" cy="143" r="19" fill="#e0ac58" fill-opacity="0.9"/>
+<path d="M75 119V112H105M295 112H325V119M75 278V286H105M295 286H325V278" fill="none" stroke="#2c5a69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="109" y="174" width="80" height="94" rx="5" fill="none" stroke="#df93aa" stroke-width="4.6"/>
+<rect x="239" y="118" width="50" height="50" rx="5" fill="none" stroke="#e0ac58" stroke-width="4.6"/>
+<path d="M66 220H334" stroke="#f7fafc" stroke-width="5" stroke-opacity="0.8"/>
+<path d="M66 220H334" stroke="#3f8597" stroke-width="2.6" stroke-dasharray="8 7"/>
+<circle cx="109" cy="174" r="5.5" fill="#df93aa" stroke="#f7fafc" stroke-width="2"/><circle cx="289" cy="118" r="5.5" fill="#e0ac58" stroke="#f7fafc" stroke-width="2"/>
+<path d="M321 69Q321 77 329 77Q321 77 321 85Q321 77 313 77Q321 77 321 69Z" fill="#8cc2d3" fill-opacity="0.9"/>
+
+</svg>

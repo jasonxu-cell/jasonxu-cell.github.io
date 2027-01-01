@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#e3eef3"/></linearGradient>
+<radialGradient id="glow" cx="0.85" cy="0.12" r="0.65"><stop offset="0" stop-color="#f6d6e0" stop-opacity="0.9"/><stop offset="1" stop-color="#f6d6e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.1" cy="0.92" r="0.6"><stop offset="0" stop-color="#cfe6ee" stop-opacity="0.9"/><stop offset="1" stop-color="#cfe6ee" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8fb0bc" fill-opacity="0.3"/></pattern>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc" stop-opacity="1.0"/><stop offset="1" stop-color="#8cc2d3" stop-opacity="1.0"/></linearGradient><linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e0e8" stop-opacity="1.0"/><stop offset="1" stop-color="#df93aa" stop-opacity="1.0"/></linearGradient><linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc2d3" stop-opacity="1.0"/><stop offset="1" stop-color="#3f8597" stop-opacity="1.0"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<rect width="400" height="400" fill="url(#glow)"/>
+<rect width="400" height="400" fill="url(#glow2)"/>
+<rect width="400" height="400" fill="url(#dots)"/>
+
+<ellipse cx="202" cy="305" rx="138" ry="22" fill="#3f8597" fill-opacity="0.12"/>
+<g stroke="#2c5a69" stroke-width="4.8" stroke-linejoin="round"><path d="M200 82L319 140L200 198L81 140Z" fill="url(#top)"/><path d="M81 140L200 198L200 311L81 253Z" fill="url(#left)"/><path d="M200 198L319 140L319 253L200 311Z" fill="url(#right)"/></g>
+<g fill="none" stroke="#2c5a69" stroke-width="2.2" stroke-opacity="0.5" stroke-linejoin="round">
+<path d="M200 82V198M81 140H319M81 140L200 311M81 253L200 198M319 140L200 311M319 253L200 198"/>
+</g>
+<path d="M198 119L253 146L198 173L142 146Z" fill="#f7fafc" fill-opacity="0.35" stroke="#f7fafc" stroke-width="2.6" stroke-dasharray="5 6"/>
+<circle cx="200" cy="198" r="8" fill="#e0ac58" stroke="#ffffff" stroke-width="3"/><circle cx="319" cy="140" r="6" fill="#df93aa" stroke="#ffffff" stroke-width="3"/><circle cx="81" cy="253" r="6" fill="#3f8597" stroke="#ffffff" stroke-width="3"/>
+<path d="M338 92Q338 101 347 101Q338 101 338 110Q338 101 329 101Q338 101 338 92Z" fill="#e0ac58" fill-opacity="0.9"/><path d="M53 278Q53 286 61 286Q53 286 53 294Q53 286 45 286Q53 286 53 278Z" fill="#8cc2d3" fill-opacity="0.9"/>
+
+</svg>

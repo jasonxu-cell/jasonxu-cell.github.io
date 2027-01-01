@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#e3eef3"/></linearGradient>
+<radialGradient id="glow" cx="0.85" cy="0.12" r="0.65"><stop offset="0" stop-color="#f6d6e0" stop-opacity="0.9"/><stop offset="1" stop-color="#f6d6e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.1" cy="0.92" r="0.6"><stop offset="0" stop-color="#cfe6ee" stop-opacity="0.9"/><stop offset="1" stop-color="#cfe6ee" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8fb0bc" fill-opacity="0.3"/></pattern>
+<linearGradient id="burette" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc" stop-opacity="0.94"/><stop offset="1" stop-color="#8cc2d3" stop-opacity="0.54"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<rect width="400" height="400" fill="url(#glow)"/>
+<rect width="400" height="400" fill="url(#glow2)"/>
+<rect width="400" height="400" fill="url(#dots)"/>
+
+<rect x="176" y="144" width="177" height="123" rx="14" fill="#f7fafc" stroke="#3f8597" stroke-width="3.5"/>
+<path d="M193 249H338M193 249V162" stroke="#a9c1ca" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M193 247H209Q216 246 219 231T224 229Q228 246 237 247Q247 248 253 206T267 198Q271 247 286 247Q296 246 301 229T313 239Q316 247 336 247" fill="none" stroke="#df93aa" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M58 311H155M79 310V84M80 125H121" fill="none" stroke="#2c5a69" stroke-width="5" stroke-linecap="round"/>
+<path d="M122 96H145V193L136 204V223H131V204L122 193Z" fill="url(#burette)" stroke="#2c5a69" stroke-width="4" stroke-linejoin="round"/>
+<g stroke="#3f8597" stroke-width="2" stroke-linecap="round"><path d="M130 103h10"/><path d="M130 114h6"/><path d="M130 125h10"/><path d="M130 136h6"/><path d="M130 147h10"/><path d="M130 158h6"/><path d="M130 169h10"/><path d="M130 180h6"/></g>
+<path d="M123 177H144M135 200H153" stroke="#2c5a69" stroke-width="4" stroke-linecap="round"/>
+<path d="M123 248H143M125 249V265L107 297Q104 308 115 309H152Q163 308 159 297L141 265V249" fill="url(#burette)" stroke="#2c5a69" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M111 295Q126 288 140 294T158 295L161 303Q159 309 152 309H115Q105 309 107 302Z" fill="#df93aa" fill-opacity="0.55"/>
+<path d="M134 226Q143 238 134 241Q125 239 134 226Z" fill="#3f8597"/>
+<path d="M308 101Q308 111 318 111Q308 111 308 121Q308 111 298 111Q308 111 308 101Z" fill="#e0ac58" fill-opacity="0.85"/>
+
+</svg>

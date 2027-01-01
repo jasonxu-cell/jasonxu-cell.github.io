@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fbfc"/><stop offset="1" stop-color="#e3eef3"/></linearGradient>
+<radialGradient id="glow" cx="0.85" cy="0.12" r="0.65"><stop offset="0" stop-color="#f6d6e0" stop-opacity="0.9"/><stop offset="1" stop-color="#f6d6e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.1" cy="0.92" r="0.6"><stop offset="0" stop-color="#cfe6ee" stop-opacity="0.9"/><stop offset="1" stop-color="#cfe6ee" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8fb0bc" fill-opacity="0.3"/></pattern>
+<linearGradient id="aromatic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc" stop-opacity="1"/><stop offset="1" stop-color="#8cc2d3" stop-opacity="0.36"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<rect width="400" height="400" fill="url(#glow)"/>
+<rect width="400" height="400" fill="url(#glow2)"/>
+<rect width="400" height="400" fill="url(#dots)"/>
+
+<path d="M252 200L211.5 270.1L130.5 270.1L90 200L130.5 129.9L211.5 129.9Z" fill="url(#aromatic)" stroke="#2c5a69" stroke-width="6" stroke-linejoin="round"/>
+<g fill="none" stroke="#3f8597" stroke-width="3.8" stroke-linecap="round"><path d="M236 200L203.5 256.3"/><path d="M138.5 256.3L106 200"/><path d="M138.5 143.7L203.5 143.7"/></g>
+<path d="M252 200H293L314 237" fill="none" stroke="#2c5a69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284 198L303 169M293 202L313 174" fill="none" stroke="#df93aa" stroke-width="4" stroke-linecap="round"/>
+<text x="322" y="169" fill="#2c5a69" font-family="sans-serif" font-weight="600" font-size="25">O</text>
+<circle cx="251" cy="200" r="7" fill="#e0ac58" stroke="#f7fafc" stroke-width="2.5"/>
+<path d="M77 100Q77 110 87 110Q77 110 77 120Q77 110 67 110Q77 110 77 100Z" fill="#e0ac58" fill-opacity="0.9"/><path d="M313 276Q313 286 323 286Q313 286 313 296Q313 286 303 286Q313 286 313 276Z" fill="#8cc2d3" fill-opacity="0.9"/>
+
+</svg>
