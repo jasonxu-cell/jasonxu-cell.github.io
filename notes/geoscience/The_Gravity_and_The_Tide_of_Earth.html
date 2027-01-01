@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
     <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
     <title>The Gravity and The Tide of Earth | Yang</title>
-    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="stylesheet" href="../../style.css?v=0c274bdac1">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
@@ -52,7 +52,7 @@
                     <span>Tides</span>
                     <span>Geodesy</span>
                 </div>
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2027-01-01">Jan 1, 2027</time>
             </div>
         </header>
 
@@ -71,6 +71,13 @@
 <p><img src="../attachments/Screenshot%202026-05-26%20at%2016.30.41-optimized.webp" alt="Screenshot 2026-05-26 at 16.30.41" loading="lazy" decoding="async" style="width: min(100%, 546px);"></p>
 <p>Methods of measuring the geoid:</p>
 <div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Method</th><th>Coverage</th><th>Advantage</th><th>Limitation</th></tr></thead><tbody><tr><td>Ground gravity measurement</td><td>Continent</td><td>Direct, Good detail through shortwave</td><td>High cost, many blank spaces</td></tr><tr><td>Satellite altimetry</td><td>Global Ocean</td><td>High precision, Wide range</td><td>Only ocean</td></tr><tr><td>Satellite gravity</td><td>Worldwide</td><td>A unified benchmark covering the entire globe allows for the acquisition of mid-wave structures.</td><td>Not too many details</td></tr></tbody></table></div>
+<h3 id="reference-ellipsoid-and-geodetic-coordinates">Reference Ellipsoid and Geodetic Coordinates</h3>
+<p>Because Earth rotates, its figure is closely approximated by an oblate <span class="obsidian-red">reference ellipsoid</span> of revolution with equatorial semimajor axis $a$ and polar semiminor axis $b$. In any meridian plane, with distance $p=\sqrt{x^2+y^2}$ from the rotation axis and axial coordinate $z$ directed north, the surface satisfies $$\frac{p^2}{a^2}+\frac{z^2}{b^2}=1.$$ The geometry is parameterized by the flattening $f$ and the first eccentricity squared $e^2$: $$f=\frac{a-b}{a},\qquad e^2=\frac{a^2-b^2}{a^2}=f(2-f),\qquad \frac{b^2}{a^2}=1-e^2.$$ For WGS84, $a=6378.137\,\mathrm{km}$ and $f=1/298.257223563$.</p>
+<p>A point $P$ is specified in geodetic coordinates by $(\varphi_{\mathrm{gd}},\lambda,h)$, where <span class="obsidian-red">geodetic latitude</span> $\varphi_{\mathrm{gd}}$ is the angle between the outward surface normal of the ellipsoid and the equatorial plane, $\lambda$ is east longitude, and $h$ is the ellipsoidal height measured along that outward normal. By contrast, global spherical-harmonic expansions (such as gravity and main-field geomagnetic models) use geocentric spherical coordinates $(r,\theta,\lambda)$, where $r$ is the distance from Earth&#039;s centre, $\theta=\pi/2-\varphi_{\mathrm{gc}}$ is geocentric colatitude, and <span class="obsidian-red">geocentric latitude</span> $\varphi_{\mathrm{gc}}$ is the angle between the position vector $\mathbf{r}$ and the equatorial plane.</p>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Geodetic to geocentric coordinate transformation</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>On the ellipsoid surface ($h=0$), the outward normal is parallel to the gradient of $F(p,z)=p^2/a^2+z^2/b^2$, which has meridian components $(2p_0/a^2,\ 2z_0/b^2)$. Hence $$\tan\varphi_{\mathrm{gd}}=\frac{z_0/b^2}{p_0/a^2}=\frac{a^2}{b^2}\frac{z_0}{p_0}=\frac{1}{1-e^2}\frac{z_0}{p_0}.$$ In particular, on the ellipsoid surface $\tan\varphi_{\mathrm{gc}}=z_0/p_0=(1-e^2)\tan\varphi_{\mathrm{gd}}$.</p>
+<p>Substituting $z_0=(1-e^2)p_0\tan\varphi_{\mathrm{gd}}$ into $p_0^2/a^2+z_0^2/b^2=1$ and using $b^2=a^2(1-e^2)$ gives $$\frac{p_0^2}{a^2}\big[1+(1-e^2)\tan^2\varphi_{\mathrm{gd}}\big]=\frac{p_0^2}{a^2}\frac{1-e^2\sin^2\varphi_{\mathrm{gd}}}{\cos^2\varphi_{\mathrm{gd}}}=1.$$ Defining the <span class="obsidian-red">prime vertical radius of curvature</span> (the distance along the normal from the ellipsoid surface to the rotation axis), $$\boxed{N(\varphi_{\mathrm{gd}})=\frac{a}{\sqrt{1-e^2\sin^2\varphi_{\mathrm{gd}}}}},$$ yields the surface coordinates $p_0=N\cos\varphi_{\mathrm{gd}}$ and $z_0=N(1-e^2)\sin\varphi_{\mathrm{gd}}$. Displacing a distance $h$ along the unit outward normal $(\cos\varphi_{\mathrm{gd}},\sin\varphi_{\mathrm{gd}})$ gives the coordinates of $P$ at arbitrary height $h$: $$\boxed{p=(N+h)\cos\varphi_{\mathrm{gd}},\qquad z=\big[N(1-e^2)+h\big]\sin\varphi_{\mathrm{gd}}},$$ with Cartesian coordinates $x=p\cos\lambda$ and $y=p\sin\lambda$. $\square$</p></div></div>
+<p>From $(p,z)$, the geocentric radius and colatitude follow immediately: $$\boxed{r=\sqrt{p^2+z^2},\qquad \theta=\operatorname{atan2}(p,z),\qquad \varphi_{\mathrm{gc}}=\frac{\pi}{2}-\theta},$$ while the longitude $\lambda$ is unchanged between the two coordinate systems.</p>
+<p>Evaluating a spherical-harmonic gradient yields vector components $(F_r,F_\theta,F_\lambda)$ along the geocentric outward, southward, and eastward unit vectors $(\hat{r},\hat{\theta},\hat{\lambda})$. Surface instruments, however, are aligned with the local geodetic vertical (the ellipsoid normal) and horizontal plane, i.e. the local north, east, and down directions. In the meridian plane, the outward normal is tilted poleward from $\hat{r}$ by $$\delta=\varphi_{\mathrm{gd}}-\varphi_{\mathrm{gc}},$$ which vanishes at the equator and poles and reaches a maximum of about $0.19^\circ$ near latitude $45^\circ$. Rotating from geocentric spherical components $(F_r,F_\theta,F_\lambda)$ to local geodetic north, east, and down components $(F_N,F_E,F_D)$ gives $$\boxed{\begin{aligned} F_N&amp;=-F_\theta\cos\delta-F_r\sin\delta,\\ F_E&amp;=F_\lambda,\\ F_D&amp;=-F_r\cos\delta+F_\theta\sin\delta. \end{aligned}}$$</p>
 <h2 id="gravity-anomaly-bouguer-anomaly">Gravity Anomaly (Bouguer Anomaly)</h2>
 <h3 id="correction-for-ellipsoid-and-rotation">Correction for Ellipsoid and Rotation</h3>
 <p>The formula for <span class="obsidian-red">reference gravity</span> on an elliptical Earth $$g(\lambda)=g_e(1+\alpha\sin^2 \lambda +\beta \sin^4 \lambda)m/s^2$$ where $$g_e=9.7803185m/s^2,\alpha=5.278895\times10^{-3},\beta=2.3462\times 10^{-5}$$</p>
@@ -153,7 +160,7 @@
 </ul>
 <p>Because a gravimeter on Earth&#039;s surface rises and falls with the deformed crust (changing $r$ in $-GM_\oplus/r^2$) and senses the extra self-attraction $kW$, the measured tidal gravity variation is amplified over a rigid Earth by the gravimetric factor $$\boxed{\delta_g = 1 + h - \frac{3}{2}k \approx 1.16.}$$ Conversely, because the ocean floor rises together with the water surface and the deformed Earth adds potential $kW$, the observed ocean tide relative to the solid crust (and surface tilt relative to the local vertical) is reduced by the diminishing factor $\gamma = 1 + k - h \approx 0.69$. Exact measurements of Love numbers and tidal phase lag constrain deep-mantle elasticity, core–mantle coupling, and anelastic attenuation.</p>
             </article>
-            <script type="application/json" id="article-headings">[{"id":"gravitational-acceleration","level":1,"text":"Gravitational Acceleration"},{"id":"geoid","level":1,"text":"Geoid"},{"id":"gravity-anomaly-bouguer-anomaly","level":1,"text":"Gravity Anomaly (Bouguer Anomaly)"},{"id":"correction-for-ellipsoid-and-rotation","level":2,"text":"Correction for Ellipsoid and Rotation"},{"id":"elevation-correction-free-air-anomaly","level":2,"text":"Elevation Correction (Free Air Anomaly)"},{"id":"intermediate-layer-correction","level":2,"text":"Intermediate Layer Correction"},{"id":"terrain-correction","level":2,"text":"Terrain Correction"},{"id":"isostasy","level":1,"text":"Isostasy"},{"id":"airy-isostasy","level":2,"text":"Airy Isostasy"},{"id":"pratt-isostasy","level":2,"text":"Pratt Isostasy"},{"id":"crustal-isostatic-rebound","level":2,"text":"Crustal Isostatic Rebound"},{"id":"ocean-tides","level":1,"text":"Ocean Tides"},{"id":"equilibrium-theory-of-tides","level":2,"text":"Equilibrium Theory of Tides"},{"id":"dynamic-theory-of-tides","level":2,"text":"Dynamic Theory of Tides"},{"id":"earth-tides","level":1,"text":"Earth Tides"}]</script>
+            <script type="application/json" id="article-headings">[{"id":"gravitational-acceleration","level":1,"text":"Gravitational Acceleration"},{"id":"geoid","level":1,"text":"Geoid"},{"id":"reference-ellipsoid-and-geodetic-coordinates","level":2,"text":"Reference Ellipsoid and Geodetic Coordinates"},{"id":"gravity-anomaly-bouguer-anomaly","level":1,"text":"Gravity Anomaly (Bouguer Anomaly)"},{"id":"correction-for-ellipsoid-and-rotation","level":2,"text":"Correction for Ellipsoid and Rotation"},{"id":"elevation-correction-free-air-anomaly","level":2,"text":"Elevation Correction (Free Air Anomaly)"},{"id":"intermediate-layer-correction","level":2,"text":"Intermediate Layer Correction"},{"id":"terrain-correction","level":2,"text":"Terrain Correction"},{"id":"isostasy","level":1,"text":"Isostasy"},{"id":"airy-isostasy","level":2,"text":"Airy Isostasy"},{"id":"pratt-isostasy","level":2,"text":"Pratt Isostasy"},{"id":"crustal-isostatic-rebound","level":2,"text":"Crustal Isostatic Rebound"},{"id":"ocean-tides","level":1,"text":"Ocean Tides"},{"id":"equilibrium-theory-of-tides","level":2,"text":"Equilibrium Theory of Tides"},{"id":"dynamic-theory-of-tides","level":2,"text":"Dynamic Theory of Tides"},{"id":"earth-tides","level":1,"text":"Earth Tides"}]</script>
         </div>
 
         <section class="article-comments" aria-labelledby="comments-title">
@@ -190,6 +197,42 @@ Methods of measuring the geoid:
 | Ground gravity measurement | Continent    | Direct, Good detail through shortwave                                                            | High cost, many blank spaces |
 | Satellite altimetry        | Global Ocean | High precision, Wide range                                                                       | Only ocean                   |
 | Satellite gravity          | Worldwide    | A unified benchmark covering the entire globe allows for the acquisition of mid-wave structures. | Not too many details         |
+
+## Reference Ellipsoid and Geodetic Coordinates
+
+Because Earth rotates, its figure is closely approximated by an oblate <span style="color: red;">reference ellipsoid</span> of revolution with equatorial semimajor axis $a$ and polar semiminor axis $b$. In any meridian plane, with distance $p=\sqrt{x^2+y^2}$ from the rotation axis and axial coordinate $z$ directed north, the surface satisfies
+$$\frac{p^2}{a^2}+\frac{z^2}{b^2}=1.$$
+The geometry is parameterized by the flattening $f$ and the first eccentricity squared $e^2$:
+$$f=\frac{a-b}{a},\qquad e^2=\frac{a^2-b^2}{a^2}=f(2-f),\qquad \frac{b^2}{a^2}=1-e^2.$$
+For WGS84, $a=6378.137\,\mathrm{km}$ and $f=1/298.257223563$.
+
+A point $P$ is specified in geodetic coordinates by $(\varphi_{\mathrm{gd}},\lambda,h)$, where <span style="color: red;">geodetic latitude</span> $\varphi_{\mathrm{gd}}$ is the angle between the outward surface normal of the ellipsoid and the equatorial plane, $\lambda$ is east longitude, and $h$ is the ellipsoidal height measured along that outward normal. By contrast, global spherical-harmonic expansions (such as gravity and main-field geomagnetic models) use geocentric spherical coordinates $(r,\theta,\lambda)$, where $r$ is the distance from Earth's centre, $\theta=\pi/2-\varphi_{\mathrm{gc}}$ is geocentric colatitude, and <span style="color: red;">geocentric latitude</span> $\varphi_{\mathrm{gc}}$ is the angle between the position vector $\mathbf{r}$ and the equatorial plane.
+
+>[!PROOF] Geodetic to geocentric coordinate transformation
+>On the ellipsoid surface ($h=0$), the outward normal is parallel to the gradient of $F(p,z)=p^2/a^2+z^2/b^2$, which has meridian components $(2p_0/a^2,\ 2z_0/b^2)$. Hence
+>$$\tan\varphi_{\mathrm{gd}}=\frac{z_0/b^2}{p_0/a^2}=\frac{a^2}{b^2}\frac{z_0}{p_0}=\frac{1}{1-e^2}\frac{z_0}{p_0}.$$
+>In particular, on the ellipsoid surface $\tan\varphi_{\mathrm{gc}}=z_0/p_0=(1-e^2)\tan\varphi_{\mathrm{gd}}$.
+>
+>Substituting $z_0=(1-e^2)p_0\tan\varphi_{\mathrm{gd}}$ into $p_0^2/a^2+z_0^2/b^2=1$ and using $b^2=a^2(1-e^2)$ gives
+>$$\frac{p_0^2}{a^2}\big[1+(1-e^2)\tan^2\varphi_{\mathrm{gd}}\big]=\frac{p_0^2}{a^2}\frac{1-e^2\sin^2\varphi_{\mathrm{gd}}}{\cos^2\varphi_{\mathrm{gd}}}=1.$$
+>Defining the <span style="color: red;">prime vertical radius of curvature</span> (the distance along the normal from the ellipsoid surface to the rotation axis),
+>$$\boxed{N(\varphi_{\mathrm{gd}})=\frac{a}{\sqrt{1-e^2\sin^2\varphi_{\mathrm{gd}}}}},$$
+>yields the surface coordinates $p_0=N\cos\varphi_{\mathrm{gd}}$ and $z_0=N(1-e^2)\sin\varphi_{\mathrm{gd}}$. Displacing a distance $h$ along the unit outward normal $(\cos\varphi_{\mathrm{gd}},\sin\varphi_{\mathrm{gd}})$ gives the coordinates of $P$ at arbitrary height $h$:
+>$$\boxed{p=(N+h)\cos\varphi_{\mathrm{gd}},\qquad z=\big[N(1-e^2)+h\big]\sin\varphi_{\mathrm{gd}}},$$
+>with Cartesian coordinates $x=p\cos\lambda$ and $y=p\sin\lambda$. $\square$
+
+From $(p,z)$, the geocentric radius and colatitude follow immediately:
+$$\boxed{r=\sqrt{p^2+z^2},\qquad \theta=\operatorname{atan2}(p,z),\qquad \varphi_{\mathrm{gc}}=\frac{\pi}{2}-\theta},$$
+while the longitude $\lambda$ is unchanged between the two coordinate systems.
+
+Evaluating a spherical-harmonic gradient yields vector components $(F_r,F_\theta,F_\lambda)$ along the geocentric outward, southward, and eastward unit vectors $(\hat{r},\hat{\theta},\hat{\lambda})$. Surface instruments, however, are aligned with the local geodetic vertical (the ellipsoid normal) and horizontal plane, i.e. the local north, east, and down directions. In the meridian plane, the outward normal is tilted poleward from $\hat{r}$ by
+$$\delta=\varphi_{\mathrm{gd}}-\varphi_{\mathrm{gc}},$$
+which vanishes at the equator and poles and reaches a maximum of about $0.19^\circ$ near latitude $45^\circ$. Rotating from geocentric spherical components $(F_r,F_\theta,F_\lambda)$ to local geodetic north, east, and down components $(F_N,F_E,F_D)$ gives
+$$\boxed{\begin{aligned}
+F_N&=-F_\theta\cos\delta-F_r\sin\delta,\\
+F_E&=F_\lambda,\\
+F_D&=-F_r\cos\delta+F_\theta\sin\delta.
+\end{aligned}}$$
 
 # Gravity Anomaly (Bouguer Anomaly)
 

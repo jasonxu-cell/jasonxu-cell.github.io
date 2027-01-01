@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Oceanography and Hydrology, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Oceanography and Hydrology | Yang">
+    <meta property="og:description" content="Study notes by Yang on Oceanography and Hydrology, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/geoscience/oceanography-and-hydrology.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Oceanography and Hydrology | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Oceanography and Hydrology, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Oceanography and Hydrology | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=0c274bdac1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../geoscience.html" class="article-back-link">&larr; Geoscience</a>
+            <h1>Oceanography and Hydrology</h1>
+            <p>Note about Oceanography and Hydrology.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Geoscience</span>
+                </div>
+                <time datetime="2027-01-01">Jan 1, 2027</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>How do temperature, salinity, pressure, and carbonate chemistry control ocean density stratification, acoustic waveguides, marine sedimentation, and oceanic carbon uptake?</li>
+<li>How do surface wind stress, Earth&#039;s rotation, and high-latitude buoyancy loss drive Ekman upwelling, asymmetric ocean gyres, and global thermohaline overturning?</li>
+<li>How do gravity wave dispersion, shoaling, and coastal processes shape marine and shoreline environments?</li>
+<li>What physical laws govern catchment runoff, river hydraulics, groundwater flow, saltwater intrusion, and glacier dynamics?</li>
+</ul>
+<h2 id="physical-and-chemical-properties-of-seawater">Physical and Chemical Properties of Seawater</h2>
+<h3 id="salinity-density-and-t-s-diagrams">Salinity, Density, and T–S Diagrams</h3>
+<p><span class="obsidian-red">Salinity</span> ($S$) is the mass of dissolved inorganic salts per kilogram of seawater, averaging $S \approx 35\text{ g kg}^{-1}$ (or Practical Salinity Units, PSU, determined operationally from electrical conductivity ratios). Six major conservative ions account for $&gt;99.3\%$ of dissolved solids: $\mathrm{Cl^-}$ ($55.0\%$), $\mathrm{Na^+}$ ($30.6\%$), $\mathrm{SO_4^{2-}}$ ($7.7\%$), $\mathrm{Mg^{2+}}$ ($3.7\%$), $\mathrm{Ca^{2+}}$ ($1.2\%$), and $\mathrm{K^+}$ ($1.1\%$). Because their oceanic residence times ($10^6$–$10^8\text{ yr}$) vastly exceed the global ocean mixing time ($\sim 10^3\text{ yr}$), open-ocean seawater obeys Forchhammer–Marcet&#039;s <span class="obsidian-red">principle of constant proportions</span>: although total salinity varies regionally with evaporation minus precipitation ($E-P$, peaking near $\sim 37\text{ PSU}$ in subtropical gyres and dropping below $33\text{ PSU}$ in subpolar and equatorial rain belts), the ratios among major ions remain virtually invariant, permitting $S = 1.80655\,\mathrm{Cl}$ from chlorinity alone.</p>
+<p>Seawater density $\rho(T,S,P)$ (typically $1022$–$1028\text{ kg m}^{-3}$ at the surface, reported as density anomaly $\sigma_t = \rho(T,S,0) - 1000\text{ kg m}^{-3}$) obeys a nonlinear equation of state: density increases with salinity and pressure and decreases with temperature: $$\frac{\mathrm{d}\rho}{\rho} = -\alpha_T\,\mathrm{d}T + \beta_S\,\mathrm{d}S + \kappa_P\,\mathrm{d}P.$$ Unlike freshwater (maximum density at $4^\circ\text{C}$), dissolved salt lowers both the freezing point ($T_f \approx -1.9^\circ\text{C}$ at $35\text{ PSU}$) and the temperature of maximum density $T_{\text{md}}$; above $S = 24.7\text{ PSU}$, $T_{\text{md}} &lt; T_f$, so open-ocean seawater grows denser continuously until it freezes (promoting deep winter convection rather than an insulating surface stratified lid). Because $\alpha_T$ depends on $T$, isopycnals on a temperature–salinity ($T$–$S$) diagram are curved concave downward; mixing two water parcels of equal density but different $(T,S)$ produces a mixture denser than either parent — cabbeling — which sinks. Plotting water-column $(T,S)$ pairs identifies distinct water masses and reveals conservative two-end-member mixing as straight segments.</p>
+<p>Vertical density structure splits the ocean into three zones:</p>
+<ul>
+<li>Surface mixed layer ($20$–$200\text{ m}$): wind- and wave-stirred, nearly uniform $T$ and $S$.</li>
+<li><span class="obsidian-red">Pycnocline</span> ($\sim 200$–$1000\text{ m}$): zone of rapid density increase with depth, driven in low and mid-latitudes primarily by the permanent <span class="obsidian-red">thermocline</span> (steep temperature drop) and in polar oceans by the halocline (salinity rise beneath fresh surface meltwater). High-latitude oceans lack a strong thermocline and remain weakly stratified year-round.</li>
+<li>Deep ocean ($&gt;1000\text{ m}$): cold ($0$–$4^\circ\text{C}$), dark, high-pressure, weakly stratified abyssal layer comprising $\sim 80\%$ of ocean volume.</li>
+</ul>
+<h3 id="ocean-acoustics-and-optics">Ocean Acoustics and Optics</h3>
+<p>Sound speed in seawater increases with temperature, salinity, and hydrostatic pressure ($c \approx 1449 + 4.6T - 0.055T^2 + 1.39(S-35) + 0.016z\text{ m s}^{-1}$, with $T$ in $^\circ\text{C}$, $z$ in m). Through the thermocline, falling $T$ lowers $c$; below $\sim 1000\text{ m}$, $T$ is nearly constant while rising pressure increases $c$. This produces a pronounced sound-speed minimum near $z\approx 800$–$1200\text{ m}$ — the <span class="obsidian-red">SOFAR channel</span> (Sound Fixing and Ranging). By Snell&#039;s law in a stratified medium (<a href="../physics/optics.html#rays-in-inhomogeneous-media">Rays in Inhomogeneous Media</a>), acoustic rays leaving the channel axis bend continuously back toward the minimum, allowing low-frequency sound to propagate thousands of kilometres with minimal spreading loss.</p>
+<p>Solar irradiance attenuates exponentially with depth ($I_\lambda(z) = I_\lambda(0)e^{-k_\lambda z}$). Red and infrared wavelengths are absorbed within the top few metres, whereas blue–green light ($\sim 475\text{ nm}$) penetrates farthest in clear oligotrophic waters. The euphotic (photic) zone — where sunlight exceeds $1\%$ of surface irradiance, supporting net photosynthesis — reaches $\sim 100$–$200\text{ m}$ in the open ocean and $&lt;20\text{ m}$ in turbid coastal waters.</p>
+<h3 id="marine-carbonate-chemistry-and-biogeochemistry">Marine Carbonate Chemistry and Biogeochemistry</h3>
+<p>Dissolved gases are more soluble in cold water than warm water. Dissolved $\mathrm{O_2}$ peaks near the surface (air–sea equilibration and photosynthesis), falls to a minimum near $500$–$1000\text{ m}$ (the oxygen minimum zone, OMZ) due to bacterial respiration of sinking organic detritus, and rises again in the abyssal ocean ventilated by cold, oxygen-rich sinking polar waters.</p>
+<p>Dissolved inorganic carbon (DIC) equilibrates rapidly across three aqueous species: $$\mathrm{CO_2(g)} \rightleftharpoons \mathrm{CO_2(aq)} + \mathrm{H_2O} \rightleftharpoons \mathrm{H_2CO_3} \rightleftharpoons \mathrm{H^+} + \mathrm{HCO_3^-} \rightleftharpoons 2\mathrm{H^+} + \mathrm{CO_3^{2-}}.$$ At modern surface seawater $\mathrm{pH}\approx 8.1$, speciation is roughly $90\%$ bicarbonate ($\mathrm{HCO_3^-}$), $9\%$ carbonate ($\mathrm{CO_3^{2-}}$), and $1\%$ dissolved $\mathrm{CO_2}$. Rising atmospheric $\mathrm{CO_2}$ drives oceanic uptake, releasing $\mathrm{H^+}$ and lowering pH — <span class="obsidian-red">ocean acidification</span> (surface pH has dropped by $\sim 0.1$ units since 1750, a $\sim 26\%$–$30\%$ increase in $[\mathrm{H^+}]$). Buffering consumes carbonate ions ($\mathrm{CO_2 + H_2O + CO_3^{2-} \to 2HCO_3^-}$), lowering the calcium carbonate saturation state $\Omega = [\mathrm{Ca^{2+}}][\mathrm{CO_3^{2-}}]/K_{\text{sp}}^*$ and threatening calcifying organisms (corals, pteropods, coccolithophores; aragonite is more soluble than calcite).</p>
+<p>Because $K_{\text{sp}}^*$ increases with pressure and low temperature while deep-water respiration adds $\mathrm{CO_2}$, seawater becomes undersaturated ($\Omega &lt; 1$) at depth:</p>
+<ul>
+<li>Lysocline: depth where $\mathrm{CaCO_3}$ dissolution rate increases sharply.</li>
+<li><span class="obsidian-red">Carbonate compensation depth</span> (CCD): depth where the rate of $\mathrm{CaCO_3}$ dissolution equals the rate of supply from surface productivity, so no calcareous sediments accumulate below it. The CCD sits near $\sim 4.5\text{ km}$ in the young, well-ventilated Atlantic and shoals to $\sim 3.5$–$4.0\text{ km}$ in the older, respiration-enriched deep Pacific.</li>
+</ul>
+<p>Marine phytoplankton assimilate carbon and macronutrients in a remarkably constant molar stoichiometry — the <span class="obsidian-red">Redfield ratio</span>: $$\boxed{\mathrm{C : N : P} = 106 : 16 : 1}$$ (requiring $\sim 138\ \mathrm{O_2}$ for complete remineralization). Nutrient concentrations ($\mathrm{NO_3^-}, \mathrm{PO_4^{3-}}, \mathrm{Si(OH)_4}$) are depleted in the sunlit euphotic zone and enriched at depth as sinking particulate organic matter remineralizes — the <span class="obsidian-red">biological pump</span> — which acts alongside the cold-water solubility pump to sequester carbon in the deep ocean and keep atmospheric $\mathrm{CO_2}$ roughly $200\text{ ppm}$ lower than in a lifeless ocean.</p>
+<h2 id="ocean-circulation">Ocean Circulation</h2>
+<h3 id="winddriven-ekman-dynamics-and-upwelling">Wind-Driven Ekman Dynamics and Upwelling</h3>
+<p>Surface wind stress $\mathbf{T}_s = (\tau_x, \tau_y)$ transfers momentum into the upper $50$–$150\text{ m}$ of the ocean (the oceanic Ekman layer). Neglecting horizontal pressure gradients, steady balance between Coriolis acceleration and vertical turbulent eddy friction yields $$-f v = A_z\frac{\mathrm{d}^2 u}{\mathrm{d}z^2},\qquad f u = A_z\frac{\mathrm{d}^2 v}{\mathrm{d}z^2},$$ with surface stress boundary condition $\rho_0 A_z\,\mathrm{d}\mathbf{u}/\mathrm{d}z|_{z=0} = \mathbf{T}_s$ and $\mathbf{u}\to\mathbf{0}$ as $z\to -\infty$.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Oceanic Ekman Spiral and Ekman Transport</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>With constant vertical eddy viscosity $A_z$ and Ekman depth scale $D_E = \pi\sqrt{2A_z/|f|}$, a steady wind blowing along the $+y$ axis ($\tau_x=0, \tau_y=\tau_0$) in the Northern Hemisphere ($f&gt;0$) drives a spiral current decaying exponentially with depth ($z\le 0$): $$u(z) = V_0 e^{\pi z/D_E}\cos\!\left(\frac{\pi}{4} + \frac{\pi z}{D_E}\right),\qquad v(z) = V_0 e^{\pi z/D_E}\sin\!\left(\frac{\pi}{4} + \frac{\pi z}{D_E}\right),\qquad V_0 = \frac{\tau_0}{\rho_0\sqrt{f A_z}},$$ deflected $45^\circ$ to the right of the wind at $z=0$. Integrating vertically over the entire Ekman layer yields the total <span class="obsidian-red">Ekman transport</span> (mass flux per unit width), independent of $A_z$: $$\boxed{M_{Ex} = \int_{-\infty}^0 \rho_0 u\,\mathrm{d}z = \frac{\tau_y}{f},\qquad M_{Ey} = \int_{-\infty}^0 \rho_0 v\,\mathrm{d}z = -\frac{\tau_x}{f}.}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Define the complex velocity $W(z) = u + iv$ and complex stress $T = \tau_x + i\tau_y$. The momentum equations combine into $if W = A_z\,\mathrm{d}^2 W/\mathrm{d}z^2$, with characteristic roots $\pm(1+i)\sqrt{f/(2A_z)} = \pm(1+i)\pi/D_E$ for $f&gt;0$. Boundedness as $z\to-\infty$ selects $W(z) = C e^{(1+i)\pi z/D_E}$. Applying $\rho_0 A_z W&#039;(0) = i\tau_0$ gives $C = \dfrac{i\tau_0}{\rho_0\sqrt{fA_z}\,e^{i\pi/4}} = V_0 e^{i\pi/4}$, whose real and imaginary parts are $u(z)$ and $v(z)$. For general $A_z(z)$, directly integrating $if\rho_0 W = \dfrac{\mathrm{d}}{\mathrm{d}z}\left(\rho_0 A_z\dfrac{\mathrm{d}W}{\mathrm{d}z}\right)$ from $z=-\infty$ (zero stress) to $z=0$ gives $if(M_{Ex}+iM_{Ey}) = \tau_x + i\tau_y$, hence $M_{Ex} = \tau_y/f$ and $M_{Ey} = -\tau_x/f$. $\square$</p></div></div>
+<p>Net Ekman transport moves $90^\circ$ to the right of the wind in the Northern Hemisphere ($90^\circ$ to the left in the Southern Hemisphere). Horizontal convergence or divergence of Ekman transport forces vertical motion at the base of the Ekman layer (Ekman pumping/suction): $$\boxed{w_E = \frac{1}{\rho_0}\left[\frac{\partial}{\partial x}\left(\frac{\tau_y}{f}\right) - \frac{\partial}{\partial y}\left(\frac{\tau_x}{f}\right)\right].}$$</p>
+<ul>
+<li>Subtropical gyres: trade winds (easterlies) at low latitudes and westerlies at mid-latitudes both drive Ekman transport inward toward $\sim 30^\circ$, creating convergence, sea-surface doming ($\sim 1\text{ m}$ high), downwelling ($w_E &lt; 0$), deep thermoclines, and nutrient-poor oligotrophic &quot;ocean deserts&quot;.</li>
+<li><span class="obsidian-red">Coastal upwelling</span>: equatorward winds blowing parallel to eastern ocean coasts (California, Peru/Humboldt, Canary, Benguela systems) push surface water offshore; continuity draws cold, nutrient-rich sub-thermocline water to the sunlit surface, generating marine fog, arid coastal climates, and high primary productivity (major global fisheries).</li>
+<li>Equatorial upwelling: easterly trades along the equator push surface water northward in the NH and southward in the SH; surface divergence along $0^\circ$ draws up cold nutrient-rich equatorial water (creating the eastern Pacific cold tongue disrupted during El Niño, <a href="atmospheric-science.html#modes-of-ocean-atmosphere-variability">Modes of Ocean–Atmosphere Variability</a>).</li>
+</ul>
+<h3 id="geostrophic-gyres-and-western-boundary-intensification">Geostrophic Gyres and Western Boundary Intensification</h3>
+<p>In the frictionless ocean interior below the Ekman layer, horizontal pressure gradients set by sea-surface slope $\nabla\eta$ balance Coriolis force in a <span class="obsidian-red">geostrophic current</span> (<a href="atmospheric-science.html#balanced-flows-and-the-planetary-boundary-layer">Balanced Flows and the Planetary Boundary Layer</a>): $$\boxed{\mathbf{u}_g = \frac{g}{f}\hat{k}\times\nabla\eta.}$$ Around the elevated sea-surface dome of a subtropical gyre, geostrophic flow circulates clockwise in the Northern Hemisphere and counterclockwise in the Southern Hemisphere (subpolar gyres rotate oppositely around surface depressions).</p>
+<p>Integrating the linear vorticity balance of the wind-driven interior yields the <span class="obsidian-red">Sverdrup balance</span>, linking meridional volume transport $V$ directly to the curl of wind stress ($\beta = \mathrm{d}f/\mathrm{d}y = 2\Omega\cos\phi/R_\oplus$): $$\boxed{\beta V = \frac{1}{\rho_0}\left(\frac{\partial \tau_y}{\partial x} - \frac{\partial \tau_x}{\partial y}\right).}$$ In a subtropical gyre, negative (anticyclonic) wind-stress curl drives broad, slow equatorward Sverdrup flow across the entire interior. Mass conservation demands an equal poleward return flow, which is concentrated into a narrow ($50$–$100\text{ km}$), deep, swift ($1$–$2\text{ m s}^{-1}$) jet hugging the western basin margin — <span class="obsidian-red">western boundary intensification</span> (Gulf Stream, Kuroshio, Brazil, Agulhas, East Australian currents).</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Feature</th><th>Western boundary currents (e.g. Gulf Stream, Kuroshio)</th><th>Eastern boundary currents (e.g. California, Canary, Peru)</th></tr></thead><tbody><tr><td>Width and depth</td><td>Narrow ($&lt;100\text{ km}$), deep ($1$–$2\text{ km}$)</td><td>Broad ($\sim 1000\text{ km}$), shallow ($&lt;500\text{ m}$)</td></tr><tr><td>Speed and transport</td><td>Fast ($1$–$2\text{ m s}^{-1}$), high ($30$–$150\text{ Sv}$)</td><td>Slow ($0.1$–$0.2\text{ m s}^{-1}$), modest ($10$–$20\text{ Sv}$)</td></tr><tr><td>Thermal character</td><td>Warm poleward transport (heats adjacent mid-latitudes, fuels storms)</td><td>Cold equatorward transport (stabilizes air, coastal fog/deserts)</td></tr><tr><td>Coastal productivity</td><td>Low (deep thermocline, oligotrophic)</td><td>Very high (wind-driven coastal upwelling)</td></tr></tbody></table></div>
+<p>The asymmetry arises from Earth&#039;s spherical $\beta$-effect and conservation of <span class="obsidian-red">potential vorticity</span> $q = (f+\zeta)/H$ (Stommel 1948, Munk 1950): across the subtropical gyre, wind curl injects negative (clockwise) vorticity everywhere; an intensifying poleward return current on the western boundary moves to higher $f$ (losing relative vorticity) while lateral/bottom friction on the western wall generates strong positive (counterclockwise) vorticity that balances both wind input and the $\beta$-effect. Placing the fast return current on the eastern wall would generate frictional vorticity of the wrong (negative) sign, making a steady gyre impossible.</p>
+<p>In the Southern Ocean ($50^\circ$–$65^\circ\text{S}$), the absence of meridional continental barriers allows strong circumpolar westerlies to drive the Antarctic Circumpolar Current (ACC), the world&#039;s largest current ($\sim 130$–$140\text{ Sv}$, where $1\text{ Sv}=10^6\text{ m}^3\text{ s}^{-1}$), linking the Atlantic, Indian, and Pacific basins.</p>
+<h3 id="thermohaline-circulation-and-global-water-masses">Thermohaline Circulation and Global Water Masses</h3>
+<p>Deep-ocean circulation is driven by surface buoyancy loss (cooling and salinity increase via evaporation or brine rejection during sea-ice freezing) at high latitudes, forming the global <span class="obsidian-red">thermohaline circulation</span> (meridional overturning circulation).</p>
+<p>Major deep and intermediate water masses stack according to density:</p>
+<ul>
+<li>Antarctic Bottom Water (AABW, $T\approx -0.5^\circ\text{C}$, $S\approx 34.7\text{ PSU}$): densest global water mass, formed around the Weddell and Ross Sea shelves via intense cooling and brine rejection; creeps northward along the abyssal seafloor across all major basins.</li>
+<li>North Atlantic Deep Water (NADW, $T\approx 2$–$4^\circ\text{C}$, $S\approx 34.9\text{ PSU}$): formed in the Greenland, Norwegian, and Labrador Seas as warm, salty Gulf Stream / North Atlantic Drift waters cool and sink to $1500$–$4000\text{ m}$, flowing southward above AABW as the deep western boundary current.</li>
+<li>Antarctic Intermediate Water (AAIW, $T\approx 3$–$5^\circ\text{C}$, $S\approx 34.2\text{ PSU}$): fresh, cool water sinking at the Antarctic Polar Front ($\sim 50^\circ\text{S}$) to $\sim 800$–$1000\text{ m}$.</li>
+<li>Mediterranean Outflow Water (MOW): warm, hypersaline ($&gt;36.5\text{ PSU}$) water spilling over the Strait of Gibraltar to $\sim 1000\text{ m}$ in the North Atlantic.</li>
+</ul>
+<p>Deep water returns slowly to the surface via wind-driven upwelling in the Southern Ocean and turbulent diapycnal mixing over rough submarine topography, completing a global overturning loop in $\sim 1000\text{ yr}$. The Atlantic branch — the <span class="obsidian-red">Atlantic Meridional Overturning Circulation</span> (AMOC, $\sim 15$–$20\text{ Sv}$) — carries $\sim 1\text{ PW}$ of heat northward across the equator, moderating Western European winters. Because northward upper-ocean flow imports salty subtropical water that sustains high-latitude sinking (the positive salt-advection feedback), large freshwater inputs from melting ice sheets or increased high-latitude precipitation can weaken or abruptly disrupt the AMOC (Stommel bistability), as occurred during the Younger Dryas (<a href="atmospheric-science.html#paleoclimatology-and-orbital-forcing">Paleoclimatology and Orbital Forcing</a>).</p>
+<h2 id="ocean-waves-tides-and-marine-geology">Ocean Waves, Tides, and Marine Geology</h2>
+<h3 id="surface-gravity-waves-and-tsunamis">Surface Gravity Waves and Tsunamis</h3>
+<p>Small-amplitude irrotational surface gravity waves of angular frequency $\omega = 2\pi/T$, wavenumber $k = 2\pi/\lambda$, and amplitude $a = H/2$ over flat water depth $h$ satisfy Laplace&#039;s equation for velocity potential with linearized free-surface boundary conditions, yielding the <span class="obsidian-red">wave dispersion relation</span> (<a href="../physics/mechanism.html#dispersion-and-group-velocity">Dispersion and Group Velocity</a>): $$\boxed{\omega^2 = gk\tanh(kh),\qquad c_p = \frac{\omega}{k} = \sqrt{\frac{g}{k}\tanh(kh)}.}$$</p>
+<p>Two asymptotic regimes govern virtually all ocean wave phenomena:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Regime</th><th>Depth criterion</th><th>Phase speed $c_p$</th><th>Group velocity $c_g = \mathrm{d}\omega/\mathrm{d}k$</th><th>Particle orbits</th><th>Examples</th></tr></thead><tbody><tr><td><span class="obsidian-red">Deep-water wave</span></td><td>$h &gt; \lambda/2$ ($kh \gg 1$)</td><td>$\sqrt{\dfrac{g\lambda}{2\pi}} = \dfrac{gT}{2\pi}$</td><td>$\dfrac{1}{2}c_p$</td><td>Circular, decaying as $e^{kz}$ (negligible below wave base $z=-\lambda/2$)</td><td>Open-ocean wind waves and swell</td></tr><tr><td><span class="obsidian-red">Shallow-water wave</span></td><td>$h &lt; \lambda/20$ ($kh \ll 1$)</td><td>$\sqrt{gh}$</td><td>$c_p = \sqrt{gh}$</td><td>Flattened horizontal ellipses extending to seafloor</td><td>Tsunamis, ocean tides, surf-zone waves</td></tr></tbody></table></div>
+<p>In deep water, longer wavelengths travel faster, sorting storm waves by period into orderly long-wavelength swell (dispersion). As waves enter shallow water ($h &lt; \lambda/2$), they feel the bottom and undergo <span class="obsidian-red">wave shoaling</span>: frequency $f = 1/T$ stays fixed, phase speed $c_p$ and wavelength $\lambda$ decrease, and conservation of wave energy flux $E c_g = \frac{1}{8}\rho g H^2 c_g$ forces wave height $H$ to grow (following Green&#039;s law $H \propto h^{-1/4}$ in shallow water). Oblique waves slow down first in shallower water and bend toward parallel with the bathymetric contours (wave refraction), focusing wave energy onto protruding headlands (accelerating erosion) and dispersing energy inside embayments (promoting beach deposition). Waves become unstable and break into surf when wave steepness $H/\lambda &gt; 1/7$ or height-to-depth ratio $H/h \gtrsim 0.78$ (spilling breakers on gentle beaches, plunging breakers on moderate slopes, surging breakers on steep shores).</p>
+<p>A <span class="obsidian-red">tsunami</span> is a long-wavelength ($100$–$500\text{ km}$) gravity wave train triggered by sudden vertical seafloor displacement (megathrust subduction earthquakes, submarine landslides, volcanic flank collapses, or caldera eruptions). Because $\lambda \gg h \approx 4\text{ km}$, tsunamis propagate across deep ocean basins as shallow-water waves at $c = \sqrt{gh} \approx 200\text{ m s}^{-1}$ ($\sim 720\text{ km h}^{-1}$) with harmless open-ocean heights ($&lt;1\text{ m}$), then shoal violently upon reaching continental shelves to tens of metres in coastal run-up.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A tsunami with open-ocean height $H_0 = 0.60\text{ m}$ and period $T = 20\text{ min}$ propagates across an abyssal ocean of depth $h_0 = 4000\text{ m}$ onto a coastal shelf of depth $h_1 = 10\text{ m}$.</p>
+<ol>
+<li>Open-ocean speed and wavelength: $c_0 = \sqrt{9.81\times 4000} \approx 198\text{ m s}^{-1}$ ($713\text{ km h}^{-1}$); $\lambda_0 = c_0 T = 198\times 1200 \approx 238\text{ km}$ ($\gg 20 h_0$, confirming the shallow-water limit).</li>
+<li>Coastal speed and wavelength at $h_1=10\text{ m}$: $c_1 = \sqrt{9.81\times 10} \approx 9.9\text{ m s}^{-1}$; $\lambda_1 = 9.9\times 1200 \approx 11.9\text{ km}$.</li>
+<li>Shoaled height by Green&#039;s law ($H^2\sqrt{h}=\text{const}$):</li>
+</ol>
+<p>$$H_1 = H_0\left(\frac{h_0}{h_1}\right)^{1/4} = 0.60\,(400)^{1/4} \approx 2.68\text{ m},$$ further amplified locally by bay funneling and run-up momentum.</p></div></div>
+<h3 id="tides-sea-level-and-coastal-environments">Tides, Sea Level, and Coastal Environments</h3>
+<p>Gravitational tide generation, harmonic species, spring/neap cycles, amphidromic Kelvin-wave dynamics, and tidal friction are derived in <a href="The_Gravity_and_The_Tide_of_Earth.html#equilibrium-theory-of-tides">Equilibrium Theory of Tides</a> and <a href="The_Gravity_and_The_Tide_of_Earth.html#dynamic-theory-of-tides">Dynamic Theory of Tides</a>.</p>
+<p>Long-term sea-level change distinguishes two mechanisms:</p>
+<ul>
+<li>Eustatic (global) sea-level change: changes in global ocean water volume (thermosteric warming expansion and waxing/waning of continental ice sheets, $\sim 120$–$130\text{ m}$ lower at the Last Glacial Maximum) or ocean-basin volume (variations in mid-ocean ridge spreading rates over $10^7$–$10^8\text{ yr}$).</li>
+<li>Relative (local) sea-level change: combines eustatic change with vertical land motion from tectonics, sediment compaction/groundwater extraction, and glacial isostatic adjustment (<a href="geodynamics.html#postglacial-rebound-and-mantle-viscosity">Post-Glacial Rebound and Mantle Viscosity</a>).</li>
+</ul>
+<p>An <span class="obsidian-red">estuary</span> is a semi-enclosed coastal water body where river freshwater mixes with seawater, classified by circulation and stratification: salt-wedge (river-dominated, sharp halocline, e.g. Mississippi), partially mixed (moderate tides, two-layer estuarine circulation with landward bottom saltwater flow and seaward surface fresher outflow, e.g. Chesapeake Bay), well-mixed (strong tidal turbulence removes vertical stratification), and fjord (deep glacially carved basin with a shallow entrance sill that restricts deep-water renewal and often creates anoxic bottom water).</p>
+<p>In warm ($20$–$29^\circ\text{C}$), clear, shallow, normal-salinity tropical seas, reef-building corals hosting symbiotic zooxanthellae follow Darwin&#039;s evolutionary sequence around subsiding volcanic islands (<a href="geodynamics.html#cooling-of-the-oceanic-lithosphere">Cooling of the Oceanic Lithosphere</a>): fringing reef $\to$ barrier reef (separated by a lagoon) $\to$ atoll (ring-shaped reef enclosing a central lagoon after the volcano submerges). Thermal stress ($&gt;1$–$2^\circ\text{C}$ above summer maxima) expels zooxanthellae, causing coral bleaching.</p>
+<h3 id="seafloor-bathymetry-and-marine-sediments">Seafloor Bathymetry and Marine Sediments</h3>
+<p>The transition from continent to deep ocean defines the <span class="obsidian-red">continental margin</span>:</p>
+<ul>
+<li>Passive margins (e.g. Atlantic, Indian): wide, gently sloping continental shelf ($&lt;200\text{ m}$ depth), steeper continental slope incised by submarine canyons (conduits for sediment-laden turbidity currents depositing graded turbidites), and broad continental rise grading into flat abyssal plains.</li>
+<li>Active margins (e.g. Pacific Rim): narrow shelf, steep slope descending directly into a deep oceanic trench ($6$–$11\text{ km}$) bordered by an accretionary wedge and volcanic arc (<a href="geology.html#three-types-of-plate-boundaries">Three Types of Plate Boundaries</a>).</li>
+</ul>
+<p>Open-ocean seafloor is covered by <span class="obsidian-red">pelagic sediments</span> grouped by origin into four classes:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Sediment class</th><th>Source / composition</th><th>Typical distribution and controls</th></tr></thead><tbody><tr><td>Lithogenous (terrigenous)</td><td>Weathered continental rock (quartz, clay, volcanic ash, glacial dropstones)</td><td>Thickest on continental shelves/rises; windblown pelagic red clay dominates deep abyssal plains below the CCD</td></tr><tr><td>Biogenous</td><td>Calcareous ooze ($\mathrm{CaCO_3}$: foraminifera, coccolithophores) and siliceous ooze ($\mathrm{SiO_2}$: diatoms, radiolarians)</td><td>Calcareous ooze covers mid-ocean ridges and flanks above the CCD; siliceous ooze dominates equatorial/coastal upwelling belts and Southern Ocean (high nutrient supply) or deep basins below CCD</td></tr><tr><td>Hydrogenous (authigenic)</td><td>Chemical precipitates from seawater</td><td>Manganese nodules (abyssal plains), phosphorites (upwelling shelves), metal sulfides (hydrothermal vents), evaporites</td></tr><tr><td>Cosmogenous</td><td>Extraterrestrial micrometeorites, cosmic spherules, impact tektites</td><td>Trace fraction globally, concentrated where other sedimentation is near zero</td></tr></tbody></table></div>
+<h2 id="surface-hydrology-and-fluvial-hydraulics">Surface Hydrology and Fluvial Hydraulics</h2>
+<h3 id="global-water-cycle-and-catchment-water-balance">Global Water Cycle and Catchment Water Balance</h3>
+<p>Solar energy and gravity continuously cycle water among oceans, atmosphere, land, and cryosphere in the <span class="obsidian-red">hydrological cycle</span>. Of Earth&#039;s $\sim 1.386\times 10^9\text{ km}^3$ total water, $96.5\%$ resides in oceans and only $2.5\%$ is freshwater — split into glaciers and ice sheets ($68.7\%$), groundwater ($30.1\%$), permafrost/ground ice ($0.8\%$), and liquid surface freshwater ($0.4\%$, of which lakes hold $\sim 67\%$, wetlands $\sim 8.5\%$, and rivers $&lt;2\%$).</p>
+<p>For a reservoir of steady volume $V$ and total inflow/outflow flux $Q$, the average time a water molecule spends inside is its <span class="obsidian-red">residence time</span>: $$\boxed{\tau = \frac{V}{Q}.}$$ Typical values span six orders of magnitude: atmosphere $\sim 9$–$10\text{ d}$, river channels $\sim 2\text{ weeks}$, soil moisture $\sim 2\text{ months}$–$1\text{ yr}$, lakes $1$–$100\text{ yr}$, oceans $\sim 3000\text{ yr}$, deep groundwater $10^2$–$10^4\text{ yr}$, and East Antarctic ice $\sim 10^4$–$10^5\text{ yr}$.</p>
+<p>Conservation of mass over a catchment during time interval $\Delta t$ yields the <span class="obsidian-red">water balance equation</span>: $$\boxed{P = E_T + Q + \Delta S,}$$ where $P$ is precipitation, $E_T$ is actual evapotranspiration (distinguished from energy-limited potential evapotranspiration $\mathrm{PET}$), $Q$ is net surface and subsurface runoff, and $\Delta S$ is change in soil-moisture, groundwater, lake, or snow storage. Rainfall reaching the surface partitions between infiltration into soil and overland flow via two mechanisms: Hortonian (infiltration-excess) overland flow when rainfall intensity exceeds soil infiltration capacity (common in arid regions, clay soils, and paved urban catchments), and saturation-excess overland flow when the water table rises to the surface in humid valley bottoms.</p>
+<h3 id="drainage-networks-hydrographs-and-flood-frequency">Drainage Networks, Hydrographs, and Flood Frequency</h3>
+<p>A <span class="obsidian-red">drainage basin</span> (watershed/catchment) is the topographic area draining all surface runoff to a common outlet, separated from neighbouring basins by topographic divides. Channel topology is quantified by Strahler stream ordering (headwater fingertip streams are order $1$; two streams of equal order $\omega$ merge to form order $\omega+1$, whereas merging unequal orders keeps the higher order), Horton&#039;s bifurcation ratio $R_b = N_\omega/N_{\omega+1}$ (typically $3$–$5$), and drainage density $D_d = \sum L / A$ (total channel length per unit area, high on impermeable clay/shale and low on permeable sand/limestone).</p>
+<p>A <span class="obsidian-red">storm hydrograph</span> plots river discharge $Q(t)$ versus time during and after a rainfall event:</p>
+<ul>
+<li>Baseflow: slow, sustained groundwater discharge supporting perennial streams between storms.</li>
+<li>Quickflow (stormflow): rapid overland flow and shallow throughflow producing the rising limb up to peak discharge $Q_p$, followed by an exponential recession limb.</li>
+<li>Lag time: delay between center of mass of effective rainfall and peak discharge.</li>
+</ul>
+<p>Catchment attributes control hydrograph shape: urbanization replaces permeable soil and vegetation with impervious surfaces and storm sewers, drastically shortening lag time and raising peak discharge (producing a &quot;flashy&quot; hydrograph with higher flood risk and lower dry-season baseflow). Steep slopes, circular basin geometry, saturated antecedent soils, and sparse vegetation similarly sharpen peaks; forests, wetlands, permeable aquifers, and elongated basins attenuate peaks and lengthen lag time.</p>
+<p>In flood-frequency analysis, the <span class="obsidian-red">recurrence interval</span> (return period $T$, in years) of an annual peak discharge with annual exceedance probability $p$ is $T = 1/p$ (estimated empirically from an $n$-year annual-maximum series ranked $m=1$ largest to $m=n$ smallest by the Weibull plotting position $T = (n+1)/m$). The probability that a $T$-year flood is equaled or exceeded at least once during an $N$-year design lifetime is $$\boxed{P_N = 1 - \left(1 - \frac{1}{T}\right)^N.}$$ A &quot;100-year flood&quot; thus has a $1 - (0.99)^{50} \approx 39.5\%$ chance of occurring during a $50$-year span.</p>
+<h3 id="openchannel-hydraulics-and-sediment-transport">Open-Channel Hydraulics and Sediment Transport</h3>
+<p>Steady stream discharge obeys volume continuity $Q = A\bar{v} = w d \bar{v}$ (<a href="../physics/mechanism.html#continuity-equation">Continuity Equation</a>), where $A$ is cross-sectional area, $w$ width, $d$ mean depth, and $R_h = A/P_w$ hydraulic radius (area divided by wetted perimeter; for wide shallow channels $R_h \approx d$). For steady uniform flow down bed slope $S$, downslope gravity balances boundary shear stress $\tau_b = \rho g R_h S$. Mean turbulent flow velocity obeys empirical <span class="obsidian-red">Manning&#039;s equation</span> (SI units): $$\boxed{\bar{v} = \frac{1}{n}R_h^{2/3}S^{1/2},\qquad Q = \frac{1}{n}A R_h^{2/3}S^{1/2},}$$ where $n$ is Manning&#039;s roughness coefficient ($\sim 0.013$ for smooth concrete, $0.030$–$0.045$ for natural sand/gravel streams, $0.05$–$0.10$ for bouldery mountain torrents or vegetated floodplains). Flow inertia relative to shallow-water gravity-wave speed is measured by the Froude number $\mathrm{Fr} = \bar{v}/\sqrt{g d}$: subcritical tranquil flow ($\mathrm{Fr}&lt;1$) can transmit disturbances upstream, whereas supercritical rapid flow ($\mathrm{Fr}&gt;1$) sweeps all surface waves downstream and returns to subcritical flow abruptly across an energy-dissipating hydraulic jump.</p>
+<p>Rivers transport weathered material in three modes: dissolved load (ions in solution), suspended load (silt and clay held aloft by turbulence), and bedload (sand, gravel, cobbles moving by sliding, rolling, and saltation). Threshold velocities for erosion, transport, and deposition as a function of grain diameter $d$ are summarized by the <span class="obsidian-red">Hjulström diagram</span>:</p>
+<ul>
+<li>Settling/deposition threshold increases monotonically with grain size (obeying Stokes&#039; law $v_s\propto d^2$ for fine grains, <a href="../physics/mechanism.html#stokes-law">Stokes&#039; Law</a>, and $v_s\propto \sqrt{d}$ for coarse gravel).</li>
+<li>Entrainment (erosion) threshold exhibits a pronounced minimum for fine-to-medium sand ($d \approx 0.1$–$0.5\text{ mm}$, eroded at $\bar{v}\approx 0.2\text{ m s}^{-1}$). Larger gravel requires higher drag force because of weight, while finer cohesive clay and silt ($&lt;0.06\text{ mm}$) require unexpectedly high velocities ($&gt;0.5$–$1.0\text{ m s}^{-1}$) to break interparticle electrostatic bonds and smooth laminar sublayer sheltering — yet once suspended, clay remains in transport down to near-zero velocity.</li>
+</ul>
+<h2 id="hydrogeology-and-the-cryosphere">Hydrogeology and the Cryosphere</h2>
+<h3 id="aquifers-hydraulic-head-and-darcy-s-law">Aquifers, Hydraulic Head, and Darcy&#039;s Law</h3>
+<p>Subsurface water storage and transmission depend on two distinct rock properties:</p>
+<ul>
+<li><span class="obsidian-red">Porosity</span> ($\phi = V_{\text{void}}/V_{\text{total}}$): fraction of bulk rock volume occupied by voids (intergranular pores, fractures, karst conduits). Porosity splits into specific yield $S_y$ (water drainable by gravity) and specific retention $S_r$ (water held by capillary surface tension).</li>
+<li><span class="obsidian-red">Hydraulic conductivity</span> ($K = k\rho g/\mu$, in $\text{m s}^{-1}$): ease with which water flows through connected pores, combining intrinsic rock permeability $k$ (in $\text{m}^2$) and fluid density/viscosity. Crucially, high porosity does not imply high conductivity: clay has $\phi \approx 40$–$55\%$ but tiny disconnected pores giving $K\sim 10^{-10}\text{ m s}^{-1}$, whereas well-sorted gravel ($\phi\approx 25$–$35\%$) has $K\sim 10^{-2}\text{ m s}^{-1}$.</li>
+</ul>
+<p>A permeable geological unit capable of yielding economically usable water is an <span class="obsidian-red">aquifer</span> (versus low-$K$ aquitard or impermeable aquiclude):</p>
+<ul>
+<li>Unconfined aquifer: bounded above by the water table (surface where pore pressure equals atmospheric pressure, separating the upper unsaturated vadose zone from the saturated phreatic zone), recharged directly by local infiltration.</li>
+<li>Confined (artesian) aquifer: sandwiched beneath a low-$K$ confining layer and pressurized above atmospheric pressure; water levels in piezometers define the potentiometric surface (if this lies above ground elevation, a well flows naturally without pumping as a flowing artesian well). Aquifer transmissivity is $T = Kb$ (for thickness $b$).</li>
+</ul>
+<p>Groundwater flows from high to low total mechanical energy per unit weight — the <span class="obsidian-red">hydraulic head</span> $h$ (from <a href="../physics/mechanism.html#bernoulli-s-equation">Bernoulli&#039;s Equation</a> with negligible velocity head $v^2/(2g)$): $$\boxed{h = z + \frac{P}{\rho g},}$$ where $z$ is elevation head and $\psi = P/(\rho g)$ is pressure head. For laminar porous-medium flow ($\mathrm{Re} \lesssim 1$–$10$), the specific discharge (Darcy flux) $\mathbf{q}$ obeys <span class="obsidian-red">Darcy&#039;s law</span>: $$\boxed{\mathbf{q} = -K\nabla h,\qquad Q = -K A\frac{\mathrm{d}h}{\mathrm{d}l}.}$$ Because flow passes only through connected effective pore cross-section $\phi_e A$, the actual average linear pore velocity (governing contaminant plume travel speed) is faster than Darcy flux: $$v_s = \frac{q}{\phi_e} = -\frac{K}{\phi_e}\frac{\mathrm{d}h}{\mathrm{d}l}.$$</p>
+<h3 id="well-hydraulics-saltwater-intrusion-and-groundwater-hazards">Well Hydraulics, Saltwater Intrusion, and Groundwater Hazards</h3>
+<p>Pumping a well at constant rate $Q$ lowers hydraulic head radially around the wellbore, forming a funnel-shaped <span class="obsidian-red">cone of depression</span>.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Thiem Equation for Steady Radial Confined Flow</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In a homogeneous, isotropic, horizontal confined aquifer of uniform thickness $b$ and transmissivity $T = Kb$, steady extraction at rate $Q$ produces hydraulic heads $h_1, h_2$ at radial distances $r_1, r_2$ related by $$\boxed{h_2 - h_1 = \frac{Q}{2\pi T}\ln\!\left(\frac{r_2}{r_1}\right).}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>In steady radial flow without recharge, discharge across every concentric cylinder of radius $r$ and area $A = 2\pi r b$ equals $Q$. Applying Darcy&#039;s law gives $Q = K(2\pi r b)\dfrac{\mathrm{d}h}{\mathrm{d}r} = 2\pi T r\dfrac{\mathrm{d}h}{\mathrm{d}r}$. Separating variables and integrating from $(r_1, h_1)$ to $(r_2, h_2)$ yields $h_2 - h_1 = \dfrac{Q}{2\pi T}\int_{r_1}^{r_2}\dfrac{\mathrm{d}r}{r} = \dfrac{Q}{2\pi T}\ln(r_2/r_1)$. $\square$</p></div></div>
+<p>For an unconfined aquifer under the Dupuit–Forchheimer approximation (horizontal flow with gradient $\mathrm{d}h/\mathrm{d}r$), integrating $Q = 2\pi r K h\,\mathrm{d}h/\mathrm{d}r$ gives $h_2^2 - h_1^2 = \dfrac{Q}{\pi K}\ln(r_2/r_1)$.</p>
+<p>In coastal unconfined aquifers, less dense freshwater ($\rho_f \approx 1000\text{ kg m}^{-3}$) floats as a lens atop denser seawater ($\rho_s \approx 1025\text{ kg m}^{-3}$). Equating hydrostatic pressures at the freshwater–saltwater interface at depth $z_s$ below sea level under a water table standing at elevation $h_f$ above sea level ($\rho_f g(h_f + z_s) = \rho_s g z_s$) yields the <span class="obsidian-red">Ghyben–Herzberg relation</span>: $$\boxed{z_s = \frac{\rho_f}{\rho_s - \rho_f}\,h_f \approx 40\,h_f.}$$ Consequently, lowering the coastal water table by $1\text{ m}$ through excessive pumping causes the saline interface to rise by $\sim 40\text{ m}$ (upconing), irreversibly salinizing coastal wells. Excessive groundwater withdrawal also lowers pore pressure $P_p$ in unconsolidated aquifer–aquitard systems; by Terzaghi&#039;s effective stress principle ($\sigma&#039; = \sigma_{\text{total}} - P_p$, <a href="seismology.html#coulomb-failure-and-pore-pressure">Coulomb Failure and Pore Pressure</a>), increased effective stress compacts fine clay aquitards permanently, causing multi-metre land subsidence (e.g. Mexico City, Jakarta, California&#039;s Central Valley, North China Plain).</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A coastal unconfined sandy aquifer has $K = 2.0\times 10^{-4}\text{ m s}^{-1}$ and effective porosity $\phi_e = 0.25$. Two piezometers $500\text{ m}$ apart inland measure hydraulic heads $h_1 = 4.5\text{ m}$ and $h_2 = 2.0\text{ m}$ above mean sea level.</p>
+<ol>
+<li>Hydraulic gradient: $i = (4.5-2.0)/500 = 5.0\times 10^{-3}$.</li>
+<li>Darcy flux: $q = Ki = 1.0\times 10^{-6}\text{ m s}^{-1}$; actual seepage velocity: $v_s = q/\phi_e = 4.0\times 10^{-6}\text{ m s}^{-1}\approx 0.35\text{ m d}^{-1}$.</li>
+<li>Depth to saltwater interface beneath the $h_2 = 2.0\text{ m}$ well (Ghyben–Herzberg): $z_s \approx 40\times 2.0 = 80\text{ m}$ below sea level. If pumping drops $h_2$ to $0.5\text{ m}$, the saltwater interface rises to $20\text{ m}$ depth.</li>
+</ol></div></div>
+<h3 id="glaciers-ice-sheets-and-permafrost">Glaciers, Ice Sheets, and Permafrost</h3>
+<p>Glaciers form where multi-year snowfall exceeds ablation, recrystallizing loose snow ($\rho\approx 100\text{ kg m}^{-3}$) through granular firn ($\sim 500$–$700\text{ kg m}^{-3}$) into impermeable glacial ice ($\sim 917\text{ kg m}^{-3}$). Alpine (valley) glaciers are confined by mountain topography, whereas continental ice sheets cover vast plateaus regardless of underlying relief (Greenland holds $\sim 7.4\text{ m}$ and Antarctica $\sim 58\text{ m}$ of global sea-level equivalent).</p>
+<p>A glacier&#039;s health is governed by annual mass balance $b_n = c + a$ (accumulation $c&gt;0$ minus ablation $a&lt;0$ via melting, sublimation, wind scouring, and iceberg calving):</p>
+<ul>
+<li>The boundary dividing the upper accumulation zone ($b_n&gt;0$) from the lower ablation zone ($b_n&lt;0$) is the <span class="obsidian-red">equilibrium line altitude</span> (ELA), where $b_n = 0$. Climate warming raises the ELA, shrinking the accumulation area and forcing terminus retreat (note that ice always flows downhill even while the terminus retreats).</li>
+</ul>
+<p>Glaciers move downward under gravity by two mechanisms:</p>
+<ol>
+<li>Internal plastic deformation: shear stress at the base of a slab of thickness $H$ on surface slope $\alpha$ is $\tau_b = \rho_i g H\sin\alpha$ (typically $50$–$150\text{ kPa}$). Polycrystalline ice deforms as a non-Newtonian power-law fluid obeying Glen&#039;s flow law $\dot\varepsilon = A(T)\tau^n$ ($n\approx 3$), integrating to surface deformation velocity $u_d \propto H(\tau_b)^3 \propto H^4\sin^3\alpha$.</li>
+<li>Basal sliding and subglacial till deformation: in warm-based (temperate) glaciers at the pressure-melting point, a thin film of pressurized subglacial meltwater decouples ice from bedrock, enabling rapid sliding (and catastrophic surging); cold-based polar glaciers remain frozen to bedrock and move solely by slow internal creep.</li>
+</ol>
+<p>In high-latitude and high-altitude non-glaciated terrains, ground remaining at or below $0^\circ\text{C}$ for at least two consecutive years is <span class="obsidian-red">permafrost</span> (underlaying $\sim 24\%$ of Northern Hemisphere land in continuous, discontinuous, and sporadic zones). Overlying permafrost is the seasonally thawing surface active layer ($0.3$–$3\text{ m}$ thick). Warming deepens the active layer, melting ground ice wedges to create collapsing thermokarst terrain, damaging Arctic infrastructure, and exposing $\sim 1400\text{ GtC}$ of frozen organic carbon to microbial decomposition into $\mathrm{CO_2}$ and $\mathrm{CH_4}$.</p>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"physical-and-chemical-properties-of-seawater","level":1,"text":"Physical and Chemical Properties of Seawater"},{"id":"salinity-density-and-t-s-diagrams","level":2,"text":"Salinity, Density, and T–S Diagrams"},{"id":"ocean-acoustics-and-optics","level":2,"text":"Ocean Acoustics and Optics"},{"id":"marine-carbonate-chemistry-and-biogeochemistry","level":2,"text":"Marine Carbonate Chemistry and Biogeochemistry"},{"id":"ocean-circulation","level":1,"text":"Ocean Circulation"},{"id":"winddriven-ekman-dynamics-and-upwelling","level":2,"text":"Wind-Driven Ekman Dynamics and Upwelling"},{"id":"geostrophic-gyres-and-western-boundary-intensification","level":2,"text":"Geostrophic Gyres and Western Boundary Intensification"},{"id":"thermohaline-circulation-and-global-water-masses","level":2,"text":"Thermohaline Circulation and Global Water Masses"},{"id":"ocean-waves-tides-and-marine-geology","level":1,"text":"Ocean Waves, Tides, and Marine Geology"},{"id":"surface-gravity-waves-and-tsunamis","level":2,"text":"Surface Gravity Waves and Tsunamis"},{"id":"tides-sea-level-and-coastal-environments","level":2,"text":"Tides, Sea Level, and Coastal Environments"},{"id":"seafloor-bathymetry-and-marine-sediments","level":2,"text":"Seafloor Bathymetry and Marine Sediments"},{"id":"surface-hydrology-and-fluvial-hydraulics","level":1,"text":"Surface Hydrology and Fluvial Hydraulics"},{"id":"global-water-cycle-and-catchment-water-balance","level":2,"text":"Global Water Cycle and Catchment Water Balance"},{"id":"drainage-networks-hydrographs-and-flood-frequency","level":2,"text":"Drainage Networks, Hydrographs, and Flood Frequency"},{"id":"openchannel-hydraulics-and-sediment-transport","level":2,"text":"Open-Channel Hydraulics and Sediment Transport"},{"id":"hydrogeology-and-the-cryosphere","level":1,"text":"Hydrogeology and the Cryosphere"},{"id":"aquifers-hydraulic-head-and-darcy-s-law","level":2,"text":"Aquifers, Hydraulic Head, and Darcy's Law"},{"id":"well-hydraulics-saltwater-intrusion-and-groundwater-hazards","level":2,"text":"Well Hydraulics, Saltwater Intrusion, and Groundwater Hazards"},{"id":"glaciers-ice-sheets-and-permafrost","level":2,"text":"Glaciers, Ice Sheets, and Permafrost"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- How do temperature, salinity, pressure, and carbonate chemistry control ocean density stratification, acoustic waveguides, marine sedimentation, and oceanic carbon uptake?
+- How do surface wind stress, Earth's rotation, and high-latitude buoyancy loss drive Ekman upwelling, asymmetric ocean gyres, and global thermohaline overturning?
+- How do gravity wave dispersion, shoaling, and coastal processes shape marine and shoreline environments?
+- What physical laws govern catchment runoff, river hydraulics, groundwater flow, saltwater intrusion, and glacier dynamics?
+
+# Physical and Chemical Properties of Seawater
+
+## Salinity, Density, and T–S Diagrams
+
+<span style="color: red;">Salinity</span> ($S$) is the mass of dissolved inorganic salts per kilogram of seawater, averaging $S \approx 35\text{ g kg}^{-1}$ (or Practical Salinity Units, PSU, determined operationally from electrical conductivity ratios). Six major conservative ions account for $>99.3\%$ of dissolved solids: $\mathrm{Cl^-}$ ($55.0\%$), $\mathrm{Na^+}$ ($30.6\%$), $\mathrm{SO_4^{2-}}$ ($7.7\%$), $\mathrm{Mg^{2+}}$ ($3.7\%$), $\mathrm{Ca^{2+}}$ ($1.2\%$), and $\mathrm{K^+}$ ($1.1\%$). Because their oceanic residence times ($10^6$–$10^8\text{ yr}$) vastly exceed the global ocean mixing time ($\sim 10^3\text{ yr}$), open-ocean seawater obeys Forchhammer–Marcet's <span style="color: red;">principle of constant proportions</span>: although total salinity varies regionally with evaporation minus precipitation ($E-P$, peaking near $\sim 37\text{ PSU}$ in subtropical gyres and dropping below $33\text{ PSU}$ in subpolar and equatorial rain belts), the ratios among major ions remain virtually invariant, permitting $S = 1.80655\,\mathrm{Cl}$ from chlorinity alone.
+
+Seawater density $\rho(T,S,P)$ (typically $1022$–$1028\text{ kg m}^{-3}$ at the surface, reported as density anomaly $\sigma_t = \rho(T,S,0) - 1000\text{ kg m}^{-3}$) obeys a nonlinear equation of state: density increases with salinity and pressure and decreases with temperature:
+$$\frac{\mathrm{d}\rho}{\rho} = -\alpha_T\,\mathrm{d}T + \beta_S\,\mathrm{d}S + \kappa_P\,\mathrm{d}P.$$
+Unlike freshwater (maximum density at $4^\circ\text{C}$), dissolved salt lowers both the freezing point ($T_f \approx -1.9^\circ\text{C}$ at $35\text{ PSU}$) and the temperature of maximum density $T_{\text{md}}$; above $S = 24.7\text{ PSU}$, $T_{\text{md}} < T_f$, so open-ocean seawater grows denser continuously until it freezes (promoting deep winter convection rather than an insulating surface stratified lid). Because $\alpha_T$ depends on $T$, isopycnals on a temperature–salinity ($T$–$S$) diagram are curved concave downward; mixing two water parcels of equal density but different $(T,S)$ produces a mixture denser than either parent — cabbeling — which sinks. Plotting water-column $(T,S)$ pairs identifies distinct water masses and reveals conservative two-end-member mixing as straight segments.
+
+Vertical density structure splits the ocean into three zones:
+- Surface mixed layer ($20$–$200\text{ m}$): wind- and wave-stirred, nearly uniform $T$ and $S$.
+- <span style="color: red;">Pycnocline</span> ($\sim 200$–$1000\text{ m}$): zone of rapid density increase with depth, driven in low and mid-latitudes primarily by the permanent <span style="color: red;">thermocline</span> (steep temperature drop) and in polar oceans by the halocline (salinity rise beneath fresh surface meltwater). High-latitude oceans lack a strong thermocline and remain weakly stratified year-round.
+- Deep ocean ($>1000\text{ m}$): cold ($0$–$4^\circ\text{C}$), dark, high-pressure, weakly stratified abyssal layer comprising $\sim 80\%$ of ocean volume.
+
+## Ocean Acoustics and Optics
+
+Sound speed in seawater increases with temperature, salinity, and hydrostatic pressure ($c \approx 1449 + 4.6T - 0.055T^2 + 1.39(S-35) + 0.016z\text{ m s}^{-1}$, with $T$ in $^\circ\text{C}$, $z$ in m). Through the thermocline, falling $T$ lowers $c$; below $\sim 1000\text{ m}$, $T$ is nearly constant while rising pressure increases $c$. This produces a pronounced sound-speed minimum near $z\approx 800$–$1200\text{ m}$ — the <span style="color: red;">SOFAR channel</span> (Sound Fixing and Ranging). By Snell's law in a stratified medium ([Rays in Inhomogeneous Media](../physics/optics.html#rays-in-inhomogeneous-media)), acoustic rays leaving the channel axis bend continuously back toward the minimum, allowing low-frequency sound to propagate thousands of kilometres with minimal spreading loss.
+
+Solar irradiance attenuates exponentially with depth ($I_\lambda(z) = I_\lambda(0)e^{-k_\lambda z}$). Red and infrared wavelengths are absorbed within the top few metres, whereas blue–green light ($\sim 475\text{ nm}$) penetrates farthest in clear oligotrophic waters. The euphotic (photic) zone — where sunlight exceeds $1\%$ of surface irradiance, supporting net photosynthesis — reaches $\sim 100$–$200\text{ m}$ in the open ocean and $<20\text{ m}$ in turbid coastal waters.
+
+## Marine Carbonate Chemistry and Biogeochemistry
+
+Dissolved gases are more soluble in cold water than warm water. Dissolved $\mathrm{O_2}$ peaks near the surface (air–sea equilibration and photosynthesis), falls to a minimum near $500$–$1000\text{ m}$ (the oxygen minimum zone, OMZ) due to bacterial respiration of sinking organic detritus, and rises again in the abyssal ocean ventilated by cold, oxygen-rich sinking polar waters.
+
+Dissolved inorganic carbon (DIC) equilibrates rapidly across three aqueous species:
+$$\mathrm{CO_2(g)} \rightleftharpoons \mathrm{CO_2(aq)} + \mathrm{H_2O} \rightleftharpoons \mathrm{H_2CO_3} \rightleftharpoons \mathrm{H^+} + \mathrm{HCO_3^-} \rightleftharpoons 2\mathrm{H^+} + \mathrm{CO_3^{2-}}.$$
+At modern surface seawater $\mathrm{pH}\approx 8.1$, speciation is roughly $90\%$ bicarbonate ($\mathrm{HCO_3^-}$), $9\%$ carbonate ($\mathrm{CO_3^{2-}}$), and $1\%$ dissolved $\mathrm{CO_2}$. Rising atmospheric $\mathrm{CO_2}$ drives oceanic uptake, releasing $\mathrm{H^+}$ and lowering pH — <span style="color: red;">ocean acidification</span> (surface pH has dropped by $\sim 0.1$ units since 1750, a $\sim 26\%$–$30\%$ increase in $[\mathrm{H^+}]$). Buffering consumes carbonate ions ($\mathrm{CO_2 + H_2O + CO_3^{2-} \to 2HCO_3^-}$), lowering the calcium carbonate saturation state $\Omega = [\mathrm{Ca^{2+}}][\mathrm{CO_3^{2-}}]/K_{\text{sp}}^*$ and threatening calcifying organisms (corals, pteropods, coccolithophores; aragonite is more soluble than calcite).
+
+Because $K_{\text{sp}}^*$ increases with pressure and low temperature while deep-water respiration adds $\mathrm{CO_2}$, seawater becomes undersaturated ($\Omega < 1$) at depth:
+
+- Lysocline: depth where $\mathrm{CaCO_3}$ dissolution rate increases sharply.
+- <span style="color: red;">Carbonate compensation depth</span> (CCD): depth where the rate of $\mathrm{CaCO_3}$ dissolution equals the rate of supply from surface productivity, so no calcareous sediments accumulate below it. The CCD sits near $\sim 4.5\text{ km}$ in the young, well-ventilated Atlantic and shoals to $\sim 3.5$–$4.0\text{ km}$ in the older, respiration-enriched deep Pacific.
+
+Marine phytoplankton assimilate carbon and macronutrients in a remarkably constant molar stoichiometry — the <span style="color: red;">Redfield ratio</span>:
+$$\boxed{\mathrm{C : N : P} = 106 : 16 : 1}$$
+(requiring $\sim 138\ \mathrm{O_2}$ for complete remineralization). Nutrient concentrations ($\mathrm{NO_3^-}, \mathrm{PO_4^{3-}}, \mathrm{Si(OH)_4}$) are depleted in the sunlit euphotic zone and enriched at depth as sinking particulate organic matter remineralizes — the <span style="color: red;">biological pump</span> — which acts alongside the cold-water solubility pump to sequester carbon in the deep ocean and keep atmospheric $\mathrm{CO_2}$ roughly $200\text{ ppm}$ lower than in a lifeless ocean.
+
+# Ocean Circulation
+
+## Wind-Driven Ekman Dynamics and Upwelling
+
+Surface wind stress $\mathbf{T}_s = (\tau_x, \tau_y)$ transfers momentum into the upper $50$–$150\text{ m}$ of the ocean (the oceanic Ekman layer). Neglecting horizontal pressure gradients, steady balance between Coriolis acceleration and vertical turbulent eddy friction yields
+$$-f v = A_z\frac{\mathrm{d}^2 u}{\mathrm{d}z^2},\qquad f u = A_z\frac{\mathrm{d}^2 v}{\mathrm{d}z^2},$$
+with surface stress boundary condition $\rho_0 A_z\,\mathrm{d}\mathbf{u}/\mathrm{d}z|_{z=0} = \mathbf{T}_s$ and $\mathbf{u}\to\mathbf{0}$ as $z\to -\infty$.
+
+>[!THEOREM] Oceanic Ekman Spiral and Ekman Transport
+>With constant vertical eddy viscosity $A_z$ and Ekman depth scale $D_E = \pi\sqrt{2A_z/|f|}$, a steady wind blowing along the $+y$ axis ($\tau_x=0, \tau_y=\tau_0$) in the Northern Hemisphere ($f>0$) drives a spiral current decaying exponentially with depth ($z\le 0$):
+>$$u(z) = V_0 e^{\pi z/D_E}\cos\!\left(\frac{\pi}{4} + \frac{\pi z}{D_E}\right),\qquad v(z) = V_0 e^{\pi z/D_E}\sin\!\left(\frac{\pi}{4} + \frac{\pi z}{D_E}\right),\qquad V_0 = \frac{\tau_0}{\rho_0\sqrt{f A_z}},$$
+>deflected $45^\circ$ to the right of the wind at $z=0$. Integrating vertically over the entire Ekman layer yields the total <span style="color: red;">Ekman transport</span> (mass flux per unit width), independent of $A_z$:
+>$$\boxed{M_{Ex} = \int_{-\infty}^0 \rho_0 u\,\mathrm{d}z = \frac{\tau_y}{f},\qquad M_{Ey} = \int_{-\infty}^0 \rho_0 v\,\mathrm{d}z = -\frac{\tau_x}{f}.}$$
+
+>[!PROOF]
+>Define the complex velocity $W(z) = u + iv$ and complex stress $T = \tau_x + i\tau_y$. The momentum equations combine into $if W = A_z\,\mathrm{d}^2 W/\mathrm{d}z^2$, with characteristic roots $\pm(1+i)\sqrt{f/(2A_z)} = \pm(1+i)\pi/D_E$ for $f>0$. Boundedness as $z\to-\infty$ selects $W(z) = C e^{(1+i)\pi z/D_E}$. Applying $\rho_0 A_z W'(0) = i\tau_0$ gives $C = \dfrac{i\tau_0}{\rho_0\sqrt{fA_z}\,e^{i\pi/4}} = V_0 e^{i\pi/4}$, whose real and imaginary parts are $u(z)$ and $v(z)$. For general $A_z(z)$, directly integrating $if\rho_0 W = \dfrac{\mathrm{d}}{\mathrm{d}z}\left(\rho_0 A_z\dfrac{\mathrm{d}W}{\mathrm{d}z}\right)$ from $z=-\infty$ (zero stress) to $z=0$ gives $if(M_{Ex}+iM_{Ey}) = \tau_x + i\tau_y$, hence $M_{Ex} = \tau_y/f$ and $M_{Ey} = -\tau_x/f$. $\square$
+
+Net Ekman transport moves $90^\circ$ to the right of the wind in the Northern Hemisphere ($90^\circ$ to the left in the Southern Hemisphere). Horizontal convergence or divergence of Ekman transport forces vertical motion at the base of the Ekman layer (Ekman pumping/suction):
+$$\boxed{w_E = \frac{1}{\rho_0}\left[\frac{\partial}{\partial x}\left(\frac{\tau_y}{f}\right) - \frac{\partial}{\partial y}\left(\frac{\tau_x}{f}\right)\right].}$$
+
+- Subtropical gyres: trade winds (easterlies) at low latitudes and westerlies at mid-latitudes both drive Ekman transport inward toward $\sim 30^\circ$, creating convergence, sea-surface doming ($\sim 1\text{ m}$ high), downwelling ($w_E < 0$), deep thermoclines, and nutrient-poor oligotrophic "ocean deserts".
+- <span style="color: red;">Coastal upwelling</span>: equatorward winds blowing parallel to eastern ocean coasts (California, Peru/Humboldt, Canary, Benguela systems) push surface water offshore; continuity draws cold, nutrient-rich sub-thermocline water to the sunlit surface, generating marine fog, arid coastal climates, and high primary productivity (major global fisheries).
+- Equatorial upwelling: easterly trades along the equator push surface water northward in the NH and southward in the SH; surface divergence along $0^\circ$ draws up cold nutrient-rich equatorial water (creating the eastern Pacific cold tongue disrupted during El Niño, [Modes of Ocean–Atmosphere Variability](atmospheric-science.html#modes-of-ocean-atmosphere-variability)).
+
+## Geostrophic Gyres and Western Boundary Intensification
+
+In the frictionless ocean interior below the Ekman layer, horizontal pressure gradients set by sea-surface slope $\nabla\eta$ balance Coriolis force in a <span style="color: red;">geostrophic current</span> ([Balanced Flows and the Planetary Boundary Layer](atmospheric-science.html#balanced-flows-and-the-planetary-boundary-layer)):
+$$\boxed{\mathbf{u}_g = \frac{g}{f}\hat{k}\times\nabla\eta.}$$
+Around the elevated sea-surface dome of a subtropical gyre, geostrophic flow circulates clockwise in the Northern Hemisphere and counterclockwise in the Southern Hemisphere (subpolar gyres rotate oppositely around surface depressions).
+
+Integrating the linear vorticity balance of the wind-driven interior yields the <span style="color: red;">Sverdrup balance</span>, linking meridional volume transport $V$ directly to the curl of wind stress ($\beta = \mathrm{d}f/\mathrm{d}y = 2\Omega\cos\phi/R_\oplus$):
+$$\boxed{\beta V = \frac{1}{\rho_0}\left(\frac{\partial \tau_y}{\partial x} - \frac{\partial \tau_x}{\partial y}\right).}$$
+In a subtropical gyre, negative (anticyclonic) wind-stress curl drives broad, slow equatorward Sverdrup flow across the entire interior. Mass conservation demands an equal poleward return flow, which is concentrated into a narrow ($50$–$100\text{ km}$), deep, swift ($1$–$2\text{ m s}^{-1}$) jet hugging the western basin margin — <span style="color: red;">western boundary intensification</span> (Gulf Stream, Kuroshio, Brazil, Agulhas, East Australian currents).
+
+| Feature | Western boundary currents (e.g. Gulf Stream, Kuroshio) | Eastern boundary currents (e.g. California, Canary, Peru) |
+| --- | --- | --- |
+| Width and depth | Narrow ($<100\text{ km}$), deep ($1$–$2\text{ km}$) | Broad ($\sim 1000\text{ km}$), shallow ($<500\text{ m}$) |
+| Speed and transport | Fast ($1$–$2\text{ m s}^{-1}$), high ($30$–$150\text{ Sv}$) | Slow ($0.1$–$0.2\text{ m s}^{-1}$), modest ($10$–$20\text{ Sv}$) |
+| Thermal character | Warm poleward transport (heats adjacent mid-latitudes, fuels storms) | Cold equatorward transport (stabilizes air, coastal fog/deserts) |
+| Coastal productivity | Low (deep thermocline, oligotrophic) | Very high (wind-driven coastal upwelling) |
+
+The asymmetry arises from Earth's spherical $\beta$-effect and conservation of <span style="color: red;">potential vorticity</span> $q = (f+\zeta)/H$ (Stommel 1948, Munk 1950): across the subtropical gyre, wind curl injects negative (clockwise) vorticity everywhere; an intensifying poleward return current on the western boundary moves to higher $f$ (losing relative vorticity) while lateral/bottom friction on the western wall generates strong positive (counterclockwise) vorticity that balances both wind input and the $\beta$-effect. Placing the fast return current on the eastern wall would generate frictional vorticity of the wrong (negative) sign, making a steady gyre impossible.
+
+In the Southern Ocean ($50^\circ$–$65^\circ\text{S}$), the absence of meridional continental barriers allows strong circumpolar westerlies to drive the Antarctic Circumpolar Current (ACC), the world's largest current ($\sim 130$–$140\text{ Sv}$, where $1\text{ Sv}=10^6\text{ m}^3\text{ s}^{-1}$), linking the Atlantic, Indian, and Pacific basins.
+
+## Thermohaline Circulation and Global Water Masses
+
+Deep-ocean circulation is driven by surface buoyancy loss (cooling and salinity increase via evaporation or brine rejection during sea-ice freezing) at high latitudes, forming the global <span style="color: red;">thermohaline circulation</span> (meridional overturning circulation).
+
+Major deep and intermediate water masses stack according to density:
+- Antarctic Bottom Water (AABW, $T\approx -0.5^\circ\text{C}$, $S\approx 34.7\text{ PSU}$): densest global water mass, formed around the Weddell and Ross Sea shelves via intense cooling and brine rejection; creeps northward along the abyssal seafloor across all major basins.
+- North Atlantic Deep Water (NADW, $T\approx 2$–$4^\circ\text{C}$, $S\approx 34.9\text{ PSU}$): formed in the Greenland, Norwegian, and Labrador Seas as warm, salty Gulf Stream / North Atlantic Drift waters cool and sink to $1500$–$4000\text{ m}$, flowing southward above AABW as the deep western boundary current.
+- Antarctic Intermediate Water (AAIW, $T\approx 3$–$5^\circ\text{C}$, $S\approx 34.2\text{ PSU}$): fresh, cool water sinking at the Antarctic Polar Front ($\sim 50^\circ\text{S}$) to $\sim 800$–$1000\text{ m}$.
+- Mediterranean Outflow Water (MOW): warm, hypersaline ($>36.5\text{ PSU}$) water spilling over the Strait of Gibraltar to $\sim 1000\text{ m}$ in the North Atlantic.
+
+Deep water returns slowly to the surface via wind-driven upwelling in the Southern Ocean and turbulent diapycnal mixing over rough submarine topography, completing a global overturning loop in $\sim 1000\text{ yr}$. The Atlantic branch — the <span style="color: red;">Atlantic Meridional Overturning Circulation</span> (AMOC, $\sim 15$–$20\text{ Sv}$) — carries $\sim 1\text{ PW}$ of heat northward across the equator, moderating Western European winters. Because northward upper-ocean flow imports salty subtropical water that sustains high-latitude sinking (the positive salt-advection feedback), large freshwater inputs from melting ice sheets or increased high-latitude precipitation can weaken or abruptly disrupt the AMOC (Stommel bistability), as occurred during the Younger Dryas ([Paleoclimatology and Orbital Forcing](atmospheric-science.html#paleoclimatology-and-orbital-forcing)).
+
+# Ocean Waves, Tides, and Marine Geology
+
+## Surface Gravity Waves and Tsunamis
+
+Small-amplitude irrotational surface gravity waves of angular frequency $\omega = 2\pi/T$, wavenumber $k = 2\pi/\lambda$, and amplitude $a = H/2$ over flat water depth $h$ satisfy Laplace's equation for velocity potential with linearized free-surface boundary conditions, yielding the <span style="color: red;">wave dispersion relation</span> ([Dispersion and Group Velocity](../physics/mechanism.html#dispersion-and-group-velocity)):
+$$\boxed{\omega^2 = gk\tanh(kh),\qquad c_p = \frac{\omega}{k} = \sqrt{\frac{g}{k}\tanh(kh)}.}$$
+
+Two asymptotic regimes govern virtually all ocean wave phenomena:
+
+| Regime | Depth criterion | Phase speed $c_p$ | Group velocity $c_g = \mathrm{d}\omega/\mathrm{d}k$ | Particle orbits | Examples |
+| --- | --- | --- | --- | --- | --- |
+| <span style="color: red;">Deep-water wave</span> | $h > \lambda/2$ ($kh \gg 1$) | $\sqrt{\dfrac{g\lambda}{2\pi}} = \dfrac{gT}{2\pi}$ | $\dfrac{1}{2}c_p$ | Circular, decaying as $e^{kz}$ (negligible below wave base $z=-\lambda/2$) | Open-ocean wind waves and swell |
+| <span style="color: red;">Shallow-water wave</span> | $h < \lambda/20$ ($kh \ll 1$) | $\sqrt{gh}$ | $c_p = \sqrt{gh}$ | Flattened horizontal ellipses extending to seafloor | Tsunamis, ocean tides, surf-zone waves |
+
+In deep water, longer wavelengths travel faster, sorting storm waves by period into orderly long-wavelength swell (dispersion). As waves enter shallow water ($h < \lambda/2$), they feel the bottom and undergo <span style="color: red;">wave shoaling</span>: frequency $f = 1/T$ stays fixed, phase speed $c_p$ and wavelength $\lambda$ decrease, and conservation of wave energy flux $E c_g = \frac{1}{8}\rho g H^2 c_g$ forces wave height $H$ to grow (following Green's law $H \propto h^{-1/4}$ in shallow water). Oblique waves slow down first in shallower water and bend toward parallel with the bathymetric contours (wave refraction), focusing wave energy onto protruding headlands (accelerating erosion) and dispersing energy inside embayments (promoting beach deposition). Waves become unstable and break into surf when wave steepness $H/\lambda > 1/7$ or height-to-depth ratio $H/h \gtrsim 0.78$ (spilling breakers on gentle beaches, plunging breakers on moderate slopes, surging breakers on steep shores).
+
+A <span style="color: red;">tsunami</span> is a long-wavelength ($100$–$500\text{ km}$) gravity wave train triggered by sudden vertical seafloor displacement (megathrust subduction earthquakes, submarine landslides, volcanic flank collapses, or caldera eruptions). Because $\lambda \gg h \approx 4\text{ km}$, tsunamis propagate across deep ocean basins as shallow-water waves at $c = \sqrt{gh} \approx 200\text{ m s}^{-1}$ ($\sim 720\text{ km h}^{-1}$) with harmless open-ocean heights ($<1\text{ m}$), then shoal violently upon reaching continental shelves to tens of metres in coastal run-up.
+
+>[!EXAMPLE]
+>A tsunami with open-ocean height $H_0 = 0.60\text{ m}$ and period $T = 20\text{ min}$ propagates across an abyssal ocean of depth $h_0 = 4000\text{ m}$ onto a coastal shelf of depth $h_1 = 10\text{ m}$.
+>1. Open-ocean speed and wavelength: $c_0 = \sqrt{9.81\times 4000} \approx 198\text{ m s}^{-1}$ ($713\text{ km h}^{-1}$); $\lambda_0 = c_0 T = 198\times 1200 \approx 238\text{ km}$ ($\gg 20 h_0$, confirming the shallow-water limit).
+>2. Coastal speed and wavelength at $h_1=10\text{ m}$: $c_1 = \sqrt{9.81\times 10} \approx 9.9\text{ m s}^{-1}$; $\lambda_1 = 9.9\times 1200 \approx 11.9\text{ km}$.
+>3. Shoaled height by Green's law ($H^2\sqrt{h}=\text{const}$):
+>   $$H_1 = H_0\left(\frac{h_0}{h_1}\right)^{1/4} = 0.60\,(400)^{1/4} \approx 2.68\text{ m},$$
+>   further amplified locally by bay funneling and run-up momentum.
+
+## Tides, Sea Level, and Coastal Environments
+
+Gravitational tide generation, harmonic species, spring/neap cycles, amphidromic Kelvin-wave dynamics, and tidal friction are derived in [Equilibrium Theory of Tides](The_Gravity_and_The_Tide_of_Earth.html#equilibrium-theory-of-tides) and [Dynamic Theory of Tides](The_Gravity_and_The_Tide_of_Earth.html#dynamic-theory-of-tides).
+
+Long-term sea-level change distinguishes two mechanisms:
+- Eustatic (global) sea-level change: changes in global ocean water volume (thermosteric warming expansion and waxing/waning of continental ice sheets, $\sim 120$–$130\text{ m}$ lower at the Last Glacial Maximum) or ocean-basin volume (variations in mid-ocean ridge spreading rates over $10^7$–$10^8\text{ yr}$).
+- Relative (local) sea-level change: combines eustatic change with vertical land motion from tectonics, sediment compaction/groundwater extraction, and glacial isostatic adjustment ([Post-Glacial Rebound and Mantle Viscosity](geodynamics.html#postglacial-rebound-and-mantle-viscosity)).
+
+An <span style="color: red;">estuary</span> is a semi-enclosed coastal water body where river freshwater mixes with seawater, classified by circulation and stratification: salt-wedge (river-dominated, sharp halocline, e.g. Mississippi), partially mixed (moderate tides, two-layer estuarine circulation with landward bottom saltwater flow and seaward surface fresher outflow, e.g. Chesapeake Bay), well-mixed (strong tidal turbulence removes vertical stratification), and fjord (deep glacially carved basin with a shallow entrance sill that restricts deep-water renewal and often creates anoxic bottom water).
+
+In warm ($20$–$29^\circ\text{C}$), clear, shallow, normal-salinity tropical seas, reef-building corals hosting symbiotic zooxanthellae follow Darwin's evolutionary sequence around subsiding volcanic islands ([Cooling of the Oceanic Lithosphere](geodynamics.html#cooling-of-the-oceanic-lithosphere)): fringing reef $\to$ barrier reef (separated by a lagoon) $\to$ atoll (ring-shaped reef enclosing a central lagoon after the volcano submerges). Thermal stress ($>1$–$2^\circ\text{C}$ above summer maxima) expels zooxanthellae, causing coral bleaching.
+
+## Seafloor Bathymetry and Marine Sediments
+
+The transition from continent to deep ocean defines the <span style="color: red;">continental margin</span>:
+- Passive margins (e.g. Atlantic, Indian): wide, gently sloping continental shelf ($<200\text{ m}$ depth), steeper continental slope incised by submarine canyons (conduits for sediment-laden turbidity currents depositing graded turbidites), and broad continental rise grading into flat abyssal plains.
+- Active margins (e.g. Pacific Rim): narrow shelf, steep slope descending directly into a deep oceanic trench ($6$–$11\text{ km}$) bordered by an accretionary wedge and volcanic arc ([Three Types of Plate Boundaries](geology.html#three-types-of-plate-boundaries)).
+
+Open-ocean seafloor is covered by <span style="color: red;">pelagic sediments</span> grouped by origin into four classes:
+
+| Sediment class | Source / composition | Typical distribution and controls |
+| --- | --- | --- |
+| Lithogenous (terrigenous) | Weathered continental rock (quartz, clay, volcanic ash, glacial dropstones) | Thickest on continental shelves/rises; windblown pelagic red clay dominates deep abyssal plains below the CCD |
+| Biogenous | Calcareous ooze ($\mathrm{CaCO_3}$: foraminifera, coccolithophores) and siliceous ooze ($\mathrm{SiO_2}$: diatoms, radiolarians) | Calcareous ooze covers mid-ocean ridges and flanks above the CCD; siliceous ooze dominates equatorial/coastal upwelling belts and Southern Ocean (high nutrient supply) or deep basins below CCD |
+| Hydrogenous (authigenic) | Chemical precipitates from seawater | Manganese nodules (abyssal plains), phosphorites (upwelling shelves), metal sulfides (hydrothermal vents), evaporites |
+| Cosmogenous | Extraterrestrial micrometeorites, cosmic spherules, impact tektites | Trace fraction globally, concentrated where other sedimentation is near zero |
+
+# Surface Hydrology and Fluvial Hydraulics
+
+## Global Water Cycle and Catchment Water Balance
+
+Solar energy and gravity continuously cycle water among oceans, atmosphere, land, and cryosphere in the <span style="color: red;">hydrological cycle</span>. Of Earth's $\sim 1.386\times 10^9\text{ km}^3$ total water, $96.5\%$ resides in oceans and only $2.5\%$ is freshwater — split into glaciers and ice sheets ($68.7\%$), groundwater ($30.1\%$), permafrost/ground ice ($0.8\%$), and liquid surface freshwater ($0.4\%$, of which lakes hold $\sim 67\%$, wetlands $\sim 8.5\%$, and rivers $<2\%$).
+
+For a reservoir of steady volume $V$ and total inflow/outflow flux $Q$, the average time a water molecule spends inside is its <span style="color: red;">residence time</span>:
+$$\boxed{\tau = \frac{V}{Q}.}$$
+Typical values span six orders of magnitude: atmosphere $\sim 9$–$10\text{ d}$, river channels $\sim 2\text{ weeks}$, soil moisture $\sim 2\text{ months}$–$1\text{ yr}$, lakes $1$–$100\text{ yr}$, oceans $\sim 3000\text{ yr}$, deep groundwater $10^2$–$10^4\text{ yr}$, and East Antarctic ice $\sim 10^4$–$10^5\text{ yr}$.
+
+Conservation of mass over a catchment during time interval $\Delta t$ yields the <span style="color: red;">water balance equation</span>:
+$$\boxed{P = E_T + Q + \Delta S,}$$
+where $P$ is precipitation, $E_T$ is actual evapotranspiration (distinguished from energy-limited potential evapotranspiration $\mathrm{PET}$), $Q$ is net surface and subsurface runoff, and $\Delta S$ is change in soil-moisture, groundwater, lake, or snow storage. Rainfall reaching the surface partitions between infiltration into soil and overland flow via two mechanisms: Hortonian (infiltration-excess) overland flow when rainfall intensity exceeds soil infiltration capacity (common in arid regions, clay soils, and paved urban catchments), and saturation-excess overland flow when the water table rises to the surface in humid valley bottoms.
+
+## Drainage Networks, Hydrographs, and Flood Frequency
+
+A <span style="color: red;">drainage basin</span> (watershed/catchment) is the topographic area draining all surface runoff to a common outlet, separated from neighbouring basins by topographic divides. Channel topology is quantified by Strahler stream ordering (headwater fingertip streams are order $1$; two streams of equal order $\omega$ merge to form order $\omega+1$, whereas merging unequal orders keeps the higher order), Horton's bifurcation ratio $R_b = N_\omega/N_{\omega+1}$ (typically $3$–$5$), and drainage density $D_d = \sum L / A$ (total channel length per unit area, high on impermeable clay/shale and low on permeable sand/limestone).
+
+A <span style="color: red;">storm hydrograph</span> plots river discharge $Q(t)$ versus time during and after a rainfall event:
+- Baseflow: slow, sustained groundwater discharge supporting perennial streams between storms.
+- Quickflow (stormflow): rapid overland flow and shallow throughflow producing the rising limb up to peak discharge $Q_p$, followed by an exponential recession limb.
+- Lag time: delay between center of mass of effective rainfall and peak discharge.
+
+Catchment attributes control hydrograph shape: urbanization replaces permeable soil and vegetation with impervious surfaces and storm sewers, drastically shortening lag time and raising peak discharge (producing a "flashy" hydrograph with higher flood risk and lower dry-season baseflow). Steep slopes, circular basin geometry, saturated antecedent soils, and sparse vegetation similarly sharpen peaks; forests, wetlands, permeable aquifers, and elongated basins attenuate peaks and lengthen lag time.
+
+In flood-frequency analysis, the <span style="color: red;">recurrence interval</span> (return period $T$, in years) of an annual peak discharge with annual exceedance probability $p$ is $T = 1/p$ (estimated empirically from an $n$-year annual-maximum series ranked $m=1$ largest to $m=n$ smallest by the Weibull plotting position $T = (n+1)/m$). The probability that a $T$-year flood is equaled or exceeded at least once during an $N$-year design lifetime is
+$$\boxed{P_N = 1 - \left(1 - \frac{1}{T}\right)^N.}$$
+A "100-year flood" thus has a $1 - (0.99)^{50} \approx 39.5\%$ chance of occurring during a $50$-year span.
+
+## Open-Channel Hydraulics and Sediment Transport
+
+Steady stream discharge obeys volume continuity $Q = A\bar{v} = w d \bar{v}$ ([Continuity Equation](../physics/mechanism.html#continuity-equation)), where $A$ is cross-sectional area, $w$ width, $d$ mean depth, and $R_h = A/P_w$ hydraulic radius (area divided by wetted perimeter; for wide shallow channels $R_h \approx d$). For steady uniform flow down bed slope $S$, downslope gravity balances boundary shear stress $\tau_b = \rho g R_h S$. Mean turbulent flow velocity obeys empirical <span style="color: red;">Manning's equation</span> (SI units):
+$$\boxed{\bar{v} = \frac{1}{n}R_h^{2/3}S^{1/2},\qquad Q = \frac{1}{n}A R_h^{2/3}S^{1/2},}$$
+where $n$ is Manning's roughness coefficient ($\sim 0.013$ for smooth concrete, $0.030$–$0.045$ for natural sand/gravel streams, $0.05$–$0.10$ for bouldery mountain torrents or vegetated floodplains). Flow inertia relative to shallow-water gravity-wave speed is measured by the Froude number $\mathrm{Fr} = \bar{v}/\sqrt{g d}$: subcritical tranquil flow ($\mathrm{Fr}<1$) can transmit disturbances upstream, whereas supercritical rapid flow ($\mathrm{Fr}>1$) sweeps all surface waves downstream and returns to subcritical flow abruptly across an energy-dissipating hydraulic jump.
+
+Rivers transport weathered material in three modes: dissolved load (ions in solution), suspended load (silt and clay held aloft by turbulence), and bedload (sand, gravel, cobbles moving by sliding, rolling, and saltation). Threshold velocities for erosion, transport, and deposition as a function of grain diameter $d$ are summarized by the <span style="color: red;">Hjulström diagram</span>:
+
+- Settling/deposition threshold increases monotonically with grain size (obeying Stokes' law $v_s\propto d^2$ for fine grains, [Stokes' Law](../physics/mechanism.html#stokes-law), and $v_s\propto \sqrt{d}$ for coarse gravel).
+- Entrainment (erosion) threshold exhibits a pronounced minimum for fine-to-medium sand ($d \approx 0.1$–$0.5\text{ mm}$, eroded at $\bar{v}\approx 0.2\text{ m s}^{-1}$). Larger gravel requires higher drag force because of weight, while finer cohesive clay and silt ($<0.06\text{ mm}$) require unexpectedly high velocities ($>0.5$–$1.0\text{ m s}^{-1}$) to break interparticle electrostatic bonds and smooth laminar sublayer sheltering — yet once suspended, clay remains in transport down to near-zero velocity.
+
+# Hydrogeology and the Cryosphere
+
+## Aquifers, Hydraulic Head, and Darcy's Law
+
+Subsurface water storage and transmission depend on two distinct rock properties:
+
+- <span style="color: red;">Porosity</span> ($\phi = V_{\text{void}}/V_{\text{total}}$): fraction of bulk rock volume occupied by voids (intergranular pores, fractures, karst conduits). Porosity splits into specific yield $S_y$ (water drainable by gravity) and specific retention $S_r$ (water held by capillary surface tension).
+- <span style="color: red;">Hydraulic conductivity</span> ($K = k\rho g/\mu$, in $\text{m s}^{-1}$): ease with which water flows through connected pores, combining intrinsic rock permeability $k$ (in $\text{m}^2$) and fluid density/viscosity. Crucially, high porosity does not imply high conductivity: clay has $\phi \approx 40$–$55\%$ but tiny disconnected pores giving $K\sim 10^{-10}\text{ m s}^{-1}$, whereas well-sorted gravel ($\phi\approx 25$–$35\%$) has $K\sim 10^{-2}\text{ m s}^{-1}$.
+
+A permeable geological unit capable of yielding economically usable water is an <span style="color: red;">aquifer</span> (versus low-$K$ aquitard or impermeable aquiclude):
+- Unconfined aquifer: bounded above by the water table (surface where pore pressure equals atmospheric pressure, separating the upper unsaturated vadose zone from the saturated phreatic zone), recharged directly by local infiltration.
+- Confined (artesian) aquifer: sandwiched beneath a low-$K$ confining layer and pressurized above atmospheric pressure; water levels in piezometers define the potentiometric surface (if this lies above ground elevation, a well flows naturally without pumping as a flowing artesian well). Aquifer transmissivity is $T = Kb$ (for thickness $b$).
+
+Groundwater flows from high to low total mechanical energy per unit weight — the <span style="color: red;">hydraulic head</span> $h$ (from [Bernoulli's Equation](../physics/mechanism.html#bernoulli-s-equation) with negligible velocity head $v^2/(2g)$):
+$$\boxed{h = z + \frac{P}{\rho g},}$$
+where $z$ is elevation head and $\psi = P/(\rho g)$ is pressure head. For laminar porous-medium flow ($\mathrm{Re} \lesssim 1$–$10$), the specific discharge (Darcy flux) $\mathbf{q}$ obeys <span style="color: red;">Darcy's law</span>:
+$$\boxed{\mathbf{q} = -K\nabla h,\qquad Q = -K A\frac{\mathrm{d}h}{\mathrm{d}l}.}$$
+Because flow passes only through connected effective pore cross-section $\phi_e A$, the actual average linear pore velocity (governing contaminant plume travel speed) is faster than Darcy flux:
+$$v_s = \frac{q}{\phi_e} = -\frac{K}{\phi_e}\frac{\mathrm{d}h}{\mathrm{d}l}.$$
+
+## Well Hydraulics, Saltwater Intrusion, and Groundwater Hazards
+
+Pumping a well at constant rate $Q$ lowers hydraulic head radially around the wellbore, forming a funnel-shaped <span style="color: red;">cone of depression</span>.
+
+>[!THEOREM] Thiem Equation for Steady Radial Confined Flow
+>In a homogeneous, isotropic, horizontal confined aquifer of uniform thickness $b$ and transmissivity $T = Kb$, steady extraction at rate $Q$ produces hydraulic heads $h_1, h_2$ at radial distances $r_1, r_2$ related by
+>$$\boxed{h_2 - h_1 = \frac{Q}{2\pi T}\ln\!\left(\frac{r_2}{r_1}\right).}$$
+
+>[!PROOF]
+>In steady radial flow without recharge, discharge across every concentric cylinder of radius $r$ and area $A = 2\pi r b$ equals $Q$. Applying Darcy's law gives $Q = K(2\pi r b)\dfrac{\mathrm{d}h}{\mathrm{d}r} = 2\pi T r\dfrac{\mathrm{d}h}{\mathrm{d}r}$. Separating variables and integrating from $(r_1, h_1)$ to $(r_2, h_2)$ yields $h_2 - h_1 = \dfrac{Q}{2\pi T}\int_{r_1}^{r_2}\dfrac{\mathrm{d}r}{r} = \dfrac{Q}{2\pi T}\ln(r_2/r_1)$. $\square$
+
+For an unconfined aquifer under the Dupuit–Forchheimer approximation (horizontal flow with gradient $\mathrm{d}h/\mathrm{d}r$), integrating $Q = 2\pi r K h\,\mathrm{d}h/\mathrm{d}r$ gives $h_2^2 - h_1^2 = \dfrac{Q}{\pi K}\ln(r_2/r_1)$.
+
+In coastal unconfined aquifers, less dense freshwater ($\rho_f \approx 1000\text{ kg m}^{-3}$) floats as a lens atop denser seawater ($\rho_s \approx 1025\text{ kg m}^{-3}$). Equating hydrostatic pressures at the freshwater–saltwater interface at depth $z_s$ below sea level under a water table standing at elevation $h_f$ above sea level ($\rho_f g(h_f + z_s) = \rho_s g z_s$) yields the <span style="color: red;">Ghyben–Herzberg relation</span>:
+$$\boxed{z_s = \frac{\rho_f}{\rho_s - \rho_f}\,h_f \approx 40\,h_f.}$$
+Consequently, lowering the coastal water table by $1\text{ m}$ through excessive pumping causes the saline interface to rise by $\sim 40\text{ m}$ (upconing), irreversibly salinizing coastal wells. Excessive groundwater withdrawal also lowers pore pressure $P_p$ in unconsolidated aquifer–aquitard systems; by Terzaghi's effective stress principle ($\sigma' = \sigma_{\text{total}} - P_p$, [Coulomb Failure and Pore Pressure](seismology.html#coulomb-failure-and-pore-pressure)), increased effective stress compacts fine clay aquitards permanently, causing multi-metre land subsidence (e.g. Mexico City, Jakarta, California's Central Valley, North China Plain).
+
+>[!EXAMPLE]
+>A coastal unconfined sandy aquifer has $K = 2.0\times 10^{-4}\text{ m s}^{-1}$ and effective porosity $\phi_e = 0.25$. Two piezometers $500\text{ m}$ apart inland measure hydraulic heads $h_1 = 4.5\text{ m}$ and $h_2 = 2.0\text{ m}$ above mean sea level.
+>1. Hydraulic gradient: $i = (4.5-2.0)/500 = 5.0\times 10^{-3}$.
+>2. Darcy flux: $q = Ki = 1.0\times 10^{-6}\text{ m s}^{-1}$; actual seepage velocity: $v_s = q/\phi_e = 4.0\times 10^{-6}\text{ m s}^{-1}\approx 0.35\text{ m d}^{-1}$.
+>3. Depth to saltwater interface beneath the $h_2 = 2.0\text{ m}$ well (Ghyben–Herzberg): $z_s \approx 40\times 2.0 = 80\text{ m}$ below sea level. If pumping drops $h_2$ to $0.5\text{ m}$, the saltwater interface rises to $20\text{ m}$ depth.
+
+## Glaciers, Ice Sheets, and Permafrost
+
+Glaciers form where multi-year snowfall exceeds ablation, recrystallizing loose snow ($\rho\approx 100\text{ kg m}^{-3}$) through granular firn ($\sim 500$–$700\text{ kg m}^{-3}$) into impermeable glacial ice ($\sim 917\text{ kg m}^{-3}$). Alpine (valley) glaciers are confined by mountain topography, whereas continental ice sheets cover vast plateaus regardless of underlying relief (Greenland holds $\sim 7.4\text{ m}$ and Antarctica $\sim 58\text{ m}$ of global sea-level equivalent).
+
+A glacier's health is governed by annual mass balance $b_n = c + a$ (accumulation $c>0$ minus ablation $a<0$ via melting, sublimation, wind scouring, and iceberg calving):
+- The boundary dividing the upper accumulation zone ($b_n>0$) from the lower ablation zone ($b_n<0$) is the <span style="color: red;">equilibrium line altitude</span> (ELA), where $b_n = 0$. Climate warming raises the ELA, shrinking the accumulation area and forcing terminus retreat (note that ice always flows downhill even while the terminus retreats).
+
+Glaciers move downward under gravity by two mechanisms:
+1. Internal plastic deformation: shear stress at the base of a slab of thickness $H$ on surface slope $\alpha$ is $\tau_b = \rho_i g H\sin\alpha$ (typically $50$–$150\text{ kPa}$). Polycrystalline ice deforms as a non-Newtonian power-law fluid obeying Glen's flow law $\dot\varepsilon = A(T)\tau^n$ ($n\approx 3$), integrating to surface deformation velocity $u_d \propto H(\tau_b)^3 \propto H^4\sin^3\alpha$.
+2. Basal sliding and subglacial till deformation: in warm-based (temperate) glaciers at the pressure-melting point, a thin film of pressurized subglacial meltwater decouples ice from bedrock, enabling rapid sliding (and catastrophic surging); cold-based polar glaciers remain frozen to bedrock and move solely by slow internal creep.
+
+In high-latitude and high-altitude non-glaciated terrains, ground remaining at or below $0^\circ\text{C}$ for at least two consecutive years is <span style="color: red;">permafrost</span> (underlaying $\sim 24\%$ of Northern Hemisphere land in continuous, discontinuous, and sporadic zones). Overlying permafrost is the seasonally thawing surface active layer ($0.3$–$3\text{ m}$ thick). Warming deepens the active layer, melting ground ice wedges to create collapsing thermokarst terrain, damaging Arctic infrastructure, and exposing $\sim 1400\text{ GtC}$ of frozen organic carbon to microbial decomposition into $\mathrm{CO_2}$ and $\mathrm{CH_4}$.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

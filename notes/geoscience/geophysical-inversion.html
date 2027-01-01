@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Geophysical Inversion, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Geophysical Inversion | Yang">
+    <meta property="og:description" content="Study notes by Yang on Geophysical Inversion, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/geoscience/geophysical-inversion.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Geophysical Inversion | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Geophysical Inversion, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Geophysical Inversion | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=0c274bdac1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../geoscience.html" class="article-back-link">&larr; Geoscience</a>
+            <h1>Geophysical Inversion</h1>
+            <p>Note about Geophysical Inversion.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Geoscience</span>
+                </div>
+                <time datetime="2027-01-01">Jan 1, 2027</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>Why are geophysical inverse problems fundamentally non-unique and unstable even when measurements are dense, and what physical mechanisms generate their null spaces?</li>
+<li>How do we encode geological and physical prior knowledge—smoothness, blockiness, spatial correlation, or multi-physics coupling—and quantify posterior uncertainty rather than settling for a single regularized image?</li>
+<li>How can we invert three-dimensional PDE-governed Earth models (seismic wavefields, electromagnetic fields) with millions of unknowns without ever forming or inverting the Fréchet derivative matrix?</li>
+<li>When does local linearization fail (e.g. cycle skipping or multi-modal posteriors), and how do global search and Bayesian sampling navigate nonlinear misfit landscapes?</li>
+</ul>
+<h2 id="inverse-problems">Inverse Problems</h2>
+<p>In <a href="../math/numerical_analysis.html#fitting">Fitting</a> the unknowns were a few coefficients and the data determined them well. In an inverse problem the unknown is a model of the interior of a system, such as a velocity structure, a stress tensor or a subsurface state, and the data constrain it incompletely.</p>
+<p>Let $\mathbf m\in\mathbb R^M$ be the model parameters and $\mathbf d\in\mathbb R^N$ the data. The <span class="obsidian-red">forward problem</span> computes the data predicted by a model, $$\mathbf d=g(\mathbf m)+\mathbf{\epsilon},$$ with $\mathbf{\epsilon}$ the noise; the <span class="obsidian-red">inverse problem</span> estimates $\mathbf m$ from $\mathbf d$. In the linear case $g(\mathbf m)=G\mathbf m$ with $G\in\mathbb R^{N\times M}$.</p>
+<p>The forward problem is usually well posed in the sense of <a href="../math/equations-of-mathematical-physics.html#wellposed-problems">Well-Posed Problems</a>. The inverse problem usually is not: an exact solution may not exist because of noise, it may not be unique because $G$ has a null space, and it may be unstable because small changes in the data produce large changes in the model. A problem is called overdetermined if $\operatorname{rank}G=M&lt;N$, underdetermined if $\operatorname{rank}G=N&lt;M$, and mixed-determined if $\operatorname{rank}G&lt;\min(M,N)$, which is the normal situation: some combinations of parameters are constrained by many data and others by none.</p>
+<h3 id="singular-value-analysis">Singular Value Analysis</h3>
+<p>Let $G=U\Sigma V^\top=\sum_{i=1}^r\sigma_i\mathbf u_i\mathbf v_i^\top$ be the singular value decomposition of <a href="../math/algebra.html#svd-decomposition">SVD Decomposition</a>. The minimum-norm least-squares solution is given by the pseudoinverse: $$\mathbf m^\dagger=G^+\mathbf d=\sum_{i=1}^r\frac{\mathbf u_i^\top\mathbf d}{\sigma_i}\mathbf v_i.$$ Three facts follow from this formula.</p>
+<ul>
+<li>Model directions $\mathbf v_i$ with $i&gt;r$ span the null space of $G$. They do not affect the data at all, and $\mathbf m^\dagger$ sets them to zero. Any multiple of them can be added without changing the fit.</li>
+<li>Data directions $\mathbf u_i$ with $i&gt;r$ cannot be produced by any model; this part of the data is misfit.</li>
+<li>Noise is amplified by $1/\sigma_i$. With $\mathbf d=G\mathbf m_{\text{true}}+\mathbf{\epsilon}$,</li>
+</ul>
+<p>$$\mathbf m^\dagger=\sum_{i\le r}(\mathbf v_i^\top\mathbf m_{\text{true}})\mathbf v_i+\sum_{i\le r}\frac{\mathbf u_i^\top\mathbf{\epsilon}}{\sigma_i}\mathbf v_i.$$ The singular values of a discretized physical problem decay gradually toward zero without a clear gap, so the terms with small $\sigma_i$ consist almost entirely of amplified noise. The amplification of relative errors is bounded by the condition number $\sigma_1/\sigma_r$ of <a href="../math/numerical_analysis.html#conditioning-and-backward-stability">Condition Number</a>.</p>
+<p>A solution with bounded norm exists only if the coefficients $|\mathbf u_i^\top\mathbf d|$ decay faster than the $\sigma_i$ (the discrete Picard condition). Noise violates it: the noise coefficients stay at a constant level while $\sigma_i\to0$.</p>
+<h3 id="regularization">Regularization</h3>
+<p><span class="obsidian-red">Regularization</span> replaces the unstable problem by a nearby stable one. The truncated SVD keeps only the first $p$ terms, $$\mathbf m_p=\sum_{i=1}^p\frac{\mathbf u_i^\top\mathbf d}{\sigma_i}\mathbf v_i,$$ discarding the directions where noise dominates. <span class="obsidian-red">Tikhonov regularization</span> (damped least squares) minimizes $$\|G\mathbf m-\mathbf d\|_2^2+\lambda^2\|\mathbf m\|_2^2.$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $\lambda&gt;0$ the Tikhonov problem has the unique solution $$\boxed{\mathbf m_\lambda=(G^\top G+\lambda^2I)^{-1}G^\top\mathbf d=\sum_{i=1}^rf_i\frac{\mathbf u_i^\top\mathbf d}{\sigma_i}\mathbf v_i,\qquad f_i=\frac{\sigma_i^2}{\sigma_i^2+\lambda^2}}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>The objective is the ordinary least-squares problem for the stacked system $\begin{pmatrix}G\\\lambda I\end{pmatrix}\mathbf m\approx\begin{pmatrix}\mathbf d\\\mathbf 0\end{pmatrix}$, whose matrix has full column rank. Its normal equations are $(G^\top G+\lambda^2I)\mathbf m=G^\top\mathbf d$, and $G^\top G+\lambda^2I$ is positive definite. Substituting $G=U\Sigma V^\top$ gives $G^\top G+\lambda^2I=V(\Sigma^\top\Sigma+\lambda^2I)V^\top$ and $G^\top\mathbf d=\sum_i\sigma_i(\mathbf u_i^\top\mathbf d)\mathbf v_i$, hence the coefficient of $\mathbf v_i$ is $\dfrac{\sigma_i}{\sigma_i^2+\lambda^2}\mathbf u_i^\top\mathbf d$.</p></div></div>
+<p>The filter factors satisfy $f_i\approx1$ for $\sigma_i\gg\lambda$ and $f_i\approx\sigma_i^2/\lambda^2$ for $\sigma_i\ll\lambda$: Tikhonov regularization is a smooth version of truncation at $\sigma_i\approx\lambda$. Replacing $\|\mathbf m\|$ by $\|L(\mathbf m-\mathbf m_0)\|$, with $L$ a difference operator and $\mathbf m_0$ a reference model, penalizes roughness or departure from the reference instead of size.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $G=\operatorname{diag}(1,\ 0.01)$ and $\mathbf m_{\text{true}}=(1,1)^\top$, so the exact data are $(1,\ 0.01)^\top$. With an error of $0.01$ in each datum, $\mathbf d=(1.01,\ 0.02)^\top$.</p>
+<ul>
+<li>Direct inversion gives $(1.01,\ 2)^\top$: the second parameter is wrong by $100\%$.</li>
+<li>Tikhonov with $\lambda=0.1$ has $f_1=0.990$, $f_2=0.0099$ and gives $(1.00,\ 0.02)^\top$.</li>
+</ul>
+<p>The first parameter is recovered. The second is not: it has been replaced by a value near zero, which is the prior and not information from the data. Regularization produces a stable answer, and the price is bias in the poorly constrained directions.</p></div></div>
+<p>The parameter $\lambda$ sets the trade-off between fitting the data and keeping the model small. Common ways to choose it:</p>
+<ul>
+<li>Discrepancy principle: take the largest $\lambda$ for which the misfit equals the expected noise, $\|G\mathbf m_\lambda-\mathbf d\|_2^2\approx N\sigma^2$. Fitting the data more closely than their errors means fitting noise.</li>
+<li>L-curve: plot $\ln\|\mathbf m_\lambda\|$ against $\ln\|G\mathbf m_\lambda-\mathbf d\|$ and take the corner.</li>
+<li>Generalized cross-validation: choose $\lambda$ that best predicts each datum from the others.</li>
+</ul>
+<p>From the statistical side, Tikhonov regularization is the posterior mode of <a href="../math/mathematical-statistics.html#bayesian-inference">Bayesian Inference</a> for independent Gaussian noise of variance $\sigma^2$ and a Gaussian prior $\mathbf m\sim N(\mathbf 0,\sigma_m^2I)$, with $\lambda=\sigma/\sigma_m$. The regularization is a prior, and should be stated and defended as one.</p>
+<h3 id="roughness-penalty-and-the-smoothest-model">Roughness Penalty and the Smoothest Model</h3>
+<p>When the model is a function sampled at $M$ points, the natural prior is that it varies smoothly. The <span class="obsidian-red">roughness</span> of the model is measured by $\|L\mathbf m\|_2$, with $L$ the first-difference matrix, or the second-difference matrix if curvature is to be penalized: $$L_1=\begin{pmatrix}-1&amp;1&amp;&amp;\\&amp;-1&amp;1&amp;\\&amp;&amp;\ddots&amp;\ddots\\&amp;&amp;&amp;-1\quad1\end{pmatrix}\in\mathbb R^{(M-1)\times M},\qquad L_2=\begin{pmatrix}1&amp;-2&amp;1&amp;&amp;\\&amp;\ddots&amp;\ddots&amp;\ddots&amp;\\&amp;&amp;1&amp;-2&amp;1\end{pmatrix}\in\mathbb R^{(M-2)\times M}.$$ With data errors $\sigma_i$ and $W=\operatorname{diag}(1/\sigma_i)$ as in <a href="../math/numerical_analysis.html#weighted-least-squares">Weighted Least Squares</a>, the regularized problem $$\operatorname*{argmin}_{\mathbf m}\ \|W(G\mathbf m-\mathbf d)\|_2^2+\lambda^2\|L\mathbf m\|_2^2$$ is the least-squares problem for the stacked system $\begin{pmatrix}WG\\\lambda L\end{pmatrix}\mathbf m\approx\begin{pmatrix}W\mathbf d\\\mathbf 0\end{pmatrix}$, with normal equations $$(G^\top W^2G+\lambda^2L^\top L)\,\mathbf m=G^\top W^2\mathbf d.$$ The rows of $\lambda L_1$ are the soft constraints $m_{i+1}\approx m_i$. The penalty has a null space, the constant models for $L_1$ and the linear ones for $L_2$, which is not penalized at all; the solution is unique as long as the data constrain that part, $N(G)\cap N(L)=\{\mathbf 0\}$. As $\lambda\to\infty$ the solution tends to the best-fitting constant or straight line, where the norm penalty of <a href="#regularization">Regularization</a> would drive it to zero.</p>
+<p>The misfit $\chi^2(\lambda)=\dfrac1N\|W(G\mathbf m_\lambda-\mathbf d)\|_2^2$ increases monotonically with $\lambda$. The discrepancy principle then selects a definite model: the largest $\lambda$ with $$\chi^2(\lambda)\le1,$$ found by bisection on $\ln\lambda$. This is the smoothest model that fits the data to within their errors (Occam&#039;s inversion). Every feature it contains is required by the data, in the sense that no model with less roughness fits them; rougher models that fit equally well exist, so the absence of a feature from the smoothest model does not show that it is absent from the Earth.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Choice</th><th>Result</th></tr></thead><tbody><tr><td>$L=I$, small $\lambda$</td><td>Smallest model; oscillates between the data and decays to zero where they do not constrain it</td></tr><tr><td>$L=L_1$, weak smoothing</td><td>Fits the data closely, $\chi^2&lt;1$; contains structure produced by noise</td></tr><tr><td>$L=L_1$, strong smoothing</td><td>Nearly constant; $\chi^2&gt;1$, real structure is suppressed</td></tr><tr><td>$L=L_1$, $\chi^2=1$</td><td>Smoothest model consistent with the data</td></tr></tbody></table></div>
+<h3 id="resolution-and-covariance">Resolution and Covariance</h3>
+<p>Every linear estimator has the form $\hat{\mathbf m}=G^{-g}\mathbf d$ for some generalized inverse $G^{-g}$; for Tikhonov, $G^{-g}=(G^\top G+\lambda^2I)^{-1}G^\top$. Substituting $\mathbf d=G\mathbf m_{\text{true}}+\mathbf{\epsilon}$, $$\hat{\mathbf m}=R\,\mathbf m_{\text{true}}+G^{-g}\mathbf{\epsilon},\qquad \boxed{R=G^{-g}G}$$ $R$ is the <span class="obsidian-red">model resolution matrix</span>. The estimate is a blurred version of the truth plus propagated noise.</p>
+<ul>
+<li>Row $i$ of $R$ is an averaging kernel: $\hat m_i$ is that weighted average of all true parameters. If $R=I$ every parameter is resolved individually; a broad row means $\hat m_i$ represents a regional average.</li>
+<li>Column $j$ of $R$ is the image of a unit spike at parameter $j$, the point spread function of the inversion.</li>
+<li>For the truncated SVD, $R=V_pV_p^\top$, the projection onto the retained directions. For Tikhonov, $R=V\operatorname{diag}(f_i)V^\top$, and $\operatorname{Tr}R=\sum_if_i$ is the effective number of resolved parameters.</li>
+</ul>
+<p>If the data errors are independent with variance $\sigma^2$, the <span class="obsidian-red">model covariance matrix</span> is $$C_m=\sigma^2G^{-g}(G^{-g})^\top,$$ which for Tikhonov is $\sigma^2V\operatorname{diag}\big(f_i^2/\sigma_i^2\big)V^\top$.</p>
+<p>Resolution and variance trade off against each other. Decreasing $\lambda$ (or increasing $p$) brings $R$ closer to $I$ and increases $C_m$; increasing $\lambda$ gives small error bars on a heavily smoothed model. The two must be reported together. In particular, $C_m$ measures only the scatter of the estimate around $R\,\mathbf m_{\text{true}}$. It does not include the bias $(R-I)\mathbf m_{\text{true}}$, so a strongly regularized model has small formal errors precisely where it is least informed by the data.</p>
+<h3 id="continuous-models-and-the-backus-gilbert-method">Continuous Models and the Backus–Gilbert Method</h3>
+<p>Often the model is a function and each datum is a linear functional of it, $$d_j=\int g_j(x)\,m(x)\,\mathrm{d}x,\qquad j=1,\dots,N,$$ with $g_j$ the <span class="obsidian-red">data kernel</span>, the Green&#039;s function relating a unit source at $x$ to observation $j$. There are finitely many data and infinitely many unknowns, so the problem is always underdetermined.</p>
+<p>The direct approach samples the model at $x_1,\dots,x_M$ with spacing $\Delta x$ and replaces the integral by a sum: $$d_j\approx\sum_{i=1}^Mg_j(x_i)\,m_i\,\Delta x,\qquad G_{ji}=g_j(x_i)\,\Delta x.$$ The factor $\Delta x$ belongs in $G$. Without it the recovered model scales with the number of cells, and a damping parameter tuned on one grid means something different on another. The model interval must also extend beyond the data on both sides, since sources outside the surveyed region contribute to the data near its ends.</p>
+<p>The alternative works with the functions themselves. Among all models that fit the data exactly, the one of smallest norm $\int m^2\,\mathrm{d}x$ is a combination of the kernels:</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Theorem</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>If the kernels are linearly independent, the minimum-norm model satisfying the data is $$\boxed{m(x)=\sum_{k=1}^N\alpha_kg_k(x),\qquad \Gamma\mathbf{\alpha}=\mathbf d,\qquad \Gamma_{jk}=\int g_j(x)\,g_k(x)\,\mathrm{d}x}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Write $m=m_\parallel+m_\perp$ with $m_\parallel\in\operatorname{span}\{g_k\}$ and $\int g_km_\perp\,\mathrm{d}x=0$ for all $k$. The data depend only on $m_\parallel$, and $\int m^2=\int m_\parallel^2+\int m_\perp^2$, so the norm is smallest for $m_\perp=0$. Substituting $m=\sum_k\alpha_kg_k$ into the data equations gives $\sum_k\Gamma_{jk}\alpha_k=d_j$, and $\Gamma$ is positive definite when the kernels are independent.</p></div></div>
+<p>$\Gamma$ is the <span class="obsidian-red">Gram matrix</span> of the kernels. Advantages of this formulation:</p>
+<ul>
+<li>The system has size $N\times N$ whatever the resolution at which the model is afterwards evaluated, and it contains no discretization error. The discrete counterpart is $\Gamma\approx GG^\top/\Delta x$.</li>
+<li>Components of the model orthogonal to all kernels cannot be determined by the data; the minimum-norm solution sets them to zero explicitly, instead of leaving them to the accident of the grid.</li>
+<li>For equally spaced observations of a translation-invariant kernel, $g_j(x)=g(x-x_j)$, the entry $\Gamma_{jk}$ depends only on $j-k$. Such a matrix is called a Toeplitz matrix; it is defined by its first row and can be solved in $O(N^2)$ operations by the Levinson recursion.</li>
+<li>The eigenvalues of $\Gamma$ are the squares of the singular values of the forward operator, so its conditioning shows directly how many independent pieces of information the data contain. With noise, $\Gamma$ is replaced by $\Gamma+\lambda^2I$, the analogue of Tikhonov regularization.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A thin layer of vertical dipoles of density $m(x)$ at depth $h$ produces the vertical magnetic anomaly $$d_j=\int_{-\infty}^{\infty}g_j(x)\,m(x)\,\mathrm{d}x,\qquad g_j(x)=-\frac{\mu_0}{2\pi}\frac{(x-x_j)^2-h^2}{\big[(x-x_j)^2+h^2\big]^2}.$$ The Gram matrix has the closed form $$\Gamma_{jk}=\frac{\mu_0^2h}{\pi}\,\frac{4h^2-3(x_j-x_k)^2}{\big[4h^2+(x_j-x_k)^2\big]^3},$$ a Toeplitz matrix for equally spaced $x_j$. Its entries are negligible beyond a few $h$, and its eigenvalues fall off rapidly once the station spacing is smaller than $h$: closer sampling adds almost no information about a source at that depth. Also $\int g_j\,\mathrm{d}x=0$ for every $j$, so a uniformly magnetized layer produces no anomaly and the mean of $m$ cannot be recovered from any number of data.</p></div></div>
+<p>Backus and Gilbert went further and asked what can be said about the true model without choosing any particular solution. Any linear estimate at a point $x_0$ is a combination of the data, and therefore a weighted average of the true model: $$\hat m(x_0)=\sum_ja_j(x_0)\,d_j=\int A(x,x_0)\,m(x)\,\mathrm{d}x,\qquad A(x,x_0)=\sum_ja_j(x_0)\,g_j(x).$$ $A$ is the <span class="obsidian-red">resolving kernel</span>, the continuous form of a row of the resolution matrix in <a href="#resolution-and-covariance">Resolution and Covariance</a>. Ideally $A=\delta(x-x_0)$, which no finite combination of smooth kernels can achieve. The <span class="obsidian-red">Backus–Gilbert method</span> chooses the coefficients to make $A$ as narrow as possible, minimizing the spread $$s(x_0)=12\int(x-x_0)^2A(x,x_0)^2\,\mathrm{d}x\qquad\text{subject to}\qquad\int A(x,x_0)\,\mathrm{d}x=1.$$ Set $S_{jk}=12\int(x-x_0)^2g_jg_k\,\mathrm{d}x$ and $u_j=\int g_j\,\mathrm{d}x$. The constraint is $\mathbf u^\top\mathbf a=1$. If $S$ is positive definite and $\mathbf u\ne\mathbf 0$, the Lagrange multiplier solution is $$\mathbf a=\frac{S^{-1}\mathbf u}{\mathbf u^\top S^{-1}\mathbf u}.$$ The factor $12$ makes the spread of a box of width $w$ equal to $w$. The variance of the estimate is $\mathbf a^\top C_d\mathbf a$ for data covariance $C_d$, and minimizing $s\cos\vartheta+(\mathbf a^\top C_d\mathbf a)\sin\vartheta$ traces out the trade-off between resolution and variance at each point. The result is not a model but a set of local averages with known widths and errors, which are properties of the true Earth however non-unique the inversion.</p>
+<p>In the magnetic dipole example, $\mathbf u=\mathbf 0$, so all achievable kernels have integral zero and the unit-integral constraint is infeasible. To estimate a contrast, one can instead choose a signed target kernel, such as the difference of two narrow unit-integral kernels centered at $x_0$ and $x_1$, and fit the achievable kernel to that target. This estimates a difference of local averages that is insensitive to a constant offset.</p>
+<h3 id="nonlinear-inversion">Nonlinear Inversion</h3>
+<p>For a nonlinear forward operator, linearize about a current model $\mathbf m_k$: $$g(\mathbf m_k+\delta\mathbf m)\approx g(\mathbf m_k)+J_k\delta\mathbf m,\qquad (J_k)_{ij}=\frac{\partial g_i}{\partial m_j}\Big|_{\mathbf m_k}.$$ With the data-minus-prediction residual $\mathbf r_k=\mathbf d-g(\mathbf m_k)$, the Gauss–Newton step solves $J_k\delta\mathbf m\approx\mathbf r_k$. Adding a penalty $\tfrac{\lambda}{2}\|\delta\mathbf m\|_2^2$ to the linearized misfit gives the Levenberg–Marquardt step $$(J_k^\top J_k+\lambda I)\delta\mathbf m=J_k^\top\mathbf r_k,\qquad \mathbf m_{k+1}=\mathbf m_k+\delta\mathbf m.$$ For large $\lambda$ the step is approximately $\lambda^{-1}J_k^\top\mathbf r_k$, and as $\lambda\downarrow0$ it approaches the minimum-norm Gauss–Newton step. The Gauss–Newton matrix approximates the Hessian of the misfit by dropping the term involving second derivatives of the residuals.</p>
+<p>Earthquake location and travel-time tomography are of this type: the ray paths, and therefore $J$, depend on the model. What changes relative to the linear case:</p>
+<ul>
+<li>The misfit can have several local minima, and the iteration converges to one near the starting model. The result should be tested against different starting models.</li>
+<li>Resolution and covariance are computed from $J$ at the final model and describe only its neighbourhood.</li>
+<li>Coupled unknowns, such as hypocentres and velocities, trade off against each other; fixing one group transfers its errors into the other.</li>
+</ul>
+<h3 id="resolution-tests">Resolution Tests</h3>
+<p>When $M$ is too large to compute $R$, resolution is probed with synthetic tests. Choose an input model, compute synthetic data with the same source–receiver geometry as the real data, add noise at the estimated level, invert with the same parametrization and regularization, and compare the output with the input. In a checkerboard test the input is an alternating pattern of positive and negative anomalies; in a recovery (restoration) test it is a specific structure of interest, such as a narrow low-velocity zone, or the final model itself.</p>
+<p>For a linear problem the output is exactly $R$ applied to the input plus noise. The test is therefore a legitimate way to see where, and at what scale, structure can be recovered. Its limitations must be kept in mind:</p>
+<ul>
+<li>The result is specific to the pattern tested. Recovery of a checkerboard of one cell size says little about a structure of another size, shape or orientation; smearing along the dominant ray direction is seen only if the pattern can reveal it.</li>
+<li>Synthetic data are computed with the same forward operator that is used for inversion, so every error of the forward model (wrong ray paths, discretization, neglected anisotropy) is absent from the test. This optimistic circularity is called the inverse crime.</li>
+<li>In a nonlinear problem the true ray paths depend on the true structure. Rays bend away from low-velocity zones, so such a zone is sampled less than a test traced through the starting model suggests.</li>
+<li>Amplitude and width are recovered separately. A narrow strong anomaly is typically returned as a wider, weaker one; where the conclusion depends on the width of a feature, the test must target that width specifically.</li>
+<li>Regions with no rays return the starting model, which can be mistaken for a result.</li>
+</ul>
+<p>A feature of an inverted model that drives a physical conclusion should be accompanied by a recovery test of that feature under the actual inversion settings. Without it, the conclusion is conditional on the feature being real.</p>
+<h2 id="geophysical-forward-operators-and-nonuniqueness">Geophysical Forward Operators and Non-Uniqueness</h2>
+<p>A geophysical survey observes surface or borehole measurements $\mathbf{d}_{\mathrm{obs}}\in\mathbb{R}^N$ related to an unknown Earth model $\mathbf{m}\in\mathbb{R}^M$ through a physical forward operator $\mathbf{g}$,</p>
+<p>$$\mathbf{d}_{\mathrm{obs}}=\mathbf{g}(\mathbf{m})+\mathbf{e},$$</p>
+<p>where $\mathbf{e}$ combines measurement noise and modeling errors. The general linear-algebra foundations—ill-posedness (<a href="../math/equations-of-mathematical-physics.html#wellposed-problems">Well-Posed Problems</a>), singular value analysis (<a href="#singular-value-analysis">Singular Value Analysis</a>), basic Tikhonov regularization (<a href="#regularization">Regularization</a>), roughness penalties (<a href="#roughness-penalty-and-the-smoothest-model">Roughness Penalty and the Smoothest Model</a>), resolution and covariance (<a href="#resolution-and-covariance">Resolution and Covariance</a>), and the Backus–Gilbert continuous framework (<a href="#continuous-models-and-the-backus-gilbert-method">Continuous Models and the Backus–Gilbert Method</a>)—carry over directly to geophysics. What makes geophysical inversion distinct is the physics of the operator $\mathbf{g}$, which dictates the structure of its null space, its degree of nonlinearity, and how sensitivity decays with depth.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Method</th><th>Model Parameter $\mathbf{m}$</th><th>Forward Physics</th><th>Linearity</th><th>Dominant Source of Non-Uniqueness / Instability</th></tr></thead><tbody><tr><td>Gravity / magnetics</td><td>Density $\Delta\rho$, susceptibility $\chi$</td><td>Potential integral (Poisson / Laplace)</td><td>Linear (weak $\chi$)</td><td>Gauss&#039;s law annihilators; exponential depth decay $e^{-\</td><td>\mathbf{k}\</td><td>z}$</td></tr><tr><td>Travel-time tomography</td><td>Slowness $s(\mathbf{x})=1/v(\mathbf{x})$</td><td>Ray integral / Eikonal PDE</td><td>Weakly nonlinear</td><td>Incomplete ray coverage, low-velocity shadow zones</td></tr><tr><td>Full waveform inversion (FWI)</td><td>Elastic moduli, $v_P, v_S, \rho$</td><td>Acoustic / elastic wave equation</td><td>Strongly nonlinear</td><td>Cycle skipping, multi-parameter crosstalk ($v_P, v_S, \rho$)</td></tr><tr><td>DC resistivity / MT / TEM</td><td>Conductivity $\sigma(\mathbf{x})$</td><td>Diffusion / quasi-static Maxwell PDEs</td><td>Nonlinear</td><td>Diffusive smoothing, $S$- and $T$-equivalence in layered media</td></tr><tr><td>Earthquake location and moment tensor</td><td>$(x_0,y_0,z_0,t_0)$, $M_{ij}$</td><td>Travel times / elastodynamic Green&#039;s func</td><td>Nonlinear / linear</td><td>Depth–origin-time trade-off, station azimuthal gaps</td></tr><tr><td>Geodetic fault-slip inversion</td><td>Slip distribution $\mathbf{s}(\mathbf{x})$</td><td>Elastic dislocation Green&#039;s functions</td><td>Linear (fixed fault)</td><td>Rapid decay of surface sensitivity with fault depth</td></tr></tbody></table></div>
+<h3 id="physical-null-spaces-and-exponential-depth-decay">Physical Null Spaces and Exponential Depth Decay</h3>
+<p>In geophysical problems, non-uniqueness is rarely an artifact of poor discretization; it is built into the governing PDEs.</p>
+<ol>
+<li>Potential-field annihilators: by Gauss&#039;s law (<a href="../physics/electromagnetism.html#uniqueness-theorems-and-method-of-images">Uniqueness Theorems and Method of Images</a>), infinitely many internal density distributions produce the exact same external gravitational field—any radially symmetric mass redistribution with zero net mass (or any source $f=\nabla^2\phi$ where $\phi$ and $\partial_n\phi$ vanish on the boundary) lies in the null space, forming an <span class="obsidian-red">annihilator</span>. In the wavenumber domain, upward continuation from depth $z$ to the surface multiplies each horizontal Fourier component $\mathbf{k}$ by $e^{-|\mathbf{k}|z}$:</li>
+</ol>
+<p>$$\hat{g}(\mathbf{k},0)=2\pi G\int_0^\infty \hat{\rho}(\mathbf{k},z)\,e^{-|\mathbf{k}|z}\,\mathrm{d}z.$$ Because the singular values decay exponentially with $|\mathbf{k}|z$, downward continuation amplifies short-wavelength noise by $e^{+|\mathbf{k}|z}$ and is severely ill-posed.</p>
+<ol>
+<li>Seismic shadow zones and coupled trade-offs: in 1D travel-time inversion (Herglotz–Wiechert inversion, cf. <a href="seismology.html#ray-parameter-and-snell-s-law">Ray Parameter and Snell&#039;s Law</a>), velocity $v(z)$ is uniquely determined from surface travel times $T(\Delta)$ only if $v(z)$ increases monotonically with depth. Any low-velocity zone refracts rays downward so no ray turns inside the zone, leaving infinitely many velocity profiles consistent with the same surface travel-time curve. In joint hypocenter–velocity inversion (<a href="seismology.html#earthquake-location">Earthquake Location</a>), focal depth $z_0$, origin time $t_0$, and shallow crustal slowness trade off directly.</li>
+<li>Electromagnetic equivalence: diffusive EM fields average electrical properties over a skin depth $\delta=\sqrt{2/(\omega\mu_0\sigma)}$. In layered Earth sounding (<a href="geomagnetism_and_geoelectricity.html#sounding-over-a-layered-earth">Sounding over a Layered Earth</a> and <a href="geomagnetism_and_geoelectricity.html#magnetotelluric-method-mt-and-gds">Magnetotelluric Method (MT) and GDS</a>), a thin conductive layer of thickness $h$ and conductivity $\sigma$ constrains only its conductance $S=h\sigma$ ($S$-equivalence), while a thin resistive layer in DC sounding constrains only its transverse resistance $T=h/\sigma$ ($T$-equivalence).</li>
+</ol>
+<h3 id="parameterization-scaling-and-depth-weighting">Parameterization, Scaling, and Depth Weighting</h3>
+<p>An inverse problem is shaped as much by its <span class="obsidian-red">parameterization</span> as by its data:</p>
+<ul>
+<li>Dimensionless scaling: when $\mathbf{m}$ mixes parameters with different physical units (e.g. $v_P$ in $\text{km s}^{-1}$, $\rho$ in $\text{kg m}^{-3}$, and origin time in $\text{s}$), an unscaled norm $\|\mathbf{m}\|_2$ is arbitrary. Parameters should be transformed to dimensionless perturbations $\tilde{m}_j=(m_j-m_{0,j})/\sigma_{m,j}$, or equivalently weighted by a prior covariance matrix. Strictly positive quantities such as conductivity $\sigma$ or viscosity $\eta$ spanning orders of magnitude are naturally inverted in logarithmic space, $m_j=\ln\sigma_j$.</li>
+<li>Sensitivity and <span class="obsidian-red">depth weighting</span>: in potential-field and geodetic slip inversions, the kernels decay as $z^{-\beta}$ ($\beta=2$ for gravity, $\beta=3$ for magnetics). A standard minimum-norm penalty $\|\mathbf{m}\|_2^2$ places all anomalous density or susceptibility right at the surface because a tiny shallow mass matches the data with the smallest norm. To counteract geometric decay, Li–Oldenburg depth weighting introduces a diagonal weighting matrix</li>
+</ul>
+<p>$$W_z=\operatorname{diag}\!\left((z_j+z_0)^{-\beta/2}\right)$$ inside the model penalty $\|W_z(\mathbf{m}-\mathbf{m}_0)\|_2^2$, equalizing the expected sensitivity across depth so anomalies are recovered at their true depths.</p>
+<h2 id="probabilistic-and-bayesian-formulation">Probabilistic and Bayesian Formulation</h2>
+<p>Deterministic regularization chooses a single model by minimizing a penalized objective, but it treats the regularization term as an ad hoc mathematical device. The probabilistic framework (Tarantola&#039;s formulation, building on <a href="../math/mathematical-statistics.html#bayesian-inference">Bayesian Inference</a>) interprets every quantity—data, model, and forward theory—as a state of information represented by a probability density function.</p>
+<h3 id="conjunction-of-information-and-modeling-errors">Conjunction of Information and Modeling Errors</h3>
+<p>Let $\rho_M(\mathbf{m})$ be the prior probability density over model space, representing independent geological or physical knowledge before collecting the dataset $\mathbf{d}_{\mathrm{obs}}$. Data uncertainties come from two distinct sources:</p>
+<ul>
+<li>Observational noise with covariance $\mathbf{C}_d$ (instrument noise, picking errors, ambient microseisms).</li>
+<li><span class="obsidian-red">Modeling error</span> (theoretical error) with covariance $\mathbf{C}_T$, capturing inaccuracies in the forward operator $\mathbf{g}$ (discretization errors, 2D approximation of 3D structure, neglected anisotropy or attenuation).</li>
+</ul>
+<p>For independent additive Gaussian observational and modeling errors, the two covariances combine into a single effective data covariance $\mathbf{C}_D=\mathbf{C}_d+\mathbf{C}_T$, giving the posterior density</p>
+<p>$$\sigma_M(\mathbf{m})\propto\rho_M(\mathbf{m})\,\exp\!\left[-\frac{1}{2}\big(\mathbf{g}(\mathbf{m})-\mathbf{d}_{\mathrm{obs}}\big)^\top\mathbf{C}_D^{-1}\big(\mathbf{g}(\mathbf{m})-\mathbf{d}_{\mathrm{obs}}\big)\right].$$</p>
+<p>Neglecting $\mathbf{C}_T$ when data are plentiful causes the inversion to overfit forward-modeling artifacts and underestimate posterior error bars dramatically.</p>
+<h3 id="linear-gaussian-posterior-and-modelspace-vs-dataspace-forms">Linear Gaussian Posterior and Model-Space vs. Data-Space Forms</h3>
+<p>When the forward operator is linear ($\mathbf{g}(\mathbf{m})=\mathbf{G}\mathbf{m}$) and both the prior $\mathbf{m}\sim\mathcal{N}(\mathbf{m}_{\mathrm{prior}},\mathbf{C}_M)$ and errors $\mathbf{e}\sim\mathcal{N}(\mathbf{0},\mathbf{C}_D)$ are Gaussian (<a href="../math/probability-theory.html#multivariate-normal-distribution">Multivariate Normal Distribution</a>), the posterior is exactly Gaussian, $\mathbf{m}\mid\mathbf{d}_{\mathrm{obs}}\sim\mathcal{N}(\hat{\mathbf{m}},\tilde{\mathbf{C}}_M)$, and its maximum a posteriori (<span class="obsidian-red">MAP</span>) estimate minimizes the quadratic objective</p>
+<p>$$S(\mathbf{m})=\frac{1}{2}(\mathbf{G}\mathbf{m}-\mathbf{d}_{\mathrm{obs}})^\top\mathbf{C}_D^{-1}(\mathbf{G}\mathbf{m}-\mathbf{d}_{\mathrm{obs}})+\frac{1}{2}(\mathbf{m}-\mathbf{m}_{\mathrm{prior}})^\top\mathbf{C}_M^{-1}(\mathbf{m}-\mathbf{m}_{\mathrm{prior}}).$$</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Dual Forms of the Linear Gaussian Posterior</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For symmetric positive definite $\mathbf{C}_D\in\mathbb{R}^{N\times N}$ and $\mathbf{C}_M\in\mathbb{R}^{M\times M}$, the posterior mean $\hat{\mathbf{m}}$ and posterior covariance $\tilde{\mathbf{C}}_M$ admit two algebraically identical expressions:</p>
+<ol>
+<li>Model-space form (requiring an $M\times M$ inversion):</li>
+</ol>
+<p>$$\boxed{\hat{\mathbf{m}}=\mathbf{m}_{\mathrm{prior}}+\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)^{-1}\mathbf{G}^\top\mathbf{C}_D^{-1}(\mathbf{d}_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}),}$$ $$\boxed{\tilde{\mathbf{C}}_M=\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)^{-1}.}$$</p>
+<ol>
+<li>Data-space form (requiring an $N\times N$ inversion):</li>
+</ol>
+<p>$$\boxed{\hat{\mathbf{m}}=\mathbf{m}_{\mathrm{prior}}+\mathbf{C}_M\mathbf{G}^\top\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big)^{-1}(\mathbf{d}_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}),}$$ $$\boxed{\tilde{\mathbf{C}}_M=\mathbf{C}_M-\mathbf{C}_M\mathbf{G}^\top\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big)^{-1}\mathbf{G}\mathbf{C}_M.}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Setting $\nabla_{\mathbf{m}}S(\mathbf{m})=\mathbf{0}$ yields $$\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)(\mathbf{m}-\mathbf{m}_{\mathrm{prior}})=\mathbf{G}^\top\mathbf{C}_D^{-1}(\mathbf{d}_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}).$$ Because $\mathbf{C}_M^{-1}$ is positive definite and $\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}$ is positive semidefinite, the Hessian $\mathbf{H}=\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}$ is invertible; completing the square in $S(\mathbf{m})=\frac{1}{2}(\mathbf{m}-\hat{\mathbf{m}})^\top\mathbf{H}(\mathbf{m}-\hat{\mathbf{m}})+\text{const}$ immediately identifies $\tilde{\mathbf{C}}_M=\mathbf{H}^{-1}$, establishing the model-space form.</p>
+<p>To obtain the data-space form, verify the push-through identity: $$\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)\mathbf{C}_M\mathbf{G}^\top=\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{G}^\top=\mathbf{G}^\top\mathbf{C}_D^{-1}\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big).$$ Left-multiplying by $\mathbf{H}^{-1}$ and right-multiplying by $(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D)^{-1}$ gives $$\mathbf{C}_M\mathbf{G}^\top\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big)^{-1}=\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)^{-1}\mathbf{G}^\top\mathbf{C}_D^{-1},$$ which proves equivalence of the two expressions for $\hat{\mathbf{m}}$. Finally, multiplying $\tilde{\mathbf{C}}_M^{\text{data}}=\mathbf{C}_M-\mathbf{C}_M\mathbf{G}^\top(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D)^{-1}\mathbf{G}\mathbf{C}_M$ on the left by $\mathbf{H}=\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}$ and applying the same identity yields $\mathbf{I}$, proving $\tilde{\mathbf{C}}_M^{\text{data}}=\mathbf{H}^{-1}$ (the Sherman–Morrison–Woodbury identity).</p></div></div>
+<p>This duality is crucial computationally: overdetermined inversions ($M\ll N$, e.g. moment-tensor or few-parameter fault inversion) solve the $M\times M$ model-space system, whereas finely discretized 2D/3D spatial inversions ($N\ll M$) solve the $N\times N$ data-space system (which is also the finite-dimensional counterpart of the Gram matrix in <a href="#continuous-models-and-the-backus-gilbert-method">Continuous Models and the Backus–Gilbert Method</a>).</p>
+<h3 id="resolution-data-importance-and-spatial-prior-covariances">Resolution, Data Importance, and Spatial Prior Covariances</h3>
+<p>Writing the Bayesian generalized inverse as $\mathbf{G}^{-g}=\tilde{\mathbf{C}}_M\mathbf{G}^\top\mathbf{C}_D^{-1}$, two complementary appraisal operators govern how information flows between data and model (extending <a href="#resolution-and-covariance">Resolution and Covariance</a>):</p>
+<ul>
+<li>Model resolution matrix:</li>
+</ul>
+<p>$$\boxed{\mathbf{R}=\mathbf{G}^{-g}\mathbf{G}=\tilde{\mathbf{C}}_M\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}=\mathbf{I}-\tilde{\mathbf{C}}_M\mathbf{C}_M^{-1}.}$$ Where data strongly constrain a parameter, posterior variance shrinks ($\tilde{\mathbf{C}}_M\ll\mathbf{C}_M$) and $R_{jj}\to 1$; where data provide no sensitivity, $\tilde{\mathbf{C}}_M\to\mathbf{C}_M$ and $R_{jj}\to 0$. Notice that $\tilde{\mathbf{C}}_M$ measures total posterior uncertainty including the prior—unlike the frequentist propagated-noise covariance $\mathbf{G}^{-g}\mathbf{C}_D(\mathbf{G}^{-g})^\top$, which collapses toward zero in unconstrained regions.</p>
+<ul>
+<li><span class="obsidian-red">Data resolution matrix</span>:</li>
+</ul>
+<p>$$\boxed{\mathbf{N}=\mathbf{G}\mathbf{G}^{-g}=\mathbf{G}\tilde{\mathbf{C}}_M\mathbf{G}^\top\mathbf{C}_D^{-1}.}$$ Because predicted data satisfy $\hat{\mathbf{d}}=\mathbf{G}\hat{\mathbf{m}}=\mathbf{N}\mathbf{d}_{\mathrm{obs}}+(\mathbf{I}-\mathbf{N})\mathbf{G}\mathbf{m}_{\mathrm{prior}}$, the diagonal entry $N_{ii}\in[0,1]$ is the <span class="obsidian-red">data importance</span> of observation $i$. A value $N_{ii}\approx 1$ means datum $i$ is fitted almost exclusively by dedicated degrees of freedom (e.g. an isolated seismic station controlling its own block); an outlier at a high-importance datum severely biases the model. Meanwhile, $\operatorname{Tr}\mathbf{R}=\operatorname{Tr}\mathbf{N}$ equals the effective number of independent parameters resolved by the dataset.</p>
+<p>In spatial inversions, the prior covariance $\mathbf{C}_M$ is commonly specified directly through a stationary spatial correlation function of distance $r_{ij}=\|\mathbf{x}_i-\mathbf{x}_j\|_2$ with correlation length $L_c$ (analogous to spatial variograms in <a href="../math/mathematical-statistics.html#variogram-and-covariance-functions">Variogram and Covariance Functions</a>):</p>
+<ul>
+<li>Exponential covariance: $(C_M)_{ij}=\sigma_m^2\exp(-r_{ij}/L_c)$ (allows rough, continuous variations; its inverse in 1D is a sparse tridiagonal first-difference operator).</li>
+<li>Gaussian covariance: $(C_M)_{ij}=\sigma_m^2\exp(-r_{ij}^2/2L_c^2)$ (enforces infinitely differentiable models, suppressing sharp interfaces).</li>
+<li>Matérn family: interpolates continuously between exponential and Gaussian smoothness via a shape parameter $\nu$.</li>
+</ul>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Consider a two-layer 1D vertical travel-time inversion where a single surface-to-borehole ray traverses two equal layers of thickness $h=1\text{ km}$, giving one datum $d_{\mathrm{obs}}=0.50\text{ s}$ with $\mathbf{G}=(1,\ 1)$, noise variance $C_D=\sigma_d^2=0.01\text{ s}^2$, prior slowness $\mathbf{m}_{\mathrm{prior}}=(0.20,\ 0.20)^\top\text{ s km}^{-1}$, and correlated prior covariance $$\mathbf{C}_M=\sigma_m^2\begin{pmatrix}1 &amp; \rho \\ \rho &amp; 1\end{pmatrix},\qquad \sigma_m^2=0.04,\quad \rho=0.5.$$ Here $N=1&lt;M=2$, so the data-space form involves only a scalar denominator: $$\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+C_D=(1,1)\begin{pmatrix}0.04 &amp; 0.02 \\ 0.02 &amp; 0.04\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}+0.01=0.12+0.01=0.13.$$ With residual $d_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}=0.50-0.40=0.10\text{ s}$ and $\mathbf{C}_M\mathbf{G}^\top=(0.06,\ 0.06)^\top$, $$\hat{\mathbf{m}}=\begin{pmatrix}0.20\\0.20\end{pmatrix}+\frac{0.10}{0.13}\begin{pmatrix}0.06\\0.06\end{pmatrix}\approx\begin{pmatrix}0.246\\0.246\end{pmatrix}\text{ s km}^{-1},$$ $$\tilde{\mathbf{C}}_M=\begin{pmatrix}0.04 &amp; 0.02 \\ 0.02 &amp; 0.04\end{pmatrix}-\frac{1}{0.13}\begin{pmatrix}0.0036 &amp; 0.0036 \\ 0.0036 &amp; 0.0036\end{pmatrix}\approx\begin{pmatrix}0.0123 &amp; -0.0077 \\ -0.0077 &amp; 0.0123\end{pmatrix}.$$ Notice the negative off-diagonal posterior covariance $-0.0077$: the single sum datum tightly constrains $m_1+m_2$ (posterior variance of the sum drops from $0.12$ to $0.0092$), while leaving the difference $m_1-m_2$ completely unconstrained by the data (posterior variance of $m_1-m_2$ remains equal to its prior value $0.04$). The resolution matrix is $\mathbf{R}=\mathbf{I}-\tilde{\mathbf{C}}_M\mathbf{C}_M^{-1}=\frac{6}{13}\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$, with $\operatorname{Tr}\mathbf{R}=\frac{12}{13}\approx 0.923&lt;1$.</p></div></div>
+<h2 id="robust-sparse-and-edgepreserving-inversion">Robust, Sparse, and Edge-Preserving Inversion</h2>
+<p>Gaussian $L_2$ assumptions break down in two routine geophysical settings: datasets containing gross outliers (cycle-skipped travel times, mis-picked phases, cultural EM noise) and Earth structures containing sharp discontinuities (fault offsets, Moho, salt bodies, mineralized dikes) that $L_2$ smoothing smears across cells.</p>
+<h3 id="lp-norms-huber-mestimators-and-total-variation">$L_p$ Norms, Huber M-Estimators, and Total Variation</h3>
+<p>Using general norms separates robustness in data space from geological character in model space (cf. <a href="../math/numerical_analysis.html#robust-fitting">Robust Fitting</a> and <a href="../math/mathematical-statistics.html#heavytailed-likelihoods">Heavy-Tailed Likelihoods</a>):</p>
+<ul>
+<li>$L_1$ data misfit ($\|\mathbf{W}_d(\mathbf{G}\mathbf{m}-\mathbf{d})\|_1$): corresponds to a Laplace (double-exponential) noise distribution. Its influence function is bounded, preventing isolated bad picks from dragging the model; for a constant model it recovers the sample median rather than the mean.</li>
+<li><span class="obsidian-red">Huber loss</span>: combines quadratic sensitivity for small residuals with linear robustness for outliers beyond threshold $\delta$:</li>
+</ul>
+<p>$$\rho_\delta(r)=\begin{cases}\frac{1}{2}r^2, &amp; |r|\le\delta,\\ \delta\big(|r|-\frac{1}{2}\delta\big), &amp; |r|&gt;\delta.\end{cases}$$ It remains strictly convex and continuously differentiable at $r=0$, avoiding the non-smooth kink of pure $L_1$.</p>
+<ul>
+<li>$L_1$ model sparsity and <span class="obsidian-red">total variation (TV)</span>: penalizing $\|\mathbf{m}\|_1$ (sparse inversion / LASSO) favors compact localized anomalies (e.g. sparse seismic reflectivity spikes or compact fault slip patches). Penalizing the $L_1$ norm of the spatial gradient,</li>
+</ul>
+<p>$$\mathrm{TV}(m)=\int_\Omega \|\nabla m(\mathbf{x})\|_2\,\mathrm{d}\mathbf{x}\approx\sum_k\|(\mathbf{L}\mathbf{m})_k\|_2,$$ favors piecewise-constant (&quot;blocky&quot;) models separated by sharp geological contacts instead of smooth gradients.</p>
+<h3 id="iteratively-reweighted-least-squares-irls">Iteratively Reweighted Least Squares (IRLS)</h3>
+<p>Because non-quadratic objectives $\Phi(\mathbf{m})=\|\mathbf{W}_d(\mathbf{G}\mathbf{m}-\mathbf{d})\|_p^p+\lambda^2\|\mathbf{L}\mathbf{m}\|_q^q$ ($1\le p,q\le 2$) have no closed-form linear solution, they are solved efficiently by <span class="obsidian-red">Iteratively Reweighted Least Squares (IRLS)</span>. Setting $\nabla_{\mathbf{m}}\Phi=\mathbf{0}$ yields a nonlinear normal equation whose form mirrors weighted $L_2$ least squares:</p>
+<p>$$\big(\mathbf{G}^\top\mathbf{W}_d^\top\mathbf{R}_d(\mathbf{m})\mathbf{W}_d\mathbf{G}+\lambda^2\mathbf{L}^\top\mathbf{R}_m(\mathbf{m})\mathbf{L}\big)\mathbf{m}=\mathbf{G}^\top\mathbf{W}_d^\top\mathbf{R}_d(\mathbf{m})\mathbf{W}_d\mathbf{d},$$</p>
+<p>where the diagonal reweighting matrices depend on the current residual $\mathbf{r}^{(k)}=\mathbf{W}_d(\mathbf{G}\mathbf{m}^{(k)}-\mathbf{d})$ and roughness $\mathbf{s}^{(k)}=\mathbf{L}\mathbf{m}^{(k)}$:</p>
+<p>$$\boxed{\big(\mathbf{R}_d^{(k)}\big)_{ii}=p\cdot\max\!\big(|r_i^{(k)}|,\varepsilon_d\big)^{p-2},\qquad \big(\mathbf{R}_m^{(k)}\big)_{jj}=q\cdot\max\!\big(|s_j^{(k)}|,\varepsilon_m\big)^{q-2}.}$$</p>
+<p>The small floor constants $\varepsilon_d,\varepsilon_m&gt;0$ prevent division by zero when $p&lt;2$ or $q&lt;2$ (for Huber data weighting, $(R_d)_{ii}=1$ for $|r_i|\le\delta$ and $\delta/|r_i|$ for $|r_i|&gt;\delta$). Starting from the standard $L_2$ solution $\mathbf{m}^{(0)}$, each iteration updates the diagonal weights and solves one linear weighted least-squares system until $\|\mathbf{m}^{(k+1)}-\mathbf{m}^{(k)}\|/\|\mathbf{m}^{(k)}\|$ falls below tolerance. For $p,q\ge 1$ the objective is convex (<a href="../math/numerical_analysis.html#convex-optimization">Convex Optimization</a>) and IRLS converges reliably to the global minimum; for $0&lt;q&lt;1$ (quasi-norm sparse focusing) the problem becomes non-convex and depends on the starting model.</p>
+<h3 id="regularization-parameter-selection-gcv-and-lcurve-curvature">Regularization Parameter Selection: GCV and L-Curve Curvature</h3>
+<p>When the true noise variance $\sigma_d^2$ is unknown, the discrepancy principle of <a href="#roughness-penalty-and-the-smoothest-model">Roughness Penalty and the Smoothest Model</a> cannot be applied directly. Two quantitative data-driven selectors supplement it:</p>
+<ul>
+<li><span class="obsidian-red">Generalized Cross-Validation (GCV)</span> (a rotation-invariant approximation to leave-one-out <a href="../math/mathematical-statistics.html#crossvalidation">Cross-Validation</a>): chooses $\lambda$ minimizing</li>
+</ul>
+<p>$$\boxed{\mathrm{GCV}(\lambda)=\frac{\frac{1}{N}\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2^2}{\left[1-\frac{1}{N}\operatorname{Tr}\mathbf{N}(\lambda)\right]^2},}$$ where $\mathbf{N}(\lambda)=\mathbf{G}\mathbf{G}^{-g}(\lambda)$ is the data resolution matrix and $N-\operatorname{Tr}\mathbf{N}(\lambda)$ is the effective residual degrees of freedom. For large matrices, $\operatorname{Tr}\mathbf{N}(\lambda)$ is estimated cheaply via Hutchinson&#039;s stochastic trace estimator $\mathbb{E}[\mathbf{v}^\top\mathbf{N}\mathbf{v}]$ using random Rademacher vectors $\mathbf{v}\in\{\pm 1\}^N$.</p>
+<ul>
+<li>L-curve maximum curvature: setting $\xi(\lambda)=\ln\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2^2$ and $\eta(\lambda)=\ln\|\mathbf{L}\mathbf{m}_\lambda\|_2^2$, the corner separating under-regularized (noise-dominated) and over-regularized (bias-dominated) regimes maximizes signed curvature</li>
+</ul>
+<p>$$\kappa(\lambda)=2\,\frac{\xi&#039;\eta&#039;&#039;-\xi&#039;&#039;\eta&#039;}{\big((\xi&#039;)^2+(\eta&#039;)^2\big)^{3/2}}.$$ GCV performs well under uncorrelated white noise but tends to under-regularize when noise is spatially correlated; the L-curve can fail to exhibit a sharp corner when the underlying model is very smooth.</p>
+<h2 id="largescale-iterative-and-adjointstate-inversion">Large-Scale Iterative and Adjoint-State Inversion</h2>
+<p>Modern 3D seismic tomography, 3D magnetotellurics, and full waveform inversion routinely involve $M\sim 10^6\text{–}10^9$ model parameters. Storing the dense $N\times M$ Jacobian $\mathbf{J}$ or factoring an $M\times M$ Hessian is impossible; inversion must rely on matrix-free iterative solvers and adjoint gradient computation.</p>
+<h3 id="matrixfree-krylov-solvers-lsqr-and-lbfgs">Matrix-Free Krylov Solvers: LSQR and L-BFGS</h3>
+<p>For large sparse linear systems (such as 3D ray-based travel-time tomography where each ray touches only a tiny fraction of grid cells), forming $\mathbf{G}^\top\mathbf{G}$ destroys sparsity and squares the <a href="../math/numerical_analysis.html#conditioning-and-backward-stability">condition number</a> ($\kappa(\mathbf{G}^\top\mathbf{G})=\kappa(\mathbf{G})^2$). Instead, the <span class="obsidian-red">LSQR</span> algorithm (Paige and Saunders) applies Lanczos bidiagonalization directly to $\mathbf{G}$ and $\mathbf{G}^\top$, requiring only matrix–vector products $\mathbf{G}\mathbf{v}$ and $\mathbf{G}^\top\mathbf{u}$ per iteration. LSQR is algebraically equivalent to the conjugate gradient method (<a href="../math/numerical_analysis.html#conjugate-gradient-method">Conjugate Direction Method</a>) on the normal equations but retains superior numerical stability; stopping LSQR early at iteration $k$ acts itself as an implicit spectral regularization (semi-convergence).</p>
+<p>For large smooth nonlinear problems where evaluating the exact Hessian $\mathbf{H}$ is prohibitive, <span class="obsidian-red">L-BFGS</span> (Limited-Memory Broyden–Fletcher–Goldfarb–Shanno) builds a low-rank approximation to $\mathbf{H}^{-1}$ solely from the $m$ most recent model steps $\mathbf{s}_k=\mathbf{m}_{k+1}-\mathbf{m}_k$ and gradient differences $\mathbf{y}_k=\nabla\chi_{k+1}-\nabla\chi_k$ (typically $m=5\text{–}20$), achieving superlinear convergence with $O(mM)$ storage and $O(mM)$ work per iteration.</p>
+<h3 id="the-adjointstate-method">The Adjoint-State Method</h3>
+<p>Computing the gradient $\nabla_{\mathbf{m}}\chi$ of a PDE-constrained misfit by finite differences requires $M+1$ forward PDE simulations—completely infeasible when $M=10^7$. The <span class="obsidian-red">adjoint-state method</span> computes the exact gradient for all $M$ parameters simultaneously at the cost of just two PDE solves per source.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Adjoint-State Gradient Formula</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let the forward state field $\mathbf{u}(\mathbf{m})$ satisfy the PDE (or discretized system) $\mathcal{F}(\mathbf{u},\mathbf{m})=\mathbf{0}$, and let $\chi(\mathbf{m})=\Phi(\mathbf{u}(\mathbf{m}),\mathbf{m})$ be a differentiable misfit functional. Define the adjoint state $\mathbf{u}^\dagger$ as the solution of the linear adjoint equation $$\boxed{\left(\frac{\partial\mathcal{F}}{\partial\mathbf{u}}\right)^\dagger\mathbf{u}^\dagger=-\left(\frac{\partial\Phi}{\partial\mathbf{u}}\right)^\top,}$$ where $(\cdot)^\dagger$ denotes the adjoint operator with respect to the state inner product $\langle\cdot,\cdot\rangle$. Then the total gradient of $\chi$ with respect to $\mathbf{m}$ is $$\boxed{\nabla_{\mathbf{m}}\chi=\frac{\partial\Phi}{\partial\mathbf{m}}+\left(\frac{\partial\mathcal{F}}{\partial\mathbf{m}}\right)^\dagger\mathbf{u}^\dagger.}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Form the augmented Lagrangian (<a href="../math/numerical_analysis.html#lagrange-multiplier-method">Lagrange Multiplier Method</a>) with arbitrary multiplier field $\mathbf{u}^\dagger$: $$\mathcal{L}(\mathbf{u},\mathbf{m},\mathbf{u}^\dagger)=\Phi(\mathbf{u},\mathbf{m})+\big\langle\mathbf{u}^\dagger,\,\mathcal{F}(\mathbf{u},\mathbf{m})\big\rangle.$$ Whenever $\mathbf{u}=\mathbf{u}(\mathbf{m})$ satisfies the forward constraint $\mathcal{F}(\mathbf{u},\mathbf{m})=\mathbf{0}$, we have $\chi(\mathbf{m})=\mathcal{L}(\mathbf{u}(\mathbf{m}),\mathbf{m},\mathbf{u}^\dagger)$ identically for any $\mathbf{u}^\dagger$. Taking the first variation with respect to a model perturbation $\delta\mathbf{m}$ (inducing state perturbation $\delta\mathbf{u}$) gives $$\delta\chi=\left\langle\frac{\partial\Phi}{\partial\mathbf{m}}+\left(\frac{\partial\mathcal{F}}{\partial\mathbf{m}}\right)^\dagger\mathbf{u}^\dagger,\,\delta\mathbf{m}\right\rangle+\left\langle\frac{\partial\Phi}{\partial\mathbf{u}}+\left(\frac{\partial\mathcal{F}}{\partial\mathbf{u}}\right)^\dagger\mathbf{u}^\dagger,\,\delta\mathbf{u}\right\rangle.$$ Choosing $\mathbf{u}^\dagger$ to satisfy the adjoint equation makes the coefficient of the expensive implicit derivative $\delta\mathbf{u}$ vanish identically, leaving the stated explicit expression for $\nabla_{\mathbf{m}}\chi$.</p></div></div>
+<h3 id="full-waveform-inversion-and-fr-chet-sensitivity-kernels">Full Waveform Inversion and Fréchet Sensitivity Kernels</h3>
+<p><span class="obsidian-red">Full Waveform Inversion (FWI)</span> applies the adjoint-state method directly to the seismic wave equation to recover sub-wavelength velocity structure from full seismograms rather than travel-time picks alone. Consider the scalar acoustic wave equation for pressure $u(\mathbf{x},t)$ in a medium with wave speed $c(\mathbf{x})$ and source $f(\mathbf{x},t)$,</p>
+<p>$$\mathcal{F}(u,c)=\frac{1}{c(\mathbf{x})^2}\frac{\partial^2 u}{\partial t^2}-\nabla^2 u-f(\mathbf{x},t)=0,$$</p>
+<p>with homogeneous initial conditions $u(\mathbf{x},0)=\partial_t u(\mathbf{x},0)=0$, and least-squares waveform misfit over $N_r$ receivers at $\mathbf{x}_r$:</p>
+<p>$$\chi(c)=\frac{1}{2}\sum_{r=1}^{N_r}\int_0^T\big[u(\mathbf{x}_r,t)-d_r(t)\big]^2\,\mathrm{d}t.$$</p>
+<p>Integrating the Lagrangian $\mathcal{L}=\chi+\int_0^T\int_\Omega u^\dagger\mathcal{F}\,\mathrm{d}\mathbf{x}\,\mathrm{d}t$ by parts twice in time and space (imposing terminal conditions $u^\dagger(\mathbf{x},T)=\partial_t u^\dagger(\mathbf{x},T)=0$ so boundary terms vanish) shows that the wave operator is self-adjoint, so $u^\dagger$ solves the exact same wave equation driven backward in time from $t=T$ to $t=0$ by the data residuals acting as adjoint sources at the receivers:</p>
+<p>$$\frac{1}{c(\mathbf{x})^2}\frac{\partial^2 u^\dagger}{\partial t^2}-\nabla^2 u^\dagger=-\sum_{r=1}^{N_r}\big[u(\mathbf{x}_r,t)-d_r(t)\big]\,\delta(\mathbf{x}-\mathbf{x}_r).$$</p>
+<p>Varying $c(\mathbf{x})$ inside $\mathcal{L}$ yields $\delta\chi=\int_\Omega K_c(\mathbf{x})\,\dfrac{\delta c(\mathbf{x})}{c(\mathbf{x})}\,\mathrm{d}\mathbf{x}$, where the <span class="obsidian-red">Fréchet sensitivity kernel</span> (or waveform gradient) is the zero-lag temporal cross-correlation of the forward and adjoint wavefields:</p>
+<p>$$\boxed{K_c(\mathbf{x})=-\frac{2}{c(\mathbf{x})^2}\int_0^T u^\dagger(\mathbf{x},t)\,\frac{\partial^2 u(\mathbf{x},t)}{\partial t^2}\,\mathrm{d}t=\frac{2}{c(\mathbf{x})^2}\int_0^T\frac{\partial u^\dagger(\mathbf{x},t)}{\partial t}\,\frac{\partial u(\mathbf{x},t)}{\partial t}\,\mathrm{d}t.}$$</p>
+<p>For finite-frequency travel-time misfits, this kernel exhibits the classic &quot;banana–doughnut&quot; geometry: sensitivity spreads across the first Fresnel zone around the geometrical ray path and actually vanishes along the central ray itself for a single-frequency cross-correlation travel-time measurement in 3D (unlike infinite-frequency ray tomography in <a href="seismology.html#seismic-tomography-and-resolution">Seismic Tomography and Resolution</a>).</p>
+<p>The primary obstacle in FWI is <span class="obsidian-red">cycle skipping</span>: because waveforms oscillate with dominant period $T_0$, the $L_2$ waveform misfit becomes strongly multi-modal whenever the predicted arrival differs from the observed arrival by more than half a cycle,</p>
+<p>$$|\Delta t|&gt;\frac{T_0}{2},$$</p>
+<p>trapping gradient descent in a false local minimum that aligns the wrong oscillation peak. Standard remedies include:</p>
+<ul>
+<li>Multiscale frequency continuation: invert lowest available frequencies first (largest $T_0$, widest basin of attraction) to build the long-wavelength background velocity model, then progressively introduce higher frequencies.</li>
+<li>Non-oscillatory misfit functionals: invert waveform envelopes, instantaneous phase, cross-correlation travel times, or quadratic Wasserstein optimal-transport distances (which are convex with respect to time shifts) before switching to full $L_2$ waveform matching.</li>
+<li>Reflection/migration-velocity bootstrapping: combine transmission (diving-wave) tomography for macro-velocity updates with reflection FWI for deep interfaces.</li>
+</ul>
+<h2 id="global-optimization-sampling-and-joint-inversion">Global Optimization, Sampling, and Joint Inversion</h2>
+<p>When the misfit landscape has many local minima (e.g. 1D layered-Earth surface-wave dispersion, receiver functions, magnetotelluric sounding, or finite-fault rupture inversion) or when rigorous non-Gaussian uncertainty estimates are required, local gradient methods alone are insufficient.</p>
+<h3 id="global-optimization-and-bayesian-sampling">Global Optimization and Bayesian Sampling</h3>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Method</th><th>Core Mechanism</th><th>Gradient Needed</th><th>Output</th><th>Typical Geophysical Use</th></tr></thead><tbody><tr><td>Simulated annealing (SA)</td><td>Stochastic uphill moves accepted with probability $e^{-\Delta S/T}$ as $T\to 0$</td><td>No</td><td>Global optimum</td><td>Residual statics, 1D seismic / EM sounding</td></tr><tr><td>Genetic algorithm (GA)</td><td>Population selection, crossover, and mutation</td><td>No</td><td>Global optimum ensemble</td><td>Fault geometry, waveform focal mechanisms</td></tr><tr><td>Neighborhood algorithm (NA)</td><td>Voronoi-cell tessellation resampling best-fitting cells</td><td>No</td><td>Search ensemble + resampling</td><td>Receiver functions, surface-wave dispersion</td></tr><tr><td>Metropolis–Hastings MCMC</td><td>Random-walk Markov chain targeting posterior $\sigma_M(\mathbf{m})$</td><td>No</td><td>Full posterior samples</td><td>Low-to-moderate $M$ ($M\lesssim 50$) uncertainty</td></tr><tr><td>Hamiltonian Monte Carlo (HMC)</td><td>Simulates Hamiltonian dynamics using $\nabla\ln\sigma_M$ as force</td><td>Yes (adjoint)</td><td>High-dim posterior samples</td><td>2D/3D FWI and tomography uncertainty ($M\gg 10^3$)</td></tr><tr><td>Trans-dimensional (rj-MCMC)</td><td>Birth/death moves change model dimension $k$ dynamically</td><td>No</td><td>Posterior over models and $k$</td><td>1D layered crust/mantle, Voronoi-cell 2D tomography</td></tr></tbody></table></div>
+<p>Key distinctions in practice:</p>
+<ul>
+<li>Optimization vs. sampling: global optimizers (SA, GA, NA search stage) find low-misfit regions efficiently but do not sample according to the posterior density; turning an ensemble into quantitative uncertainties requires importance resampling or dedicated Markov Chain Monte Carlo (<a href="../math/mathematical-statistics.html#metropolis-hastings-algorithm">Metropolis–Hastings Algorithm</a> and <a href="../math/mathematical-statistics.html#convergence-diagnostics">Convergence Diagnostics</a>).</li>
+<li>Curse of dimensionality and HMC: random-walk MCMC mixes poorly in high dimensions because most random steps leave the narrow typical set of the posterior. <span class="obsidian-red">Hamiltonian Monte Carlo (HMC)</span> introduces auxiliary momentum $\mathbf{p}\sim\mathcal{N}(\mathbf{0},\mathbf{M})$ and integrates Hamilton&#039;s equations (<a href="../physics/mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations">The Hamiltonian and Hamilton&#039;s Canonical Equations</a>) for potential $U(\mathbf{m})=-\ln\sigma_M(\mathbf{m})$ with a symplectic leapfrog integrator using adjoint gradients, proposing distant, weakly correlated states with high acceptance probability.</li>
+<li><span class="obsidian-red">Trans-dimensional inversion</span> (reversible-jump MCMC): instead of fixing the number of geological layers or Voronoi nodes $k$ and tuning an explicit damping weight $\lambda$, $k$ itself is treated as an unknown parameter with birth, death, and move proposals. Because adding an unjustified layer spreads prior probability over an extra dimension, the Bayesian evidence automatically penalizes unnecessary complexity (natural parsimony) and produces an ensemble-averaged posterior model that preserves sharp discontinuities where required by the data while remaining smooth where unconstrained.</li>
+</ul>
+<h3 id="multiphysics-joint-inversion">Multi-Physics Joint Inversion</h3>
+<p>Because different geophysical fields respond to different physical properties with distinct resolution kernels (e.g. seismic waves resolve interfaces sharply; gravity constrains bulk density; MT constrains conductive fluids and melt), combining datasets in a <span class="obsidian-red">joint inversion</span> narrows the null space of each individual method:</p>
+<p>$$\Phi_{\mathrm{joint}}(\mathbf{m}_1,\mathbf{m}_2)=\Phi_{d,1}(\mathbf{m}_1)+\Phi_{d,2}(\mathbf{m}_2)+\lambda_1^2\Phi_{m,1}(\mathbf{m}_1)+\lambda_2^2\Phi_{m,2}(\mathbf{m}_2)+\gamma^2\Phi_{\mathrm{couple}}(\mathbf{m}_1,\mathbf{m}_2).$$</p>
+<p>Two coupling philosophies are used:</p>
+<ul>
+<li>Petrophysical coupling: enforces an empirical or rock-physics link $m_2\approx f(m_1)$—such as Gardner&#039;s density–velocity relation $\rho\propto v_P^{0.25}$, Birch&#039;s law, Archie&#039;s law (<a href="geomagnetism_and_geoelectricity.html#archie-s-law">Archie&#039;s Law</a>), or crack-fluid $v_P/v_S$ models (<a href="seismology.html#vp-vs-ratio-and-fluids">Vp/Vs Ratio and Fluids</a>)—by penalizing $\|m_2-f(m_1)\|_2^2$. This gives strong quantitative constraints where the rock-physics relation holds, but biases both models if lithology changes invalidate $f$.</li>
+<li><span class="obsidian-red">Cross-gradient coupling</span> (Gallardo and Meju): requires only that two physical properties share structural boundaries—their spatial gradients must be parallel or antiparallel, or at least one must be flat—without assuming any fixed algebraic relationship between their values:</li>
+</ul>
+<p>$$\boxed{\Phi_{\mathrm{cg}}(\mathbf{m}_1,\mathbf{m}_2)=\int_\Omega\|\nabla m_1(\mathbf{x})\times\nabla m_2(\mathbf{x})\|_2^2\,\mathrm{d}\mathbf{x}.}$$ Cross-gradient coupling vanishes identically wherever $\nabla m_1\parallel\nabla m_2$ or either field is locally homogeneous, allowing e.g. a hydrothermal brine zone to show high conductivity and low $v_S$ along a shared fault boundary while still letting purely compositional anomalies vary independently.</p>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"inverse-problems","level":1,"text":"Inverse Problems"},{"id":"singular-value-analysis","level":2,"text":"Singular Value Analysis"},{"id":"regularization","level":2,"text":"Regularization"},{"id":"roughness-penalty-and-the-smoothest-model","level":2,"text":"Roughness Penalty and the Smoothest Model"},{"id":"resolution-and-covariance","level":2,"text":"Resolution and Covariance"},{"id":"continuous-models-and-the-backus-gilbert-method","level":2,"text":"Continuous Models and the Backus–Gilbert Method"},{"id":"nonlinear-inversion","level":2,"text":"Nonlinear Inversion"},{"id":"resolution-tests","level":2,"text":"Resolution Tests"},{"id":"geophysical-forward-operators-and-nonuniqueness","level":1,"text":"Geophysical Forward Operators and Non-Uniqueness"},{"id":"physical-null-spaces-and-exponential-depth-decay","level":2,"text":"Physical Null Spaces and Exponential Depth Decay"},{"id":"parameterization-scaling-and-depth-weighting","level":2,"text":"Parameterization, Scaling, and Depth Weighting"},{"id":"probabilistic-and-bayesian-formulation","level":1,"text":"Probabilistic and Bayesian Formulation"},{"id":"conjunction-of-information-and-modeling-errors","level":2,"text":"Conjunction of Information and Modeling Errors"},{"id":"linear-gaussian-posterior-and-modelspace-vs-dataspace-forms","level":2,"text":"Linear Gaussian Posterior and Model-Space vs. Data-Space Forms"},{"id":"resolution-data-importance-and-spatial-prior-covariances","level":2,"text":"Resolution, Data Importance, and Spatial Prior Covariances"},{"id":"robust-sparse-and-edgepreserving-inversion","level":1,"text":"Robust, Sparse, and Edge-Preserving Inversion"},{"id":"lp-norms-huber-mestimators-and-total-variation","level":2,"text":"$Lp$ Norms, Huber M-Estimators, and Total Variation"},{"id":"iteratively-reweighted-least-squares-irls","level":2,"text":"Iteratively Reweighted Least Squares (IRLS)"},{"id":"regularization-parameter-selection-gcv-and-lcurve-curvature","level":2,"text":"Regularization Parameter Selection: GCV and L-Curve Curvature"},{"id":"largescale-iterative-and-adjointstate-inversion","level":1,"text":"Large-Scale Iterative and Adjoint-State Inversion"},{"id":"matrixfree-krylov-solvers-lsqr-and-lbfgs","level":2,"text":"Matrix-Free Krylov Solvers: LSQR and L-BFGS"},{"id":"the-adjointstate-method","level":2,"text":"The Adjoint-State Method"},{"id":"full-waveform-inversion-and-fr-chet-sensitivity-kernels","level":2,"text":"Full Waveform Inversion and Fréchet Sensitivity Kernels"},{"id":"global-optimization-sampling-and-joint-inversion","level":1,"text":"Global Optimization, Sampling, and Joint Inversion"},{"id":"global-optimization-and-bayesian-sampling","level":2,"text":"Global Optimization and Bayesian Sampling"},{"id":"multiphysics-joint-inversion","level":2,"text":"Multi-Physics Joint Inversion"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- Why are geophysical inverse problems fundamentally non-unique and unstable even when measurements are dense, and what physical mechanisms generate their null spaces?
+- How do we encode geological and physical prior knowledge—smoothness, blockiness, spatial correlation, or multi-physics coupling—and quantify posterior uncertainty rather than settling for a single regularized image?
+- How can we invert three-dimensional PDE-governed Earth models (seismic wavefields, electromagnetic fields) with millions of unknowns without ever forming or inverting the Fréchet derivative matrix?
+- When does local linearization fail (e.g. cycle skipping or multi-modal posteriors), and how do global search and Bayesian sampling navigate nonlinear misfit landscapes?
+
+
+# Inverse Problems
+
+In [Fitting](../math/numerical_analysis.html#fitting) the unknowns were a few coefficients and the data determined them well. In an inverse problem the unknown is a model of the interior of a system, such as a velocity structure, a stress tensor or a subsurface state, and the data constrain it incompletely.
+
+Let $\mathbf m\in\mathbb R^M$ be the model parameters and $\mathbf d\in\mathbb R^N$ the data. The <span style="color: red;">forward problem</span> computes the data predicted by a model,
+$$\mathbf d=g(\mathbf m)+\mathbf{\epsilon},$$
+with $\mathbf{\epsilon}$ the noise; the <span style="color: red;">inverse problem</span> estimates $\mathbf m$ from $\mathbf d$. In the linear case $g(\mathbf m)=G\mathbf m$ with $G\in\mathbb R^{N\times M}$.
+
+The forward problem is usually well posed in the sense of [Well-Posed Problems](../math/equations-of-mathematical-physics.html#wellposed-problems). The inverse problem usually is not: an exact solution may not exist because of noise, it may not be unique because $G$ has a null space, and it may be unstable because small changes in the data produce large changes in the model. A problem is called overdetermined if $\operatorname{rank}G=M<N$, underdetermined if $\operatorname{rank}G=N<M$, and mixed-determined if $\operatorname{rank}G<\min(M,N)$, which is the normal situation: some combinations of parameters are constrained by many data and others by none.
+
+## Singular Value Analysis
+
+Let $G=U\Sigma V^\top=\sum_{i=1}^r\sigma_i\mathbf u_i\mathbf v_i^\top$ be the singular value decomposition of [SVD Decomposition](../math/algebra.html#svd-decomposition). The minimum-norm least-squares solution is given by the pseudoinverse:
+$$\mathbf m^\dagger=G^+\mathbf d=\sum_{i=1}^r\frac{\mathbf u_i^\top\mathbf d}{\sigma_i}\mathbf v_i.$$
+Three facts follow from this formula.
+
+- Model directions $\mathbf v_i$ with $i>r$ span the null space of $G$. They do not affect the data at all, and $\mathbf m^\dagger$ sets them to zero. Any multiple of them can be added without changing the fit.
+- Data directions $\mathbf u_i$ with $i>r$ cannot be produced by any model; this part of the data is misfit.
+- Noise is amplified by $1/\sigma_i$. With $\mathbf d=G\mathbf m_{\text{true}}+\mathbf{\epsilon}$,
+  $$\mathbf m^\dagger=\sum_{i\le r}(\mathbf v_i^\top\mathbf m_{\text{true}})\mathbf v_i+\sum_{i\le r}\frac{\mathbf u_i^\top\mathbf{\epsilon}}{\sigma_i}\mathbf v_i.$$
+  The singular values of a discretized physical problem decay gradually toward zero without a clear gap, so the terms with small $\sigma_i$ consist almost entirely of amplified noise. The amplification of relative errors is bounded by the condition number $\sigma_1/\sigma_r$ of [Condition Number](../math/numerical_analysis.html#conditioning-and-backward-stability).
+
+A solution with bounded norm exists only if the coefficients $|\mathbf u_i^\top\mathbf d|$ decay faster than the $\sigma_i$ (the discrete Picard condition). Noise violates it: the noise coefficients stay at a constant level while $\sigma_i\to0$.
+
+## Regularization
+
+<span style="color: red;">Regularization</span> replaces the unstable problem by a nearby stable one. The truncated SVD keeps only the first $p$ terms,
+$$\mathbf m_p=\sum_{i=1}^p\frac{\mathbf u_i^\top\mathbf d}{\sigma_i}\mathbf v_i,$$
+discarding the directions where noise dominates. <span style="color: red;">Tikhonov regularization</span> (damped least squares) minimizes
+$$\|G\mathbf m-\mathbf d\|_2^2+\lambda^2\|\mathbf m\|_2^2.$$
+
+>[!THEOREM]
+>For $\lambda>0$ the Tikhonov problem has the unique solution
+>$$\boxed{\mathbf m_\lambda=(G^\top G+\lambda^2I)^{-1}G^\top\mathbf d=\sum_{i=1}^rf_i\frac{\mathbf u_i^\top\mathbf d}{\sigma_i}\mathbf v_i,\qquad f_i=\frac{\sigma_i^2}{\sigma_i^2+\lambda^2}}$$
+
+>[!PROOF]
+>The objective is the ordinary least-squares problem for the stacked system $\begin{pmatrix}G\\\lambda I\end{pmatrix}\mathbf m\approx\begin{pmatrix}\mathbf d\\\mathbf 0\end{pmatrix}$, whose matrix has full column rank. Its normal equations are $(G^\top G+\lambda^2I)\mathbf m=G^\top\mathbf d$, and $G^\top G+\lambda^2I$ is positive definite. Substituting $G=U\Sigma V^\top$ gives $G^\top G+\lambda^2I=V(\Sigma^\top\Sigma+\lambda^2I)V^\top$ and $G^\top\mathbf d=\sum_i\sigma_i(\mathbf u_i^\top\mathbf d)\mathbf v_i$, hence the coefficient of $\mathbf v_i$ is $\dfrac{\sigma_i}{\sigma_i^2+\lambda^2}\mathbf u_i^\top\mathbf d$. 
+
+The filter factors satisfy $f_i\approx1$ for $\sigma_i\gg\lambda$ and $f_i\approx\sigma_i^2/\lambda^2$ for $\sigma_i\ll\lambda$: Tikhonov regularization is a smooth version of truncation at $\sigma_i\approx\lambda$. Replacing $\|\mathbf m\|$ by $\|L(\mathbf m-\mathbf m_0)\|$, with $L$ a difference operator and $\mathbf m_0$ a reference model, penalizes roughness or departure from the reference instead of size.
+
+>[!EXAMPLE]
+>Let $G=\operatorname{diag}(1,\ 0.01)$ and $\mathbf m_{\text{true}}=(1,1)^\top$, so the exact data are $(1,\ 0.01)^\top$. With an error of $0.01$ in each datum, $\mathbf d=(1.01,\ 0.02)^\top$.
+>
+>- Direct inversion gives $(1.01,\ 2)^\top$: the second parameter is wrong by $100\%$.
+>- Tikhonov with $\lambda=0.1$ has $f_1=0.990$, $f_2=0.0099$ and gives $(1.00,\ 0.02)^\top$.
+>
+>The first parameter is recovered. The second is not: it has been replaced by a value near zero, which is the prior and not information from the data. Regularization produces a stable answer, and the price is bias in the poorly constrained directions.
+
+The parameter $\lambda$ sets the trade-off between fitting the data and keeping the model small. Common ways to choose it:
+
+- Discrepancy principle: take the largest $\lambda$ for which the misfit equals the expected noise, $\|G\mathbf m_\lambda-\mathbf d\|_2^2\approx N\sigma^2$. Fitting the data more closely than their errors means fitting noise.
+- L-curve: plot $\ln\|\mathbf m_\lambda\|$ against $\ln\|G\mathbf m_\lambda-\mathbf d\|$ and take the corner.
+- Generalized cross-validation: choose $\lambda$ that best predicts each datum from the others.
+
+From the statistical side, Tikhonov regularization is the posterior mode of [Bayesian Inference](../math/mathematical-statistics.html#bayesian-inference) for independent Gaussian noise of variance $\sigma^2$ and a Gaussian prior $\mathbf m\sim N(\mathbf 0,\sigma_m^2I)$, with $\lambda=\sigma/\sigma_m$. The regularization is a prior, and should be stated and defended as one.
+
+## Roughness Penalty and the Smoothest Model
+
+When the model is a function sampled at $M$ points, the natural prior is that it varies smoothly. The <span style="color: red;">roughness</span> of the model is measured by $\|L\mathbf m\|_2$, with $L$ the first-difference matrix, or the second-difference matrix if curvature is to be penalized:
+$$L_1=\begin{pmatrix}-1&1&&\\&-1&1&\\&&\ddots&\ddots\\&&&-1\quad1\end{pmatrix}\in\mathbb R^{(M-1)\times M},\qquad L_2=\begin{pmatrix}1&-2&1&&\\&\ddots&\ddots&\ddots&\\&&1&-2&1\end{pmatrix}\in\mathbb R^{(M-2)\times M}.$$
+With data errors $\sigma_i$ and $W=\operatorname{diag}(1/\sigma_i)$ as in [Weighted Least Squares](../math/numerical_analysis.html#weighted-least-squares), the regularized problem
+$$\operatorname*{argmin}_{\mathbf m}\ \|W(G\mathbf m-\mathbf d)\|_2^2+\lambda^2\|L\mathbf m\|_2^2$$
+is the least-squares problem for the stacked system $\begin{pmatrix}WG\\\lambda L\end{pmatrix}\mathbf m\approx\begin{pmatrix}W\mathbf d\\\mathbf 0\end{pmatrix}$, with normal equations
+$$(G^\top W^2G+\lambda^2L^\top L)\,\mathbf m=G^\top W^2\mathbf d.$$
+The rows of $\lambda L_1$ are the soft constraints $m_{i+1}\approx m_i$. The penalty has a null space, the constant models for $L_1$ and the linear ones for $L_2$, which is not penalized at all; the solution is unique as long as the data constrain that part, $N(G)\cap N(L)=\{\mathbf 0\}$. As $\lambda\to\infty$ the solution tends to the best-fitting constant or straight line, where the norm penalty of [Regularization](#regularization) would drive it to zero.
+
+The misfit $\chi^2(\lambda)=\dfrac1N\|W(G\mathbf m_\lambda-\mathbf d)\|_2^2$ increases monotonically with $\lambda$. The discrepancy principle then selects a definite model: the largest $\lambda$ with
+$$\chi^2(\lambda)\le1,$$
+found by bisection on $\ln\lambda$. This is the smoothest model that fits the data to within their errors (Occam's inversion). Every feature it contains is required by the data, in the sense that no model with less roughness fits them; rougher models that fit equally well exist, so the absence of a feature from the smoothest model does not show that it is absent from the Earth.
+
+| Choice | Result |
+| --- | --- |
+| $L=I$, small $\lambda$ | Smallest model; oscillates between the data and decays to zero where they do not constrain it |
+| $L=L_1$, weak smoothing | Fits the data closely, $\chi^2<1$; contains structure produced by noise |
+| $L=L_1$, strong smoothing | Nearly constant; $\chi^2>1$, real structure is suppressed |
+| $L=L_1$, $\chi^2=1$ | Smoothest model consistent with the data |
+
+## Resolution and Covariance
+
+Every linear estimator has the form $\hat{\mathbf m}=G^{-g}\mathbf d$ for some generalized inverse $G^{-g}$; for Tikhonov, $G^{-g}=(G^\top G+\lambda^2I)^{-1}G^\top$. Substituting $\mathbf d=G\mathbf m_{\text{true}}+\mathbf{\epsilon}$,
+$$\hat{\mathbf m}=R\,\mathbf m_{\text{true}}+G^{-g}\mathbf{\epsilon},\qquad \boxed{R=G^{-g}G}$$
+$R$ is the <span style="color: red;">model resolution matrix</span>. The estimate is a blurred version of the truth plus propagated noise.
+
+- Row $i$ of $R$ is an averaging kernel: $\hat m_i$ is that weighted average of all true parameters. If $R=I$ every parameter is resolved individually; a broad row means $\hat m_i$ represents a regional average.
+- Column $j$ of $R$ is the image of a unit spike at parameter $j$, the point spread function of the inversion.
+- For the truncated SVD, $R=V_pV_p^\top$, the projection onto the retained directions. For Tikhonov, $R=V\operatorname{diag}(f_i)V^\top$, and $\operatorname{Tr}R=\sum_if_i$ is the effective number of resolved parameters.
+
+If the data errors are independent with variance $\sigma^2$, the <span style="color: red;">model covariance matrix</span> is
+$$C_m=\sigma^2G^{-g}(G^{-g})^\top,$$
+which for Tikhonov is $\sigma^2V\operatorname{diag}\big(f_i^2/\sigma_i^2\big)V^\top$.
+
+Resolution and variance trade off against each other. Decreasing $\lambda$ (or increasing $p$) brings $R$ closer to $I$ and increases $C_m$; increasing $\lambda$ gives small error bars on a heavily smoothed model. The two must be reported together. In particular, $C_m$ measures only the scatter of the estimate around $R\,\mathbf m_{\text{true}}$. It does not include the bias $(R-I)\mathbf m_{\text{true}}$, so a strongly regularized model has small formal errors precisely where it is least informed by the data.
+
+## Continuous Models and the Backus–Gilbert Method
+
+Often the model is a function and each datum is a linear functional of it,
+$$d_j=\int g_j(x)\,m(x)\,\mathrm{d}x,\qquad j=1,\dots,N,$$
+with $g_j$ the <span style="color: red;">data kernel</span>, the Green's function relating a unit source at $x$ to observation $j$. There are finitely many data and infinitely many unknowns, so the problem is always underdetermined.
+
+The direct approach samples the model at $x_1,\dots,x_M$ with spacing $\Delta x$ and replaces the integral by a sum:
+$$d_j\approx\sum_{i=1}^Mg_j(x_i)\,m_i\,\Delta x,\qquad G_{ji}=g_j(x_i)\,\Delta x.$$
+The factor $\Delta x$ belongs in $G$. Without it the recovered model scales with the number of cells, and a damping parameter tuned on one grid means something different on another. The model interval must also extend beyond the data on both sides, since sources outside the surveyed region contribute to the data near its ends.
+
+The alternative works with the functions themselves. Among all models that fit the data exactly, the one of smallest norm $\int m^2\,\mathrm{d}x$ is a combination of the kernels:
+
+>[!THEOREM]
+>If the kernels are linearly independent, the minimum-norm model satisfying the data is
+>$$\boxed{m(x)=\sum_{k=1}^N\alpha_kg_k(x),\qquad \Gamma\mathbf{\alpha}=\mathbf d,\qquad \Gamma_{jk}=\int g_j(x)\,g_k(x)\,\mathrm{d}x}$$
+
+>[!PROOF]
+>Write $m=m_\parallel+m_\perp$ with $m_\parallel\in\operatorname{span}\{g_k\}$ and $\int g_km_\perp\,\mathrm{d}x=0$ for all $k$. The data depend only on $m_\parallel$, and $\int m^2=\int m_\parallel^2+\int m_\perp^2$, so the norm is smallest for $m_\perp=0$. Substituting $m=\sum_k\alpha_kg_k$ into the data equations gives $\sum_k\Gamma_{jk}\alpha_k=d_j$, and $\Gamma$ is positive definite when the kernels are independent.
+
+$\Gamma$ is the <span style="color: red;">Gram matrix</span> of the kernels. Advantages of this formulation:
+
+- The system has size $N\times N$ whatever the resolution at which the model is afterwards evaluated, and it contains no discretization error. The discrete counterpart is $\Gamma\approx GG^\top/\Delta x$.
+- Components of the model orthogonal to all kernels cannot be determined by the data; the minimum-norm solution sets them to zero explicitly, instead of leaving them to the accident of the grid.
+- For equally spaced observations of a translation-invariant kernel, $g_j(x)=g(x-x_j)$, the entry $\Gamma_{jk}$ depends only on $j-k$. Such a matrix is called a Toeplitz matrix; it is defined by its first row and can be solved in $O(N^2)$ operations by the Levinson recursion.
+- The eigenvalues of $\Gamma$ are the squares of the singular values of the forward operator, so its conditioning shows directly how many independent pieces of information the data contain. With noise, $\Gamma$ is replaced by $\Gamma+\lambda^2I$, the analogue of Tikhonov regularization.
+
+>[!EXAMPLE]
+>A thin layer of vertical dipoles of density $m(x)$ at depth $h$ produces the vertical magnetic anomaly
+>$$d_j=\int_{-\infty}^{\infty}g_j(x)\,m(x)\,\mathrm{d}x,\qquad g_j(x)=-\frac{\mu_0}{2\pi}\frac{(x-x_j)^2-h^2}{\big[(x-x_j)^2+h^2\big]^2}.$$
+>The Gram matrix has the closed form
+>$$\Gamma_{jk}=\frac{\mu_0^2h}{\pi}\,\frac{4h^2-3(x_j-x_k)^2}{\big[4h^2+(x_j-x_k)^2\big]^3},$$
+>a Toeplitz matrix for equally spaced $x_j$. Its entries are negligible beyond a few $h$, and its eigenvalues fall off rapidly once the station spacing is smaller than $h$: closer sampling adds almost no information about a source at that depth. Also $\int g_j\,\mathrm{d}x=0$ for every $j$, so a uniformly magnetized layer produces no anomaly and the mean of $m$ cannot be recovered from any number of data.
+
+Backus and Gilbert went further and asked what can be said about the true model without choosing any particular solution. Any linear estimate at a point $x_0$ is a combination of the data, and therefore a weighted average of the true model:
+$$\hat m(x_0)=\sum_ja_j(x_0)\,d_j=\int A(x,x_0)\,m(x)\,\mathrm{d}x,\qquad A(x,x_0)=\sum_ja_j(x_0)\,g_j(x).$$
+$A$ is the <span style="color: red;">resolving kernel</span>, the continuous form of a row of the resolution matrix in [Resolution and Covariance](#resolution-and-covariance). Ideally $A=\delta(x-x_0)$, which no finite combination of smooth kernels can achieve. The <span style="color: red;">Backus–Gilbert method</span> chooses the coefficients to make $A$ as narrow as possible, minimizing the spread
+$$s(x_0)=12\int(x-x_0)^2A(x,x_0)^2\,\mathrm{d}x\qquad\text{subject to}\qquad\int A(x,x_0)\,\mathrm{d}x=1.$$
+Set $S_{jk}=12\int(x-x_0)^2g_jg_k\,\mathrm{d}x$ and $u_j=\int g_j\,\mathrm{d}x$. The constraint is $\mathbf u^\top\mathbf a=1$. If $S$ is positive definite and $\mathbf u\ne\mathbf 0$, the Lagrange multiplier solution is
+$$\mathbf a=\frac{S^{-1}\mathbf u}{\mathbf u^\top S^{-1}\mathbf u}.$$
+The factor $12$ makes the spread of a box of width $w$ equal to $w$. The variance of the estimate is $\mathbf a^\top C_d\mathbf a$ for data covariance $C_d$, and minimizing $s\cos\vartheta+(\mathbf a^\top C_d\mathbf a)\sin\vartheta$ traces out the trade-off between resolution and variance at each point. The result is not a model but a set of local averages with known widths and errors, which are properties of the true Earth however non-unique the inversion.
+
+In the magnetic dipole example, $\mathbf u=\mathbf 0$, so all achievable kernels have integral zero and the unit-integral constraint is infeasible. To estimate a contrast, one can instead choose a signed target kernel, such as the difference of two narrow unit-integral kernels centered at $x_0$ and $x_1$, and fit the achievable kernel to that target. This estimates a difference of local averages that is insensitive to a constant offset.
+
+## Nonlinear Inversion
+
+For a nonlinear forward operator, linearize about a current model $\mathbf m_k$:
+$$g(\mathbf m_k+\delta\mathbf m)\approx g(\mathbf m_k)+J_k\delta\mathbf m,\qquad (J_k)_{ij}=\frac{\partial g_i}{\partial m_j}\Big|_{\mathbf m_k}.$$
+With the data-minus-prediction residual $\mathbf r_k=\mathbf d-g(\mathbf m_k)$, the Gauss–Newton step solves $J_k\delta\mathbf m\approx\mathbf r_k$. Adding a penalty $\tfrac{\lambda}{2}\|\delta\mathbf m\|_2^2$ to the linearized misfit gives the Levenberg–Marquardt step
+$$(J_k^\top J_k+\lambda I)\delta\mathbf m=J_k^\top\mathbf r_k,\qquad \mathbf m_{k+1}=\mathbf m_k+\delta\mathbf m.$$
+For large $\lambda$ the step is approximately $\lambda^{-1}J_k^\top\mathbf r_k$, and as $\lambda\downarrow0$ it approaches the minimum-norm Gauss–Newton step. The Gauss–Newton matrix approximates the Hessian of the misfit by dropping the term involving second derivatives of the residuals.
+
+Earthquake location and travel-time tomography are of this type: the ray paths, and therefore $J$, depend on the model. What changes relative to the linear case:
+
+- The misfit can have several local minima, and the iteration converges to one near the starting model. The result should be tested against different starting models.
+- Resolution and covariance are computed from $J$ at the final model and describe only its neighbourhood.
+- Coupled unknowns, such as hypocentres and velocities, trade off against each other; fixing one group transfers its errors into the other.
+
+## Resolution Tests
+
+When $M$ is too large to compute $R$, resolution is probed with synthetic tests. Choose an input model, compute synthetic data with the same source–receiver geometry as the real data, add noise at the estimated level, invert with the same parametrization and regularization, and compare the output with the input. In a checkerboard test the input is an alternating pattern of positive and negative anomalies; in a recovery (restoration) test it is a specific structure of interest, such as a narrow low-velocity zone, or the final model itself.
+
+For a linear problem the output is exactly $R$ applied to the input plus noise. The test is therefore a legitimate way to see where, and at what scale, structure can be recovered. Its limitations must be kept in mind:
+
+- The result is specific to the pattern tested. Recovery of a checkerboard of one cell size says little about a structure of another size, shape or orientation; smearing along the dominant ray direction is seen only if the pattern can reveal it.
+- Synthetic data are computed with the same forward operator that is used for inversion, so every error of the forward model (wrong ray paths, discretization, neglected anisotropy) is absent from the test. This optimistic circularity is called the inverse crime.
+- In a nonlinear problem the true ray paths depend on the true structure. Rays bend away from low-velocity zones, so such a zone is sampled less than a test traced through the starting model suggests.
+- Amplitude and width are recovered separately. A narrow strong anomaly is typically returned as a wider, weaker one; where the conclusion depends on the width of a feature, the test must target that width specifically.
+- Regions with no rays return the starting model, which can be mistaken for a result.
+
+A feature of an inverted model that drives a physical conclusion should be accompanied by a recovery test of that feature under the actual inversion settings. Without it, the conclusion is conditional on the feature being real.
+
+# Geophysical Forward Operators and Non-Uniqueness
+
+A geophysical survey observes surface or borehole measurements $\mathbf{d}_{\mathrm{obs}}\in\mathbb{R}^N$ related to an unknown Earth model $\mathbf{m}\in\mathbb{R}^M$ through a physical forward operator $\mathbf{g}$,
+
+$$\mathbf{d}_{\mathrm{obs}}=\mathbf{g}(\mathbf{m})+\mathbf{e},$$
+
+where $\mathbf{e}$ combines measurement noise and modeling errors. The general linear-algebra foundations—ill-posedness ([Well-Posed Problems](../math/equations-of-mathematical-physics.html#wellposed-problems)), singular value analysis ([Singular Value Analysis](#singular-value-analysis)), basic Tikhonov regularization ([Regularization](#regularization)), roughness penalties ([Roughness Penalty and the Smoothest Model](#roughness-penalty-and-the-smoothest-model)), resolution and covariance ([Resolution and Covariance](#resolution-and-covariance)), and the Backus–Gilbert continuous framework ([Continuous Models and the Backus–Gilbert Method](#continuous-models-and-the-backus-gilbert-method))—carry over directly to geophysics. What makes geophysical inversion distinct is the physics of the operator $\mathbf{g}$, which dictates the structure of its null space, its degree of nonlinearity, and how sensitivity decays with depth.
+
+| Method                                | Model Parameter $\mathbf{m}$             | Forward Physics                           | Linearity           | Dominant Source of Non-Uniqueness / Instability                |
+| ------------------------------------- | ---------------------------------------- | ----------------------------------------- | ------------------- | -------------------------------------------------------------- |
+| Gravity / magnetics                   | Density $\Delta\rho$, susceptibility $\chi$ | Potential integral (Poisson / Laplace)    | Linear (weak $\chi$) | Gauss's law annihilators; exponential depth decay $e^{-\|\mathbf{k}\|z}$ |
+| Travel-time tomography                | Slowness $s(\mathbf{x})=1/v(\mathbf{x})$ | Ray integral / Eikonal PDE                | Weakly nonlinear    | Incomplete ray coverage, low-velocity shadow zones             |
+| Full waveform inversion (FWI)         | Elastic moduli, $v_P, v_S, \rho$         | Acoustic / elastic wave equation          | Strongly nonlinear  | Cycle skipping, multi-parameter crosstalk ($v_P, v_S, \rho$)   |
+| DC resistivity / MT / TEM             | Conductivity $\sigma(\mathbf{x})$        | Diffusion / quasi-static Maxwell PDEs     | Nonlinear           | Diffusive smoothing, $S$- and $T$-equivalence in layered media |
+| Earthquake location and moment tensor | $(x_0,y_0,z_0,t_0)$, $M_{ij}$            | Travel times / elastodynamic Green's func | Nonlinear / linear  | Depth–origin-time trade-off, station azimuthal gaps            |
+| Geodetic fault-slip inversion         | Slip distribution $\mathbf{s}(\mathbf{x})$ | Elastic dislocation Green's functions     | Linear (fixed fault) | Rapid decay of surface sensitivity with fault depth            |
+
+## Physical Null Spaces and Exponential Depth Decay
+
+In geophysical problems, non-uniqueness is rarely an artifact of poor discretization; it is built into the governing PDEs.
+
+1. Potential-field annihilators: by Gauss's law ([Uniqueness Theorems and Method of Images](../physics/electromagnetism.html#uniqueness-theorems-and-method-of-images)), infinitely many internal density distributions produce the exact same external gravitational field—any radially symmetric mass redistribution with zero net mass (or any source $f=\nabla^2\phi$ where $\phi$ and $\partial_n\phi$ vanish on the boundary) lies in the null space, forming an <span style="color: red;">annihilator</span>. In the wavenumber domain, upward continuation from depth $z$ to the surface multiplies each horizontal Fourier component $\mathbf{k}$ by $e^{-|\mathbf{k}|z}$:
+   $$\hat{g}(\mathbf{k},0)=2\pi G\int_0^\infty \hat{\rho}(\mathbf{k},z)\,e^{-|\mathbf{k}|z}\,\mathrm{d}z.$$
+   Because the singular values decay exponentially with $|\mathbf{k}|z$, downward continuation amplifies short-wavelength noise by $e^{+|\mathbf{k}|z}$ and is severely ill-posed.
+2. Seismic shadow zones and coupled trade-offs: in 1D travel-time inversion (Herglotz–Wiechert inversion, cf. [Ray Parameter and Snell's Law](seismology.html#ray-parameter-and-snell-s-law)), velocity $v(z)$ is uniquely determined from surface travel times $T(\Delta)$ only if $v(z)$ increases monotonically with depth. Any low-velocity zone refracts rays downward so no ray turns inside the zone, leaving infinitely many velocity profiles consistent with the same surface travel-time curve. In joint hypocenter–velocity inversion ([Earthquake Location](seismology.html#earthquake-location)), focal depth $z_0$, origin time $t_0$, and shallow crustal slowness trade off directly.
+3. Electromagnetic equivalence: diffusive EM fields average electrical properties over a skin depth $\delta=\sqrt{2/(\omega\mu_0\sigma)}$. In layered Earth sounding ([Sounding over a Layered Earth](geomagnetism_and_geoelectricity.html#sounding-over-a-layered-earth) and [Magnetotelluric Method (MT) and GDS](geomagnetism_and_geoelectricity.html#magnetotelluric-method-mt-and-gds)), a thin conductive layer of thickness $h$ and conductivity $\sigma$ constrains only its conductance $S=h\sigma$ ($S$-equivalence), while a thin resistive layer in DC sounding constrains only its transverse resistance $T=h/\sigma$ ($T$-equivalence).
+
+## Parameterization, Scaling, and Depth Weighting
+
+An inverse problem is shaped as much by its <span style="color: red;">parameterization</span> as by its data:
+
+- Dimensionless scaling: when $\mathbf{m}$ mixes parameters with different physical units (e.g. $v_P$ in $\text{km s}^{-1}$, $\rho$ in $\text{kg m}^{-3}$, and origin time in $\text{s}$), an unscaled norm $\|\mathbf{m}\|_2$ is arbitrary. Parameters should be transformed to dimensionless perturbations $\tilde{m}_j=(m_j-m_{0,j})/\sigma_{m,j}$, or equivalently weighted by a prior covariance matrix. Strictly positive quantities such as conductivity $\sigma$ or viscosity $\eta$ spanning orders of magnitude are naturally inverted in logarithmic space, $m_j=\ln\sigma_j$.
+- Sensitivity and <span style="color: red;">depth weighting</span>: in potential-field and geodetic slip inversions, the kernels decay as $z^{-\beta}$ ($\beta=2$ for gravity, $\beta=3$ for magnetics). A standard minimum-norm penalty $\|\mathbf{m}\|_2^2$ places all anomalous density or susceptibility right at the surface because a tiny shallow mass matches the data with the smallest norm. To counteract geometric decay, Li–Oldenburg depth weighting introduces a diagonal weighting matrix
+  $$W_z=\operatorname{diag}\!\left((z_j+z_0)^{-\beta/2}\right)$$
+  inside the model penalty $\|W_z(\mathbf{m}-\mathbf{m}_0)\|_2^2$, equalizing the expected sensitivity across depth so anomalies are recovered at their true depths.
+
+# Probabilistic and Bayesian Formulation
+
+Deterministic regularization chooses a single model by minimizing a penalized objective, but it treats the regularization term as an ad hoc mathematical device. The probabilistic framework (Tarantola's formulation, building on [Bayesian Inference](../math/mathematical-statistics.html#bayesian-inference)) interprets every quantity—data, model, and forward theory—as a state of information represented by a probability density function.
+
+## Conjunction of Information and Modeling Errors
+
+Let $\rho_M(\mathbf{m})$ be the prior probability density over model space, representing independent geological or physical knowledge before collecting the dataset $\mathbf{d}_{\mathrm{obs}}$. Data uncertainties come from two distinct sources:
+
+- Observational noise with covariance $\mathbf{C}_d$ (instrument noise, picking errors, ambient microseisms).
+- <span style="color: red;">Modeling error</span> (theoretical error) with covariance $\mathbf{C}_T$, capturing inaccuracies in the forward operator $\mathbf{g}$ (discretization errors, 2D approximation of 3D structure, neglected anisotropy or attenuation).
+
+For independent additive Gaussian observational and modeling errors, the two covariances combine into a single effective data covariance $\mathbf{C}_D=\mathbf{C}_d+\mathbf{C}_T$, giving the posterior density
+
+$$\sigma_M(\mathbf{m})\propto\rho_M(\mathbf{m})\,\exp\!\left[-\frac{1}{2}\big(\mathbf{g}(\mathbf{m})-\mathbf{d}_{\mathrm{obs}}\big)^\top\mathbf{C}_D^{-1}\big(\mathbf{g}(\mathbf{m})-\mathbf{d}_{\mathrm{obs}}\big)\right].$$
+
+Neglecting $\mathbf{C}_T$ when data are plentiful causes the inversion to overfit forward-modeling artifacts and underestimate posterior error bars dramatically.
+
+## Linear Gaussian Posterior and Model-Space vs. Data-Space Forms
+
+When the forward operator is linear ($\mathbf{g}(\mathbf{m})=\mathbf{G}\mathbf{m}$) and both the prior $\mathbf{m}\sim\mathcal{N}(\mathbf{m}_{\mathrm{prior}},\mathbf{C}_M)$ and errors $\mathbf{e}\sim\mathcal{N}(\mathbf{0},\mathbf{C}_D)$ are Gaussian ([Multivariate Normal Distribution](../math/probability-theory.html#multivariate-normal-distribution)), the posterior is exactly Gaussian, $\mathbf{m}\mid\mathbf{d}_{\mathrm{obs}}\sim\mathcal{N}(\hat{\mathbf{m}},\tilde{\mathbf{C}}_M)$, and its maximum a posteriori (<span style="color: red;">MAP</span>) estimate minimizes the quadratic objective
+
+$$S(\mathbf{m})=\frac{1}{2}(\mathbf{G}\mathbf{m}-\mathbf{d}_{\mathrm{obs}})^\top\mathbf{C}_D^{-1}(\mathbf{G}\mathbf{m}-\mathbf{d}_{\mathrm{obs}})+\frac{1}{2}(\mathbf{m}-\mathbf{m}_{\mathrm{prior}})^\top\mathbf{C}_M^{-1}(\mathbf{m}-\mathbf{m}_{\mathrm{prior}}).$$
+
+>[!THEOREM] Dual Forms of the Linear Gaussian Posterior
+>For symmetric positive definite $\mathbf{C}_D\in\mathbb{R}^{N\times N}$ and $\mathbf{C}_M\in\mathbb{R}^{M\times M}$, the posterior mean $\hat{\mathbf{m}}$ and posterior covariance $\tilde{\mathbf{C}}_M$ admit two algebraically identical expressions:
+>1. Model-space form (requiring an $M\times M$ inversion):
+>   $$\boxed{\hat{\mathbf{m}}=\mathbf{m}_{\mathrm{prior}}+\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)^{-1}\mathbf{G}^\top\mathbf{C}_D^{-1}(\mathbf{d}_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}),}$$
+>   $$\boxed{\tilde{\mathbf{C}}_M=\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)^{-1}.}$$
+>2. Data-space form (requiring an $N\times N$ inversion):
+>   $$\boxed{\hat{\mathbf{m}}=\mathbf{m}_{\mathrm{prior}}+\mathbf{C}_M\mathbf{G}^\top\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big)^{-1}(\mathbf{d}_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}),}$$
+>   $$\boxed{\tilde{\mathbf{C}}_M=\mathbf{C}_M-\mathbf{C}_M\mathbf{G}^\top\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big)^{-1}\mathbf{G}\mathbf{C}_M.}$$
+
+>[!PROOF]
+>Setting $\nabla_{\mathbf{m}}S(\mathbf{m})=\mathbf{0}$ yields
+>$$\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)(\mathbf{m}-\mathbf{m}_{\mathrm{prior}})=\mathbf{G}^\top\mathbf{C}_D^{-1}(\mathbf{d}_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}).$$
+>Because $\mathbf{C}_M^{-1}$ is positive definite and $\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}$ is positive semidefinite, the Hessian $\mathbf{H}=\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}$ is invertible; completing the square in $S(\mathbf{m})=\frac{1}{2}(\mathbf{m}-\hat{\mathbf{m}})^\top\mathbf{H}(\mathbf{m}-\hat{\mathbf{m}})+\text{const}$ immediately identifies $\tilde{\mathbf{C}}_M=\mathbf{H}^{-1}$, establishing the model-space form.
+>
+>To obtain the data-space form, verify the push-through identity:
+>$$\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)\mathbf{C}_M\mathbf{G}^\top=\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{G}^\top=\mathbf{G}^\top\mathbf{C}_D^{-1}\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big).$$
+>Left-multiplying by $\mathbf{H}^{-1}$ and right-multiplying by $(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D)^{-1}$ gives
+>$$\mathbf{C}_M\mathbf{G}^\top\big(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D\big)^{-1}=\big(\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}\big)^{-1}\mathbf{G}^\top\mathbf{C}_D^{-1},$$
+>which proves equivalence of the two expressions for $\hat{\mathbf{m}}$. Finally, multiplying $\tilde{\mathbf{C}}_M^{\text{data}}=\mathbf{C}_M-\mathbf{C}_M\mathbf{G}^\top(\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+\mathbf{C}_D)^{-1}\mathbf{G}\mathbf{C}_M$ on the left by $\mathbf{H}=\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}+\mathbf{C}_M^{-1}$ and applying the same identity yields $\mathbf{I}$, proving $\tilde{\mathbf{C}}_M^{\text{data}}=\mathbf{H}^{-1}$ (the Sherman–Morrison–Woodbury identity).
+
+This duality is crucial computationally: overdetermined inversions ($M\ll N$, e.g. moment-tensor or few-parameter fault inversion) solve the $M\times M$ model-space system, whereas finely discretized 2D/3D spatial inversions ($N\ll M$) solve the $N\times N$ data-space system (which is also the finite-dimensional counterpart of the Gram matrix in [Continuous Models and the Backus–Gilbert Method](#continuous-models-and-the-backus-gilbert-method)).
+
+## Resolution, Data Importance, and Spatial Prior Covariances
+
+Writing the Bayesian generalized inverse as $\mathbf{G}^{-g}=\tilde{\mathbf{C}}_M\mathbf{G}^\top\mathbf{C}_D^{-1}$, two complementary appraisal operators govern how information flows between data and model (extending [Resolution and Covariance](#resolution-and-covariance)):
+
+- Model resolution matrix:
+  $$\boxed{\mathbf{R}=\mathbf{G}^{-g}\mathbf{G}=\tilde{\mathbf{C}}_M\mathbf{G}^\top\mathbf{C}_D^{-1}\mathbf{G}=\mathbf{I}-\tilde{\mathbf{C}}_M\mathbf{C}_M^{-1}.}$$
+  Where data strongly constrain a parameter, posterior variance shrinks ($\tilde{\mathbf{C}}_M\ll\mathbf{C}_M$) and $R_{jj}\to 1$; where data provide no sensitivity, $\tilde{\mathbf{C}}_M\to\mathbf{C}_M$ and $R_{jj}\to 0$. Notice that $\tilde{\mathbf{C}}_M$ measures total posterior uncertainty including the prior—unlike the frequentist propagated-noise covariance $\mathbf{G}^{-g}\mathbf{C}_D(\mathbf{G}^{-g})^\top$, which collapses toward zero in unconstrained regions.
+- <span style="color: red;">Data resolution matrix</span>:
+  $$\boxed{\mathbf{N}=\mathbf{G}\mathbf{G}^{-g}=\mathbf{G}\tilde{\mathbf{C}}_M\mathbf{G}^\top\mathbf{C}_D^{-1}.}$$
+  Because predicted data satisfy $\hat{\mathbf{d}}=\mathbf{G}\hat{\mathbf{m}}=\mathbf{N}\mathbf{d}_{\mathrm{obs}}+(\mathbf{I}-\mathbf{N})\mathbf{G}\mathbf{m}_{\mathrm{prior}}$, the diagonal entry $N_{ii}\in[0,1]$ is the <span style="color: red;">data importance</span> of observation $i$. A value $N_{ii}\approx 1$ means datum $i$ is fitted almost exclusively by dedicated degrees of freedom (e.g. an isolated seismic station controlling its own block); an outlier at a high-importance datum severely biases the model. Meanwhile, $\operatorname{Tr}\mathbf{R}=\operatorname{Tr}\mathbf{N}$ equals the effective number of independent parameters resolved by the dataset.
+
+In spatial inversions, the prior covariance $\mathbf{C}_M$ is commonly specified directly through a stationary spatial correlation function of distance $r_{ij}=\|\mathbf{x}_i-\mathbf{x}_j\|_2$ with correlation length $L_c$ (analogous to spatial variograms in [Variogram and Covariance Functions](../math/mathematical-statistics.html#variogram-and-covariance-functions)):
+
+- Exponential covariance: $(C_M)_{ij}=\sigma_m^2\exp(-r_{ij}/L_c)$ (allows rough, continuous variations; its inverse in 1D is a sparse tridiagonal first-difference operator).
+- Gaussian covariance: $(C_M)_{ij}=\sigma_m^2\exp(-r_{ij}^2/2L_c^2)$ (enforces infinitely differentiable models, suppressing sharp interfaces).
+- Matérn family: interpolates continuously between exponential and Gaussian smoothness via a shape parameter $\nu$.
+
+>[!EXAMPLE]
+>Consider a two-layer 1D vertical travel-time inversion where a single surface-to-borehole ray traverses two equal layers of thickness $h=1\text{ km}$, giving one datum $d_{\mathrm{obs}}=0.50\text{ s}$ with $\mathbf{G}=(1,\ 1)$, noise variance $C_D=\sigma_d^2=0.01\text{ s}^2$, prior slowness $\mathbf{m}_{\mathrm{prior}}=(0.20,\ 0.20)^\top\text{ s km}^{-1}$, and correlated prior covariance
+>$$\mathbf{C}_M=\sigma_m^2\begin{pmatrix}1 & \rho \\ \rho & 1\end{pmatrix},\qquad \sigma_m^2=0.04,\quad \rho=0.5.$$
+>Here $N=1<M=2$, so the data-space form involves only a scalar denominator:
+>$$\mathbf{G}\mathbf{C}_M\mathbf{G}^\top+C_D=(1,1)\begin{pmatrix}0.04 & 0.02 \\ 0.02 & 0.04\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}+0.01=0.12+0.01=0.13.$$
+>With residual $d_{\mathrm{obs}}-\mathbf{G}\mathbf{m}_{\mathrm{prior}}=0.50-0.40=0.10\text{ s}$ and $\mathbf{C}_M\mathbf{G}^\top=(0.06,\ 0.06)^\top$,
+>$$\hat{\mathbf{m}}=\begin{pmatrix}0.20\\0.20\end{pmatrix}+\frac{0.10}{0.13}\begin{pmatrix}0.06\\0.06\end{pmatrix}\approx\begin{pmatrix}0.246\\0.246\end{pmatrix}\text{ s km}^{-1},$$
+>$$\tilde{\mathbf{C}}_M=\begin{pmatrix}0.04 & 0.02 \\ 0.02 & 0.04\end{pmatrix}-\frac{1}{0.13}\begin{pmatrix}0.0036 & 0.0036 \\ 0.0036 & 0.0036\end{pmatrix}\approx\begin{pmatrix}0.0123 & -0.0077 \\ -0.0077 & 0.0123\end{pmatrix}.$$
+>Notice the negative off-diagonal posterior covariance $-0.0077$: the single sum datum tightly constrains $m_1+m_2$ (posterior variance of the sum drops from $0.12$ to $0.0092$), while leaving the difference $m_1-m_2$ completely unconstrained by the data (posterior variance of $m_1-m_2$ remains equal to its prior value $0.04$). The resolution matrix is $\mathbf{R}=\mathbf{I}-\tilde{\mathbf{C}}_M\mathbf{C}_M^{-1}=\frac{6}{13}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, with $\operatorname{Tr}\mathbf{R}=\frac{12}{13}\approx 0.923<1$.
+
+# Robust, Sparse, and Edge-Preserving Inversion
+
+Gaussian $L_2$ assumptions break down in two routine geophysical settings: datasets containing gross outliers (cycle-skipped travel times, mis-picked phases, cultural EM noise) and Earth structures containing sharp discontinuities (fault offsets, Moho, salt bodies, mineralized dikes) that $L_2$ smoothing smears across cells.
+
+## $L_p$ Norms, Huber M-Estimators, and Total Variation
+
+Using general norms separates robustness in data space from geological character in model space (cf. [Robust Fitting](../math/numerical_analysis.html#robust-fitting) and [Heavy-Tailed Likelihoods](../math/mathematical-statistics.html#heavytailed-likelihoods)):
+
+- $L_1$ data misfit ($\|\mathbf{W}_d(\mathbf{G}\mathbf{m}-\mathbf{d})\|_1$): corresponds to a Laplace (double-exponential) noise distribution. Its influence function is bounded, preventing isolated bad picks from dragging the model; for a constant model it recovers the sample median rather than the mean.
+- <span style="color: red;">Huber loss</span>: combines quadratic sensitivity for small residuals with linear robustness for outliers beyond threshold $\delta$:
+  $$\rho_\delta(r)=\begin{cases}\frac{1}{2}r^2, & |r|\le\delta,\\ \delta\big(|r|-\frac{1}{2}\delta\big), & |r|>\delta.\end{cases}$$
+  It remains strictly convex and continuously differentiable at $r=0$, avoiding the non-smooth kink of pure $L_1$.
+- $L_1$ model sparsity and <span style="color: red;">total variation (TV)</span>: penalizing $\|\mathbf{m}\|_1$ (sparse inversion / LASSO) favors compact localized anomalies (e.g. sparse seismic reflectivity spikes or compact fault slip patches). Penalizing the $L_1$ norm of the spatial gradient,
+  $$\mathrm{TV}(m)=\int_\Omega \|\nabla m(\mathbf{x})\|_2\,\mathrm{d}\mathbf{x}\approx\sum_k\|(\mathbf{L}\mathbf{m})_k\|_2,$$
+  favors piecewise-constant ("blocky") models separated by sharp geological contacts instead of smooth gradients.
+
+## Iteratively Reweighted Least Squares (IRLS)
+
+Because non-quadratic objectives $\Phi(\mathbf{m})=\|\mathbf{W}_d(\mathbf{G}\mathbf{m}-\mathbf{d})\|_p^p+\lambda^2\|\mathbf{L}\mathbf{m}\|_q^q$ ($1\le p,q\le 2$) have no closed-form linear solution, they are solved efficiently by <span style="color: red;">Iteratively Reweighted Least Squares (IRLS)</span>. Setting $\nabla_{\mathbf{m}}\Phi=\mathbf{0}$ yields a nonlinear normal equation whose form mirrors weighted $L_2$ least squares:
+
+$$\big(\mathbf{G}^\top\mathbf{W}_d^\top\mathbf{R}_d(\mathbf{m})\mathbf{W}_d\mathbf{G}+\lambda^2\mathbf{L}^\top\mathbf{R}_m(\mathbf{m})\mathbf{L}\big)\mathbf{m}=\mathbf{G}^\top\mathbf{W}_d^\top\mathbf{R}_d(\mathbf{m})\mathbf{W}_d\mathbf{d},$$
+
+where the diagonal reweighting matrices depend on the current residual $\mathbf{r}^{(k)}=\mathbf{W}_d(\mathbf{G}\mathbf{m}^{(k)}-\mathbf{d})$ and roughness $\mathbf{s}^{(k)}=\mathbf{L}\mathbf{m}^{(k)}$:
+
+$$\boxed{\big(\mathbf{R}_d^{(k)}\big)_{ii}=p\cdot\max\!\big(|r_i^{(k)}|,\varepsilon_d\big)^{p-2},\qquad \big(\mathbf{R}_m^{(k)}\big)_{jj}=q\cdot\max\!\big(|s_j^{(k)}|,\varepsilon_m\big)^{q-2}.}$$
+
+The small floor constants $\varepsilon_d,\varepsilon_m>0$ prevent division by zero when $p<2$ or $q<2$ (for Huber data weighting, $(R_d)_{ii}=1$ for $|r_i|\le\delta$ and $\delta/|r_i|$ for $|r_i|>\delta$). Starting from the standard $L_2$ solution $\mathbf{m}^{(0)}$, each iteration updates the diagonal weights and solves one linear weighted least-squares system until $\|\mathbf{m}^{(k+1)}-\mathbf{m}^{(k)}\|/\|\mathbf{m}^{(k)}\|$ falls below tolerance. For $p,q\ge 1$ the objective is convex ([Convex Optimization](../math/numerical_analysis.html#convex-optimization)) and IRLS converges reliably to the global minimum; for $0<q<1$ (quasi-norm sparse focusing) the problem becomes non-convex and depends on the starting model.
+
+## Regularization Parameter Selection: GCV and L-Curve Curvature
+
+When the true noise variance $\sigma_d^2$ is unknown, the discrepancy principle of [Roughness Penalty and the Smoothest Model](#roughness-penalty-and-the-smoothest-model) cannot be applied directly. Two quantitative data-driven selectors supplement it:
+
+- <span style="color: red;">Generalized Cross-Validation (GCV)</span> (a rotation-invariant approximation to leave-one-out [Cross-Validation](../math/mathematical-statistics.html#crossvalidation)): chooses $\lambda$ minimizing
+  $$\boxed{\mathrm{GCV}(\lambda)=\frac{\frac{1}{N}\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2^2}{\left[1-\frac{1}{N}\operatorname{Tr}\mathbf{N}(\lambda)\right]^2},}$$
+  where $\mathbf{N}(\lambda)=\mathbf{G}\mathbf{G}^{-g}(\lambda)$ is the data resolution matrix and $N-\operatorname{Tr}\mathbf{N}(\lambda)$ is the effective residual degrees of freedom. For large matrices, $\operatorname{Tr}\mathbf{N}(\lambda)$ is estimated cheaply via Hutchinson's stochastic trace estimator $\mathbb{E}[\mathbf{v}^\top\mathbf{N}\mathbf{v}]$ using random Rademacher vectors $\mathbf{v}\in\{\pm 1\}^N$.
+- L-curve maximum curvature: setting $\xi(\lambda)=\ln\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2^2$ and $\eta(\lambda)=\ln\|\mathbf{L}\mathbf{m}_\lambda\|_2^2$, the corner separating under-regularized (noise-dominated) and over-regularized (bias-dominated) regimes maximizes signed curvature
+  $$\kappa(\lambda)=2\,\frac{\xi'\eta''-\xi''\eta'}{\big((\xi')^2+(\eta')^2\big)^{3/2}}.$$
+  GCV performs well under uncorrelated white noise but tends to under-regularize when noise is spatially correlated; the L-curve can fail to exhibit a sharp corner when the underlying model is very smooth.
+
+# Large-Scale Iterative and Adjoint-State Inversion
+
+Modern 3D seismic tomography, 3D magnetotellurics, and full waveform inversion routinely involve $M\sim 10^6\text{–}10^9$ model parameters. Storing the dense $N\times M$ Jacobian $\mathbf{J}$ or factoring an $M\times M$ Hessian is impossible; inversion must rely on matrix-free iterative solvers and adjoint gradient computation.
+
+## Matrix-Free Krylov Solvers: LSQR and L-BFGS
+
+For large sparse linear systems (such as 3D ray-based travel-time tomography where each ray touches only a tiny fraction of grid cells), forming $\mathbf{G}^\top\mathbf{G}$ destroys sparsity and squares the [condition number](../math/numerical_analysis.html#conditioning-and-backward-stability) ($\kappa(\mathbf{G}^\top\mathbf{G})=\kappa(\mathbf{G})^2$). Instead, the <span style="color: red;">LSQR</span> algorithm (Paige and Saunders) applies Lanczos bidiagonalization directly to $\mathbf{G}$ and $\mathbf{G}^\top$, requiring only matrix–vector products $\mathbf{G}\mathbf{v}$ and $\mathbf{G}^\top\mathbf{u}$ per iteration. LSQR is algebraically equivalent to the conjugate gradient method ([Conjugate Direction Method](../math/numerical_analysis.html#conjugate-gradient-method)) on the normal equations but retains superior numerical stability; stopping LSQR early at iteration $k$ acts itself as an implicit spectral regularization (semi-convergence).
+
+For large smooth nonlinear problems where evaluating the exact Hessian $\mathbf{H}$ is prohibitive, <span style="color: red;">L-BFGS</span> (Limited-Memory Broyden–Fletcher–Goldfarb–Shanno) builds a low-rank approximation to $\mathbf{H}^{-1}$ solely from the $m$ most recent model steps $\mathbf{s}_k=\mathbf{m}_{k+1}-\mathbf{m}_k$ and gradient differences $\mathbf{y}_k=\nabla\chi_{k+1}-\nabla\chi_k$ (typically $m=5\text{–}20$), achieving superlinear convergence with $O(mM)$ storage and $O(mM)$ work per iteration.
+
+## The Adjoint-State Method
+
+Computing the gradient $\nabla_{\mathbf{m}}\chi$ of a PDE-constrained misfit by finite differences requires $M+1$ forward PDE simulations—completely infeasible when $M=10^7$. The <span style="color: red;">adjoint-state method</span> computes the exact gradient for all $M$ parameters simultaneously at the cost of just two PDE solves per source.
+
+>[!THEOREM] Adjoint-State Gradient Formula
+>Let the forward state field $\mathbf{u}(\mathbf{m})$ satisfy the PDE (or discretized system) $\mathcal{F}(\mathbf{u},\mathbf{m})=\mathbf{0}$, and let $\chi(\mathbf{m})=\Phi(\mathbf{u}(\mathbf{m}),\mathbf{m})$ be a differentiable misfit functional. Define the adjoint state $\mathbf{u}^\dagger$ as the solution of the linear adjoint equation
+>$$\boxed{\left(\frac{\partial\mathcal{F}}{\partial\mathbf{u}}\right)^\dagger\mathbf{u}^\dagger=-\left(\frac{\partial\Phi}{\partial\mathbf{u}}\right)^\top,}$$
+>where $(\cdot)^\dagger$ denotes the adjoint operator with respect to the state inner product $\langle\cdot,\cdot\rangle$. Then the total gradient of $\chi$ with respect to $\mathbf{m}$ is
+>$$\boxed{\nabla_{\mathbf{m}}\chi=\frac{\partial\Phi}{\partial\mathbf{m}}+\left(\frac{\partial\mathcal{F}}{\partial\mathbf{m}}\right)^\dagger\mathbf{u}^\dagger.}$$
+
+>[!PROOF]
+>Form the augmented Lagrangian ([Lagrange Multiplier Method](../math/numerical_analysis.html#lagrange-multiplier-method)) with arbitrary multiplier field $\mathbf{u}^\dagger$:
+>$$\mathcal{L}(\mathbf{u},\mathbf{m},\mathbf{u}^\dagger)=\Phi(\mathbf{u},\mathbf{m})+\big\langle\mathbf{u}^\dagger,\,\mathcal{F}(\mathbf{u},\mathbf{m})\big\rangle.$$
+>Whenever $\mathbf{u}=\mathbf{u}(\mathbf{m})$ satisfies the forward constraint $\mathcal{F}(\mathbf{u},\mathbf{m})=\mathbf{0}$, we have $\chi(\mathbf{m})=\mathcal{L}(\mathbf{u}(\mathbf{m}),\mathbf{m},\mathbf{u}^\dagger)$ identically for any $\mathbf{u}^\dagger$. Taking the first variation with respect to a model perturbation $\delta\mathbf{m}$ (inducing state perturbation $\delta\mathbf{u}$) gives
+>$$\delta\chi=\left\langle\frac{\partial\Phi}{\partial\mathbf{m}}+\left(\frac{\partial\mathcal{F}}{\partial\mathbf{m}}\right)^\dagger\mathbf{u}^\dagger,\,\delta\mathbf{m}\right\rangle+\left\langle\frac{\partial\Phi}{\partial\mathbf{u}}+\left(\frac{\partial\mathcal{F}}{\partial\mathbf{u}}\right)^\dagger\mathbf{u}^\dagger,\,\delta\mathbf{u}\right\rangle.$$
+>Choosing $\mathbf{u}^\dagger$ to satisfy the adjoint equation makes the coefficient of the expensive implicit derivative $\delta\mathbf{u}$ vanish identically, leaving the stated explicit expression for $\nabla_{\mathbf{m}}\chi$.
+
+## Full Waveform Inversion and Fréchet Sensitivity Kernels
+
+<span style="color: red;">Full Waveform Inversion (FWI)</span> applies the adjoint-state method directly to the seismic wave equation to recover sub-wavelength velocity structure from full seismograms rather than travel-time picks alone. Consider the scalar acoustic wave equation for pressure $u(\mathbf{x},t)$ in a medium with wave speed $c(\mathbf{x})$ and source $f(\mathbf{x},t)$,
+
+$$\mathcal{F}(u,c)=\frac{1}{c(\mathbf{x})^2}\frac{\partial^2 u}{\partial t^2}-\nabla^2 u-f(\mathbf{x},t)=0,$$
+
+with homogeneous initial conditions $u(\mathbf{x},0)=\partial_t u(\mathbf{x},0)=0$, and least-squares waveform misfit over $N_r$ receivers at $\mathbf{x}_r$:
+
+$$\chi(c)=\frac{1}{2}\sum_{r=1}^{N_r}\int_0^T\big[u(\mathbf{x}_r,t)-d_r(t)\big]^2\,\mathrm{d}t.$$
+
+Integrating the Lagrangian $\mathcal{L}=\chi+\int_0^T\int_\Omega u^\dagger\mathcal{F}\,\mathrm{d}\mathbf{x}\,\mathrm{d}t$ by parts twice in time and space (imposing terminal conditions $u^\dagger(\mathbf{x},T)=\partial_t u^\dagger(\mathbf{x},T)=0$ so boundary terms vanish) shows that the wave operator is self-adjoint, so $u^\dagger$ solves the exact same wave equation driven backward in time from $t=T$ to $t=0$ by the data residuals acting as adjoint sources at the receivers:
+
+$$\frac{1}{c(\mathbf{x})^2}\frac{\partial^2 u^\dagger}{\partial t^2}-\nabla^2 u^\dagger=-\sum_{r=1}^{N_r}\big[u(\mathbf{x}_r,t)-d_r(t)\big]\,\delta(\mathbf{x}-\mathbf{x}_r).$$
+
+Varying $c(\mathbf{x})$ inside $\mathcal{L}$ yields $\delta\chi=\int_\Omega K_c(\mathbf{x})\,\dfrac{\delta c(\mathbf{x})}{c(\mathbf{x})}\,\mathrm{d}\mathbf{x}$, where the <span style="color: red;">Fréchet sensitivity kernel</span> (or waveform gradient) is the zero-lag temporal cross-correlation of the forward and adjoint wavefields:
+
+$$\boxed{K_c(\mathbf{x})=-\frac{2}{c(\mathbf{x})^2}\int_0^T u^\dagger(\mathbf{x},t)\,\frac{\partial^2 u(\mathbf{x},t)}{\partial t^2}\,\mathrm{d}t=\frac{2}{c(\mathbf{x})^2}\int_0^T\frac{\partial u^\dagger(\mathbf{x},t)}{\partial t}\,\frac{\partial u(\mathbf{x},t)}{\partial t}\,\mathrm{d}t.}$$
+
+For finite-frequency travel-time misfits, this kernel exhibits the classic "banana–doughnut" geometry: sensitivity spreads across the first Fresnel zone around the geometrical ray path and actually vanishes along the central ray itself for a single-frequency cross-correlation travel-time measurement in 3D (unlike infinite-frequency ray tomography in [Seismic Tomography and Resolution](seismology.html#seismic-tomography-and-resolution)).
+
+The primary obstacle in FWI is <span style="color: red;">cycle skipping</span>: because waveforms oscillate with dominant period $T_0$, the $L_2$ waveform misfit becomes strongly multi-modal whenever the predicted arrival differs from the observed arrival by more than half a cycle,
+
+$$|\Delta t|>\frac{T_0}{2},$$
+
+trapping gradient descent in a false local minimum that aligns the wrong oscillation peak. Standard remedies include:
+
+- Multiscale frequency continuation: invert lowest available frequencies first (largest $T_0$, widest basin of attraction) to build the long-wavelength background velocity model, then progressively introduce higher frequencies.
+- Non-oscillatory misfit functionals: invert waveform envelopes, instantaneous phase, cross-correlation travel times, or quadratic Wasserstein optimal-transport distances (which are convex with respect to time shifts) before switching to full $L_2$ waveform matching.
+- Reflection/migration-velocity bootstrapping: combine transmission (diving-wave) tomography for macro-velocity updates with reflection FWI for deep interfaces.
+
+# Global Optimization, Sampling, and Joint Inversion
+
+When the misfit landscape has many local minima (e.g. 1D layered-Earth surface-wave dispersion, receiver functions, magnetotelluric sounding, or finite-fault rupture inversion) or when rigorous non-Gaussian uncertainty estimates are required, local gradient methods alone are insufficient.
+
+## Global Optimization and Bayesian Sampling
+
+| Method                          | Core Mechanism                                                    | Gradient Needed | Output                        | Typical Geophysical Use                              |
+| ------------------------------- | ----------------------------------------------------------------- | --------------- | ----------------------------- | ---------------------------------------------------- |
+| Simulated annealing (SA)        | Stochastic uphill moves accepted with probability $e^{-\Delta S/T}$ as $T\to 0$ | No              | Global optimum                | Residual statics, 1D seismic / EM sounding           |
+| Genetic algorithm (GA)          | Population selection, crossover, and mutation                     | No              | Global optimum ensemble       | Fault geometry, waveform focal mechanisms            |
+| Neighborhood algorithm (NA)     | Voronoi-cell tessellation resampling best-fitting cells           | No              | Search ensemble + resampling  | Receiver functions, surface-wave dispersion          |
+| Metropolis–Hastings MCMC        | Random-walk Markov chain targeting posterior $\sigma_M(\mathbf{m})$ | No              | Full posterior samples        | Low-to-moderate $M$ ($M\lesssim 50$) uncertainty     |
+| Hamiltonian Monte Carlo (HMC)   | Simulates Hamiltonian dynamics using $\nabla\ln\sigma_M$ as force | Yes (adjoint)   | High-dim posterior samples    | 2D/3D FWI and tomography uncertainty ($M\gg 10^3$)   |
+| Trans-dimensional (rj-MCMC)     | Birth/death moves change model dimension $k$ dynamically          | No              | Posterior over models and $k$ | 1D layered crust/mantle, Voronoi-cell 2D tomography  |
+
+Key distinctions in practice:
+
+- Optimization vs. sampling: global optimizers (SA, GA, NA search stage) find low-misfit regions efficiently but do not sample according to the posterior density; turning an ensemble into quantitative uncertainties requires importance resampling or dedicated Markov Chain Monte Carlo ([Metropolis–Hastings Algorithm](../math/mathematical-statistics.html#metropolis-hastings-algorithm) and [Convergence Diagnostics](../math/mathematical-statistics.html#convergence-diagnostics)).
+- Curse of dimensionality and HMC: random-walk MCMC mixes poorly in high dimensions because most random steps leave the narrow typical set of the posterior. <span style="color: red;">Hamiltonian Monte Carlo (HMC)</span> introduces auxiliary momentum $\mathbf{p}\sim\mathcal{N}(\mathbf{0},\mathbf{M})$ and integrates Hamilton's equations ([The Hamiltonian and Hamilton's Canonical Equations](../physics/mechanism.html#the-hamiltonian-and-hamilton-s-canonical-equations)) for potential $U(\mathbf{m})=-\ln\sigma_M(\mathbf{m})$ with a symplectic leapfrog integrator using adjoint gradients, proposing distant, weakly correlated states with high acceptance probability.
+- <span style="color: red;">Trans-dimensional inversion</span> (reversible-jump MCMC): instead of fixing the number of geological layers or Voronoi nodes $k$ and tuning an explicit damping weight $\lambda$, $k$ itself is treated as an unknown parameter with birth, death, and move proposals. Because adding an unjustified layer spreads prior probability over an extra dimension, the Bayesian evidence automatically penalizes unnecessary complexity (natural parsimony) and produces an ensemble-averaged posterior model that preserves sharp discontinuities where required by the data while remaining smooth where unconstrained.
+
+## Multi-Physics Joint Inversion
+
+Because different geophysical fields respond to different physical properties with distinct resolution kernels (e.g. seismic waves resolve interfaces sharply; gravity constrains bulk density; MT constrains conductive fluids and melt), combining datasets in a <span style="color: red;">joint inversion</span> narrows the null space of each individual method:
+
+$$\Phi_{\mathrm{joint}}(\mathbf{m}_1,\mathbf{m}_2)=\Phi_{d,1}(\mathbf{m}_1)+\Phi_{d,2}(\mathbf{m}_2)+\lambda_1^2\Phi_{m,1}(\mathbf{m}_1)+\lambda_2^2\Phi_{m,2}(\mathbf{m}_2)+\gamma^2\Phi_{\mathrm{couple}}(\mathbf{m}_1,\mathbf{m}_2).$$
+
+Two coupling philosophies are used:
+
+- Petrophysical coupling: enforces an empirical or rock-physics link $m_2\approx f(m_1)$—such as Gardner's density–velocity relation $\rho\propto v_P^{0.25}$, Birch's law, Archie's law ([Archie's Law](geomagnetism_and_geoelectricity.html#archie-s-law)), or crack-fluid $v_P/v_S$ models ([Vp/Vs Ratio and Fluids](seismology.html#vp-vs-ratio-and-fluids))—by penalizing $\|m_2-f(m_1)\|_2^2$. This gives strong quantitative constraints where the rock-physics relation holds, but biases both models if lithology changes invalidate $f$.
+- <span style="color: red;">Cross-gradient coupling</span> (Gallardo and Meju): requires only that two physical properties share structural boundaries—their spatial gradients must be parallel or antiparallel, or at least one must be flat—without assuming any fixed algebraic relationship between their values:
+  $$\boxed{\Phi_{\mathrm{cg}}(\mathbf{m}_1,\mathbf{m}_2)=\int_\Omega\|\nabla m_1(\mathbf{x})\times\nabla m_2(\mathbf{x})\|_2^2\,\mathrm{d}\mathbf{x}.}$$
+  Cross-gradient coupling vanishes identically wherever $\nabla m_1\parallel\nabla m_2$ or either field is locally homogeneous, allowing e.g. a hydrothermal brine zone to show high conductivity and low $v_S$ along a shared fault boundary while still letting purely compositional anomalies vary independently.
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

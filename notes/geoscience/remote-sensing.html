@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
     <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
     <title>Remote Sensing | Yang</title>
-    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="stylesheet" href="../../style.css?v=0c274bdac1">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
@@ -49,7 +49,7 @@
                     <span>Radar</span>
                     <span>Spectroscopy</span>
                 </div>
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2027-01-01">Jan 1, 2027</time>
             </div>
         </header>
 
@@ -124,7 +124,7 @@
 </ul>
 <p>High CPR is therefore not diagnostic of ice by itself. The two cases are separated by context: whether the high values are confined to the crater interior or extend over the ejecta, how they vary with incidence angle, the total backscatter, and independent estimates of rock abundance from thermal data. The comparison must be made against terrain of similar roughness where ice cannot exist.</p>
 <h3 id="radar-interferometry">Radar Interferometry</h3>
-<p>A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span class="obsidian-red">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in Image Registration.</p>
+<p>A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span class="obsidian-red">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in <a href="../electronic_engineering/digital-image-processing.html#image-registration">Image Registration</a>.</p>
 <p>After removal of the contributions of the orbit geometry and the topography, the remaining phase is $$\Delta\phi=-\frac{4\pi}{\lambda}d_{\text{LOS}}+\phi_{\text{atm}}+\phi_{\text{noise}},$$ with the sign depending on the convention. One fringe, $2\pi$ of phase, corresponds to $\lambda/2$ of motion along the line of sight: $2.8$ cm at C band and $11.8$ cm at L band. The phase is known only modulo $2\pi$ and must be unwrapped by integrating the phase differences between neighbouring pixels, and the result is relative to a reference pixel assumed stable.</p>
 <p>The radar measures one component of the displacement $\mathbf u=(u_E,u_N,u_U)$, its projection on the <span class="obsidian-red">line of sight</span> (LOS): $$\boxed{d_{\text{LOS}}=\hat{\mathbf l}\cdot\mathbf u=l_Eu_E+l_Nu_N+l_Uu_U}$$ with $\hat{\mathbf l}$ the unit vector from the ground toward the satellite, whose components are the direction cosines with respect to east, north and up. For incidence angle $\theta$, measured from the vertical, $l_U=\cos\theta$. Motion toward the satellite is positive in this convention.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>For $\hat{\mathbf l}=(0.583,\ -0.107,\ 0.805)$ the incidence angle is $\arccos0.805=36.3^\circ$, and the horizontal part points toward azimuth $100^\circ$: the satellite is east-southeast of the target, as for a right-looking radar on a descending orbit. A subsidence of $10$ mm gives $d_{\text{LOS}}=-8.1$ mm, an eastward motion of $10$ mm gives $+5.8$ mm, and a northward motion of $10$ mm only $-1.1$ mm.</p></div></div>
@@ -162,7 +162,7 @@
 <li>Resampling a map to a finer grid adds no information. The resolution of a data set is the width of $K$, whatever the pixel spacing of the product.</li>
 <li>A feature smaller than the footprint is diluted. If it covers the fraction $f$ of the footprint with contrast $\Delta$, the observed contrast is $f\Delta$; the same observation is produced by a small strong anomaly and a large weak one.</li>
 <li>For a quantity that enters nonlinearly, such as temperature in thermal radiance, the average is taken over the radiance, as shown in <a href="#subpixel-temperature-mixing">Subpixel Temperature Mixing</a>.</li>
-<li>Data sets with different footprints should be compared by applying each instrument&#039;s response to a common model of the surface, and never by overlaying maps pixel by pixel. Recovering $x$ from several such data sets is an inverse problem, treated in <a href="../math/numerical_analysis.html#inverse-problems">Inverse Problems</a>.</li>
+<li>Data sets with different footprints should be compared by applying each instrument&#039;s response to a common model of the surface, and never by overlaying maps pixel by pixel. Recovering $x$ from several such data sets is an inverse problem, treated in <a href="geophysical-inversion.html#inverse-problems">Inverse Problems</a>.</li>
 <li>Sampling at a spacing coarser than half the footprint width aliases small-scale structure, by <a href="../electronic_engineering/signals_and_systems.html#sampling-theorem">Sampling Theorem</a>.</li>
 </ul>
 <p>The sensing depth plays the same role vertically. Each instrument has a depth-weighting function, and the table in <a href="#the-core-questions">The Core Questions</a> is a summary of its width. A signal seen by one instrument and absent in another is often a statement about depth and not a contradiction.</p>
@@ -356,7 +356,7 @@ High CPR is therefore not diagnostic of ice by itself. The two cases are separat
 
 ## Radar Interferometry
 
-A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span style="color: red;">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in Image Registration.
+A SAR image is complex: each pixel has an amplitude and a phase, and the phase contains the two-way path length to the ground in units of the wavelength. The phase of one image is useless, because the contribution of the many scatterers within a pixel is effectively random. It is the same in a second image taken from nearly the same position, so the phase difference of two co-registered images, the interferogram, measures the change in path length. This is <span style="color: red;">interferometric synthetic aperture radar</span> (InSAR). The images are aligned beforehand to a fraction of a pixel, as in [Image Registration](../electronic_engineering/digital-image-processing.html#image-registration).
 
 After removal of the contributions of the orbit geometry and the topography, the remaining phase is
 $$\Delta\phi=-\frac{4\pi}{\lambda}d_{\text{LOS}}+\phi_{\text{atm}}+\phi_{\text{noise}},$$
@@ -423,7 +423,7 @@ Consequences for combining data:
 - Resampling a map to a finer grid adds no information. The resolution of a data set is the width of $K$, whatever the pixel spacing of the product.
 - A feature smaller than the footprint is diluted. If it covers the fraction $f$ of the footprint with contrast $\Delta$, the observed contrast is $f\Delta$; the same observation is produced by a small strong anomaly and a large weak one.
 - For a quantity that enters nonlinearly, such as temperature in thermal radiance, the average is taken over the radiance, as shown in [Subpixel Temperature Mixing](#subpixel-temperature-mixing).
-- Data sets with different footprints should be compared by applying each instrument's response to a common model of the surface, and never by overlaying maps pixel by pixel. Recovering $x$ from several such data sets is an inverse problem, treated in [Inverse Problems](../math/numerical_analysis.html#inverse-problems).
+- Data sets with different footprints should be compared by applying each instrument's response to a common model of the surface, and never by overlaying maps pixel by pixel. Recovering $x$ from several such data sets is an inverse problem, treated in [Inverse Problems](geophysical-inversion.html#inverse-problems).
 - Sampling at a spacing coarser than half the footprint width aliases small-scale structure, by [Sampling Theorem](../electronic_engineering/signals_and_systems.html#sampling-theorem).
 
 The sensing depth plays the same role vertically. Each instrument has a depth-weighting function, and the table in [The Core Questions](#the-core-questions) is a summary of its width. A signal seen by one instrument and absent in another is often a statement about depth and not a contradiction.

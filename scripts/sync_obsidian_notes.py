@@ -93,6 +93,7 @@ NOTE_TARGETS: Tuple[NoteTarget, ...] = (
         excerpt="Estimation and confidence intervals, principal component analysis, hypothesis testing, Bayesian inference and MCMC, resampling, generalized linear models, and spatial statistics...",
         tags=("Estimation", "Hypothesis Testing", "Bayesian Inference"),
     ),
+    NoteTarget("math", "Mathematics", "Game Theory", "game-theory.html", "Mathematics", "Game Theory.md"),
     NoteTarget("physics", "Physics", "Mechanism", "mechanism.html", "Physics", "Mechanics.md", ("Mechanics",)),
     NoteTarget("physics", "Physics", "Electromagnetism", "electromagnetism.html", "Physics", "Electromagnetism.md"),
     NoteTarget("physics", "Physics", "Thermodynamics and Statistical Physics", "thermodynamics-and-statistical-physics.html", "Physics", "Thermodynamics and Statistical Physics.md"),
@@ -103,20 +104,37 @@ NOTE_TARGETS: Tuple[NoteTarget, ...] = (
         excerpt="Notes on crystal structure: crystals and amorphous solids, lattices, and unit cells, as the starting point for the physics of solids...",
         tags=("Crystal Structure", "Lattices", "Unit Cells"),
     ),
+    NoteTarget("physics", "Physics", "General Relativity", "general-relativity.html", "Physics", "General Relativity.md"),
     NoteTarget("electronic_engineering", "Electronic Technology", "Signals and Systems", "signals_and_systems.html", "Electronic Engineering", "Signals and Systems.md", ("Signal & System", "Signals & Systems")),
     NoteTarget("electronic_engineering", "Electronic Technology", "Analog Circuits", "analog_circuits.html", "Electronic Engineering", "Analog Circuits.md"),
     NoteTarget("electronic_engineering", "Electronic Technology", "Digital Circuits", "digital_circuits.html", "Electronic Engineering", "Digital Circuits.md"),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Antenna Engineering", "antenna-engineering.html", "Electronic Engineering", "Antenna Engineering.md"),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Digital Image Processing", "digital-image-processing.html", "Electronic Engineering", "Digital Image Processing.md"),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Information Theory", "information-theory.html", "Electronic Engineering", "Information Theory.md"),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Microwave Engineering", "microwave-engineering.html", "Electronic Engineering", "Microwave Engineering.md"),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Principles of Communication", "principles-of-communication.html", "Electronic Engineering", "Principles of Communication.md"),
+    NoteTarget("electronic_engineering", "Electronic Technology", "Speech Signal Processing", "speech-signal-processing.html", "Electronic Engineering", "Speech Signal Processing.md"),
     NoteTarget("cs", "Computer Science", "Data Structure and Algorithm", "data_structure_and_algorithm.html", "Computer Science", "Data Structure and Algorithm.md", ("Data Structure & Algorithm",)),
     NoteTarget("cs", "Computer Science", "Computer Organization and Design", "computer_organization_and_design.html", "Computer Science", "Computer Organization and Design.md", ("Computer Organization & Design",)),
     NoteTarget("cs", "Computer Science", "Operating System", "operating_system.html", "Computer Science", "Operating System.md"),
     NoteTarget("cs", "Computer Science", "Computer Network", "computer_network.html", "Computer Science", "Computer Network.md"),
     NoteTarget("cs", "Computer Science", "Artificial Intelligence", "artificial_intelligence.html", "Computer Science", "Artificial Intelligence.md"),
     NoteTarget("cs", "Computer Science", "Parallel Computing", "Parallel_Computing.html", "Computer Science", "Parallel Computing.md"),
+    NoteTarget("cs", "Computer Science", "Big Data Algorithms", "big-data-algorithms.html", "Computer Science", "Big Data Algorithms.md"),
+    NoteTarget("cs", "Computer Science", "Compiler Principles", "compiler-principles.html", "Computer Science", "Compiler Principles.md"),
+    NoteTarget("cs", "Computer Science", "Computer Graphics", "computer-graphics.html", "Computer Science", "Computer Graphics.md"),
+    NoteTarget("cs", "Computer Science", "Computer Vision", "computer-vision.html", "Computer Science", "Computer Vision.md"),
+    NoteTarget("cs", "Computer Science", "Cryptography", "cryptography.html", "Computer Science", "Cryptography.md"),
+    NoteTarget("cs", "Computer Science", "Database Systems", "database-systems.html", "Computer Science", "Database Systems.md"),
+    NoteTarget("cs", "Computer Science", "Distributed Systems", "distributed-systems.html", "Computer Science", "Distributed Systems.md"),
+    NoteTarget("cs", "Computer Science", "Natural Language Processing", "natural-language-processing.html", "Computer Science", "Natural Language Processing.md"),
+    NoteTarget("cs", "Computer Science", "Pattern Recognition", "pattern-recognition.html", "Computer Science", "Pattern Recognition.md"),
+    NoteTarget("cs", "Computer Science", "Software Engineering", "software-engineering.html", "Computer Science", "Software Engineering.md"),
     NoteTarget("geoscience", "Geoscience", "Astronomy", "astronomy.html", "Geoscience", "Astronomy.md"),
     NoteTarget("geoscience", "Geoscience", "Geology", "geology.html", "Geoscience", "Geology.md"),
     NoteTarget("geoscience", "Geoscience", "Geomagnetism and Geoelectricity", "geomagnetism_and_geoelectricity.html", "Geoscience", "Geomagnetism and Geoelectricity.md", ("Geomagnetism & Geoelectricity",)),
     NoteTarget("geoscience", "Geoscience", "Seismology", "seismology.html", "Geoscience", "Seismology.md"),
-    NoteTarget("geoscience", "Geoscience", "The Gravity and The Tide of Earth", "The_Gravity_and_The_Tide_of_Earth.html", "Geoscience", "The Gravity and the Tide of Earth.md", ("The Gravity & the Tide of Earth",)),
+    NoteTarget("geoscience", "Geoscience", "The Gravity and The Tide of Earth", "The_Gravity_and_The_Tide_of_Earth.html", "Geoscience", "The Gravity and the tide of the Earth.md", ("The Gravity & the Tide of Earth",)),
     NoteTarget(
         "geoscience", "Geoscience", "Geodynamics", "geodynamics.html", "Geoscience", "Geodynamics.md",
         excerpt="Stress and strain in the lithosphere, heat transfer in the Earth, rheology, lithospheric flexure, surface deformation from buried sources, viscous mantle flow, and mantle convection...",
@@ -127,6 +145,23 @@ NOTE_TARGETS: Tuple[NoteTarget, ...] = (
         excerpt="Radiometric quantities, thermal infrared and reflectance spectroscopy, radar and interferometry, neutron and gamma-ray spectroscopy, and how an instrument's footprint averages a mixed scene...",
         tags=("Thermal Infrared", "Radar", "Spectroscopy"),
     ),
+    NoteTarget("geoscience", "Geoscience", "Astrophysics", "astrophysics.html", "Geoscience", "Astrophysics.md"),
+    NoteTarget("geoscience", "Geoscience", "Atmospheric Science", "atmospheric-science.html", "Geoscience", "Atmospheric Science.md"),
+    NoteTarget("geoscience", "Geoscience", "Geochemistry", "geochemistry.html", "Geoscience", "Geochemistry.md"),
+    NoteTarget("geoscience", "Geoscience", "Geophysical Inversion", "geophysical-inversion.html", "Geoscience", "Geophysical Inversion.md"),
+    NoteTarget("geoscience", "Geoscience", "Oceanography and Hydrology", "oceanography-and-hydrology.html", "Geoscience", "Oceanography and Hydrology.md"),
+    NoteTarget("geoscience", "Geoscience", "Plasma Physics", "plasma-physics.html", "Geoscience", "Plasma Physics.md"),
+    NoteTarget("geoscience", "Geoscience", "Seismic Exploration", "seismic-exploration.html", "Geoscience", "Seismic Exploration.md"),
+    NoteTarget("geoscience", "Geoscience", "Space Particle and Field Detection Payload", "space-particle-and-field-detection-payload.html", "Geoscience", "Space Particle and Field Detection Payload.md"),
+    NoteTarget("geoscience", "Geoscience", "Space Physics", "space-physics.html", "Geoscience", "Space Physics.md"),
+    NoteTarget("geoscience", "Geoscience", "Spacecraft Orbit and Attitude Control", "spacecraft-orbit-and-attitude-control.html", "Geoscience", "Spacecraft Orbit and Attitude Control.md"),
+    NoteTarget("geoscience", "Geoscience", "Synoptic Meteorology", "synoptic-meteorology.html", "Geoscience", "Synoptic Meteorology.md"),
+    NoteTarget("chemistry", "Chemistry", "Analytical Chemistry", "analytical-chemistry.html", "Chemistry", "Analytical Chemistry.md"),
+    NoteTarget("chemistry", "Chemistry", "Inorganic Chemistry", "inorganic-chemistry.html", "Chemistry", "Inorganic Chemistry.md"),
+    NoteTarget("chemistry", "Chemistry", "Organic Chemistry", "organic-chemistry.html", "Chemistry", "Organic Chemistry.md"),
+    NoteTarget("chemistry", "Chemistry", "Physical Chemistry", "physical-chemistry.html", "Chemistry", "Physical Chemistry.md"),
+    NoteTarget("chemistry", "Chemistry", "Polymer Chemistry", "polymer-chemistry.html", "Chemistry", "Polymer Chemistry.md"),
+    NoteTarget("chemistry", "Chemistry", "Structural Chemistry", "structural-chemistry.html", "Chemistry", "Structural Chemistry.md"),
 )
 
 SUBJECT_LABELS = {
@@ -135,6 +170,7 @@ SUBJECT_LABELS = {
     "electronic_engineering": "Electronic Technology",
     "cs": "Computer Science",
     "geoscience": "Geoscience",
+    "chemistry": "Chemistry",
 }
 
 SUBJECT_PAGES = {
@@ -143,6 +179,7 @@ SUBJECT_PAGES = {
     "electronic_engineering": Path("notes/electronic_engineering.html"),
     "cs": Path("notes/cs.html"),
     "geoscience": Path("notes/geoscience.html"),
+    "chemistry": Path("notes/chemistry.html"),
 }
 
 # Sidebar cover of each subject, used as a card thumbnail until the note has
@@ -153,6 +190,28 @@ SUBJECT_COVERS = {
     "electronic_engineering": "electronics.svg",
     "cs": "cs.svg",
     "geoscience": "geoscience.svg",
+    "chemistry": "chemistry.svg",
+}
+
+# Keep Obsidian links working when sections move between the analysis notes.
+SECTION_REDIRECTS = {
+    ("Numerical Analysis", "condition-number"): ("Numerical Analysis", "conditioning-and-backward-stability"),
+    ("Numerical Analysis", "conjugate-direction-method"): ("Numerical Analysis", "conjugate-gradient-method"),
+    ("Numerical Analysis", "conjugate-gradient-method-cg"): ("Numerical Analysis", "conjugate-gradient-method"),
+    ("Numerical Analysis", "continuous-models-and-the-backus-gilbert-method"): (
+        "Geophysical Inversion", "continuous-models-and-the-backus-gilbert-method",
+    ),
+    ("Numerical Analysis", "inverse-problems"): ("Geophysical Inversion", "inverse-problems"),
+    ("Numerical Analysis", "nonlinear-inversion"): ("Geophysical Inversion", "nonlinear-inversion"),
+    ("Numerical Analysis", "regularization"): ("Geophysical Inversion", "regularization"),
+    ("Numerical Analysis", "resolution-and-covariance"): ("Geophysical Inversion", "resolution-and-covariance"),
+    ("Numerical Analysis", "roughness-penalty-and-the-smoothest-model"): (
+        "Geophysical Inversion", "roughness-penalty-and-the-smoothest-model",
+    ),
+    ("Numerical Analysis", "singular-value-analysis"): ("Geophysical Inversion", "singular-value-analysis"),
+    ("Geophysical Inversion", "condition-number"): ("Numerical Analysis", "conditioning-and-backward-stability"),
+    ("Geophysical Inversion", "fitting"): ("Numerical Analysis", "fitting"),
+    ("Geophysical Inversion", "weighted-least-squares"): ("Numerical Analysis", "weighted-least-squares"),
 }
 
 IMAGE_SUFFIXES = {
@@ -173,6 +232,7 @@ DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://jasonxu-cell.github.io/"
 OG_IMAGE_URL = f"{SITE_URL}assets/og-image-yang.png"
 OG_IMAGE_ALT = "Yang — Geophysics · USTC"
+EMPTY_NOTE_INTRO = '<p data-note-empty>This note is in preparation.</p>'
 
 
 class SyncError(RuntimeError):
@@ -410,7 +470,7 @@ def build_link_map(targets: Sequence[NoteTarget], vault_paths: Dict[NoteTarget, 
     return link_map
 
 
-def relative_note_link(current: NoteTarget, target: NoteTarget, anchor: Optional[str]) -> str:
+def relative_note_link(current: NoteTarget, target: NoteTarget, fragment: str) -> str:
     if current == target:
         base = ""
     elif current.subject == target.subject:
@@ -418,9 +478,8 @@ def relative_note_link(current: NoteTarget, target: NoteTarget, anchor: Optional
     else:
         base = f"../{target.subject}/{target.filename}"
 
-    if anchor:
-        suffix = f"#{slugify(anchor)}"
-        return f"{base}{suffix}" if base else suffix
+    if fragment:
+        return f"{base}#{fragment}"
     return base or f"#{slugify(target.title)}"
 
 
@@ -447,14 +506,17 @@ def convert_wikilinks(text: str, current: NoteTarget, link_map: Dict[str, NoteTa
         if not label:
             label = page_part or anchor or ""
 
-        if not page_part:
-            return f"[{label}](#{slugify(anchor or label)})"
-
-        target = link_map.get(normalize_key(page_part))
+        target = link_map.get(normalize_key(page_part)) if page_part else current
         if not target:
             return label
 
-        return f"[{label}]({relative_note_link(current, target, anchor)})"
+        fragment = slugify(anchor) if anchor else ""
+        redirect = SECTION_REDIRECTS.get((target.title, fragment))
+        if redirect:
+            redirected_target = link_map.get(normalize_key(redirect[0]))
+            if redirected_target:
+                target, fragment = redirected_target, redirect[1]
+        return f"[{label}]({relative_note_link(current, target, fragment)})"
 
     return re.sub(r"(?<!!)\[\[([^\]]+)\]\]", replace, text)
 
@@ -589,7 +651,9 @@ def html_page(
 ) -> str:
     intro_html = detail_intro
     legacy_intro = f"<p>{html.escape(f'Notes from the Obsidian vault on {target.title}.')}</p>"
-    if intro_html is None or intro_html == legacy_intro:
+    if not markdown:
+        intro_html = EMPTY_NOTE_INTRO
+    elif intro_html in (None, legacy_intro, EMPTY_NOTE_INTRO):
         intro_html = f"<p>{html.escape(f'Note about {target.title}.')}</p>"
     tags = list(meta.get("tags") or [target.subject_title])
     time_text = str(meta.get("time") or "Aug 14, 2026")
@@ -598,6 +662,16 @@ def html_page(
     safe_markdown = markdown.replace("</script", "<\\/script")
     page_title = html.escape(f"{target.title} | Yang", quote=True)
     page_url = f"{SITE_URL}notes/{target.subject}/{quote(target.filename)}"
+    reader = '''
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body"></article>
+        </div>
+''' if markdown else ""
 
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -647,15 +721,7 @@ def html_page(
                 <time{f' datetime="{datetime_value}"' if datetime_value else ''}>{html.escape(time_text)}</time>
             </div>
         </header>
-
-        <div class="article-reader">
-            <aside class="article-toc-panel" aria-label="Article contents">
-                <p>Contents</p>
-                <ol id="article-toc"></ol>
-            </aside>
-
-            <article class="markdown-body" id="markdown-body"></article>
-        </div>
+{reader.rstrip()}
 
         <section class="article-comments" aria-labelledby="comments-title">
             <div class="article-comments-header">
@@ -885,6 +951,7 @@ def sync_once(
     missing_images: Set[str] = set()
     publisher = ImagePublisher(root, dry_run=dry_run, optimize=optimize_images)
     written_pages = 0
+    preserved_pages: List[str] = []
 
     # Pruning must know every image referenced by every note, not just --only.
     render_targets = all_targets if prune else targets
@@ -898,6 +965,14 @@ def sync_once(
         meta = cards[target.subject].get(target.title, {})
         out_path = root / "notes" / target.subject / target.filename
         relative = out_path.relative_to(root).as_posix()
+        # An empty vault stub should not erase a note that already has a body.
+        if not markdown and out_path.exists():
+            published_markdown = update_site_metadata.extract(
+                r'<script type="text/plain" id="article-markdown">([\s\S]*?)</script>', read_text(out_path)
+            )
+            if published_markdown and published_markdown != f"# {target.title} (TODO)":
+                preserved_pages.append(relative)
+                continue
         detail_intro = extract_detail_intro(out_path)
         pages.append((out_path, finalize_page(html_page(target, markdown, meta, detail_intro), relative)))
 
@@ -918,6 +993,7 @@ def sync_once(
         "copied_images": publisher.copied,
         "optimized_images": publisher.optimized,
         "created_cards": created_cards,
+        "preserved_pages": preserved_pages,
         "pruned_attachments": pruned,
         "missing_images": sorted(missing_images),
         "skipped": skipped,
@@ -931,6 +1007,8 @@ def sync_once(
         if created_cards:
             verb = "would be added" if dry_run else "added"
             print(f"new cards {verb}: {', '.join(created_cards)}")
+        if preserved_pages:
+            print(f"published content kept for empty vault notes: {', '.join(preserved_pages)}")
         print(
             f"images used/copied/optimised: {result['used_images']}/"
             f"{result['copied_images']}/{result['optimized_images']}"

@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="488" viewBox="0 0 860 488">
+  <rect width="860" height="488" fill="#ffffff"/>
+  <defs>
+    <marker id="arr_axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#5e6e7e"/>
+    </marker>
+    <marker id="arr_green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.3 L 9 5 L 0 8.7 z" fill="#1a8a5a"/>
+    </marker>
+    <marker id="arr_red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.3 L 9 5 L 0 8.7 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arr_muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.6 L 9 5 L 0 8.4 z" fill="#5e6e7e"/>
+    </marker>
+  </defs>
+  <text x="430.0" y="26.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="16.0" fill="#1a2536" text-anchor="middle">Origin of the 1D Finite Volume Update</text>
+  <text x="430.0" y="44.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" fill="#5e6e7e" text-anchor="middle">Conservation law: &#8706;<tspan font-style="italic">u</tspan>/&#8706;<tspan font-style="italic">t</tspan> + &#8706;<tspan font-style="italic">F</tspan>(<tspan font-style="italic">u</tspan>)/&#8706;<tspan font-style="italic">x</tspan> = 0   &#183;   uniform cell width &#916;<tspan font-style="italic">x</tspan> = <tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="8.2">i+1/2</tspan><tspan dy="-2.5"> &#8722; </tspan><tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="8.2">i&#8722;1/2</tspan></text>
+  <rect x="24" y="58" width="396" height="274" rx="6" fill="#fbfcfe" stroke="#dce3eb" stroke-width="1.1"/>
+  <text x="222.0" y="79.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.6" fill="#1a2536" text-anchor="middle">(a) Cell average at fixed time <tspan font-style="italic">t</tspan><tspan dy="2.5" font-size="8.5" font-style="italic">n</tspan></text>
+  <polygon points="170.00,272.00 170.00,140.29 171.30,139.66 172.60,139.03 173.90,138.40 175.20,137.77 176.50,137.14 177.80,136.51 179.10,135.88 180.40,135.26 181.70,134.64 183.00,134.03 184.30,133.43 185.60,132.83 186.90,132.24 188.20,131.66 189.50,131.10 190.80,130.54 192.10,130.00 193.40,129.47 194.70,128.95 196.00,128.45 197.30,127.97 198.60,127.51 199.90,127.07 201.20,126.64 202.50,126.24 203.80,125.86 205.10,125.50 206.40,125.17 207.70,124.86 209.00,124.58 210.30,124.32 211.60,124.10 212.90,123.90 214.20,123.73 215.50,123.59 216.80,123.49 218.10,123.41 219.40,123.37 220.70,123.37 222.00,123.39 223.30,123.46 224.60,123.55 225.90,123.69 227.20,123.86 228.50,124.07 229.80,124.31 231.10,124.60 232.40,124.92 233.70,125.28 235.00,125.68 236.30,126.12 237.60,126.59 238.90,127.11 240.20,127.67 241.50,128.26 242.80,128.90 244.10,129.57 245.40,130.29 246.70,131.04 248.00,131.83 249.30,132.66 250.60,133.52 251.90,134.43 253.20,135.37 254.50,136.35 255.80,137.36 257.10,138.41 258.40,139.49 259.70,140.61 261.00,141.76 262.30,142.94 263.60,144.16 264.90,145.40 266.20,146.68 267.50,147.98 268.80,149.31 270.10,150.66 271.40,152.04 272.70,153.45 274.00,154.87 274.00,272.00" fill="#e3eff8" stroke="none"/>
+  <rect x="170.00" y="131.95" width="104.00" height="140.05" fill="#e9f7f0" fill-opacity="0.55" stroke="#1a8a5a" stroke-width="1.45" stroke-dasharray="5,3"/>
+  <line x1="66.00" y1="158.32" x2="170.00" y2="158.32" stroke="#5e6e7e" stroke-width="1.25" stroke-dasharray="4,3" opacity="0.72"/>
+  <line x1="274.00" y1="203.87" x2="378.00" y2="203.87" stroke="#5e6e7e" stroke-width="1.25" stroke-dasharray="4,3" opacity="0.72"/>
+  <line x1="66.00" y1="102" x2="66.00" y2="272" stroke="#bcc7d4" stroke-width="1.0" stroke-dasharray="4,3"/>
+  <line x1="170.00" y1="102" x2="170.00" y2="272" stroke="#2471a3" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <line x1="274.00" y1="102" x2="274.00" y2="272" stroke="#2471a3" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <line x1="378.00" y1="102" x2="378.00" y2="272" stroke="#bcc7d4" stroke-width="1.0" stroke-dasharray="4,3"/>
+  <polyline points="66.00,173.97 67.30,173.40 68.60,172.85 69.90,172.32 71.20,171.80 72.50,171.29 73.80,170.80 75.10,170.32 76.40,169.85 77.70,169.40 79.00,168.96 80.30,168.53 81.60,168.12 82.90,167.71 84.20,167.32 85.50,166.94 86.80,166.57 88.10,166.20 89.40,165.85 90.70,165.51 92.00,165.17 93.30,164.84 94.60,164.52 95.90,164.21 97.20,163.90 98.50,163.60 99.80,163.30 101.10,163.00 102.40,162.71 103.70,162.42 105.00,162.14 106.30,161.85 107.60,161.57 108.90,161.28 110.20,161.00 111.50,160.71 112.80,160.42 114.10,160.13 115.40,159.84 116.70,159.54 118.00,159.24 119.30,158.93 120.60,158.62 121.90,158.31 123.20,157.98 124.50,157.65 125.80,157.31 127.10,156.97 128.40,156.61 129.70,156.25 131.00,155.88 132.30,155.50 133.60,155.11 134.90,154.71 136.20,154.30 137.50,153.88 138.80,153.45 140.10,153.01 141.40,152.56 142.70,152.10 144.00,151.63 145.30,151.15 146.60,150.65 147.90,150.15 149.20,149.64 150.50,149.11 151.80,148.58 153.10,148.04 154.40,147.49 155.70,146.92 157.00,146.35 158.30,145.78 159.60,145.19 160.90,144.60 162.20,144.00 163.50,143.39 164.80,142.78 166.10,142.16 167.40,141.54 168.70,140.92 170.00,140.29 171.30,139.66 172.60,139.03 173.90,138.40 175.20,137.77 176.50,137.14 177.80,136.51 179.10,135.88 180.40,135.26 181.70,134.64 183.00,134.03 184.30,133.43 185.60,132.83 186.90,132.24 188.20,131.66 189.50,131.10 190.80,130.54 192.10,130.00 193.40,129.47 194.70,128.95 196.00,128.45 197.30,127.97 198.60,127.51 199.90,127.07 201.20,126.64 202.50,126.24 203.80,125.86 205.10,125.50 206.40,125.17 207.70,124.86 209.00,124.58 210.30,124.32 211.60,124.10 212.90,123.90 214.20,123.73 215.50,123.59 216.80,123.49 218.10,123.41 219.40,123.37 220.70,123.37 222.00,123.39 223.30,123.46 224.60,123.55 225.90,123.69 227.20,123.86 228.50,124.07 229.80,124.31 231.10,124.60 232.40,124.92 233.70,125.28 235.00,125.68 236.30,126.12 237.60,126.59 238.90,127.11 240.20,127.67 241.50,128.26 242.80,128.90 244.10,129.57 245.40,130.29 246.70,131.04 248.00,131.83 249.30,132.66 250.60,133.52 251.90,134.43 253.20,135.37 254.50,136.35 255.80,137.36 257.10,138.41 258.40,139.49 259.70,140.61 261.00,141.76 262.30,142.94 263.60,144.16 264.90,145.40 266.20,146.68 267.50,147.98 268.80,149.31 270.10,150.66 271.40,152.04 272.70,153.45 274.00,154.87 275.30,156.32 276.60,157.79 277.90,159.27 279.20,160.78 280.50,162.30 281.80,163.83 283.10,165.38 284.40,166.93 285.70,168.50 287.00,170.08 288.30,171.66 289.60,173.25 290.90,174.84 292.20,176.43 293.50,178.03 294.80,179.62 296.10,181.21 297.40,182.79 298.70,184.37 300.00,185.94 301.30,187.51 302.60,189.06 303.90,190.59 305.20,192.12 306.50,193.62 307.80,195.11 309.10,196.58 310.40,198.03 311.70,199.46 313.00,200.86 314.30,202.24 315.60,203.59 316.90,204.92 318.20,206.21 319.50,207.47 320.80,208.70 322.10,209.90 323.40,211.06 324.70,212.18 326.00,213.27 327.30,214.32 328.60,215.33 329.90,216.30 331.20,217.22 332.50,218.11 333.80,218.95 335.10,219.74 336.40,220.49 337.70,221.20 339.00,221.85 340.30,222.46 341.60,223.02 342.90,223.54 344.20,224.00 345.50,224.41 346.80,224.78 348.10,225.09 349.40,225.35 350.70,225.57 352.00,225.73 353.30,225.84 354.60,225.90 355.90,225.91 357.20,225.87 358.50,225.78 359.80,225.64 361.10,225.44 362.40,225.20 363.70,224.91 365.00,224.57 366.30,224.19 367.60,223.75 368.90,223.27 370.20,222.74 371.50,222.17 372.80,221.55 374.10,220.89 375.40,220.18 376.70,219.43 378.00,218.65" fill="none" stroke="#2471a3" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="54" y1="272" x2="400.0" y2="272" stroke="#5e6e7e" stroke-width="1.25" marker-end="url(#arr_axis)"/>
+  <line x1="66" y1="277" x2="66" y2="96" stroke="#5e6e7e" stroke-width="1.25" marker-end="url(#arr_axis)"/>
+  <text x="406.0" y="276.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#1a2536" text-anchor="start">x</text>
+  <text x="58.0" y="105.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" font-style="italic" fill="#1a2536" text-anchor="end">u</text>
+  <text x="109.7" y="149.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" font-style="italic" fill="#5e6e7e" text-anchor="middle">u</text>
+  <line x1="106.15" y1="141.91" x2="113.21" y2="141.91" stroke="#5e6e7e" stroke-width="1.05"/>
+  <text x="113.7" y="152.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#5e6e7e" text-anchor="start">i&#8722;1</text>
+  <text x="113.7" y="144.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#5e6e7e" text-anchor="start">n</text>
+  <text x="218.9" y="114.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#1a8a5a" text-anchor="middle">u</text>
+  <line x1="215.10" y1="106.44" x2="222.66" y2="106.44" stroke="#1a8a5a" stroke-width="1.05"/>
+  <text x="223.2" y="117.7" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.5" fill="#1a8a5a" text-anchor="start">i</text>
+  <text x="223.2" y="109.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.5" fill="#1a8a5a" text-anchor="start">n</text>
+  <text x="317.7" y="194.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" font-style="italic" fill="#5e6e7e" text-anchor="middle">u</text>
+  <line x1="314.15" y1="187.46" x2="321.21" y2="187.46" stroke="#5e6e7e" stroke-width="1.05"/>
+  <text x="321.7" y="197.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#5e6e7e" text-anchor="start">i+1</text>
+  <text x="321.7" y="190.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#5e6e7e" text-anchor="start">n</text>
+  <text x="351.0" y="215.6" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.4" fill="#2471a3" text-anchor="middle"><tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">t</tspan><tspan dy="2" font-size="7.2" font-style="italic">n</tspan>)</text>
+  <text x="222.0" y="213.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#1a8a5a" text-anchor="middle">equal area:</text>
+  <text x="180.4" y="232.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.2" font-style="italic" fill="#1a8a5a" text-anchor="middle">u</text>
+  <line x1="177.24" y1="225.37" x2="183.56" y2="225.37" stroke="#1a8a5a" stroke-width="1.05"/>
+  <text x="184.0" y="234.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.1" fill="#1a8a5a" text-anchor="start">i</text>
+  <text x="184.0" y="227.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.1" fill="#1a8a5a" text-anchor="start">n</text>
+  <text x="192.9" y="232.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.6" fill="#1a8a5a" text-anchor="start">&#916;<tspan font-style="italic">x</tspan> =</text>
+  <text x="219.9" y="234.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a8a5a" text-anchor="middle">&#8747;</text>
+  <text x="223.5" y="237.1" font-family="STIXGeneral, Georgia, Times, serif" font-size="6.1" fill="#1a8a5a" text-anchor="start">&#937;<tspan dy='1.5' font-size='5.6' font-style='italic'>i</tspan></text>
+  <text x="230.3" y="232.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.0" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan>,<tspan font-style="italic">t</tspan><tspan dy="2" font-size="6.4" font-style="italic">n</tspan><tspan dy="-2">)</tspan>d<tspan font-style="italic">x</tspan></text>
+  <line x1="148.00" y1="260.00" x2="184.00" y2="260.00" stroke="#1a8a5a" stroke-width="1.8" marker-end="url(#arr_green)"/>
+  <line x1="260.00" y1="260.00" x2="296.00" y2="260.00" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arr_red)"/>
+  <text x="144.0" y="263.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.6" fill="#1a8a5a" text-anchor="end">flux in</text>
+  <text x="300.0" y="263.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.6" fill="#c0392b" text-anchor="start">flux out</text>
+  <line x1="170.00" y1="269" x2="170.00" y2="275" stroke="#2471a3" stroke-width="1.2"/>
+  <line x1="274.00" y1="269" x2="274.00" y2="275" stroke="#2471a3" stroke-width="1.2"/>
+  <text x="170.0" y="288.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" font-style="italic" fill="#2471a3" text-anchor="middle">x</text>
+  <text x="173.8" y="290.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#2471a3" text-anchor="start">i&#8722;1/2</text>
+  <text x="274.0" y="288.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" font-style="italic" fill="#2471a3" text-anchor="middle">x</text>
+  <text x="277.8" y="290.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#2471a3" text-anchor="start">i+1/2</text>
+  <line x1="173.00" y1="301" x2="271.00" y2="301" stroke="#5e6e7e" stroke-width="1.05" marker-start="url(#arr_muted)" marker-end="url(#arr_muted)"/>
+  <text x="222.0" y="298.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#5e6e7e" text-anchor="middle">&#916;<tspan font-style="italic">x</tspan></text>
+  <text x="118.0" y="318.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e" text-anchor="middle">&#937;</text>
+  <text x="121.8" y="321.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.7" fill="#5e6e7e" text-anchor="start">i&#8722;1</text>
+  <text x="222.0" y="318.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="middle">&#937;</text>
+  <text x="225.9" y="321.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.8" fill="#2471a3" text-anchor="start">i</text>
+  <text x="326.0" y="318.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" fill="#5e6e7e" text-anchor="middle">&#937;</text>
+  <text x="329.9" y="321.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.7" fill="#5e6e7e" text-anchor="start">i+1</text>
+  <rect x="440" y="58" width="396" height="274" rx="6" fill="#fbfcfe" stroke="#dce3eb" stroke-width="1.1"/>
+  <text x="638.0" y="79.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.4" fill="#1a2536" text-anchor="middle">(b) Space&#8211;time control cell <tspan font-style="italic">Q</tspan> = &#937;<tspan dy="2.5" font-size="8.4" font-style="italic">i</tspan><tspan dy="-2.5"> &#215; [</tspan><tspan font-style="italic">t</tspan><tspan dy="2.5" font-size="8.4" font-style="italic">n</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">t</tspan><tspan dy="2.5" font-size="8.4">n+1</tspan><tspan dy="-2.5">]</tspan></text>
+  <rect x="496.0" y="136.0" width="86.0" height="114.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,2.5"/>
+  <rect x="714.0" y="136.0" width="86.0" height="114.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,2.5"/>
+  <rect x="582.0" y="136.0" width="132.0" height="114.0" fill="#e3eff8" stroke="none"/>
+  <line x1="582.0" y1="250.0" x2="714.0" y2="250.0" stroke="#2471a3" stroke-width="2.9"/>
+  <line x1="582.0" y1="136.0" x2="714.0" y2="136.0" stroke="#2471a3" stroke-width="2.9"/>
+  <line x1="582.0" y1="136.0" x2="582.0" y2="250.0" stroke="#1a8a5a" stroke-width="2.9"/>
+  <line x1="714.0" y1="136.0" x2="714.0" y2="250.0" stroke="#c0392b" stroke-width="2.9"/>
+  <line x1="486.0" y1="278.0" x2="814.0" y2="278.0" stroke="#5e6e7e" stroke-width="1.25" marker-end="url(#arr_axis)"/>
+  <line x1="486.0" y1="278.0" x2="486.0" y2="98" stroke="#5e6e7e" stroke-width="1.25" marker-end="url(#arr_axis)"/>
+  <text x="820.0" y="282.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#1a2536" text-anchor="start">x</text>
+  <text x="480.0" y="105.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.2" font-style="italic" fill="#1a2536" text-anchor="end">t</text>
+  <line x1="483.0" y1="250.0" x2="489.0" y2="250.0" stroke="#5e6e7e" stroke-width="1.1"/>
+  <line x1="483.0" y1="136.0" x2="489.0" y2="136.0" stroke="#5e6e7e" stroke-width="1.1"/>
+  <text x="464.0" y="253.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" font-style="italic" fill="#1a2536" text-anchor="middle">t</text>
+  <text x="467.9" y="256.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.7" fill="#1a2536" text-anchor="start">n</text>
+  <text x="460.0" y="139.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.0" font-style="italic" fill="#1a2536" text-anchor="middle">t</text>
+  <text x="463.9" y="142.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.7" fill="#1a2536" text-anchor="start">n+1</text>
+  <text x="474.0" y="196.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.4" fill="#5e6e7e" text-anchor="end">&#916;<tspan font-style="italic">t</tspan></text>
+  <line x1="468.0" y1="150.0" x2="468.0" y2="182.0" stroke="#5e6e7e" stroke-width="0.9"/>
+  <line x1="468.0" y1="204.0" x2="468.0" y2="236.0" stroke="#5e6e7e" stroke-width="0.9"/>
+  <text x="648.0" y="110.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.6" fill="#2471a3" text-anchor="middle">final mass (+)</text>
+  <text x="630.0" y="127.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" font-style="italic" fill="#2471a3" text-anchor="middle">u</text>
+  <line x1="626.47" y1="119.59" x2="633.53" y2="119.59" stroke="#2471a3" stroke-width="1.05"/>
+  <text x="634.0" y="130.1" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#2471a3" text-anchor="start">i</text>
+  <text x="634.0" y="122.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#2471a3" text-anchor="start">n+1</text>
+  <text x="660.0" y="127.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="start">&#916;<tspan font-style="italic">x</tspan></text>
+  <text x="635.0" y="267.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.4" font-style="italic" fill="#2471a3" text-anchor="middle">u</text>
+  <line x1="631.47" y1="259.59" x2="638.53" y2="259.59" stroke="#2471a3" stroke-width="1.05"/>
+  <text x="639.0" y="270.1" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#2471a3" text-anchor="start">i</text>
+  <text x="639.0" y="262.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.0" fill="#2471a3" text-anchor="start">n</text>
+  <text x="653.0" y="267.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.2" fill="#2471a3" text-anchor="start">&#916;<tspan font-style="italic">x</tspan></text>
+  <line x1="554.0" y1="193.0" x2="593.0" y2="193.0" stroke="#1a8a5a" stroke-width="2.2" marker-end="url(#arr_green)"/>
+  <text x="538.0" y="180.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#1a8a5a" text-anchor="end">+&#916;<tspan font-style="italic">t</tspan></text>
+  <text x="544.0" y="180.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" font-style="italic" fill="#1a8a5a" text-anchor="middle">F</text>
+  <text x="547.8" y="182.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#1a8a5a" text-anchor="start">i&#8722;1/2</text>
+  <text x="547.8" y="175.7" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#1a8a5a" text-anchor="start">n</text>
+  <text x="539.0" y="214.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.4" fill="#1a8a5a" text-anchor="middle">inflow</text>
+  <line x1="703.0" y1="193.0" x2="742.0" y2="193.0" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arr_red)"/>
+  <text x="750.0" y="180.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.6" fill="#c0392b" text-anchor="end">&#8722;&#916;<tspan font-style="italic">t</tspan></text>
+  <text x="756.0" y="180.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" font-style="italic" fill="#c0392b" text-anchor="middle">F</text>
+  <text x="759.8" y="182.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#c0392b" text-anchor="start">i+1/2</text>
+  <text x="759.8" y="175.7" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#c0392b" text-anchor="start">n</text>
+  <text x="757.0" y="214.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.4" fill="#c0392b" text-anchor="middle">outflow</text>
+  <text x="539.0" y="153.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.8" fill="#5e6e7e" text-anchor="middle">&#937;</text>
+  <text x="542.4" y="155.6" font-family="STIXGeneral, Georgia, Times, serif" font-size="6.9" fill="#5e6e7e" text-anchor="start">i&#8722;1</text>
+  <text x="757.0" y="153.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.8" fill="#5e6e7e" text-anchor="middle">&#937;</text>
+  <text x="760.4" y="155.6" font-family="STIXGeneral, Georgia, Times, serif" font-size="6.9" fill="#5e6e7e" text-anchor="start">i+1</text>
+  <text x="648.0" y="162.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.9" fill="#2471a3" text-anchor="middle">&#8748;<tspan dy="2.5" font-size="7.0" font-style="italic">Q</tspan><tspan dy="-2.5"> (&#8706;</tspan><tspan font-style="italic">u</tspan>/&#8706;<tspan font-style="italic">t</tspan> + &#8706;<tspan font-style="italic">F</tspan>/&#8706;<tspan font-style="italic">x</tspan>)</text>
+  <text x="648.0" y="176.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.9" fill="#2471a3" text-anchor="middle">d<tspan font-style="italic">x</tspan>&#8201;d<tspan font-style="italic">t</tspan> = 0</text>
+  <text x="648.0" y="230.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.5" fill="#5e6e7e" text-anchor="middle">shared fluxes cancel</text>
+  <text x="648.0" y="241.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.5" fill="#5e6e7e" text-anchor="middle">across adjacent cells</text>
+  <line x1="582.0" y1="275.0" x2="582.0" y2="281.0" stroke="#2471a3" stroke-width="1.2"/>
+  <line x1="714.0" y1="275.0" x2="714.0" y2="281.0" stroke="#2471a3" stroke-width="1.2"/>
+  <text x="582.0" y="294.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" font-style="italic" fill="#2471a3" text-anchor="middle">x</text>
+  <text x="585.8" y="296.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#2471a3" text-anchor="start">i&#8722;1/2</text>
+  <text x="714.0" y="294.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" font-style="italic" fill="#2471a3" text-anchor="middle">x</text>
+  <text x="717.8" y="296.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.6" fill="#2471a3" text-anchor="start">i+1/2</text>
+  <line x1="585.0" y1="307.0" x2="711.0" y2="307.0" stroke="#5e6e7e" stroke-width="1.05" marker-start="url(#arr_muted)" marker-end="url(#arr_muted)"/>
+  <text x="648.0" y="304.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.0" fill="#5e6e7e" text-anchor="middle">&#916;<tspan font-style="italic">x</tspan></text>
+  <rect x="24" y="348" width="812" height="126" rx="6" fill="#fbfcfe" stroke="#dce3eb" stroke-width="1.1"/>
+  <circle cx="48" cy="374" r="9.5" fill="#2471a3"/>
+  <text x="48.0" y="377.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="68.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="start">Integrate over <tspan font-style="italic">Q</tspan> (FTC / div. thm):</text>
+  <text x="278.0" y="379.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.8" fill="#2471a3" text-anchor="middle">&#8747;</text>
+  <text x="282.1" y="382.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.1" fill="#2471a3" text-anchor="start">&#937;<tspan dy='1.5' font-size='6.0' font-style='italic'>i</tspan></text>
+  <text x="294.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#2471a3" text-anchor="start"><tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">t</tspan><tspan dy="2.5" font-size="7.8">n+1</tspan><tspan dy="-2.5">) d</tspan><tspan font-style="italic">x</tspan></text>
+  <text x="365.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle">&#8722;</text>
+  <text x="378.0" y="379.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.8" fill="#2471a3" text-anchor="middle">&#8747;</text>
+  <text x="382.1" y="382.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.1" fill="#2471a3" text-anchor="start">&#937;<tspan dy='1.5' font-size='6.0' font-style='italic'>i</tspan></text>
+  <text x="394.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#2471a3" text-anchor="start"><tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">t</tspan><tspan dy="2.5" font-size="7.8" font-style="italic">n</tspan><tspan dy="-2.5">) d</tspan><tspan font-style="italic">x</tspan></text>
+  <text x="460.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle">+</text>
+  <text x="474.0" y="379.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.8" fill="#c0392b" text-anchor="middle">&#8747;</text>
+  <text x="479.2" y="383.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.2" fill="#c0392b" text-anchor="start"><tspan font-style="italic">t</tspan><tspan dy="1.8" font-size="5.6" font-style="italic">n</tspan></text>
+  <text x="481.2" y="369.2" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.2" fill="#c0392b" text-anchor="start"><tspan font-style="italic">t</tspan><tspan dy="1.8" font-size="5.6">n+1</tspan></text>
+  <text x="496.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#c0392b" text-anchor="start"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="7.8">i+1/2</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">t</tspan>)) d<tspan font-style="italic">t</tspan></text>
+  <text x="588.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.0" fill="#1a2536" text-anchor="middle">&#8722;</text>
+  <text x="604.0" y="379.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.8" fill="#1a8a5a" text-anchor="middle">&#8747;</text>
+  <text x="609.2" y="383.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.2" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">t</tspan><tspan dy="1.8" font-size="5.6" font-style="italic">n</tspan></text>
+  <text x="611.2" y="369.2" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.2" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">t</tspan><tspan dy="1.8" font-size="5.6">n+1</tspan></text>
+  <text x="626.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a8a5a" text-anchor="start"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="7.8">i&#8722;1/2</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">t</tspan>)) d<tspan font-style="italic">t</tspan></text>
+  <text x="722.0" y="378.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" fill="#1a2536" text-anchor="start">= 0</text>
+  <circle cx="48" cy="410" r="9.5" fill="#c46d1b"/>
+  <text x="48.0" y="413.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="68.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="start">Cell averages &amp; time-averaged flux:</text>
+  <text x="278.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#2471a3" text-anchor="start">cell mass =</text>
+  <text x="346.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" font-style="italic" fill="#2471a3" text-anchor="middle">u</text>
+  <line x1="342.40" y1="406.46" x2="349.60" y2="406.46" stroke="#2471a3" stroke-width="1.05"/>
+  <text x="350.1" y="417.1" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.1" fill="#2471a3" text-anchor="start">i</text>
+  <text x="350.1" y="409.4" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.1" fill="#2471a3" text-anchor="start">n</text>
+  <text x="363.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#2471a3" text-anchor="start">&#916;<tspan font-style="italic">x</tspan></text>
+  <text x="412.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.0" fill="#5e6e7e" text-anchor="middle">&#183;</text>
+  <text x="452.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.8" font-style="italic" fill="#1a2536" text-anchor="middle">F</text>
+  <text x="456.1" y="417.2" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.3" fill="#1a2536" text-anchor="start">i&#177;1/2</text>
+  <text x="456.1" y="409.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="8.3" fill="#1a2536" text-anchor="start">n</text>
+  <text x="488.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="start">&#8776;  (1/&#916;<tspan font-style="italic">t</tspan>)</text>
+  <text x="544.0" y="415.3" font-family="STIXGeneral, Georgia, Times, serif" font-size="14.4" fill="#1a2536" text-anchor="middle">&#8747;</text>
+  <text x="549.2" y="419.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.2" fill="#1a2536" text-anchor="start"><tspan font-style="italic">t</tspan><tspan dy="1.8" font-size="5.6" font-style="italic">n</tspan></text>
+  <text x="551.2" y="405.2" font-family="STIXGeneral, Georgia, Times, serif" font-size="7.2" fill="#1a2536" text-anchor="start"><tspan font-style="italic">t</tspan><tspan dy="1.8" font-size="5.6">n+1</tspan></text>
+  <text x="569.0" y="414.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="start"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">u</tspan>(<tspan font-style="italic">x</tspan><tspan dy="2.5" font-size="7.8">i&#177;1/2</tspan><tspan dy="-2.5">, </tspan><tspan font-style="italic">t</tspan>)) d<tspan font-style="italic">t</tspan></text>
+  <circle cx="48" cy="446" r="9.5" fill="#1a8a5a"/>
+  <text x="48.0" y="449.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="68.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="11.6" fill="#1a2536" text-anchor="start">Substitute &amp; divide by &#916;<tspan font-style="italic">x</tspan>:</text>
+  <rect x="272" y="429" width="259" height="30" rx="5" fill="#e9f7f0" stroke="#1a8a5a" stroke-width="1.35"/>
+  <text x="292.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.0" font-style="italic" fill="#1a2536" text-anchor="middle">u</text>
+  <line x1="287.97" y1="441.55" x2="296.03" y2="441.55" stroke="#1a2536" stroke-width="1.05"/>
+  <text x="296.6" y="453.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.1" fill="#1a2536" text-anchor="start">i</text>
+  <text x="296.6" y="444.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.1" fill="#1a2536" text-anchor="start">n+1</text>
+  <text x="321.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.0" fill="#1a2536" text-anchor="middle">=</text>
+  <text x="341.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="13.0" font-style="italic" fill="#1a2536" text-anchor="middle">u</text>
+  <line x1="336.97" y1="441.55" x2="345.03" y2="441.55" stroke="#1a2536" stroke-width="1.05"/>
+  <text x="345.6" y="453.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.1" fill="#1a2536" text-anchor="start">i</text>
+  <text x="345.6" y="444.8" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.1" fill="#1a2536" text-anchor="start">n</text>
+  <text x="361.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="start">&#8722;  (&#916;<tspan font-style="italic">t</tspan>/&#916;<tspan font-style="italic">x</tspan>)&#8201;(</text>
+  <text x="431.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" font-style="italic" fill="#c0392b" text-anchor="middle">F</text>
+  <text x="435.5" y="453.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.0" fill="#c0392b" text-anchor="start">i+1/2</text>
+  <text x="435.5" y="444.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.0" fill="#c0392b" text-anchor="start">n</text>
+  <text x="468.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="middle">&#8722;</text>
+  <text x="486.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" font-style="italic" fill="#1a8a5a" text-anchor="middle">F</text>
+  <text x="490.5" y="453.5" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.0" fill="#1a8a5a" text-anchor="start">i&#8722;1/2</text>
+  <text x="490.5" y="444.9" font-family="STIXGeneral, Georgia, Times, serif" font-size="9.0" fill="#1a8a5a" text-anchor="start">n</text>
+  <text x="517.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="12.8" fill="#1a2536" text-anchor="start">)</text>
+  <text x="550.0" y="450.0" font-family="STIXGeneral, Georgia, Times, serif" font-size="10.8" fill="#5e6e7e" text-anchor="start">new avg = old avg + (&#916;<tspan font-style="italic">t</tspan>/&#916;<tspan font-style="italic">x</tspan>)(<tspan fill="#1a8a5a">in</tspan> &#8722; <tspan fill="#c0392b">out</tspan>)</text>
+</svg>

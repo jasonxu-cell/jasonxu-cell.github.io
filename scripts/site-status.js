@@ -10,11 +10,11 @@
     var API = "https://api.github.com/repos/" + REPO;
     // First commit / GitHub repo creation: 2026-08-13 21:27 (UTC+8).
     var SITE_START = new Date("2026-08-13T21:27:39+08:00");
-    var CACHE_KEY = "siteStatus:v1";
+    var CACHE_KEY = "siteStatus:v2";
     var CACHE_TTL = 30 * 60 * 1000; // 30 minutes
     var FALLBACK = {
         articles: 3,
-        notes: 35,
+        notes: 70,
         commits: 76,
         lastUpdated: "2026-12-03T18:00:00+08:00"
     };

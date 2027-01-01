@@ -52,8 +52,12 @@ DESCRIPTIONS = {
         "earthquake mechanics, planetary science, and data-driven geophysics."
     ),
     "notes.html": (
-        "Study notes by Yang on mathematics, physics, computer science, geoscience, "
+        "Study notes by Yang on mathematics, physics, chemistry, computer science, geoscience, "
         "and electronic engineering."
+    ),
+    "notes/chemistry.html": (
+        "Chemistry topics by Yang covering analytical, inorganic, organic, physical, "
+        "polymer, and structural chemistry."
     ),
     "notes/math.html": (
         "Mathematics notes by Yang on analysis, algebra, number theory, combinatorics, "
@@ -109,8 +113,6 @@ DESCRIPTIONS = {
     "notes/cs/operating_system.html": "Planned study notes on operating systems by Yang.",
     "notes/math/functional-analysis.html": "Planned study notes on functional analysis by Yang.",
     "notes/math/classical-geometry.html": "An outline of classical plane, solid, and projective geometry by Yang; still being filled in.",
-    "notes/math/topology.html": "Planned study notes on topology by Yang.",
-    "notes/math/differential-geometry.html": "Planned study notes on differential geometry by Yang.",
 }
 
 ZH_CN_PAGES = {
@@ -130,8 +132,6 @@ NOINDEX_PAGES = {
     "notes/cs/operating_system.html",
     "notes/math/functional-analysis.html",
     "notes/math/classical-geometry.html",
-    "notes/math/topology.html",
-    "notes/math/differential-geometry.html",
 }
 
 
@@ -152,6 +152,10 @@ def page_description(relative: str, title: str) -> str:
     if relative.startswith("notes/"):
         return f"Study notes by Yang on {subject}, with explanations, derivations, and examples."
     return f"{subject} by Yang."
+
+
+def is_noindex(relative: str, source: str) -> bool:
+    return relative in NOINDEX_PAGES or "<p data-note-empty>" in source
 
 
 def replace_navigation(source: str, relative: str) -> str:
@@ -230,6 +234,9 @@ def update_head(source: str, relative: str) -> str:
         r'<meta\s+name="description"\s+content="([^"]*)"\s*/?>', source
     )
     description = description or page_description(relative, title)
+    if "<p data-note-empty>" in source:
+        subject = title.split(" | ", 1)[0]
+        description = f"Study notes in preparation on {subject} by Yang."
     page_type = (
         "article" if relative.startswith(("articles/", "notes/")) else
         "website"
@@ -254,7 +261,7 @@ def update_head(source: str, relative: str) -> str:
 
     escaped_title = html.escape(title, quote=True)
     escaped_description = html.escape(description, quote=True)
-    robots = '\n    <meta name="robots" content="noindex,follow">' if relative in NOINDEX_PAGES else ""
+    robots = '\n    <meta name="robots" content="noindex,follow">' if is_noindex(relative, source) else ""
     page_url = SITE_URL if relative == "index.html" else f"{SITE_URL}{relative}"
     image_alt = html.escape(OG_IMAGE["alt"], quote=True)
     metadata = (
@@ -432,7 +439,7 @@ def recent_updates(pages: list[tuple[str, str]]) -> list[tuple[str, str, str, st
     """Newest content pages (articles, notes, interactive) by their <time> date."""
     items = []
     for relative, source in pages:
-        if relative in UNLISTED_PAGES or relative in NOINDEX_PAGES:
+        if relative in UNLISTED_PAGES or is_noindex(relative, source):
             continue
         if relative.startswith("articles/") and relative.count("/") == 1:
             kind = "Article"
@@ -605,7 +612,7 @@ def update_times(source: str, relative: str, dates: dict[str, str]) -> str:
 def write_sitemap(pages: list[tuple[str, str]]) -> None:
     entries = []
     for relative, source in sorted(pages):
-        if relative in UNLISTED_PAGES or relative in NOINDEX_PAGES:
+        if relative in UNLISTED_PAGES or is_noindex(relative, source):
             continue
         loc = SITE_URL if relative == "index.html" else f"{SITE_URL}{relative}"
         lastmod = page_lastmod(source)

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study notes by Yang on Atmospheric Science, with explanations, derivations, and examples.">
+    <meta property="og:title" content="Atmospheric Science | Yang">
+    <meta property="og:description" content="Study notes by Yang on Atmospheric Science, with explanations, derivations, and examples.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Yang">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://jasonxu-cell.github.io/notes/geoscience/atmospheric-science.html">
+    <meta property="og:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <meta property="og:image:alt" content="Yang — Geophysics · USTC">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Atmospheric Science | Yang">
+    <meta name="twitter:description" content="Study notes by Yang on Atmospheric Science, with explanations, derivations, and examples.">
+    <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
+    <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
+    <title>Atmospheric Science | Yang</title>
+    <link rel="stylesheet" href="../../style.css?v=0c274bdac1">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Primary navigation">
+        <div class="nav-links">
+            <a href="../../index.html">Home</a>
+            <a href="../../notes.html" aria-current="page">Notes</a>
+            <a href="../../articles.html">Articles</a>
+            <a href="../../projects.html">Projects</a>
+            <a href="../../interactive.html">Interactive</a>
+            <a href="../../ask.html">Ask</a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="article-detail-page">
+        <header class="article-detail-header">
+            <a href="../geoscience.html" class="article-back-link">&larr; Geoscience</a>
+            <h1>Atmospheric Science</h1>
+            <p>Note about Atmospheric Science.</p>
+            <div class="essay-meta article-detail-meta">
+                <div class="essay-tags">
+                    <span>Geoscience</span>
+                </div>
+                <time datetime="2027-01-01">Jan 1, 2027</time>
+            </div>
+        </header>
+
+        <div class="article-reader">
+            <aside class="article-toc-panel" aria-label="Article contents">
+                <p>Contents</p>
+                <ol id="article-toc"></ol>
+            </aside>
+
+            <article class="markdown-body" id="markdown-body" data-prerendered="true">
+<h2 id="the-core-questions">The Core Questions</h2>
+<ul>
+<li>What sets Earth&#039;s vertical thermal structure and global mean surface temperature, and how do radiative gases and aerosols perturb the planetary energy budget?</li>
+<li>How do hydrostatic balance, moisture phase changes, and adiabatic lifting control atmospheric stability, cloud formation, and precipitation?</li>
+<li>How does Earth&#039;s rotation organize pressure gradients and meridional heating contrasts into balanced winds, jet streams, planetary waves, and storm systems?</li>
+<li>What drives natural climate variability across seasonal to orbital timescales, and how do feedbacks govern the climate response to anthropogenic greenhouse forcing?</li>
+</ul>
+<h2 id="atmospheric-structure-and-radiation">Atmospheric Structure and Radiation</h2>
+<h3 id="composition-and-vertical-thermal-structure">Composition and Vertical Thermal Structure</h3>
+<p>Below the turbopause ($\sim 100\text{ km}$), turbulent eddy mixing keeps the bulk composition of dry air nearly uniform (the homosphere): $\mathrm{N_2}$ ($78.08\%$), $\mathrm{O_2}$ ($20.95\%$), $\mathrm{Ar}$ ($0.93\%$), and trace well-mixed greenhouse gases including $\mathrm{CO_2}$ ($\sim 420\text{ ppm}$ and rising), $\mathrm{CH_4}$ ($\sim 1.9\text{ ppm}$), and $\mathrm{N_2O}$ ($\sim 0.33\text{ ppm}$), giving a mean dry-air molar mass $M_d = 28.97\text{ g mol}^{-1}$. Above $\sim 100\text{ km}$ (the heterosphere), molecular diffusion separates species by molar mass. Water vapour ($\mathrm{H_2O}$, $0$–$4\%$ by volume) and ozone ($\mathrm{O_3}$) vary strongly in space and time and dominate radiative and latent energy transport.</p>
+<p>Thermal stratification divides the atmosphere into four layers separated by temperature extrema (pauses):</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Layer</th><th>Approximate altitude</th><th>Temperature trend ($\mathrm{d}T/\mathrm{d}z$)</th><th>Dominant physical heat source and dynamics</th></tr></thead><tbody><tr><td><span class="obsidian-red">Troposphere</span></td><td>$0$–$8\text{ km}$ (poles) to $16$–$18\text{ km}$ (tropics)</td><td>Decreases ($\sim -6.5\text{ K km}^{-1}$)</td><td>Heated from below by Earth&#039;s surface; strong convection, clouds, weather; holds $\sim 80\%$ of atmospheric mass and $&gt;99\%$ of water vapour</td></tr><tr><td><span class="obsidian-red">Stratosphere</span></td><td>Tropopause to $\sim 50\text{ km}$</td><td>Increases (inversion)</td><td>UV absorption by ozone; strongly stratified, suppresses vertical mixing; hosts Brewer–Dobson circulation</td></tr><tr><td>Mesosphere</td><td>$\sim 50$–$85\text{ km}$</td><td>Decreases to $\sim 180\text{ K}$</td><td>Decreasing ozone heating and strong $\mathrm{CO_2}$ IR cooling; coldest layer of atmosphere; meteors ablate here</td></tr><tr><td>Thermosphere</td><td>$\sim 85$–$500\text{ km}$</td><td>Increases ($&gt;1000\text{ K}$ kinetic)</td><td>Absorption of extreme UV and X-rays by $\mathrm{O}, \mathrm{O_2}, \mathrm{N_2}$; overlaps the ionosphere (<a href="geomagnetism_and_geoelectricity.html#ionosphere-and-atmospheric-dynamo-theory">Ionosphere and Atmospheric Dynamo Theory</a>)</td></tr></tbody></table></div>
+<p>The stratospheric <span class="obsidian-red">ozone layer</span> (peaking near $20$–$30\text{ km}$, column total $\sim 300\text{ DU}$ where $1\text{ DU}=0.01\text{ mm}$ STP thickness) is maintained by the Chapman cycle: shortwave UV ($\lambda &lt; 242\text{ nm}$) photolyzes $\mathrm{O_2}\to 2\mathrm{O}$, followed by three-body recombination $\mathrm{O}+\mathrm{O_2}+M\to\mathrm{O_3}+M$, while UV-B/UV-C ($\lambda \approx 200$–$320\text{ nm}$) dissociates $\mathrm{O_3}\to\mathrm{O_2}+\mathrm{O}$, converting UV radiation directly into stratospheric heat. Anthropogenic chlorofluorocarbons (CFCs) photolyze in the stratosphere to release catalytic $\mathrm{Cl}$ radicals ($\mathrm{Cl}+\mathrm{O_3}\to\mathrm{ClO}+\mathrm{O_2}$, $\mathrm{ClO}+\mathrm{O}\to\mathrm{Cl}+\mathrm{O_2}$). Inside the cold Antarctic winter polar vortex ($T &lt; 195\text{ K}$), heterogeneous reactions on polar stratospheric clouds (PSCs) convert reservoir species ($\mathrm{HCl}, \mathrm{ClONO_2}$) into photolabile $\mathrm{Cl_2}$; spring sunlight triggers rapid ozone destruction (the Antarctic ozone hole), now gradually recovering under the 1987 Montreal Protocol.</p>
+<h3 id="radiative-transfer-and-earth-s-energy-budget">Radiative Transfer and Earth&#039;s Energy Budget</h3>
+<p>Solar and terrestrial radiation occupy nearly distinct spectral bands (<a href="../physics/thermodynamics-and-statistical-physics.html#thermal-radiation">Thermal Radiation</a>):</p>
+<ul>
+<li>Shortwave (solar) radiation ($T_\odot \approx 5772\text{ K}$): peaks in the visible ($\lambda_{\max}\approx 0.50\ \mu\text{m}$), with $99\%$ of energy in $0.2$–$4\ \mu\text{m}$. At $1\text{ au}$, top-of-atmosphere (TOA) solar irradiance is the <span class="obsidian-red">solar constant</span> $S_0 \approx 1361\text{ W m}^{-2}$. Averaged over Earth&#039;s spherical surface ($4\pi R_\oplus^2$) intercepting cross-section $\pi R_\oplus^2$, mean global insolation is $S_0/4 \approx 340\text{ W m}^{-2}$.</li>
+<li>Longwave (terrestrial) radiation ($T_\oplus \approx 255$–$288\text{ K}$): peaks in the thermal infrared ($\lambda_{\max}\approx 10\ \mu\text{m}$), spanning $4$–$100\ \mu\text{m}$.</li>
+</ul>
+<p>A fraction of incoming solar radiation — the <span class="obsidian-red">planetary albedo</span> $A \approx 0.30$ — is reflected back to space by clouds ($\sim 0.4$–$0.8$), ice and snow ($0.6$–$0.9$), deserts ($0.3$–$0.4$), vegetation ($0.1$–$0.2$), and oceans ($0.06$–$0.10$). Selective molecular absorption leaves the atmosphere largely transparent to visible sunlight (except Rayleigh scattering $\propto \lambda^{-4}$ and ozone UV absorption) but strongly opaque to outgoing infrared except in the $8$–$12\ \mu\text{m}$ atmospheric window (<a href="remote-sensing.html#thermal-infrared-remote-sensing">Thermal Infrared Remote Sensing</a>). Radiative attenuation through an absorbing path obeys Beer–Lambert&#039;s law $I_\lambda = I_{\lambda,0}e^{-\tau_\lambda}$, where optical depth $\tau_\lambda = \int \kappa_\lambda \rho\,\mathrm{d}s$.</p>
+<h3 id="insolation-and-the-seasons">Insolation and the Seasons</h3>
+<p>Seasons are caused by the tilt of Earth&#039;s axis, not by the changing Earth–Sun distance: Earth is closest to the Sun in early January, during the northern winter. The tilt changes the solar declination $\delta$ through the year, and with it the noon altitude of the Sun and the length of the day (<a href="astronomy.html#diurnal-motion-culmination-and-twilight">Diurnal Motion, Culmination and Twilight</a>). At latitude $\phi$, $$\boxed{h_{\text{noon}}=90^\circ-|\phi-\delta|,\qquad \cos H_0=-\tan\phi\tan\delta,}$$ where $H_0$ is the hour angle of sunset and the day lasts $2H_0/15^\circ$ hours. A beam arriving at altitude $h$ is spread over an area larger by $1/\sin h$, so the flux on a horizontal surface is $S\sin h$, and it also crosses a longer path of absorbing and scattering air.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Date</th><th>Declination</th><th>Subsolar latitude</th><th>Day length</th></tr></thead><tbody><tr><td>March equinox (about 20 March)</td><td>$0^\circ$</td><td>Equator</td><td>$12$ h everywhere</td></tr><tr><td>June solstice (about 21 June)</td><td>$+23.44^\circ$</td><td>Tropic of Cancer</td><td>Longest day in the Northern Hemisphere; $24$ h north of the Arctic Circle ($66.56^\circ$ N)</td></tr><tr><td>September equinox (about 23 September)</td><td>$0^\circ$</td><td>Equator</td><td>$12$ h everywhere</td></tr><tr><td>December solstice (about 21 December)</td><td>$-23.44^\circ$</td><td>Tropic of Capricorn</td><td>Longest day in the Southern Hemisphere; $24$ h south of the Antarctic Circle</td></tr></tbody></table></div>
+<p>The Sun passes overhead twice a year between the tropics, once a year on the tropics, and never poleward of them.</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Daily Mean Insolation at the Top of the Atmosphere</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>At latitude $\phi$ on a day with solar declination $\delta$ and Earth–Sun distance $d$ (mean distance $\bar d$), the <span class="obsidian-red">insolation</span> averaged over 24 hours on a horizontal surface is $$\boxed{\bar Q=\frac{S_0}{\pi}\left(\frac{\bar d}{d}\right)^2\left(H_0\sin\phi\sin\delta+\cos\phi\cos\delta\sin H_0\right),}$$ with $H_0$ in radians; $H_0=\pi$ during polar day and $H_0=0$ during polar night.</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>At hour angle $H$ the solar altitude satisfies $\sin h=\sin\phi\sin\delta+\cos\phi\cos\delta\cos H$, and the flux on a horizontal surface is $S_0(\bar d/d)^2\sin h$ while the Sun is up, that is for $|H|\le H_0$. Averaging over a full rotation, $$\bar Q=\frac{S_0}{2\pi}\left(\frac{\bar d}{d}\right)^2\int_{-H_0}^{H_0}\left(\sin\phi\sin\delta+\cos\phi\cos\delta\cos H\right)\mathrm{d}H,$$ and the integral equals $2H_0\sin\phi\sin\delta+2\cos\phi\cos\delta\sin H_0$. $\square$</p></div></div>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Take $S_0=1361\text{ W m}^{-2}$ and $d=\bar d$.</p>
+<ol>
+<li>Equator at an equinox: $\delta=0$, $H_0=\pi/2$, so $\bar Q=S_0/\pi=433\text{ W m}^{-2}$.</li>
+<li>North Pole at the June solstice: $H_0=\pi$, so $\bar Q=S_0\sin\delta=1361\times0.398=541\text{ W m}^{-2}$. The pole then receives more energy per day than the equator, because the Sun never sets; it stays cold because of the high albedo of ice and the oblique path through the atmosphere.</li>
+<li>Latitude $40^\circ$ N at the December solstice: $\cos H_0=\tan40^\circ\tan23.44^\circ=0.364$, $H_0=68.7^\circ=1.199$ rad, day length $9.2$ h, noon altitude $26.6^\circ$, and $\bar Q=433\,(1.199\times0.643\times(-0.398)+0.766\times0.917\times0.932)=433\times0.348=151\text{ W m}^{-2}$.</li>
+</ol></div></div>
+<p>Surface temperature lags insolation: the warmest month comes one to two months after the summer solstice, later over oceans than over land, because the surface keeps gaining heat as long as absorbed sunlight exceeds the outgoing loss. For the same reason the daily maximum comes two to three hours after local noon and the minimum near sunrise.</p>
+<h3 id="greenhouse-models-and-surface-energy-balance">Greenhouse Models and Surface Energy Balance</h3>
+<p>Radiative trapping of outgoing longwave radiation by triatomic and polyatomic molecules ($\mathrm{H_2O}$, $\mathrm{CO_2}$, $\mathrm{CH_4}$, $\mathrm{N_2O}$, $\mathrm{O_3}$) with dipole-active vibrational–rotational bands produces the <span class="obsidian-red">greenhouse effect</span>, raising Earth&#039;s mean surface temperature from $255\text{ K}$ to $288\text{ K}$ ($+33\text{ K}$).</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Multi-Layer Radiative Greenhouse Model</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Consider a planet with equilibrium emission temperature $T_{\text{eq}} = \left[\dfrac{(1-A)S_0}{4\sigma}\right]^{1/4}$ surrounded by an atmosphere transparent to shortwave radiation.</p>
+<ol>
+<li>For a single isothermal atmospheric layer with longwave emissivity (equal to absorptivity by Kirchhoff&#039;s law) $\varepsilon_a\in[0,1]$, the steady-state surface and atmospheric temperatures are</li>
+</ol>
+<p>$$\boxed{T_s = T_{\text{eq}}\left(1 - \frac{\varepsilon_a}{2}\right)^{-1/4},\qquad T_a = \frac{T_s}{2^{1/4}}.}$$</p>
+<ol>
+<li>For $N$ stacked blackbody ($\varepsilon_a=1$) atmospheric layers in pure radiative equilibrium,</li>
+</ol>
+<p>$$\boxed{T_s = (N+1)^{1/4}\,T_{\text{eq}}.}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Let $F_0 = (1-A)S_0/4 = \sigma T_{\text{eq}}^4$ be the absorbed solar flux. For the single-layer gray atmosphere, longwave balance at TOA and at the surface requires $$(1-\varepsilon_a)\sigma T_s^4 + \varepsilon_a \sigma T_a^4 = F_0,\qquad \sigma T_s^4 = F_0 + \varepsilon_a \sigma T_a^4.$$ Subtracting the first from the second gives $\varepsilon_a \sigma T_s^4 = 2\varepsilon_a \sigma T_a^4$, so $T_a^4 = T_s^4/2$. Substituting back into the surface equation yields $(1-\varepsilon_a/2)\sigma T_s^4 = F_0 = \sigma T_{\text{eq}}^4$, proving (1).</p>
+<p>For $N$ opaque layers numbered $k=1,\dots,N$ from top to bottom (and surface $k=N+1$), layer $1$ radiates $F_1 = \sigma T_1^4$ upward to space, so $F_1 = F_0$, and also radiates $F_1$ downward. Layer $k$ receives $F_{k-1}$ from above and $F_{k+1}$ from below while emitting $2F_k$, so $F_{k+1} - F_k = F_k - F_{k-1} = \dots = F_1 = F_0$. Summing inductively yields $F_{N+1} = \sigma T_s^4 = (N+1)F_0 = (N+1)\sigma T_{\text{eq}}^4$. $\square$</p></div></div>
+<p>In the real troposphere, convective overturning limits the vertical temperature gradient to the environmental lapse rate rather than the steeper pure radiative gradient (radiative–convective equilibrium). Of the $340\text{ W m}^{-2}$ global-mean incoming solar flux, roughly $100\text{ W m}^{-2}$ is reflected, $79\text{ W m}^{-2}$ is absorbed directly by the atmosphere, and $161\text{ W m}^{-2}$ reaches the surface. At Earth&#039;s surface, net radiation $R_n = S_{\downarrow}(1-A_s) + L_{\downarrow} - L_{\uparrow}$ is partitioned into sensible heat flux $H$, latent heat flux $LE$, and ground/ocean heat storage $G$ (<a href="remote-sensing.html#surface-energy-balance-and-thermal-inertia">Surface Energy Balance and Thermal Inertia</a>): $$R_n = H + LE + G.$$ The ratio of sensible to latent turbulent heat flux is the <span class="obsidian-red">Bowen ratio</span>: $$\boxed{B = \frac{H}{LE}.}$$ Over warm oceans and tropical rainforests $B \approx 0.1$–$0.3$ (evaporation dominates), whereas over arid deserts $B &gt; 3$–$10$ (sensible heating dominates). Globally, the tropics ($|\phi|\lesssim 35^\circ$) experience a net radiative surplus at TOA while higher latitudes experience a net radiative deficit; atmospheric winds and ocean currents continuously transport heat poleward (peaking at $\sim 5\text{–}6\text{ PW}$ near $35^\circ$ latitude) to maintain global thermal balance.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Given $S_0=1361\text{ W m}^{-2}$, $A=0.30$, and $\sigma=5.67\times 10^{-8}\text{ W m}^{-2}\text{ K}^{-4}$:</p>
+<ol>
+<li>Bare-planet equilibrium temperature: $T_{\text{eq}} = \left(\dfrac{0.70\times 1361}{4\times 5.67\times 10^{-8}}\right)^{1/4} \approx 254.6\text{ K}$.</li>
+<li>With a single-layer greenhouse atmosphere of effective infrared emissivity $\varepsilon_a = 0.78$:</li>
+</ol>
+<p>$$T_s = 254.6\,(1 - 0.39)^{-1/4} \approx 288.2\text{ K}\ (15.1^\circ\text{C}),$$ closely matching Earth&#039;s observed global mean surface temperature.</p></div></div>
+<h2 id="atmospheric-thermodynamics-and-cloud-physics">Atmospheric Thermodynamics and Cloud Physics</h2>
+<h3 id="hydrostatic-balance-and-the-hypsometric-equation">Hydrostatic Balance and the Hypsometric Equation</h3>
+<p>On horizontal scales far exceeding atmospheric thickness ($L\gg H$), vertical accelerations are tiny compared to gravity, so vertical pressure gradients balance weight in <span class="obsidian-red">hydrostatic balance</span> (<a href="../physics/mechanism.html#hydrostatics">Hydrostatics</a>): $$\boxed{\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g.}$$ Combining this with the ideal gas law $P = \rho R_d T$ (<a href="../physics/thermodynamics-and-statistical-physics.html#ideal-gas-law">Ideal Gas Law</a>, specific gas constant for dry air $R_d = R/M_d = 287.0\text{ J kg}^{-1}\text{ K}^{-1}$) defines the local atmospheric <span class="obsidian-red">scale height</span> $H = R_d T/g$ ($\sim 8.4\text{ km}$ at $288\text{ K}$, $\sim 7.5\text{ km}$ at $255\text{ K}$). In an isothermal atmosphere, pressure decays exponentially as $P(z)=P_0 e^{-z/H}$ (<a href="../physics/thermodynamics-and-statistical-physics.html#barometric-formula">Barometric Formula</a>).</p>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Hypsometric Equation</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Between two isobaric surfaces $P_1 &gt; P_2$ enclosing an air layer with layer-mean virtual temperature $\bar{T}_v$ (weighted by $\ln P$), the geometric thickness $\Delta z = z_2 - z_1$ is $$\boxed{\Delta z = \frac{R_d \bar{T}_v}{g}\ln\!\left(\frac{P_1}{P_2}\right).}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Substituting $\rho = P/(R_d T_v)$ into hydrostatic balance gives $\mathrm{d}z = -\dfrac{R_d T_v}{g}\,\dfrac{\mathrm{d}P}{P}$. Integrating from $(z_1, P_1)$ to $(z_2, P_2)$ yields $z_2 - z_1 = \dfrac{R_d}{g}\int_{P_2}^{P_1} T_v\,\mathrm{d}(\ln P) = \dfrac{R_d \bar{T}_v}{g}\ln(P_1/P_2)$. $\square$</p></div></div>
+<p>Consequently, warm air columns are vertically thicker than cold air columns between the same pressure levels (e.g. the $1000$–$500\text{ hPa}$ thickness is $\sim 5800\text{ m}$ in the tropics vs $\sim 5100\text{ m}$ in polar air), meaning pressure decreases more slowly with height in warm air and upper-level high pressure develops aloft over warm columns.</p>
+<h3 id="moist-air-thermodynamics-and-humidity">Moist Air Thermodynamics and Humidity</h3>
+<p>Water vapour obeys its own ideal gas equation $e = \rho_v R_v T$ ($R_v = 461.5\text{ J kg}^{-1}\text{ K}^{-1}$, molar mass $18.02\text{ g mol}^{-1}$), where $e$ is partial vapour pressure and $\varepsilon = R_d/R_v = M_v/M_d = 0.622$. Because water molecules are lighter than $\mathrm{N_2}$ and $\mathrm{O_2}$, moist air is less dense than dry air at the same $P$ and $T$. Replacing $T$ in the dry ideal gas law by the <span class="obsidian-red">virtual temperature</span> $T_v$ accounts for this buoyancy: $$P = \rho R_d T_v,\qquad T_v = T\left(\frac{1 + w/\varepsilon}{1 + w}\right) \approx T(1 + 0.61q).$$</p>
+<p>Key moisture variables:</p>
+<ul>
+<li>Saturation vapour pressure $e_s(T)$: equilibrium vapour pressure over a flat pure water surface, governed by the Clausius–Clapeyron equation (<a href="../physics/thermodynamics-and-statistical-physics.html#clapeyron-equation">Clapeyron Equation</a>):</li>
+</ul>
+<p>$$\boxed{\frac{\mathrm{d}e_s}{\mathrm{d}T} = \frac{L_v e_s}{R_v T^2},\qquad e_s(T) \approx 6.112\exp\!\left(\frac{17.67\,T_c}{T_c + 243.5}\right)\ \text{hPa}}$$ ($L_v \approx 2.50\times 10^6\text{ J kg}^{-1}$, $T_c$ in $^\circ\text{C}$). Near $288\text{ K}$, $e_s$ increases by $\sim 7\%$ per $1\text{ K}$ warming — the thermodynamic driver of stronger extreme precipitation under climate warming.</p>
+<ul>
+<li>Relative humidity: $\mathrm{RH} = (e/e_s(T))\times 100\%$ (<a href="../physics/thermodynamics-and-statistical-physics.html#saturated-vapour-and-humidity">Saturated Vapour and Humidity</a>).</li>
+<li>Mixing ratio $w = m_v/m_d = \varepsilon e/(P-e)$ and specific humidity $q = m_v/(m_d+m_v) = w/(1+w) \approx \varepsilon e/P$ (conserved during unsaturated adiabatic motion without mixing).</li>
+<li><span class="obsidian-red">Dew point</span> ($T_d$): temperature to which air must be cooled isobarically at constant $w$ to reach saturation ($e_s(T_d) = e$). Wet-bulb temperature ($T_w$) is the lowest temperature achievable by evaporating water into the parcel at constant pressure; always $T_d \le T_w \le T$, with equality at saturation.</li>
+</ul>
+<h3 id="adiabatic-lapse-rates-and-atmospheric-stability">Adiabatic Lapse Rates and Atmospheric Stability</h3>
+<p>When an unsaturated air parcel ascends adiabatically ($\delta q = 0$, <a href="../physics/thermodynamics-and-statistical-physics.html#adiabatic-process">Adiabatic Process</a>), it expands against lower environmental pressure and cools according to the first law $c_p\,\mathrm{d}T - \frac{1}{\rho}\mathrm{d}P = 0$. Substituting hydrostatic balance $\mathrm{d}P = -\rho g\,\mathrm{d}z$ yields the constant <span class="obsidian-red">dry adiabatic lapse rate</span>: $$\boxed{\Gamma_d = -\left(\frac{\mathrm{d}T}{\mathrm{d}z}\right)_{\text{dry}} = \frac{g}{c_p} \approx 9.8\text{ K km}^{-1}.}$$ Integrating $c_p\,\mathrm{d}T/T = R_d\,\mathrm{d}P/P$ from pressure $P$ to standard reference pressure $P_0 = 1000\text{ hPa}$ defines the <span class="obsidian-red">potential temperature</span>: $$\boxed{\theta = T\left(\frac{P_0}{P}\right)^{R_d/c_p},\qquad \frac{R_d}{c_p} \approx 0.286.}$$ Potential temperature is strictly conserved in dry adiabatic displacements; a dry atmosphere is statically stable if and only if $\mathrm{d}\theta/\mathrm{d}z &gt; 0$ ($\Gamma &lt; \Gamma_d$).</p>
+<p>Once a rising parcel cools to $T_d$, it reaches the lifting condensation level (LCL, approximated by Espy&#039;s formula $z_{\text{LCL}}\approx 125\,(T - T_d)\text{ m}$). Above the LCL, water vapour condenses and releases latent heat $L_v\,\mathrm{d}w_s$ into the parcel, slowing its cooling to the <span class="obsidian-red">moist adiabatic lapse rate</span>: $$\boxed{\Gamma_m = \Gamma_d\frac{1 + \dfrac{L_v w_s}{R_d T}}{1 + \dfrac{\varepsilon L_v^2 w_s}{c_p R_d T^2}}.}$$ Because $w_s$ grows exponentially with $T$, $\Gamma_m \approx 4\text{ K km}^{-1}$ in warm tropical boundary layers but approaches $\Gamma_d$ in cold upper-tropospheric or polar air. The equivalent potential temperature $\theta_e \approx \theta\exp\!\left(\frac{L_v w_s}{c_p T}\right)$ is conserved during both dry and saturated pseudoadiabatic ascent.</p>
+<p>Comparing the actual environmental lapse rate $\Gamma = -\mathrm{d}T_{\text{env}}/\mathrm{d}z$ against $\Gamma_d$ and $\Gamma_m$ determines vertical static stability:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Stability regime</th><th>Condition</th><th>Parcel response</th><th>Characteristic weather</th></tr></thead><tbody><tr><td>Temperature inversion</td><td>$\Gamma &lt; 0$ ($\mathrm{d}T/\mathrm{d}z &gt; 0$)</td><td>Strong restoring buoyancy</td><td>Traps pollutants, fog, stratus (radiation or subsidence inversion)</td></tr><tr><td>Absolutely stable</td><td>$0 \le \Gamma &lt; \Gamma_m$</td><td>Both dry and saturated parcels resist ascent</td><td>Layered stratiform clouds, steady light rain or clear skies</td></tr><tr><td><span class="obsidian-red">Conditional instability</span></td><td>$\Gamma_m &lt; \Gamma &lt; \Gamma_d$</td><td>Stable to unsaturated lifting, unstable once saturated</td><td>Fair weather unless lifted past LFC; triggers cumulus/thunderstorms</td></tr><tr><td>Absolutely unstable</td><td>$\Gamma &gt; \Gamma_d$</td><td>All parcels accelerate upward once nudged</td><td>Shallow superadiabatic surface layers, intense thermals, dust devils</td></tr></tbody></table></div>
+<p>For a lifted parcel in a conditionally unstable atmosphere, mechanical lifting (frontal, orographic, or convergence) must carry it through a negatively buoyant layer (convective inhibition, CIN) from the surface up to the level of free convection (LFC), above which it accelerates freely to the equilibrium level (EL). The vertically integrated positive buoyancy energy is <span class="obsidian-red">CAPE</span> (Convective Available Potential Energy): $$\boxed{\mathrm{CAPE} = \int_{z_{\text{LFC}}}^{z_{\text{EL}}} g\,\frac{T_{v,\text{parcel}} - T_{v,\text{env}}}{T_{v,\text{env}}}\,\mathrm{d}z,}$$ setting the thermodynamic upper bound on convective updraft speed $w_{\max} = \sqrt{2\,\mathrm{CAPE}}$.</p>
+<p>When moist air is forced over a mountain barrier, it cools at $\Gamma_d$ up to the LCL and at $\Gamma_m$ above the LCL while losing condensed water as orographic precipitation on the windward slope; descending the leeward slope as unsaturated air, it warms at the steeper $\Gamma_d$, arriving warmer and drier at the leeward base (the Foehn or Chinook effect) and creating a leeward rain shadow.</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>An air parcel at sea level ($z=0$) on the windward side of a $3.0\text{ km}$ mountain has $T=20^\circ\text{C}$ and $T_d=12^\circ\text{C}$. Assume $\Gamma_d=10\text{ K km}^{-1}$ and $\Gamma_m=5\text{ K km}^{-1}$, and suppose all condensed moisture precipitates out.</p>
+<ol>
+<li>Dew point drops at $\sim 2\text{ K km}^{-1}$ during unsaturated ascent, so $T$ and $T_d$ converge at $z_{\text{LCL}} = (20-12)/(10-2) = 1.0\text{ km}$, where $T=10^\circ\text{C}$ (clouds form).</li>
+<li>Ascending saturated from $1.0\text{ km}$ to the $3.0\text{ km}$ crest at $\Gamma_m=5\text{ K km}^{-1}$ cools the parcel to $T_{\text{crest}} = 10 - 5(2.0) = 0^\circ\text{C}$.</li>
+<li>Descending unsaturated down the $3.0\text{ km}$ leeward slope at $\Gamma_d=10\text{ K km}^{-1}$ warms it to $T_{\text{lee}} = 0 + 10(3.0) = 30^\circ\text{C}$ — $10^\circ\text{C}$ warmer and much lower in relative humidity than at the windward start.</li>
+</ol></div></div>
+<h3 id="cloud-microphysics-and-precipitation">Cloud Microphysics and Precipitation</h3>
+<p>Homogeneous nucleation of pure water droplets requires extreme supersaturations ($\mathrm{RH}\sim 400\%$) because high surface curvature elevates equilibrium vapour pressure via the Kelvin equation (<a href="../physics/thermodynamics-and-statistical-physics.html#vapour-pressure-over-a-curved-surface">Vapour Pressure over a Curved Surface</a>). In Earth&#039;s atmosphere, hygroscopic aerosol particles — cloud condensation nuclei (CCN: sea salt, sulfate, mineral dust) — lower saturation vapour pressure through Raoult&#039;s solute effect. Combining Kelvin curvature ($+a/r$) and solute ($-b/r^3$) terms yields the Köhler curve: droplets that surpass a critical radius at $\sim 0.1$–$1\%$ supersaturation activate and grow rapidly by condensation to $\sim 10$–$20\ \mu\text{m}$.</p>
+<p>Condensation alone slows as $\mathrm{d}r/\mathrm{d}t \propto 1/r$ and cannot quickly form raindrop-sized drops ($\sim 1$–$2\text{ mm}$). Two mechanisms bridge the size gap:</p>
+<ul>
+<li>Collision–coalescence (warm clouds, $T&gt;0^\circ\text{C}$): larger collector droplets have higher terminal fall velocities (<a href="../physics/mechanism.html#stokes-law">Stokes&#039; Law</a>) and sweep up smaller droplets along their path.</li>
+<li><span class="obsidian-red">Bergeron–Findeisen process</span> (cold/mixed-phase clouds, $-40^\circ\text{C} &lt; T &lt; 0^\circ\text{C}$): supercooled liquid droplets coexist with sparse ice crystals nucleated on ice nuclei (IN). Because $e_{s,\text{ice}}(T) &lt; e_{s,\text{water}}(T)$ below $0^\circ\text{C}$, air saturated with respect to liquid water is supersaturated with respect to ice; vapour continuously deposits onto ice crystals while liquid droplets evaporate to replenish vapour, rapidly growing snow crystals that further enlarge by riming and aggregation.</li>
+</ul>
+<p>Clouds are classified by base altitude and form (stratiform = stable layered lifting; cumuliform = convective instability): high ice clouds ($&gt;6\text{ km}$: Cirrus, Cirrostratus, Cirrocumulus), mid-level mixed clouds ($2$–$6\text{ km}$: Altostratus, Altocumulus), low liquid clouds ($&lt;2\text{ km}$: Stratus, Stratocumulus, Nimbostratus), and deep convective clouds (Cumulus, Cumulonimbus extending to the tropopause with anvil tops). Vertical temperature profiles below cloud base determine surface precipitation type: sub-freezing throughout gives snow; a shallow warm melting layer atop a deep sub-freezing layer refreezes raindrops into sleet (ice pellets); a very shallow sub-freezing surface layer supercools falling rain into freezing rain (glaze ice); and repeated lofting in strong cumulonimbus updrafts layers graupel into hail.</p>
+<h2 id="atmospheric-dynamics-and-general-circulation">Atmospheric Dynamics and General Circulation</h2>
+<h3 id="equations-of-motion-and-scale-analysis">Equations of Motion and Scale Analysis</h3>
+<p>In Earth&#039;s rotating frame (angular velocity $\mathbf{\Omega}$, magnitude $7.292\times 10^{-5}\text{ rad s}^{-1}$, <a href="../physics/mechanism.html#noninertial-frames">Non-Inertial Frames</a>), horizontal air velocity $\mathbf{u}=(u,v)$ obeys the horizontal Navier–Stokes equation (<a href="../physics/mechanism.html#navierstokes-equation">Navier-Stokes Equation</a>): $$\boxed{\frac{\mathrm{D}\mathbf{u}}{\mathrm{D}t} + f\hat{k}\times\mathbf{u} = -\frac{1}{\rho}\nabla_h P + \mathbf{F}_{\text{fric}},}$$ where $\dfrac{\mathrm{D}}{\mathrm{D}t} = \dfrac{\partial}{\partial t} + \mathbf{u}\cdot\nabla$ is the material derivative, $-\dfrac{1}{\rho}\nabla_h P$ is the horizontal pressure gradient force (PGF), and $$\boxed{f = 2\Omega\sin\phi}$$ is the <span class="obsidian-red">Coriolis parameter</span> ($f&gt;0$ in the Northern Hemisphere, deflecting flow to the right; $f&lt;0$ in the Southern Hemisphere, deflecting to the left; $f=0$ at the equator).</p>
+<p>Comparing inertial acceleration ($U^2/L$) to Coriolis acceleration ($fU$) defines the dimensionless <span class="obsidian-red">Rossby number</span>: $$\boxed{\mathrm{Ro} = \frac{U}{fL}.}$$ For mid-latitude synoptic weather systems ($U\sim 10\text{ m s}^{-1}$, $L\sim 10^6\text{ m}$, $f\sim 10^{-4}\text{ s}^{-1}$), $\mathrm{Ro}\sim 0.1\ll 1$, so acceleration is small and flow is nearly in rotational balance. For tornadoes or small eddies ($L\sim 10^2$–$10^3\text{ m}$), $\mathrm{Ro}\gg 1$ and the Coriolis force is negligible.</p>
+<h3 id="balanced-flows-and-the-planetary-boundary-layer">Balanced Flows and the Planetary Boundary Layer</h3>
+<p>Special force balances govern atmospheric motion across scales:</p>
+<ul>
+<li><span class="obsidian-red">Geostrophic wind</span> (straight isobars, frictionless free troposphere, $\mathrm{Ro}\ll 1$): exact balance between PGF and Coriolis force gives flow parallel to isobars (or geopotential height contours $Z$ on an isobaric surface):</li>
+</ul>
+<p>$$\boxed{\mathbf{u}_g = \frac{1}{\rho f}\hat{k}\times\nabla_h P = \frac{g}{f}\hat{k}\times\nabla_P Z.}$$ By Buys Ballot&#039;s law, standing with one&#039;s back to the wind in the Northern Hemisphere puts low pressure to the left and high pressure to the right (reversed in the Southern Hemisphere).</p>
+<ul>
+<li><span class="obsidian-red">Gradient wind</span> (curved isobars of radius $R$, frictionless): three-way balance among PGF, Coriolis, and centripetal acceleration $V^2/R$:</li>
+<li>Around a cyclone (low pressure): $V^2/R + fV = \frac{1}{\rho}|\partial P/\partial n| \implies V &lt; V_g$ (subgeostrophic; flows counterclockwise in NH, clockwise in SH).</li>
+<li>Around an anticyclone (high pressure): $-V^2/R + fV = \frac{1}{\rho}|\partial P/\partial n| \implies V &gt; V_g$ (supergeostrophic; flows clockwise in NH, counterclockwise in SH). Real solutions require $|\partial P/\partial n| \le \rho f^2 R/4$, strictly capping pressure gradients near anticyclone centers (producing calm, broad highs) while placing no upper limit on cyclone intensity.</li>
+<li>Cyclostrophic wind ($\mathrm{Ro}\gg 1$, tornadoes and dust devils): PGF balances centrifugal force alone, $V = \sqrt{\frac{R}{\rho}|\partial P/\partial r|}$, allowing either cyclonic or anticyclonic rotation.</li>
+</ul>
+<div class="markdown-callout markdown-callout-theorem"><div class="callout-title"><span class="callout-icon" aria-hidden="true">T</span><span class="callout-title-text">Thermal Wind Equation</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Combining geostrophic balance with hydrostatic balance shows that horizontal temperature gradients force vertical shear of the geostrophic wind — the <span class="obsidian-red">thermal wind</span>: $$\boxed{\frac{\partial \mathbf{u}_g}{\partial \ln P} = -\frac{R_d}{f}\hat{k}\times\nabla_P T,\qquad \text{equivalently}\qquad \mathbf{u}_g(P_2) - \mathbf{u}_g(P_1) = \frac{R_d}{f}\ln\!\left(\frac{P_1}{P_2}\right)\hat{k}\times\nabla_P \bar{T}_v.}$$</p></div></div>
+<div class="markdown-callout markdown-callout-proof"><div class="callout-title"><span class="callout-icon" aria-hidden="true">P</span><span class="callout-title-text">Proof</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Take the horizontal gradient of the hypsometric equation $g\Delta Z = R_d\bar{T}_v\ln(P_1/P_2)$ on isobaric surfaces: $g\nabla_P(Z_2 - Z_1) = R_d\ln(P_1/P_2)\nabla_P\bar{T}_v$. Applying $\dfrac{1}{f}\hat{k}\times(\cdot)$ and substituting $\mathbf{u}_g = \dfrac{g}{f}\hat{k}\times\nabla_P Z$ immediately gives the layer thermal wind difference $\mathbf{u}_g(P_2)-\mathbf{u}_g(P_1)$. Taking the limit $P_2\to P_1$ yields the differential form. $\square$</p></div></div>
+<p>The thermal wind blows parallel to isotherms with cold air to the left in the Northern Hemisphere (right in the Southern Hemisphere). Because Earth is warmer at the equator than at the poles, the thermal wind is universally westerly ($\partial u_g/\partial z &gt; 0$) throughout both hemispheres&#039; mid-latitudes, accelerating westerlies with altitude into upper-tropospheric jet streams.</p>
+<p>Inside the lowest $\sim 1\text{ km}$ (the planetary boundary layer), turbulent surface drag reduces wind speed $V$, weakening the Coriolis force ($fV$) relative to the PGF and turning the wind across isobars toward lower pressure by $15^\circ$–$35^\circ$ (greater over rough land than smooth ocean). With constant eddy viscosity $K_m$, solving $f\hat{k}\times(\mathbf{u}-\mathbf{u}_g) = K_m\,\partial^2\mathbf{u}/\partial z^2$ produces the atmospheric <span class="obsidian-red">Ekman spiral</span>, in which wind speed increases and turns clockwise (NH) toward $\mathbf{u}_g$ with height. Cross-isobar inflow into surface lows drives horizontal convergence and forced ascent (Ekman pumping $\to$ clouds and precipitation), while outflow from surface highs drives divergence and subsidence (clearing skies).</p>
+<h3 id="general-circulation-jet-streams-and-planetary-waves">General Circulation, Jet Streams, and Planetary Waves</h3>
+<p>Differential solar heating between equator and poles coupled with Earth&#039;s rotation organizes global tropospheric flow into three meridional cells per hemisphere:</p>
+<ol>
+<li><span class="obsidian-red">Hadley cell</span> ($0^\circ$–$30^\circ$): thermally direct overturning. Warm, moist air converges and ascends near the equator along the <span class="obsidian-red">Intertropical Convergence Zone</span> (ITCZ, equatorial trough of deep convection and heavy rain), flows poleward aloft, cools radiatively, and subsides near $30^\circ$ latitude to create the semi-permanent subtropical high-pressure belts (horse latitudes and the world&#039;s major subtropical deserts: Sahara, Arabian, Kalahari, Australian, Atacama). Equatorward surface return flow is deflected westward into the northeast (NH) and southeast (SH) trade winds.</li>
+<li>Ferrel cell ($30^\circ$–$60^\circ$): thermally indirect circulation driven mechanically by mid-latitude transient eddies (baroclinic cyclones); surface poleward flow deflects eastward into the prevailing mid-latitude westerlies.</li>
+<li>Polar cell ($60^\circ$–$90^\circ$): cold air subsides over polar highs and flows equatorward as polar easterlies, meeting warm westerlies along the polar front (subpolar low-pressure belt near $60^\circ$).</li>
+</ol>
+<p>Two major upper-tropospheric <span class="obsidian-red">jet streams</span> (narrow ribbons of westerly wind $40$–$100\text{ m s}^{-1}$ near $200$–$300\text{ hPa}$) circle each hemisphere:</p>
+<ul>
+<li>Subtropical jet ($\sim 30^\circ$, $\sim 12\text{ km}$): generated as air moving poleward in the upper branch of the Hadley cell conserves angular momentum $M = (\Omega R_\oplus\cos\phi + u)R_\oplus\cos\phi$, accelerating eastward as $\cos\phi$ shrinks.</li>
+<li>Polar front jet ($\sim 50^\circ$–$60^\circ$, $\sim 9$–$10\text{ km}$): maintained directly by the thermal wind above the sharp horizontal temperature contrast of the polar front; steers and intensifies mid-latitude storm tracks.</li>
+</ul>
+<p>Planetary-scale meanders of the mid-latitude westerlies are <span class="obsidian-red">Rossby waves</span>, whose restoring mechanism is conservation of absolute vorticity $\zeta + f$ as air parcels move meridionally across Earth&#039;s varying Coriolis parameter ($\beta = \mathrm{d}f/\mathrm{d}y = 2\Omega\cos\phi/R_\oplus$). Linearizing the barotropic vorticity equation on a $\beta$-plane gives the Rossby wave dispersion relation for zonal flow $\bar{U}$ and wavenumber $(k,l)$: $$\boxed{c_x = \frac{\omega}{k} = \bar{U} - \frac{\beta}{k^2 + l^2}.}$$ Rossby waves always propagate westward relative to the mean flow ($c_x &lt; \bar{U}$); long waves with $k^2+l^2 = \beta/\bar{U}$ become stationary ($c_x=0$), anchored by major mountain ranges (Rockies, Tibetan Plateau) and land–sea heating contrasts, whereas amplified stationary ridges/troughs produce persistent atmospheric blocking (heatwaves, cold snaps, floods).</p>
+<h3 id="monsoons-and-mesoscale-local-circulations">Monsoons and Mesoscale Local Circulations</h3>
+<ul>
+<li>Monsoons: seasonal reversals of prevailing winds and rainfall (South Asian, East Asian, West African, Northern Australian) driven by the large heat-capacity contrast between continents and oceans, elevated sensible/latent heating over the Tibetan Plateau, and the seasonal meridional migration of the ITCZ (which moves far farther north over Asia in boreal summer than over open oceans). Summer onshore moist winds bring intense monsoon rain; winter continental highs (e.g. Siberian High) drive dry offshore flow.</li>
+<li>Diurnal thermal circulations: daytime differential heating creates a warm low over land (or sun-warmed mountain slopes) and cool high over adjacent water (or valley center), driving onshore sea breezes and upslope valley/anabatic winds; nocturnal radiative cooling reverses pressure gradients into offshore land breezes and downslope mountain winds.</li>
+<li>Katabatic winds: gravity-driven drainage of dense, radiatively cooled air down steep slopes or ice sheets (reaching hurricane force along Antarctic margins; regional analogues include the Mistral and Bora).</li>
+</ul>
+<h2 id="synoptic-meteorology-and-severe-weather">Synoptic Meteorology and Severe Weather</h2>
+<h3 id="air-masses-and-fronts">Air Masses and Fronts</h3>
+<p>An <span class="obsidian-red">air mass</span> is a synoptic-scale body of air ($&gt;1000\text{ km}$) with horizontally uniform temperature and humidity acquired by residing over a uniform source region, classified by moisture (continental $\mathrm{c}$, maritime $\mathrm{m}$) and latitude (Arctic $\mathrm{A}$, Polar $\mathrm{P}$, Tropical $\mathrm{T}$, Equatorial $\mathrm{E}$): e.g. $\mathrm{cP}$ (cold, dry, stable), $\mathrm{mP}$ (cool, moist), $\mathrm{cT}$ (hot, dry), $\mathrm{mT}$ (warm, humid, conditionally unstable).</p>
+<p>A <span class="obsidian-red">weather front</span> is the narrow baroclinic transition zone separating air masses of contrasting density (temperature and humidity):</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Front type</th><th>Dynamics and slope</th><th>Cloud sequence</th><th>Precipitation style</th><th>Post-frontal change</th></tr></thead><tbody><tr><td>Cold front</td><td>Dense cold air wedges steeply beneath warm air ($\sim 1:50$–$1:100$)</td><td>Cumulus $\to$ Cumulonimbus along front</td><td>Brief, intense convective showers / squall line</td><td>Sharp $T$ and $T_d$ drop, wind veers (NH), pressure rises rapidly</td></tr><tr><td>Warm front</td><td>Warm air glides gently over retreating cold air ($\sim 1:200$)</td><td>Cirrus $\to$ Cirrostratus $\to$ Altostratus $\to$ Nimbostratus</td><td>Prolonged, steady stratiform rain/snow ahead of front</td><td>Gradual $T$ and $T_d$ rise, wind veers, pressure levels off</td></tr><tr><td>Stationary front</td><td>Parallel winds on opposite sides; minimal boundary motion</td><td>Stratiform and embedded convective clouds</td><td>Persistent rain causing flood risk</td><td>Little change until wave cyclogenesis begins</td></tr><tr><td>Occluded front</td><td>Faster cold front overtakes warm front, lifting warm sector aloft</td><td>Combined warm/cold frontal clouds</td><td>Widespread steady rain weakening into showers</td><td>Cold air at surface; system enters mature/dissipating stage</td></tr></tbody></table></div>
+<h3 id="extratropical-cyclones">Extratropical Cyclones</h3>
+<p>Mid-latitude storms are synoptic-scale <span class="obsidian-red">extratropical cyclones</span> ($1000$–$3000\text{ km}$, cold-core) powered by <span class="obsidian-red">baroclinic instability</span> — converting available potential energy stored in the meridional temperature gradient (sloping isentropes) into eddy kinetic energy as warm air rises poleward and cold air sinks equatorward.</p>
+<p>In the Norwegian (Bjerknes) cyclone model, cyclogenesis proceeds through four stages along the polar front:</p>
+<ol>
+<li>Incipient frontal wave: an upper-level shortwave trough (east of the trough axis, positive vorticity advection and jet-streak divergence remove mass aloft) induces a surface low along a stationary front.</li>
+<li>Open wave (mature warm sector): cyclonic circulation draws warm $\mathrm{mT}$ air poleward ahead of a cold front and cold $\mathrm{cP}$ air equatorward behind it, forming a comma-shaped cloud shield.</li>
+<li>Occlusion: the faster cold front catches up to the warm front, cutting off the warm sector from the surface; central pressure reaches its minimum as warm air is lifted aloft.</li>
+<li>Barotropic dissipation: horizontal temperature contrasts vanish (cold-core vortex vertically stacked beneath upper-level low), cutting off baroclinic energy conversion, and surface friction spins down the storm.</li>
+</ol>
+<h3 id="tropical-cyclones">Tropical Cyclones</h3>
+<p>A <span class="obsidian-red">tropical cyclone</span> (hurricane in Atlantic/NE Pacific, typhoon in NW Pacific, cyclone in Indian Ocean/S. Pacific) is an intense, warm-core, non-frontal synoptic vortex ($200$–$1000\text{ km}$) powered entirely by air–sea latent heat exchange (evaporation from warm ocean water converted via deep cumulus convection).</p>
+<p>Six conditions favour tropical cyclogenesis:</p>
+<ol>
+<li>Warm sea surface temperature ($\mathrm{SST} \gtrsim 26.5^\circ\text{C}$) extending through a deep mixed layer ($\gtrsim 50\text{ m}$) so wave-induced mixing does not bring cold thermocline water to the surface.</li>
+<li>Sufficient planetary vorticity ($|\phi| \gtrsim 5^\circ$): tropical cyclones almost never form at the equator where $f=0$.</li>
+<li>Weak vertical wind shear ($\lesssim 10\text{ m s}^{-1}$ between $850$ and $200\text{ hPa}$), preventing the warm core and latent heat column from being tilted apart.</li>
+<li>High mid-tropospheric relative humidity (preventing dry-air entrainment from suppressing convection).</li>
+<li>Conditional instability and a preexisting low-level cyclonic disturbance (e.g. easterly wave or monsoon trough).</li>
+</ol>
+<p>Structure and mechanics: air spirals inward in the frictional boundary layer, absorbing massive latent heat from the ocean, and ascends violently in the ring of deep cumulonimbus surrounding the center — the <span class="obsidian-red">eyewall</span>, where peak sustained winds and heaviest rainfall occur. Inside the central eye ($20$–$60\text{ km}$ wide), dry adiabatic subsidence produces clear skies, calm winds, and a warm core ($+10$ to $+15\text{ K}$ anomaly). By thermal wind balance, the warm core causes cyclonic wind speed to weaken with height and reverse to anticyclonic outflow near the tropopause. Treated as a Carnot heat engine between sea surface temperature $T_s$ and tropopause outflow temperature $T_o$ (<a href="../physics/thermodynamics-and-statistical-physics.html#carnot-cycle-and-carnot-s-theorem">Carnot Cycle and Carnot&#039;s Theorem</a>), maximum potential intensity scales with thermodynamic efficiency $(T_s - T_o)/T_o$ and air–sea enthalpy disequilibrium.</p>
+<p>Intensity is ranked on the Saffir–Simpson scale (Category 1: $119$–$153\text{ km h}^{-1}$ to Category 5: $\ge 252\text{ km h}^{-1}$, 1-minute sustained winds). Upon landfall, cutoff of oceanic latent heat and higher surface roughness rapidly weaken winds, though inland torrential rainfall remains lethal. Along coasts, the deadliest hazard is storm surge (wind-driven water piling onshore plus inverse barometer rise of $\sim 1\text{ cm}$ per $1\text{ hPa}$ pressure drop), maximized in the right-front quadrant (NH, where rotational wind adds to storm forward motion; left-front in SH).</p>
+<h3 id="convective-storms-and-tornadoes">Convective Storms and Tornadoes</h3>
+<p>Thunderstorms organize along a spectrum controlled by CAPE and vertical wind shear:</p>
+<ul>
+<li>Single-cell (air-mass) thunderstorm: weak shear; short-lived ($\sim 30$–$60\text{ min}$) because precipitation-cooled downdrafts fall back into and choke the warm updraft (cumulus $\to$ mature $\to$ dissipating stages).</li>
+<li>Multicell storms and squall lines: moderate shear separates updraft and downdraft so the cold-pool outflow boundary (gust front) continuously triggers new cells.</li>
+<li><span class="obsidian-red">Supercell</span>: strong CAPE combined with strong deep-layer vertical wind shear ($&gt;20\text{ m s}^{-1}$ over $0$–$6\text{ km}$) that veers with height; tilting and stretching of horizontal streamwise vorticity generate a persistent, deep rotating updraft (mesocyclone), producing giant hail, damaging winds, and the most violent tornadoes (radar hook echo).</li>
+</ul>
+<p>A <span class="obsidian-red">tornado</span> is a violently rotating column of air ($10\text{ m}$ to $&gt;1\text{ km}$ wide, cyclostrophic balance, pressure drops up to $\sim 100\text{ hPa}$) in contact with both a cumulonimbus cloud base and the ground, rated by structural damage on the Enhanced Fujita scale (EF0 to EF5, $&gt;322\text{ km h}^{-1}$). Within cumulonimbus mixed-phase zones, rebounding collisions between soft hail (graupel) and smaller ice crystals in the presence of supercooled droplets separate charge (typically negative near $-10^\circ\text{C}$ to $-20^\circ\text{C}$, positive in the upper anvil), building electric fields that discharge as intracloud and cloud-to-ground lightning.</p>
+<h3 id="weather-observation-and-synoptic-charts">Weather Observation and Synoptic Charts</h3>
+<p>Surface observations are made at fixed hours (00, 06, 12 and 18 UTC) with standard exposure so that stations can be compared.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Element</th><th>Instrument</th><th>Standard exposure and unit</th></tr></thead><tbody><tr><td>Air temperature</td><td>Liquid-in-glass or resistance thermometer; maximum and minimum thermometers</td><td>In a ventilated white screen $1.25$–$2$ m above short grass; $^\circ$C</td></tr><tr><td>Humidity</td><td>Psychrometer (dry- and wet-bulb pair), hair or capacitive hygrometer</td><td>Same screen; the wet-bulb depression gives relative humidity and dew point</td></tr><tr><td>Pressure</td><td>Mercury or aneroid barometer, barograph</td><td>Reduced to mean sea level, about $1$ hPa per $8$ m near the surface; hPa</td></tr><tr><td>Wind</td><td>Cup or sonic anemometer and wind vane</td><td>$10$ m above open ground; direction is where the wind blows from</td></tr><tr><td>Precipitation</td><td>Rain gauge (standard, tipping-bucket, weighing)</td><td>Depth in mm; $1$ mm equals $1\text{ L m}^{-2}$</td></tr><tr><td>Radiation and sunshine</td><td>Pyranometer; Campbell–Stokes recorder</td><td>$\text{W m}^{-2}$; hours of bright sunshine</td></tr><tr><td>Cloud</td><td>Observer, ceilometer</td><td>Cover in oktas (eighths of the sky), type and base height</td></tr><tr><td>Upper air</td><td>Radiosonde carried by a balloon, twice daily</td><td>Profiles of $T$, humidity, pressure and wind to about $30$ km</td></tr><tr><td>Remote sensing</td><td>Weather radar; geostationary and polar-orbiting satellites</td><td>Reflectivity in dBZ and Doppler velocity; visible, infrared and water-vapour images</td></tr></tbody></table></div>
+<p>On a satellite image, thick clouds are bright in the visible channel and cold (high) cloud tops are bright in the infrared, so low stratus is bright in the visible but grey in the infrared, thin cirrus the reverse, and cumulonimbus bright in both.</p>
+<p>Wind force is estimated without instruments on the <span class="obsidian-red">Beaufort scale</span>, related to the speed at $10$ m by $v\approx0.836\,B^{3/2}\text{ m s}^{-1}$:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Force</th><th>Name</th><th>Speed ($\text{m s}^{-1}$)</th><th>Effects on land</th></tr></thead><tbody><tr><td>0</td><td>Calm</td><td>$&lt;0.5$</td><td>Smoke rises vertically</td></tr><tr><td>2</td><td>Light breeze</td><td>$1.6$–$3.3$</td><td>Wind felt on the face; leaves rustle</td></tr><tr><td>4</td><td>Moderate breeze</td><td>$5.5$–$7.9$</td><td>Dust and loose paper raised; small branches move</td></tr><tr><td>6</td><td>Strong breeze</td><td>$10.8$–$13.8$</td><td>Large branches move; umbrellas hard to use</td></tr><tr><td>8</td><td>Gale</td><td>$17.2$–$20.7$</td><td>Twigs break; walking impeded</td></tr><tr><td>10</td><td>Storm</td><td>$24.5$–$28.4$</td><td>Trees uprooted; considerable structural damage</td></tr><tr><td>12</td><td>Hurricane</td><td>$\ge32.7$</td><td>Widespread devastation</td></tr></tbody></table></div>
+<p>Each station is plotted on the chart as a <span class="obsidian-red">station model</span>:</p>
+<ul>
+<li>A circle at the station, shaded according to cloud cover in oktas.</li>
+<li>A shaft pointing toward the direction the wind comes from, carrying barbs at its end: a half barb is $5$ knots, a full barb $10$ knots, a pennant $50$ knots ($1$ knot $=0.514\text{ m s}^{-1}$).</li>
+<li>Temperature at the upper left and dew point at the lower left, with the present-weather symbol between them.</li>
+<li>Sea-level pressure at the upper right as the last three digits in tenths of hPa: $132$ means $1013.2$ hPa and $987$ means $998.7$ hPa, choosing the leading $9$ or $10$ that gives a value nearest $1000$.</li>
+<li>Pressure change over the last three hours at the right, and past weather and rainfall below.</li>
+</ul>
+<p>A <span class="obsidian-red">synoptic chart</span> shows sea-level pressure by isobars, usually every $4$ hPa, together with fronts (<a href="#air-masses-and-fronts">Air Masses and Fronts</a>). Rules for reading it:</p>
+<ul>
+<li>Wind blows nearly along the isobars with low pressure on the left in the Northern Hemisphere, turned $15^\circ$–$35^\circ$ toward low pressure near the ground (<a href="#balanced-flows-and-the-planetary-boundary-layer">Balanced Flows and the Planetary Boundary Layer</a>).</li>
+<li>Wind speed is inversely proportional to the isobar spacing; for the same spacing it is stronger at lower latitude because $f$ is smaller.</li>
+<li>A trough is an elongated region of low pressure, with cyclonic curvature and usually cloud and rain; a ridge is an elongated region of high pressure with settled weather; a col is the saddle between two highs and two lows, with light variable wind.</li>
+<li>Front symbols are drawn on the side toward which the front moves: triangles for a cold front, semicircles for a warm front, both on the same side for an occlusion, and on opposite sides for a stationary front.</li>
+<li>Mid-latitude systems are steered eastward by the upper flow at roughly $500$–$1000$ km per day, which allows a forecast for a station from the chart upstream.</li>
+</ul>
+<p>Upper-air charts show the height of a pressure surface instead of pressure at a fixed height; the $500$ hPa chart, near $5.5$ km, displays the long waves and the jet stream. A sounding is plotted on a thermodynamic diagram such as the skew-$T$ log-$p$ diagram, on which isotherms slope to the upper right and dry adiabats, moist adiabats and lines of constant saturation mixing ratio are printed. The lifting condensation level is found where the dry adiabat through the surface temperature meets the mixing-ratio line through the surface dew point, and the area between the parcel path and the sounding measures CAPE and CIN (<a href="#adiabatic-lapse-rates-and-atmospheric-stability">Adiabatic Lapse Rates and Atmospheric Stability</a>).</p>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>On a chart at latitude $45^\circ$ N two isobars $4$ hPa apart are $200$ km from each other, and the air density is $1.2\text{ kg m}^{-3}$.</p>
+<ol>
+<li>$f=2\Omega\sin45^\circ=1.03\times10^{-4}\text{ s}^{-1}$.</li>
+<li>Geostrophic speed: $V_g=\dfrac{1}{\rho f}\dfrac{\Delta P}{\Delta n}=\dfrac{400}{1.2\times1.03\times10^{-4}\times2\times10^5}=16\text{ m s}^{-1}$, about force 7.</li>
+<li>A station reports a wind barb with one pennant, two full barbs and one half barb: $50+20+5=75$ knots, or $39\text{ m s}^{-1}$.</li>
+<li>A station at $240$ m reads $985.0$ hPa; reduced to sea level this is about $985.0+240/8=1015$ hPa.</li>
+</ol></div></div>
+<h2 id="climatology-climate-variability-and-climate-change">Climatology, Climate Variability, and Climate Change</h2>
+<h3 id="climate-controls-and-k-ppen-geiger-classification">Climate Controls and Köppen–Geiger Classification</h3>
+<p>Regional climate is shaped by six primary controls: latitude (insolation and Hadley/Ferrel circulation), continentality (land vs ocean heat capacity governing annual temperature range), elevation (lapse rate), ocean currents (warm western boundary currents moderate high latitudes; cold eastern boundary currents stabilize coastal air and create coastal fog deserts like the Atacama and Namib), topography (orographic uplift and rain shadows), and semi-permanent pressure systems.</p>
+<p>The <span class="obsidian-red">Köppen–Geiger climate classification</span> groups global climates into five major vegetation-anchored categories using monthly temperature and precipitation thresholds:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Major group</th><th>Defining thermal / moisture criterion</th><th>Principal subtypes and diagnostic regimes</th></tr></thead><tbody><tr><td>A — Tropical</td><td>Coldest month $T_{\min} \ge 18^\circ\text{C}$</td><td>Af (rainforest, all months $\ge 60\text{ mm}$), Am (monsoon), Aw/As (savanna, distinct dry season)</td></tr><tr><td>B — Arid / Semi-arid</td><td>Annual precipitation below evapotranspiration threshold (function of mean $T$ and rainfall seasonality)</td><td>BWh/BWk (hot/cold desert), BSh/BSk (hot/cold steppe)</td></tr><tr><td>C — Temperate</td><td>Coldest month $-3^\circ\text{C}$ (or $0^\circ\text{C}$) $&lt; T_{\min} &lt; 18^\circ\text{C}$, warmest $\ge 10^\circ\text{C}$</td><td>Cfa (humid subtropical), Cfb (oceanic/marine west coast), Csa/Csb (Mediterranean: dry hot/warm summer, winter rain), Cwa (dry-winter subtropical)</td></tr><tr><td>D — Continental</td><td>Coldest month $T_{\min} \le -3^\circ\text{C}$ (or $0^\circ\text{C}$), warmest $\ge 10^\circ\text{C}$</td><td>Dfa/Dfb (humid continental), Dfc (subarctic/taiga), Dwa/Dwb (monsoonal continental)</td></tr><tr><td>E — Polar</td><td>Warmest month $T_{\max} &lt; 10^\circ\text{C}$</td><td>ET (tundra, $0^\circ\text{C} \le T_{\max} &lt; 10^\circ\text{C}$), EF (ice cap, $T_{\max} &lt; 0^\circ\text{C}$)</td></tr></tbody></table></div>
+<p>A climate graph (climograph) plots mean monthly temperature as a line and mean monthly precipitation as bars. It is read in a fixed order:</p>
+<ol>
+<li>Hemisphere: the warmest months are June–August in the Northern Hemisphere and December–February in the Southern. A nearly flat temperature curve with two weak maxima indicates the equatorial zone.</li>
+<li>Latitude zone, from the mean annual temperature and the temperature of the coldest month.</li>
+<li>Continentality, from the annual temperature range: below about $10\ ^\circ$C for maritime stations, above $30\ ^\circ$C in continental interiors.</li>
+<li>Precipitation regime: total amount, and whether the maximum falls in summer (monsoon and continental climates), in winter (Mediterranean climates) or is spread through the year (equatorial and maritime west-coast climates).</li>
+<li>Controls that explain the pattern: seasonal migration of the ITCZ and of the subtropical highs, westerly storm tracks, monsoon reversal, ocean currents, relief and distance from the sea.</li>
+</ol>
+<div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>A station has a warmest month of $25\ ^\circ$C in January and a coldest month of $12\ ^\circ$C in July, with $80\%$ of its $520$ mm of rain falling from May to September. January as the warmest month places it in the Southern Hemisphere; the coldest month between $-3$ and $18\ ^\circ$C gives group C; a dry, hot summer with a wet winter gives Csa, a Mediterranean climate, as at Perth or Cape Town. The winter rain comes from the westerly storm track, which shifts equatorward in winter; in summer the subtropical high covers the station.</p></div></div>
+<h3 id="ecosystems-biomes-and-biodiversity">Ecosystems, Biomes, and Biodiversity</h3>
+<p>On continental scales, mean annual temperature and precipitation organize terrestrial ecosystems into major <span class="obsidian-red">biomes</span> (Whittaker&#039;s climate-envelope diagram): tropical rainforest (evergreen, multi-layered canopy, rapid nutrient cycling locked in biomass rather than soil), tropical savanna (seasonal rainfall, fire-adapted grasses with scattered trees), subtropical desert (xerophytic adaptations), Mediterranean/chaparral (sclerophyllous drought- and fire-adapted shrubs), temperate deciduous forest, temperate grassland/steppe, boreal forest/taiga (conifers, low species richness), and Arctic/alpine tundra (low shrubs, lichens, permafrost).</p>
+<p>Ecosystem energy flow is anchored by autotrophic fixation: gross primary productivity (GPP) minus autotrophic respiration ($R_a$) gives <span class="obsidian-red">net primary productivity</span> ($\mathrm{NPP} = \mathrm{GPP} - R_a$, in $\text{g C m}^{-2}\text{ yr}^{-1}$). NPP peaks in tropical rainforests, swamps/marshes, estuaries, and coral reefs ($\sim 1000$–$2500\text{ g m}^{-2}\text{ yr}^{-1}$) and drops to $&lt;100\text{ g m}^{-2}\text{ yr}^{-1}$ in deserts, tundra, and oligotrophic subtropical ocean gyres. Because respiration dissipates energy at every trophic step (Lindeman&#039;s $\sim 10\%$ ecological efficiency rule), biomass and energy pyramids narrow sharply upward, limiting food-chain length to $4$–$5$ trophic levels.</p>
+<p>Ecological communities assemble through primary succession (colonizing bare substrate such as new lava or glacial retreat moraines) or secondary succession (recovering after fire, storm, or logging where soil persists). Removing a keystone species (e.g. sea otters or apex predators) triggers disproportionate trophic cascades.</p>
+<p>Spatial biodiversity patterns follow two foundational biogeographic models:</p>
+<ul>
+<li>MacArthur–Wilson equilibrium theory of island biogeography: equilibrium species richness $S^*$ on an island (or fragmented habitat patch) balances immigration rate $I(S)$ (decreasing with distance from mainland source) against extinction rate $E(S)$ (decreasing with island area). Large, well-connected reserves sustain higher richness and lower extinction risk, informing conservation planning (habitat corridors, buffer zones, biosphere reserves).</li>
+<li><span class="obsidian-red">Biodiversity hotspots</span> (Myers): biogeographic regions combining exceptional endemism ($\ge 1500$ endemic vascular plant species) with severe threat ($\ge 70\%$ of primary habitat lost) — covering $&lt;2.5\%$ of Earth&#039;s land surface yet harboring $&gt;50\%$ of endemic plant species. Primary global biodiversity drivers are summarized as HIPPO: Habitat loss and fragmentation, Invasive species, Pollution, Population/overexploitation, and climate change.</li>
+</ul>
+<h3 id="modes-of-ocean-atmosphere-variability">Modes of Ocean–Atmosphere Variability</h3>
+<p>Coupled interactions between upper-ocean heat storage and atmospheric circulation produce quasi-periodic climate oscillations:</p>
+<ul>
+<li><span class="obsidian-red">El Niño–Southern Oscillation</span> (ENSO, $2$–$7\text{ yr}$ irregular cycle): the dominant global mode of interannual variability in the tropical Pacific.</li>
+<li>Neutral state: easterly trade winds pile warm water in the western Pacific warm pool (high sea level, deep thermocline, intense convection over Indonesia/Australia) while driving equatorial and coastal Peruvian upwelling in the eastern Pacific (cold tongue, shallow thermocline, arid South American coast). Air rises in the west, flows eastward aloft, and sinks in the east, forming the zonal <span class="obsidian-red">Walker circulation</span>.</li>
+<li>El Niño (warm phase): trade winds weaken or reverse; downwelling equatorial oceanic Kelvin waves propagate eastward, depressing the eastern Pacific thermocline and shutting off cold upwelling. Warmer eastern SSTs further reduce the east–west pressure gradient and weaken trade winds — the positive <span class="obsidian-red">Bjerknes feedback</span>. Convection shifts to the central/eastern Pacific, bringing floods to Peru/Ecuador and droughts/wildfires to Indonesia, Australia, and India, while strengthening vertical wind shear over the tropical Atlantic (suppressing Atlantic hurricanes).</li>
+<li>La Niña (cold phase): trade winds intensify, strengthening the Walker circulation, steepening thermocline tilt, and amplifying cold eastern upwelling.</li>
+<li>Atmospheric state is tracked by the Southern Oscillation Index ($\mathrm{SOI}\propto P_{\text{Tahiti}} - P_{\text{Darwin}}$; strongly negative during El Niño) and oceanic state by Niño 3.4 SST anomalies.</li>
+<li>Indian Ocean Dipole (IOD): east–west SST contrast across the tropical Indian Ocean; positive IOD (warm west, cool east) drives East African floods and Australian/Indonesian droughts.</li>
+<li>North Atlantic Oscillation (NAO): sea-level pressure seesaw between the Icelandic Low and Azores High; positive NAO strengthens North Atlantic westerlies, bringing mild, wet winters to Northern Europe and dry conditions to the Mediterranean.</li>
+<li>Madden–Julian Oscillation (MJO): eastward-propagating $30$–$60\text{ day}$ intraseasonal envelope of enhanced and suppressed tropical convection across the Indian and Pacific Oceans, modulating monsoon onset and tropical cyclogenesis.</li>
+</ul>
+<h3 id="paleoclimatology-and-orbital-forcing">Paleoclimatology and Orbital Forcing</h3>
+<p>Quaternary glacial–interglacial cycles over the past $2.6\text{ Ma}$ are paced by periodic variations in Earth&#039;s orbital geometry known as <span class="obsidian-red">Milankovitch cycles</span>:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Orbital parameter</th><th>Range of variation</th><th>Dominant period(s)</th><th>Primary climatic effect</th></tr></thead><tbody><tr><td>Eccentricity ($e$)</td><td>$0.005$–$0.058$ (now $0.0167$)</td><td>$\sim 100\text{ kyr}$, $405\text{ kyr}$</td><td>Modulates precession amplitude and alters annual-mean insolation slightly ($\sim 0.2\%$)</td></tr><tr><td>Obliquity ($\varepsilon$, axial tilt)</td><td>$22.1^\circ$–$24.5^\circ$ (now $23.44^\circ$)</td><td>$\sim 41\text{ kyr}$</td><td>Controls seasonality and high-latitude vs equatorial insolation contrast; lower tilt favours ice-sheet survival</td></tr><tr><td>Climatic precession</td><td>Perihelion season shifts through calendar</td><td>$\sim 19\text{ kyr}$, $23\text{ kyr}$</td><td>Controls hemispheric seasonal contrast (combining axial precession and apsidal precession)</td></tr></tbody></table></div>
+<p>Milankovitch hypothesized that glacial inception occurs when Northern Hemisphere high-latitude summer insolation ($\sim 65^\circ\text{N}$) is minimized (cool summers allow winter snow over Eurasia and North America to survive year-round, initiating ice–albedo and $\mathrm{CO_2}$ amplification). Prior to the Mid-Pleistocene Transition ($\sim 1.25$–$0.7\text{ Ma}$), glacial cycles followed the $41\text{ kyr}$ obliquity beat; since then, nonlinear ice-sheet and carbon-cycle feedbacks have locked glaciations into sawtooth $\sim 100\text{ kyr}$ cycles (slow glacial build-up followed by rapid deglaciation).</p>
+<p>Paleoclimate reconstructions combine independent proxy archives:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Proxy archive</th><th>Timescale / resolution</th><th>Measured signal</th><th>Climate variable reconstructed</th></tr></thead><tbody><tr><td>Polar ice cores (Antarctica, Greenland)</td><td>Up to $\sim 800\text{ ka}$ (annual to decadal)</td><td>$\delta^{18}\mathrm{O}$, $\delta\mathrm{D}$ of ice; trapped air bubbles ($\mathrm{CO_2}, \mathrm{CH_4}$); dust</td><td>Local polar temperature, direct greenhouse gas concentrations, atmospheric circulation</td></tr><tr><td>Marine sediment cores</td><td>Up to $\sim 100\text{ Ma}$ (centennial to millennial)</td><td>Benthic/planktonic foraminiferal $\delta^{18}\mathrm{O}$ (<a href="geology.html#stable-isotope-proxies-in-historical-geology">Stable Isotope Proxies in Historical Geology</a>), $\mathrm{Mg/Ca}$, alkenones</td><td>Global ice volume + deep-ocean temperature, SST</td></tr><tr><td>Speleothems (cave stalagmites)</td><td>Up to $\sim 500\text{ ka}$ (sub-annual to decadal, U–Th dated)</td><td>Calcite $\delta^{18}\mathrm{O}$, $\delta^{13}\mathrm{C}$, growth bands</td><td>Monsoon intensity, regional rainfall amount</td></tr><tr><td>Tree rings (dendroclimatology)</td><td>Centuries to $\sim 10\text{ ka}$ (annual)</td><td>Ring width, latewood density</td><td>Growing-season temperature or moisture stress</td></tr><tr><td>Pollen, lake varves, corals</td><td>Decades to $\text{Ma}$</td><td>Assemblages, $\mathrm{Sr/Ca}$ and $\delta^{18}\mathrm{O}$</td><td>Biome shifts, tropical SST/ENSO</td></tr></tbody></table></div>
+<p>Key paleoclimate benchmarks include the Paleocene–Eocene Thermal Maximum (PETM, $56\text{ Ma}$, rapid $+5$–$8^\circ\text{C}$ warming from massive carbon release), the Last Glacial Maximum ($\sim 21\text{ ka}$, global $T$ $\sim 5$–$6^\circ\text{C}$ colder, $\mathrm{CO_2}\approx 185\text{ ppm}$, sea level $\sim 120$–$130\text{ m}$ lower), and the Younger Dryas ($\sim 12.9$–$11.7\text{ ka}$, abrupt NH return to near-glacial cold linked to meltwater disruption of Atlantic overturning circulation).</p>
+<h3 id="anthropogenic-climate-change-and-biogeochemical-cycles">Anthropogenic Climate Change and Biogeochemical Cycles</h3>
+<p>Perturbations to Earth&#039;s TOA radiative energy balance (before surface temperature responds) are quantified by <span class="obsidian-red">radiative forcing</span> $\Delta F$ (in $\text{W m}^{-2}$). Because $\mathrm{CO_2}$ absorption bands near $15\ \mu\text{m}$ are optically thick at band center and widen logarithmically in the wings, $\mathrm{CO_2}$ forcing obeys the logarithmic relation $$\boxed{\Delta F_{\mathrm{CO_2}} \approx 5.35\ln\!\left(\frac{C}{C_0}\right)\ \text{W m}^{-2},}$$ so doubling atmospheric $\mathrm{CO_2}$ ($C = 2C_0$) yields $\Delta F_{2\times}\approx 3.7\text{ W m}^{-2}$. Relative to preindustrial ($1750$), total anthropogenic effective radiative forcing is roughly $+2.7\text{ W m}^{-2}$: positive from well-mixed GHGs ($\mathrm{CO_2}\approx +2.2$, $\mathrm{CH_4}\approx +0.5$, $\mathrm{N_2O}\approx +0.2$, halocarbons $\approx +0.4$) and tropospheric ozone, partially offset by negative aerosol forcing ($\sim -1.1\text{ W m}^{-2}$ from direct sulfate scattering and indirect cloud-brightening/Twomey and cloud-lifetime/Albrecht effects). Individual greenhouse gases are compared by Global Warming Potential ($\mathrm{GWP}_{100}$: $\mathrm{CO_2}=1$, $\mathrm{CH_4}\approx 28$–$30$, $\mathrm{N_2O}\approx 273$, $\mathrm{SF_6}\approx 24\,300$).</p>
+<p>An imposed forcing $\Delta F$ drives surface warming $\Delta T$ moderated or amplified by <span class="obsidian-red">climate feedbacks</span> $\lambda_i$ (in $\text{W m}^{-2}\text{ K}^{-1}$). At steady state, TOA radiative imbalance vanishes: $$\Delta F + \lambda\,\Delta T_{\text{eq}} = 0 \implies \boxed{\Delta T_{\text{eq}} = -\frac{\Delta F}{\lambda},\qquad \lambda = \lambda_0 + \sum_i \lambda_i.}$$</p>
+<ul>
+<li>Planck feedback ($\lambda_0 = -4\sigma T_{\text{eq}}^3 \approx -3.2\text{ W m}^{-2}\text{ K}^{-1}$, strongly negative): warmer bodies radiate more IR; alone, $2\times\mathrm{CO_2}$ would warm Earth by only $\sim 1.15\text{ K}$.</li>
+<li>Water-vapour feedback ($\sim +1.8\text{ W m}^{-2}\text{ K}^{-1}$, strongly positive): warming increases $e_s(T)$ by $\sim 7\%\text{ K}^{-1}$ at roughly constant RH, adding Earth&#039;s strongest greenhouse gas.</li>
+<li>Lapse-rate feedback ($\sim -0.6\text{ W m}^{-2}\text{ K}^{-1}$, negative): tropical upper troposphere warms faster than the surface (along the shallower moist adiabat), enhancing outgoing IR radiation.</li>
+<li>Surface ice–albedo feedback ($\sim +0.35\text{ W m}^{-2}\text{ K}^{-1}$, positive): melting snow and sea ice expose darker land/ocean, lowering $A$ and driving Arctic amplification ($2$–$4\times$ global mean warming).</li>
+<li>Cloud feedback (net mildly positive $\sim +0.4\text{ W m}^{-2}\text{ K}^{-1}$, largest uncertainty): high clouds trap IR (warming), low clouds reflect sunlight (cooling).</li>
+<li>Carbon-cycle / permafrost feedbacks (positive): warming oceans absorb less $\mathrm{CO_2}$, and thawing permafrost releases stored $\mathrm{CO_2}$ and $\mathrm{CH_4}$.</li>
+</ul>
+<p>The steady-state warming for a doubling of $\mathrm{CO_2}$ is the <span class="obsidian-red">equilibrium climate sensitivity</span> (ECS, IPCC AR6 best estimate $\sim 3.0^\circ\text{C}$, likely range $2.5$–$4.0^\circ\text{C}$); warming realized at the moment of doubling under a $1\%\text{ yr}^{-1}$ increase (delayed by deep-ocean heat uptake) is the Transient Climate Response (TCR, $\sim 1.8^\circ\text{C}$).</p>
+<p>Atmospheric $\mathrm{CO_2}$ sits inside the coupled global <span class="obsidian-red">carbon cycle</span> linking four major active reservoirs:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table><thead><tr><th>Reservoir</th><th>Approximate carbon stock ($\text{GtC}$)</th><th>Dominant exchange timescale</th></tr></thead><tbody><tr><td>Sedimentary rocks (carbonates, kerogen)</td><td>$\sim 6\times 10^7$</td><td>Geological ($10^6$–$10^8\text{ yr}$) via volcanism and silicate weathering</td></tr><tr><td>Deep and intermediate ocean (DIC)</td><td>$\sim 38\,000$</td><td>Centuries to millennia (ocean overturning, solubility &amp; biological pumps)</td></tr><tr><td>Soils, permafrost, and fossil fuels</td><td>$\sim 1500$–$2400$ (soils) + $\sim 1400$ (permafrost)</td><td>Decades to centuries (microbial respiration, thaw)</td></tr><tr><td>Surface ocean and terrestrial biosphere</td><td>$\sim 900$ (surface ocean) + $\sim 550$ (vegetation)</td><td>Seasonal to decadal (photosynthesis, air–sea gas exchange)</td></tr><tr><td>Atmosphere</td><td>$\sim 880$ (up from $\sim 590$ preindustrial)</td><td>Mixed globally within $\sim 1\text{ yr}$</td></tr></tbody></table></div>
+<p>On million-year timescales, atmospheric $\mathrm{CO_2}$ is stabilized by the carbonate–silicate weathering thermostat ($\mathrm{CaSiO_3 + CO_2 \to CaCO_3 + SiO_2}$): warmer, wetter climates accelerate chemical weathering of continental silicate rocks, drawing down $\mathrm{CO_2}$ into marine carbonates, whereas icehouse climates slow weathering until volcanic outgassing rebuilds $\mathrm{CO_2}$. On human timescales, fossil-fuel combustion and land-use change emit $\sim 11\text{ GtC yr}^{-1}$ ($\sim 40\text{ GtCO_2 yr}^{-1}$), of which roughly $46\%$ stays in the atmosphere, $26\%$ enters the ocean (causing acidification), and $29\%$ is absorbed by terrestrial sinks. Closely coupled biogeochemical cycles — nitrogen (Haber–Bosch fertilizer fixation doubling reactive $\mathrm{N}$, $\mathrm{N_2O}$ emissions, eutrophication), phosphorus (mined sedimentary rock, no gaseous phase, limiting nutrient in freshwater), and sulfur (volcanic/industrial $\mathrm{SO_2}$ forming cooling sulfate aerosols and acid rain) — interact strongly with climate and biosphere productivity.</p>
+<p>Future climate projections evaluate socioeconomic and emissions trajectories via IPCC <span class="obsidian-red">SSP scenarios</span> (Shared Socioeconomic Pathways paired with $2100$ forcing levels in $\text{W m}^{-2}$: SSP1-1.9 and SSP1-2.6 consistent with Paris Agreement $1.5^\circ\text{C}$/$2^\circ\text{C}$ goals requiring net-zero $\mathrm{CO_2}$ by mid-century; SSP2-4.5 intermediate; SSP3-7.0 and SSP5-8.5 high-emissions pathways projecting $3$–$5^\circ\text{C}$ warming by $2100$). Because cumulative $\mathrm{CO_2}$ emissions scale nearly linearly with peak warming (TCRE $\approx 0.45^\circ\text{C}$ per $1000\text{ GtCO_2}$), limiting warming requires a finite remaining carbon budget, combining mitigation (renewable electrification, energy efficiency, methane abatement, reforestation, carbon capture and storage) with adaptation (coastal protection, climate-resilient agriculture, urban cooling, early warning systems).</p>
+            </article>
+            <script type="application/json" id="article-headings">[{"id":"the-core-questions","level":1,"text":"The Core Questions"},{"id":"atmospheric-structure-and-radiation","level":1,"text":"Atmospheric Structure and Radiation"},{"id":"composition-and-vertical-thermal-structure","level":2,"text":"Composition and Vertical Thermal Structure"},{"id":"radiative-transfer-and-earth-s-energy-budget","level":2,"text":"Radiative Transfer and Earth's Energy Budget"},{"id":"insolation-and-the-seasons","level":2,"text":"Insolation and the Seasons"},{"id":"greenhouse-models-and-surface-energy-balance","level":2,"text":"Greenhouse Models and Surface Energy Balance"},{"id":"atmospheric-thermodynamics-and-cloud-physics","level":1,"text":"Atmospheric Thermodynamics and Cloud Physics"},{"id":"hydrostatic-balance-and-the-hypsometric-equation","level":2,"text":"Hydrostatic Balance and the Hypsometric Equation"},{"id":"moist-air-thermodynamics-and-humidity","level":2,"text":"Moist Air Thermodynamics and Humidity"},{"id":"adiabatic-lapse-rates-and-atmospheric-stability","level":2,"text":"Adiabatic Lapse Rates and Atmospheric Stability"},{"id":"cloud-microphysics-and-precipitation","level":2,"text":"Cloud Microphysics and Precipitation"},{"id":"atmospheric-dynamics-and-general-circulation","level":1,"text":"Atmospheric Dynamics and General Circulation"},{"id":"equations-of-motion-and-scale-analysis","level":2,"text":"Equations of Motion and Scale Analysis"},{"id":"balanced-flows-and-the-planetary-boundary-layer","level":2,"text":"Balanced Flows and the Planetary Boundary Layer"},{"id":"general-circulation-jet-streams-and-planetary-waves","level":2,"text":"General Circulation, Jet Streams, and Planetary Waves"},{"id":"monsoons-and-mesoscale-local-circulations","level":2,"text":"Monsoons and Mesoscale Local Circulations"},{"id":"synoptic-meteorology-and-severe-weather","level":1,"text":"Synoptic Meteorology and Severe Weather"},{"id":"air-masses-and-fronts","level":2,"text":"Air Masses and Fronts"},{"id":"extratropical-cyclones","level":2,"text":"Extratropical Cyclones"},{"id":"tropical-cyclones","level":2,"text":"Tropical Cyclones"},{"id":"convective-storms-and-tornadoes","level":2,"text":"Convective Storms and Tornadoes"},{"id":"weather-observation-and-synoptic-charts","level":2,"text":"Weather Observation and Synoptic Charts"},{"id":"climatology-climate-variability-and-climate-change","level":1,"text":"Climatology, Climate Variability, and Climate Change"},{"id":"climate-controls-and-k-ppen-geiger-classification","level":2,"text":"Climate Controls and Köppen–Geiger Classification"},{"id":"ecosystems-biomes-and-biodiversity","level":2,"text":"Ecosystems, Biomes, and Biodiversity"},{"id":"modes-of-ocean-atmosphere-variability","level":2,"text":"Modes of Ocean–Atmosphere Variability"},{"id":"paleoclimatology-and-orbital-forcing","level":2,"text":"Paleoclimatology and Orbital Forcing"},{"id":"anthropogenic-climate-change-and-biogeochemical-cycles","level":2,"text":"Anthropogenic Climate Change and Biogeochemical Cycles"}]</script>
+        </div>
+
+        <section class="article-comments" aria-labelledby="comments-title">
+            <div class="article-comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <p>Questions, corrections, and reading notes are welcome here.</p>
+            </div>
+            <div class="article-comments-widget" data-comments-repo="jasonxu-cell/jasonxu-cell.github.io"></div>
+            <p class="article-comments-status" hidden>Comments load on the published website.</p>
+            <noscript>Enable JavaScript to view comments.</noscript>
+        </section>
+
+        <script type="text/plain" id="article-markdown">
+# The Core Questions
+
+- What sets Earth's vertical thermal structure and global mean surface temperature, and how do radiative gases and aerosols perturb the planetary energy budget?
+- How do hydrostatic balance, moisture phase changes, and adiabatic lifting control atmospheric stability, cloud formation, and precipitation?
+- How does Earth's rotation organize pressure gradients and meridional heating contrasts into balanced winds, jet streams, planetary waves, and storm systems?
+- What drives natural climate variability across seasonal to orbital timescales, and how do feedbacks govern the climate response to anthropogenic greenhouse forcing?
+
+# Atmospheric Structure and Radiation
+
+## Composition and Vertical Thermal Structure
+
+Below the turbopause ($\sim 100\text{ km}$), turbulent eddy mixing keeps the bulk composition of dry air nearly uniform (the homosphere): $\mathrm{N_2}$ ($78.08\%$), $\mathrm{O_2}$ ($20.95\%$), $\mathrm{Ar}$ ($0.93\%$), and trace well-mixed greenhouse gases including $\mathrm{CO_2}$ ($\sim 420\text{ ppm}$ and rising), $\mathrm{CH_4}$ ($\sim 1.9\text{ ppm}$), and $\mathrm{N_2O}$ ($\sim 0.33\text{ ppm}$), giving a mean dry-air molar mass $M_d = 28.97\text{ g mol}^{-1}$. Above $\sim 100\text{ km}$ (the heterosphere), molecular diffusion separates species by molar mass. Water vapour ($\mathrm{H_2O}$, $0$–$4\%$ by volume) and ozone ($\mathrm{O_3}$) vary strongly in space and time and dominate radiative and latent energy transport.
+
+Thermal stratification divides the atmosphere into four layers separated by temperature extrema (pauses):
+
+| Layer | Approximate altitude | Temperature trend ($\mathrm{d}T/\mathrm{d}z$) | Dominant physical heat source and dynamics |
+| --- | --- | --- | --- |
+| <span style="color: red;">Troposphere</span> | $0$–$8\text{ km}$ (poles) to $16$–$18\text{ km}$ (tropics) | Decreases ($\sim -6.5\text{ K km}^{-1}$) | Heated from below by Earth's surface; strong convection, clouds, weather; holds $\sim 80\%$ of atmospheric mass and $>99\%$ of water vapour |
+| <span style="color: red;">Stratosphere</span> | Tropopause to $\sim 50\text{ km}$ | Increases (inversion) | UV absorption by ozone; strongly stratified, suppresses vertical mixing; hosts Brewer–Dobson circulation |
+| Mesosphere | $\sim 50$–$85\text{ km}$ | Decreases to $\sim 180\text{ K}$ | Decreasing ozone heating and strong $\mathrm{CO_2}$ IR cooling; coldest layer of atmosphere; meteors ablate here |
+| Thermosphere | $\sim 85$–$500\text{ km}$ | Increases ($>1000\text{ K}$ kinetic) | Absorption of extreme UV and X-rays by $\mathrm{O}, \mathrm{O_2}, \mathrm{N_2}$; overlaps the ionosphere ([Ionosphere and Atmospheric Dynamo Theory](geomagnetism_and_geoelectricity.html#ionosphere-and-atmospheric-dynamo-theory)) |
+
+The stratospheric <span style="color: red;">ozone layer</span> (peaking near $20$–$30\text{ km}$, column total $\sim 300\text{ DU}$ where $1\text{ DU}=0.01\text{ mm}$ STP thickness) is maintained by the Chapman cycle: shortwave UV ($\lambda < 242\text{ nm}$) photolyzes $\mathrm{O_2}\to 2\mathrm{O}$, followed by three-body recombination $\mathrm{O}+\mathrm{O_2}+M\to\mathrm{O_3}+M$, while UV-B/UV-C ($\lambda \approx 200$–$320\text{ nm}$) dissociates $\mathrm{O_3}\to\mathrm{O_2}+\mathrm{O}$, converting UV radiation directly into stratospheric heat. Anthropogenic chlorofluorocarbons (CFCs) photolyze in the stratosphere to release catalytic $\mathrm{Cl}$ radicals ($\mathrm{Cl}+\mathrm{O_3}\to\mathrm{ClO}+\mathrm{O_2}$, $\mathrm{ClO}+\mathrm{O}\to\mathrm{Cl}+\mathrm{O_2}$). Inside the cold Antarctic winter polar vortex ($T < 195\text{ K}$), heterogeneous reactions on polar stratospheric clouds (PSCs) convert reservoir species ($\mathrm{HCl}, \mathrm{ClONO_2}$) into photolabile $\mathrm{Cl_2}$; spring sunlight triggers rapid ozone destruction (the Antarctic ozone hole), now gradually recovering under the 1987 Montreal Protocol.
+
+## Radiative Transfer and Earth's Energy Budget
+
+Solar and terrestrial radiation occupy nearly distinct spectral bands ([Thermal Radiation](../physics/thermodynamics-and-statistical-physics.html#thermal-radiation)):
+
+- Shortwave (solar) radiation ($T_\odot \approx 5772\text{ K}$): peaks in the visible ($\lambda_{\max}\approx 0.50\ \mu\text{m}$), with $99\%$ of energy in $0.2$–$4\ \mu\text{m}$. At $1\text{ au}$, top-of-atmosphere (TOA) solar irradiance is the <span style="color: red;">solar constant</span> $S_0 \approx 1361\text{ W m}^{-2}$. Averaged over Earth's spherical surface ($4\pi R_\oplus^2$) intercepting cross-section $\pi R_\oplus^2$, mean global insolation is $S_0/4 \approx 340\text{ W m}^{-2}$.
+- Longwave (terrestrial) radiation ($T_\oplus \approx 255$–$288\text{ K}$): peaks in the thermal infrared ($\lambda_{\max}\approx 10\ \mu\text{m}$), spanning $4$–$100\ \mu\text{m}$.
+
+A fraction of incoming solar radiation — the <span style="color: red;">planetary albedo</span> $A \approx 0.30$ — is reflected back to space by clouds ($\sim 0.4$–$0.8$), ice and snow ($0.6$–$0.9$), deserts ($0.3$–$0.4$), vegetation ($0.1$–$0.2$), and oceans ($0.06$–$0.10$). Selective molecular absorption leaves the atmosphere largely transparent to visible sunlight (except Rayleigh scattering $\propto \lambda^{-4}$ and ozone UV absorption) but strongly opaque to outgoing infrared except in the $8$–$12\ \mu\text{m}$ atmospheric window ([Thermal Infrared Remote Sensing](remote-sensing.html#thermal-infrared-remote-sensing)). Radiative attenuation through an absorbing path obeys Beer–Lambert's law $I_\lambda = I_{\lambda,0}e^{-\tau_\lambda}$, where optical depth $\tau_\lambda = \int \kappa_\lambda \rho\,\mathrm{d}s$.
+
+## Insolation and the Seasons
+
+Seasons are caused by the tilt of Earth's axis, not by the changing Earth–Sun distance: Earth is closest to the Sun in early January, during the northern winter. The tilt changes the solar declination $\delta$ through the year, and with it the noon altitude of the Sun and the length of the day ([Diurnal Motion, Culmination and Twilight](astronomy.html#diurnal-motion-culmination-and-twilight)). At latitude $\phi$,
+$$\boxed{h_{\text{noon}}=90^\circ-|\phi-\delta|,\qquad \cos H_0=-\tan\phi\tan\delta,}$$
+where $H_0$ is the hour angle of sunset and the day lasts $2H_0/15^\circ$ hours. A beam arriving at altitude $h$ is spread over an area larger by $1/\sin h$, so the flux on a horizontal surface is $S\sin h$, and it also crosses a longer path of absorbing and scattering air.
+
+| Date | Declination | Subsolar latitude | Day length |
+| --- | --- | --- | --- |
+| March equinox (about 20 March) | $0^\circ$ | Equator | $12$ h everywhere |
+| June solstice (about 21 June) | $+23.44^\circ$ | Tropic of Cancer | Longest day in the Northern Hemisphere; $24$ h north of the Arctic Circle ($66.56^\circ$ N) |
+| September equinox (about 23 September) | $0^\circ$ | Equator | $12$ h everywhere |
+| December solstice (about 21 December) | $-23.44^\circ$ | Tropic of Capricorn | Longest day in the Southern Hemisphere; $24$ h south of the Antarctic Circle |
+
+The Sun passes overhead twice a year between the tropics, once a year on the tropics, and never poleward of them.
+
+>[!THEOREM] Daily Mean Insolation at the Top of the Atmosphere
+>At latitude $\phi$ on a day with solar declination $\delta$ and Earth–Sun distance $d$ (mean distance $\bar d$), the <span style="color: red;">insolation</span> averaged over 24 hours on a horizontal surface is
+>$$\boxed{\bar Q=\frac{S_0}{\pi}\left(\frac{\bar d}{d}\right)^2\left(H_0\sin\phi\sin\delta+\cos\phi\cos\delta\sin H_0\right),}$$
+>with $H_0$ in radians; $H_0=\pi$ during polar day and $H_0=0$ during polar night.
+
+>[!PROOF]
+>At hour angle $H$ the solar altitude satisfies $\sin h=\sin\phi\sin\delta+\cos\phi\cos\delta\cos H$, and the flux on a horizontal surface is $S_0(\bar d/d)^2\sin h$ while the Sun is up, that is for $|H|\le H_0$. Averaging over a full rotation,
+>$$\bar Q=\frac{S_0}{2\pi}\left(\frac{\bar d}{d}\right)^2\int_{-H_0}^{H_0}\left(\sin\phi\sin\delta+\cos\phi\cos\delta\cos H\right)\mathrm{d}H,$$
+>and the integral equals $2H_0\sin\phi\sin\delta+2\cos\phi\cos\delta\sin H_0$. $\square$
+
+>[!EXAMPLE]
+>Take $S_0=1361\text{ W m}^{-2}$ and $d=\bar d$.
+>1. Equator at an equinox: $\delta=0$, $H_0=\pi/2$, so $\bar Q=S_0/\pi=433\text{ W m}^{-2}$.
+>2. North Pole at the June solstice: $H_0=\pi$, so $\bar Q=S_0\sin\delta=1361\times0.398=541\text{ W m}^{-2}$. The pole then receives more energy per day than the equator, because the Sun never sets; it stays cold because of the high albedo of ice and the oblique path through the atmosphere.
+>3. Latitude $40^\circ$ N at the December solstice: $\cos H_0=\tan40^\circ\tan23.44^\circ=0.364$, $H_0=68.7^\circ=1.199$ rad, day length $9.2$ h, noon altitude $26.6^\circ$, and $\bar Q=433\,(1.199\times0.643\times(-0.398)+0.766\times0.917\times0.932)=433\times0.348=151\text{ W m}^{-2}$.
+
+Surface temperature lags insolation: the warmest month comes one to two months after the summer solstice, later over oceans than over land, because the surface keeps gaining heat as long as absorbed sunlight exceeds the outgoing loss. For the same reason the daily maximum comes two to three hours after local noon and the minimum near sunrise.
+
+## Greenhouse Models and Surface Energy Balance
+
+Radiative trapping of outgoing longwave radiation by triatomic and polyatomic molecules ($\mathrm{H_2O}$, $\mathrm{CO_2}$, $\mathrm{CH_4}$, $\mathrm{N_2O}$, $\mathrm{O_3}$) with dipole-active vibrational–rotational bands produces the <span style="color: red;">greenhouse effect</span>, raising Earth's mean surface temperature from $255\text{ K}$ to $288\text{ K}$ ($+33\text{ K}$).
+
+>[!THEOREM] Multi-Layer Radiative Greenhouse Model
+>Consider a planet with equilibrium emission temperature $T_{\text{eq}} = \left[\dfrac{(1-A)S_0}{4\sigma}\right]^{1/4}$ surrounded by an atmosphere transparent to shortwave radiation.
+>1. For a single isothermal atmospheric layer with longwave emissivity (equal to absorptivity by Kirchhoff's law) $\varepsilon_a\in[0,1]$, the steady-state surface and atmospheric temperatures are
+>   $$\boxed{T_s = T_{\text{eq}}\left(1 - \frac{\varepsilon_a}{2}\right)^{-1/4},\qquad T_a = \frac{T_s}{2^{1/4}}.}$$
+>2. For $N$ stacked blackbody ($\varepsilon_a=1$) atmospheric layers in pure radiative equilibrium,
+>   $$\boxed{T_s = (N+1)^{1/4}\,T_{\text{eq}}.}$$
+
+>[!PROOF]
+>Let $F_0 = (1-A)S_0/4 = \sigma T_{\text{eq}}^4$ be the absorbed solar flux. For the single-layer gray atmosphere, longwave balance at TOA and at the surface requires
+>$$(1-\varepsilon_a)\sigma T_s^4 + \varepsilon_a \sigma T_a^4 = F_0,\qquad \sigma T_s^4 = F_0 + \varepsilon_a \sigma T_a^4.$$
+>Subtracting the first from the second gives $\varepsilon_a \sigma T_s^4 = 2\varepsilon_a \sigma T_a^4$, so $T_a^4 = T_s^4/2$. Substituting back into the surface equation yields $(1-\varepsilon_a/2)\sigma T_s^4 = F_0 = \sigma T_{\text{eq}}^4$, proving (1).
+>
+>For $N$ opaque layers numbered $k=1,\dots,N$ from top to bottom (and surface $k=N+1$), layer $1$ radiates $F_1 = \sigma T_1^4$ upward to space, so $F_1 = F_0$, and also radiates $F_1$ downward. Layer $k$ receives $F_{k-1}$ from above and $F_{k+1}$ from below while emitting $2F_k$, so $F_{k+1} - F_k = F_k - F_{k-1} = \dots = F_1 = F_0$. Summing inductively yields $F_{N+1} = \sigma T_s^4 = (N+1)F_0 = (N+1)\sigma T_{\text{eq}}^4$. $\square$
+
+In the real troposphere, convective overturning limits the vertical temperature gradient to the environmental lapse rate rather than the steeper pure radiative gradient (radiative–convective equilibrium). Of the $340\text{ W m}^{-2}$ global-mean incoming solar flux, roughly $100\text{ W m}^{-2}$ is reflected, $79\text{ W m}^{-2}$ is absorbed directly by the atmosphere, and $161\text{ W m}^{-2}$ reaches the surface. At Earth's surface, net radiation $R_n = S_{\downarrow}(1-A_s) + L_{\downarrow} - L_{\uparrow}$ is partitioned into sensible heat flux $H$, latent heat flux $LE$, and ground/ocean heat storage $G$ ([Surface Energy Balance and Thermal Inertia](remote-sensing.html#surface-energy-balance-and-thermal-inertia)):
+$$R_n = H + LE + G.$$
+The ratio of sensible to latent turbulent heat flux is the <span style="color: red;">Bowen ratio</span>:
+$$\boxed{B = \frac{H}{LE}.}$$
+Over warm oceans and tropical rainforests $B \approx 0.1$–$0.3$ (evaporation dominates), whereas over arid deserts $B > 3$–$10$ (sensible heating dominates). Globally, the tropics ($|\phi|\lesssim 35^\circ$) experience a net radiative surplus at TOA while higher latitudes experience a net radiative deficit; atmospheric winds and ocean currents continuously transport heat poleward (peaking at $\sim 5\text{–}6\text{ PW}$ near $35^\circ$ latitude) to maintain global thermal balance.
+
+>[!EXAMPLE]
+>Given $S_0=1361\text{ W m}^{-2}$, $A=0.30$, and $\sigma=5.67\times 10^{-8}\text{ W m}^{-2}\text{ K}^{-4}$:
+>1. Bare-planet equilibrium temperature: $T_{\text{eq}} = \left(\dfrac{0.70\times 1361}{4\times 5.67\times 10^{-8}}\right)^{1/4} \approx 254.6\text{ K}$.
+>2. With a single-layer greenhouse atmosphere of effective infrared emissivity $\varepsilon_a = 0.78$:
+>   $$T_s = 254.6\,(1 - 0.39)^{-1/4} \approx 288.2\text{ K}\ (15.1^\circ\text{C}),$$
+>   closely matching Earth's observed global mean surface temperature.
+
+# Atmospheric Thermodynamics and Cloud Physics
+
+## Hydrostatic Balance and the Hypsometric Equation
+
+On horizontal scales far exceeding atmospheric thickness ($L\gg H$), vertical accelerations are tiny compared to gravity, so vertical pressure gradients balance weight in <span style="color: red;">hydrostatic balance</span> ([Hydrostatics](../physics/mechanism.html#hydrostatics)):
+$$\boxed{\frac{\mathrm{d}P}{\mathrm{d}z} = -\rho g.}$$
+Combining this with the ideal gas law $P = \rho R_d T$ ([Ideal Gas Law](../physics/thermodynamics-and-statistical-physics.html#ideal-gas-law), specific gas constant for dry air $R_d = R/M_d = 287.0\text{ J kg}^{-1}\text{ K}^{-1}$) defines the local atmospheric <span style="color: red;">scale height</span> $H = R_d T/g$ ($\sim 8.4\text{ km}$ at $288\text{ K}$, $\sim 7.5\text{ km}$ at $255\text{ K}$). In an isothermal atmosphere, pressure decays exponentially as $P(z)=P_0 e^{-z/H}$ ([Barometric Formula](../physics/thermodynamics-and-statistical-physics.html#barometric-formula)).
+
+>[!THEOREM] Hypsometric Equation
+>Between two isobaric surfaces $P_1 > P_2$ enclosing an air layer with layer-mean virtual temperature $\bar{T}_v$ (weighted by $\ln P$), the geometric thickness $\Delta z = z_2 - z_1$ is
+>$$\boxed{\Delta z = \frac{R_d \bar{T}_v}{g}\ln\!\left(\frac{P_1}{P_2}\right).}$$
+
+>[!PROOF]
+>Substituting $\rho = P/(R_d T_v)$ into hydrostatic balance gives $\mathrm{d}z = -\dfrac{R_d T_v}{g}\,\dfrac{\mathrm{d}P}{P}$. Integrating from $(z_1, P_1)$ to $(z_2, P_2)$ yields $z_2 - z_1 = \dfrac{R_d}{g}\int_{P_2}^{P_1} T_v\,\mathrm{d}(\ln P) = \dfrac{R_d \bar{T}_v}{g}\ln(P_1/P_2)$. $\square$
+
+Consequently, warm air columns are vertically thicker than cold air columns between the same pressure levels (e.g. the $1000$–$500\text{ hPa}$ thickness is $\sim 5800\text{ m}$ in the tropics vs $\sim 5100\text{ m}$ in polar air), meaning pressure decreases more slowly with height in warm air and upper-level high pressure develops aloft over warm columns.
+
+## Moist Air Thermodynamics and Humidity
+
+Water vapour obeys its own ideal gas equation $e = \rho_v R_v T$ ($R_v = 461.5\text{ J kg}^{-1}\text{ K}^{-1}$, molar mass $18.02\text{ g mol}^{-1}$), where $e$ is partial vapour pressure and $\varepsilon = R_d/R_v = M_v/M_d = 0.622$. Because water molecules are lighter than $\mathrm{N_2}$ and $\mathrm{O_2}$, moist air is less dense than dry air at the same $P$ and $T$. Replacing $T$ in the dry ideal gas law by the <span style="color: red;">virtual temperature</span> $T_v$ accounts for this buoyancy:
+$$P = \rho R_d T_v,\qquad T_v = T\left(\frac{1 + w/\varepsilon}{1 + w}\right) \approx T(1 + 0.61q).$$
+
+Key moisture variables:
+- Saturation vapour pressure $e_s(T)$: equilibrium vapour pressure over a flat pure water surface, governed by the Clausius–Clapeyron equation ([Clapeyron Equation](../physics/thermodynamics-and-statistical-physics.html#clapeyron-equation)):
+  $$\boxed{\frac{\mathrm{d}e_s}{\mathrm{d}T} = \frac{L_v e_s}{R_v T^2},\qquad e_s(T) \approx 6.112\exp\!\left(\frac{17.67\,T_c}{T_c + 243.5}\right)\ \text{hPa}}$$
+  ($L_v \approx 2.50\times 10^6\text{ J kg}^{-1}$, $T_c$ in $^\circ\text{C}$). Near $288\text{ K}$, $e_s$ increases by $\sim 7\%$ per $1\text{ K}$ warming — the thermodynamic driver of stronger extreme precipitation under climate warming.
+- Relative humidity: $\mathrm{RH} = (e/e_s(T))\times 100\%$ ([Saturated Vapour and Humidity](../physics/thermodynamics-and-statistical-physics.html#saturated-vapour-and-humidity)).
+- Mixing ratio $w = m_v/m_d = \varepsilon e/(P-e)$ and specific humidity $q = m_v/(m_d+m_v) = w/(1+w) \approx \varepsilon e/P$ (conserved during unsaturated adiabatic motion without mixing).
+- <span style="color: red;">Dew point</span> ($T_d$): temperature to which air must be cooled isobarically at constant $w$ to reach saturation ($e_s(T_d) = e$). Wet-bulb temperature ($T_w$) is the lowest temperature achievable by evaporating water into the parcel at constant pressure; always $T_d \le T_w \le T$, with equality at saturation.
+
+## Adiabatic Lapse Rates and Atmospheric Stability
+
+When an unsaturated air parcel ascends adiabatically ($\delta q = 0$, [Adiabatic Process](../physics/thermodynamics-and-statistical-physics.html#adiabatic-process)), it expands against lower environmental pressure and cools according to the first law $c_p\,\mathrm{d}T - \frac{1}{\rho}\mathrm{d}P = 0$. Substituting hydrostatic balance $\mathrm{d}P = -\rho g\,\mathrm{d}z$ yields the constant <span style="color: red;">dry adiabatic lapse rate</span>:
+$$\boxed{\Gamma_d = -\left(\frac{\mathrm{d}T}{\mathrm{d}z}\right)_{\text{dry}} = \frac{g}{c_p} \approx 9.8\text{ K km}^{-1}.}$$
+Integrating $c_p\,\mathrm{d}T/T = R_d\,\mathrm{d}P/P$ from pressure $P$ to standard reference pressure $P_0 = 1000\text{ hPa}$ defines the <span style="color: red;">potential temperature</span>:
+$$\boxed{\theta = T\left(\frac{P_0}{P}\right)^{R_d/c_p},\qquad \frac{R_d}{c_p} \approx 0.286.}$$
+Potential temperature is strictly conserved in dry adiabatic displacements; a dry atmosphere is statically stable if and only if $\mathrm{d}\theta/\mathrm{d}z > 0$ ($\Gamma < \Gamma_d$).
+
+Once a rising parcel cools to $T_d$, it reaches the lifting condensation level (LCL, approximated by Espy's formula $z_{\text{LCL}}\approx 125\,(T - T_d)\text{ m}$). Above the LCL, water vapour condenses and releases latent heat $L_v\,\mathrm{d}w_s$ into the parcel, slowing its cooling to the <span style="color: red;">moist adiabatic lapse rate</span>:
+$$\boxed{\Gamma_m = \Gamma_d\frac{1 + \dfrac{L_v w_s}{R_d T}}{1 + \dfrac{\varepsilon L_v^2 w_s}{c_p R_d T^2}}.}$$
+Because $w_s$ grows exponentially with $T$, $\Gamma_m \approx 4\text{ K km}^{-1}$ in warm tropical boundary layers but approaches $\Gamma_d$ in cold upper-tropospheric or polar air. The equivalent potential temperature $\theta_e \approx \theta\exp\!\left(\frac{L_v w_s}{c_p T}\right)$ is conserved during both dry and saturated pseudoadiabatic ascent.
+
+Comparing the actual environmental lapse rate $\Gamma = -\mathrm{d}T_{\text{env}}/\mathrm{d}z$ against $\Gamma_d$ and $\Gamma_m$ determines vertical static stability:
+
+| Stability regime | Condition | Parcel response | Characteristic weather |
+| --- | --- | --- | --- |
+| Temperature inversion | $\Gamma < 0$ ($\mathrm{d}T/\mathrm{d}z > 0$) | Strong restoring buoyancy | Traps pollutants, fog, stratus (radiation or subsidence inversion) |
+| Absolutely stable | $0 \le \Gamma < \Gamma_m$ | Both dry and saturated parcels resist ascent | Layered stratiform clouds, steady light rain or clear skies |
+| <span style="color: red;">Conditional instability</span> | $\Gamma_m < \Gamma < \Gamma_d$ | Stable to unsaturated lifting, unstable once saturated | Fair weather unless lifted past LFC; triggers cumulus/thunderstorms |
+| Absolutely unstable | $\Gamma > \Gamma_d$ | All parcels accelerate upward once nudged | Shallow superadiabatic surface layers, intense thermals, dust devils |
+
+For a lifted parcel in a conditionally unstable atmosphere, mechanical lifting (frontal, orographic, or convergence) must carry it through a negatively buoyant layer (convective inhibition, CIN) from the surface up to the level of free convection (LFC), above which it accelerates freely to the equilibrium level (EL). The vertically integrated positive buoyancy energy is <span style="color: red;">CAPE</span> (Convective Available Potential Energy):
+$$\boxed{\mathrm{CAPE} = \int_{z_{\text{LFC}}}^{z_{\text{EL}}} g\,\frac{T_{v,\text{parcel}} - T_{v,\text{env}}}{T_{v,\text{env}}}\,\mathrm{d}z,}$$
+setting the thermodynamic upper bound on convective updraft speed $w_{\max} = \sqrt{2\,\mathrm{CAPE}}$.
+
+When moist air is forced over a mountain barrier, it cools at $\Gamma_d$ up to the LCL and at $\Gamma_m$ above the LCL while losing condensed water as orographic precipitation on the windward slope; descending the leeward slope as unsaturated air, it warms at the steeper $\Gamma_d$, arriving warmer and drier at the leeward base (the Foehn or Chinook effect) and creating a leeward rain shadow.
+
+>[!EXAMPLE]
+>An air parcel at sea level ($z=0$) on the windward side of a $3.0\text{ km}$ mountain has $T=20^\circ\text{C}$ and $T_d=12^\circ\text{C}$. Assume $\Gamma_d=10\text{ K km}^{-1}$ and $\Gamma_m=5\text{ K km}^{-1}$, and suppose all condensed moisture precipitates out.
+>1. Dew point drops at $\sim 2\text{ K km}^{-1}$ during unsaturated ascent, so $T$ and $T_d$ converge at $z_{\text{LCL}} = (20-12)/(10-2) = 1.0\text{ km}$, where $T=10^\circ\text{C}$ (clouds form).
+>2. Ascending saturated from $1.0\text{ km}$ to the $3.0\text{ km}$ crest at $\Gamma_m=5\text{ K km}^{-1}$ cools the parcel to $T_{\text{crest}} = 10 - 5(2.0) = 0^\circ\text{C}$.
+>3. Descending unsaturated down the $3.0\text{ km}$ leeward slope at $\Gamma_d=10\text{ K km}^{-1}$ warms it to $T_{\text{lee}} = 0 + 10(3.0) = 30^\circ\text{C}$ — $10^\circ\text{C}$ warmer and much lower in relative humidity than at the windward start.
+
+## Cloud Microphysics and Precipitation
+
+Homogeneous nucleation of pure water droplets requires extreme supersaturations ($\mathrm{RH}\sim 400\%$) because high surface curvature elevates equilibrium vapour pressure via the Kelvin equation ([Vapour Pressure over a Curved Surface](../physics/thermodynamics-and-statistical-physics.html#vapour-pressure-over-a-curved-surface)). In Earth's atmosphere, hygroscopic aerosol particles — cloud condensation nuclei (CCN: sea salt, sulfate, mineral dust) — lower saturation vapour pressure through Raoult's solute effect. Combining Kelvin curvature ($+a/r$) and solute ($-b/r^3$) terms yields the Köhler curve: droplets that surpass a critical radius at $\sim 0.1$–$1\%$ supersaturation activate and grow rapidly by condensation to $\sim 10$–$20\ \mu\text{m}$.
+
+Condensation alone slows as $\mathrm{d}r/\mathrm{d}t \propto 1/r$ and cannot quickly form raindrop-sized drops ($\sim 1$–$2\text{ mm}$). Two mechanisms bridge the size gap:
+
+- Collision–coalescence (warm clouds, $T>0^\circ\text{C}$): larger collector droplets have higher terminal fall velocities ([Stokes' Law](../physics/mechanism.html#stokes-law)) and sweep up smaller droplets along their path.
+- <span style="color: red;">Bergeron–Findeisen process</span> (cold/mixed-phase clouds, $-40^\circ\text{C} < T < 0^\circ\text{C}$): supercooled liquid droplets coexist with sparse ice crystals nucleated on ice nuclei (IN). Because $e_{s,\text{ice}}(T) < e_{s,\text{water}}(T)$ below $0^\circ\text{C}$, air saturated with respect to liquid water is supersaturated with respect to ice; vapour continuously deposits onto ice crystals while liquid droplets evaporate to replenish vapour, rapidly growing snow crystals that further enlarge by riming and aggregation.
+
+Clouds are classified by base altitude and form (stratiform = stable layered lifting; cumuliform = convective instability): high ice clouds ($>6\text{ km}$: Cirrus, Cirrostratus, Cirrocumulus), mid-level mixed clouds ($2$–$6\text{ km}$: Altostratus, Altocumulus), low liquid clouds ($<2\text{ km}$: Stratus, Stratocumulus, Nimbostratus), and deep convective clouds (Cumulus, Cumulonimbus extending to the tropopause with anvil tops). Vertical temperature profiles below cloud base determine surface precipitation type: sub-freezing throughout gives snow; a shallow warm melting layer atop a deep sub-freezing layer refreezes raindrops into sleet (ice pellets); a very shallow sub-freezing surface layer supercools falling rain into freezing rain (glaze ice); and repeated lofting in strong cumulonimbus updrafts layers graupel into hail.
+
+# Atmospheric Dynamics and General Circulation
+
+## Equations of Motion and Scale Analysis
+
+In Earth's rotating frame (angular velocity $\mathbf{\Omega}$, magnitude $7.292\times 10^{-5}\text{ rad s}^{-1}$, [Non-Inertial Frames](../physics/mechanism.html#noninertial-frames)), horizontal air velocity $\mathbf{u}=(u,v)$ obeys the horizontal Navier–Stokes equation ([Navier-Stokes Equation](../physics/mechanism.html#navierstokes-equation)):
+$$\boxed{\frac{\mathrm{D}\mathbf{u}}{\mathrm{D}t} + f\hat{k}\times\mathbf{u} = -\frac{1}{\rho}\nabla_h P + \mathbf{F}_{\text{fric}},}$$
+where $\dfrac{\mathrm{D}}{\mathrm{D}t} = \dfrac{\partial}{\partial t} + \mathbf{u}\cdot\nabla$ is the material derivative, $-\dfrac{1}{\rho}\nabla_h P$ is the horizontal pressure gradient force (PGF), and
+$$\boxed{f = 2\Omega\sin\phi}$$
+is the <span style="color: red;">Coriolis parameter</span> ($f>0$ in the Northern Hemisphere, deflecting flow to the right; $f<0$ in the Southern Hemisphere, deflecting to the left; $f=0$ at the equator).
+
+Comparing inertial acceleration ($U^2/L$) to Coriolis acceleration ($fU$) defines the dimensionless <span style="color: red;">Rossby number</span>:
+$$\boxed{\mathrm{Ro} = \frac{U}{fL}.}$$
+For mid-latitude synoptic weather systems ($U\sim 10\text{ m s}^{-1}$, $L\sim 10^6\text{ m}$, $f\sim 10^{-4}\text{ s}^{-1}$), $\mathrm{Ro}\sim 0.1\ll 1$, so acceleration is small and flow is nearly in rotational balance. For tornadoes or small eddies ($L\sim 10^2$–$10^3\text{ m}$), $\mathrm{Ro}\gg 1$ and the Coriolis force is negligible.
+
+## Balanced Flows and the Planetary Boundary Layer
+
+Special force balances govern atmospheric motion across scales:
+
+- <span style="color: red;">Geostrophic wind</span> (straight isobars, frictionless free troposphere, $\mathrm{Ro}\ll 1$): exact balance between PGF and Coriolis force gives flow parallel to isobars (or geopotential height contours $Z$ on an isobaric surface):
+  $$\boxed{\mathbf{u}_g = \frac{1}{\rho f}\hat{k}\times\nabla_h P = \frac{g}{f}\hat{k}\times\nabla_P Z.}$$
+  By Buys Ballot's law, standing with one's back to the wind in the Northern Hemisphere puts low pressure to the left and high pressure to the right (reversed in the Southern Hemisphere).
+- <span style="color: red;">Gradient wind</span> (curved isobars of radius $R$, frictionless): three-way balance among PGF, Coriolis, and centripetal acceleration $V^2/R$:
+  - Around a cyclone (low pressure): $V^2/R + fV = \frac{1}{\rho}|\partial P/\partial n| \implies V < V_g$ (subgeostrophic; flows counterclockwise in NH, clockwise in SH).
+  - Around an anticyclone (high pressure): $-V^2/R + fV = \frac{1}{\rho}|\partial P/\partial n| \implies V > V_g$ (supergeostrophic; flows clockwise in NH, counterclockwise in SH). Real solutions require $|\partial P/\partial n| \le \rho f^2 R/4$, strictly capping pressure gradients near anticyclone centers (producing calm, broad highs) while placing no upper limit on cyclone intensity.
+- Cyclostrophic wind ($\mathrm{Ro}\gg 1$, tornadoes and dust devils): PGF balances centrifugal force alone, $V = \sqrt{\frac{R}{\rho}|\partial P/\partial r|}$, allowing either cyclonic or anticyclonic rotation.
+
+>[!THEOREM] Thermal Wind Equation
+>Combining geostrophic balance with hydrostatic balance shows that horizontal temperature gradients force vertical shear of the geostrophic wind — the <span style="color: red;">thermal wind</span>:
+>$$\boxed{\frac{\partial \mathbf{u}_g}{\partial \ln P} = -\frac{R_d}{f}\hat{k}\times\nabla_P T,\qquad \text{equivalently}\qquad \mathbf{u}_g(P_2) - \mathbf{u}_g(P_1) = \frac{R_d}{f}\ln\!\left(\frac{P_1}{P_2}\right)\hat{k}\times\nabla_P \bar{T}_v.}$$
+
+>[!PROOF]
+>Take the horizontal gradient of the hypsometric equation $g\Delta Z = R_d\bar{T}_v\ln(P_1/P_2)$ on isobaric surfaces: $g\nabla_P(Z_2 - Z_1) = R_d\ln(P_1/P_2)\nabla_P\bar{T}_v$. Applying $\dfrac{1}{f}\hat{k}\times(\cdot)$ and substituting $\mathbf{u}_g = \dfrac{g}{f}\hat{k}\times\nabla_P Z$ immediately gives the layer thermal wind difference $\mathbf{u}_g(P_2)-\mathbf{u}_g(P_1)$. Taking the limit $P_2\to P_1$ yields the differential form. $\square$
+
+The thermal wind blows parallel to isotherms with cold air to the left in the Northern Hemisphere (right in the Southern Hemisphere). Because Earth is warmer at the equator than at the poles, the thermal wind is universally westerly ($\partial u_g/\partial z > 0$) throughout both hemispheres' mid-latitudes, accelerating westerlies with altitude into upper-tropospheric jet streams.
+
+Inside the lowest $\sim 1\text{ km}$ (the planetary boundary layer), turbulent surface drag reduces wind speed $V$, weakening the Coriolis force ($fV$) relative to the PGF and turning the wind across isobars toward lower pressure by $15^\circ$–$35^\circ$ (greater over rough land than smooth ocean). With constant eddy viscosity $K_m$, solving $f\hat{k}\times(\mathbf{u}-\mathbf{u}_g) = K_m\,\partial^2\mathbf{u}/\partial z^2$ produces the atmospheric <span style="color: red;">Ekman spiral</span>, in which wind speed increases and turns clockwise (NH) toward $\mathbf{u}_g$ with height. Cross-isobar inflow into surface lows drives horizontal convergence and forced ascent (Ekman pumping $\to$ clouds and precipitation), while outflow from surface highs drives divergence and subsidence (clearing skies).
+
+## General Circulation, Jet Streams, and Planetary Waves
+
+Differential solar heating between equator and poles coupled with Earth's rotation organizes global tropospheric flow into three meridional cells per hemisphere:
+
+1. <span style="color: red;">Hadley cell</span> ($0^\circ$–$30^\circ$): thermally direct overturning. Warm, moist air converges and ascends near the equator along the <span style="color: red;">Intertropical Convergence Zone</span> (ITCZ, equatorial trough of deep convection and heavy rain), flows poleward aloft, cools radiatively, and subsides near $30^\circ$ latitude to create the semi-permanent subtropical high-pressure belts (horse latitudes and the world's major subtropical deserts: Sahara, Arabian, Kalahari, Australian, Atacama). Equatorward surface return flow is deflected westward into the northeast (NH) and southeast (SH) trade winds.
+2. Ferrel cell ($30^\circ$–$60^\circ$): thermally indirect circulation driven mechanically by mid-latitude transient eddies (baroclinic cyclones); surface poleward flow deflects eastward into the prevailing mid-latitude westerlies.
+3. Polar cell ($60^\circ$–$90^\circ$): cold air subsides over polar highs and flows equatorward as polar easterlies, meeting warm westerlies along the polar front (subpolar low-pressure belt near $60^\circ$).
+
+Two major upper-tropospheric <span style="color: red;">jet streams</span> (narrow ribbons of westerly wind $40$–$100\text{ m s}^{-1}$ near $200$–$300\text{ hPa}$) circle each hemisphere:
+
+- Subtropical jet ($\sim 30^\circ$, $\sim 12\text{ km}$): generated as air moving poleward in the upper branch of the Hadley cell conserves angular momentum $M = (\Omega R_\oplus\cos\phi + u)R_\oplus\cos\phi$, accelerating eastward as $\cos\phi$ shrinks.
+- Polar front jet ($\sim 50^\circ$–$60^\circ$, $\sim 9$–$10\text{ km}$): maintained directly by the thermal wind above the sharp horizontal temperature contrast of the polar front; steers and intensifies mid-latitude storm tracks.
+
+Planetary-scale meanders of the mid-latitude westerlies are <span style="color: red;">Rossby waves</span>, whose restoring mechanism is conservation of absolute vorticity $\zeta + f$ as air parcels move meridionally across Earth's varying Coriolis parameter ($\beta = \mathrm{d}f/\mathrm{d}y = 2\Omega\cos\phi/R_\oplus$). Linearizing the barotropic vorticity equation on a $\beta$-plane gives the Rossby wave dispersion relation for zonal flow $\bar{U}$ and wavenumber $(k,l)$:
+$$\boxed{c_x = \frac{\omega}{k} = \bar{U} - \frac{\beta}{k^2 + l^2}.}$$
+Rossby waves always propagate westward relative to the mean flow ($c_x < \bar{U}$); long waves with $k^2+l^2 = \beta/\bar{U}$ become stationary ($c_x=0$), anchored by major mountain ranges (Rockies, Tibetan Plateau) and land–sea heating contrasts, whereas amplified stationary ridges/troughs produce persistent atmospheric blocking (heatwaves, cold snaps, floods).
+
+## Monsoons and Mesoscale Local Circulations
+
+- Monsoons: seasonal reversals of prevailing winds and rainfall (South Asian, East Asian, West African, Northern Australian) driven by the large heat-capacity contrast between continents and oceans, elevated sensible/latent heating over the Tibetan Plateau, and the seasonal meridional migration of the ITCZ (which moves far farther north over Asia in boreal summer than over open oceans). Summer onshore moist winds bring intense monsoon rain; winter continental highs (e.g. Siberian High) drive dry offshore flow.
+- Diurnal thermal circulations: daytime differential heating creates a warm low over land (or sun-warmed mountain slopes) and cool high over adjacent water (or valley center), driving onshore sea breezes and upslope valley/anabatic winds; nocturnal radiative cooling reverses pressure gradients into offshore land breezes and downslope mountain winds.
+- Katabatic winds: gravity-driven drainage of dense, radiatively cooled air down steep slopes or ice sheets (reaching hurricane force along Antarctic margins; regional analogues include the Mistral and Bora).
+
+# Synoptic Meteorology and Severe Weather
+
+## Air Masses and Fronts
+
+An <span style="color: red;">air mass</span> is a synoptic-scale body of air ($>1000\text{ km}$) with horizontally uniform temperature and humidity acquired by residing over a uniform source region, classified by moisture (continental $\mathrm{c}$, maritime $\mathrm{m}$) and latitude (Arctic $\mathrm{A}$, Polar $\mathrm{P}$, Tropical $\mathrm{T}$, Equatorial $\mathrm{E}$): e.g. $\mathrm{cP}$ (cold, dry, stable), $\mathrm{mP}$ (cool, moist), $\mathrm{cT}$ (hot, dry), $\mathrm{mT}$ (warm, humid, conditionally unstable).
+
+A <span style="color: red;">weather front</span> is the narrow baroclinic transition zone separating air masses of contrasting density (temperature and humidity):
+
+| Front type | Dynamics and slope | Cloud sequence | Precipitation style | Post-frontal change |
+| --- | --- | --- | --- | --- |
+| Cold front | Dense cold air wedges steeply beneath warm air ($\sim 1:50$–$1:100$) | Cumulus $\to$ Cumulonimbus along front | Brief, intense convective showers / squall line | Sharp $T$ and $T_d$ drop, wind veers (NH), pressure rises rapidly |
+| Warm front | Warm air glides gently over retreating cold air ($\sim 1:200$) | Cirrus $\to$ Cirrostratus $\to$ Altostratus $\to$ Nimbostratus | Prolonged, steady stratiform rain/snow ahead of front | Gradual $T$ and $T_d$ rise, wind veers, pressure levels off |
+| Stationary front | Parallel winds on opposite sides; minimal boundary motion | Stratiform and embedded convective clouds | Persistent rain causing flood risk | Little change until wave cyclogenesis begins |
+| Occluded front | Faster cold front overtakes warm front, lifting warm sector aloft | Combined warm/cold frontal clouds | Widespread steady rain weakening into showers | Cold air at surface; system enters mature/dissipating stage |
+
+## Extratropical Cyclones
+
+Mid-latitude storms are synoptic-scale <span style="color: red;">extratropical cyclones</span> ($1000$–$3000\text{ km}$, cold-core) powered by <span style="color: red;">baroclinic instability</span> — converting available potential energy stored in the meridional temperature gradient (sloping isentropes) into eddy kinetic energy as warm air rises poleward and cold air sinks equatorward.
+
+In the Norwegian (Bjerknes) cyclone model, cyclogenesis proceeds through four stages along the polar front:
+1. Incipient frontal wave: an upper-level shortwave trough (east of the trough axis, positive vorticity advection and jet-streak divergence remove mass aloft) induces a surface low along a stationary front.
+2. Open wave (mature warm sector): cyclonic circulation draws warm $\mathrm{mT}$ air poleward ahead of a cold front and cold $\mathrm{cP}$ air equatorward behind it, forming a comma-shaped cloud shield.
+3. Occlusion: the faster cold front catches up to the warm front, cutting off the warm sector from the surface; central pressure reaches its minimum as warm air is lifted aloft.
+4. Barotropic dissipation: horizontal temperature contrasts vanish (cold-core vortex vertically stacked beneath upper-level low), cutting off baroclinic energy conversion, and surface friction spins down the storm.
+
+## Tropical Cyclones
+
+A <span style="color: red;">tropical cyclone</span> (hurricane in Atlantic/NE Pacific, typhoon in NW Pacific, cyclone in Indian Ocean/S. Pacific) is an intense, warm-core, non-frontal synoptic vortex ($200$–$1000\text{ km}$) powered entirely by air–sea latent heat exchange (evaporation from warm ocean water converted via deep cumulus convection).
+
+Six conditions favour tropical cyclogenesis:
+1. Warm sea surface temperature ($\mathrm{SST} \gtrsim 26.5^\circ\text{C}$) extending through a deep mixed layer ($\gtrsim 50\text{ m}$) so wave-induced mixing does not bring cold thermocline water to the surface.
+2. Sufficient planetary vorticity ($|\phi| \gtrsim 5^\circ$): tropical cyclones almost never form at the equator where $f=0$.
+3. Weak vertical wind shear ($\lesssim 10\text{ m s}^{-1}$ between $850$ and $200\text{ hPa}$), preventing the warm core and latent heat column from being tilted apart.
+4. High mid-tropospheric relative humidity (preventing dry-air entrainment from suppressing convection).
+5. Conditional instability and a preexisting low-level cyclonic disturbance (e.g. easterly wave or monsoon trough).
+
+Structure and mechanics: air spirals inward in the frictional boundary layer, absorbing massive latent heat from the ocean, and ascends violently in the ring of deep cumulonimbus surrounding the center — the <span style="color: red;">eyewall</span>, where peak sustained winds and heaviest rainfall occur. Inside the central eye ($20$–$60\text{ km}$ wide), dry adiabatic subsidence produces clear skies, calm winds, and a warm core ($+10$ to $+15\text{ K}$ anomaly). By thermal wind balance, the warm core causes cyclonic wind speed to weaken with height and reverse to anticyclonic outflow near the tropopause. Treated as a Carnot heat engine between sea surface temperature $T_s$ and tropopause outflow temperature $T_o$ ([Carnot Cycle and Carnot's Theorem](../physics/thermodynamics-and-statistical-physics.html#carnot-cycle-and-carnot-s-theorem)), maximum potential intensity scales with thermodynamic efficiency $(T_s - T_o)/T_o$ and air–sea enthalpy disequilibrium.
+
+Intensity is ranked on the Saffir–Simpson scale (Category 1: $119$–$153\text{ km h}^{-1}$ to Category 5: $\ge 252\text{ km h}^{-1}$, 1-minute sustained winds). Upon landfall, cutoff of oceanic latent heat and higher surface roughness rapidly weaken winds, though inland torrential rainfall remains lethal. Along coasts, the deadliest hazard is storm surge (wind-driven water piling onshore plus inverse barometer rise of $\sim 1\text{ cm}$ per $1\text{ hPa}$ pressure drop), maximized in the right-front quadrant (NH, where rotational wind adds to storm forward motion; left-front in SH).
+
+## Convective Storms and Tornadoes
+
+Thunderstorms organize along a spectrum controlled by CAPE and vertical wind shear:
+
+- Single-cell (air-mass) thunderstorm: weak shear; short-lived ($\sim 30$–$60\text{ min}$) because precipitation-cooled downdrafts fall back into and choke the warm updraft (cumulus $\to$ mature $\to$ dissipating stages).
+- Multicell storms and squall lines: moderate shear separates updraft and downdraft so the cold-pool outflow boundary (gust front) continuously triggers new cells.
+- <span style="color: red;">Supercell</span>: strong CAPE combined with strong deep-layer vertical wind shear ($>20\text{ m s}^{-1}$ over $0$–$6\text{ km}$) that veers with height; tilting and stretching of horizontal streamwise vorticity generate a persistent, deep rotating updraft (mesocyclone), producing giant hail, damaging winds, and the most violent tornadoes (radar hook echo).
+
+A <span style="color: red;">tornado</span> is a violently rotating column of air ($10\text{ m}$ to $>1\text{ km}$ wide, cyclostrophic balance, pressure drops up to $\sim 100\text{ hPa}$) in contact with both a cumulonimbus cloud base and the ground, rated by structural damage on the Enhanced Fujita scale (EF0 to EF5, $>322\text{ km h}^{-1}$). Within cumulonimbus mixed-phase zones, rebounding collisions between soft hail (graupel) and smaller ice crystals in the presence of supercooled droplets separate charge (typically negative near $-10^\circ\text{C}$ to $-20^\circ\text{C}$, positive in the upper anvil), building electric fields that discharge as intracloud and cloud-to-ground lightning.
+
+## Weather Observation and Synoptic Charts
+
+Surface observations are made at fixed hours (00, 06, 12 and 18 UTC) with standard exposure so that stations can be compared.
+
+| Element | Instrument | Standard exposure and unit |
+| --- | --- | --- |
+| Air temperature | Liquid-in-glass or resistance thermometer; maximum and minimum thermometers | In a ventilated white screen $1.25$–$2$ m above short grass; $^\circ$C |
+| Humidity | Psychrometer (dry- and wet-bulb pair), hair or capacitive hygrometer | Same screen; the wet-bulb depression gives relative humidity and dew point |
+| Pressure | Mercury or aneroid barometer, barograph | Reduced to mean sea level, about $1$ hPa per $8$ m near the surface; hPa |
+| Wind | Cup or sonic anemometer and wind vane | $10$ m above open ground; direction is where the wind blows from |
+| Precipitation | Rain gauge (standard, tipping-bucket, weighing) | Depth in mm; $1$ mm equals $1\text{ L m}^{-2}$ |
+| Radiation and sunshine | Pyranometer; Campbell–Stokes recorder | $\text{W m}^{-2}$; hours of bright sunshine |
+| Cloud | Observer, ceilometer | Cover in oktas (eighths of the sky), type and base height |
+| Upper air | Radiosonde carried by a balloon, twice daily | Profiles of $T$, humidity, pressure and wind to about $30$ km |
+| Remote sensing | Weather radar; geostationary and polar-orbiting satellites | Reflectivity in dBZ and Doppler velocity; visible, infrared and water-vapour images |
+
+On a satellite image, thick clouds are bright in the visible channel and cold (high) cloud tops are bright in the infrared, so low stratus is bright in the visible but grey in the infrared, thin cirrus the reverse, and cumulonimbus bright in both.
+
+Wind force is estimated without instruments on the <span style="color: red;">Beaufort scale</span>, related to the speed at $10$ m by $v\approx0.836\,B^{3/2}\text{ m s}^{-1}$:
+
+| Force | Name | Speed ($\text{m s}^{-1}$) | Effects on land |
+| --- | --- | --- | --- |
+| 0 | Calm | $<0.5$ | Smoke rises vertically |
+| 2 | Light breeze | $1.6$–$3.3$ | Wind felt on the face; leaves rustle |
+| 4 | Moderate breeze | $5.5$–$7.9$ | Dust and loose paper raised; small branches move |
+| 6 | Strong breeze | $10.8$–$13.8$ | Large branches move; umbrellas hard to use |
+| 8 | Gale | $17.2$–$20.7$ | Twigs break; walking impeded |
+| 10 | Storm | $24.5$–$28.4$ | Trees uprooted; considerable structural damage |
+| 12 | Hurricane | $\ge32.7$ | Widespread devastation |
+
+Each station is plotted on the chart as a <span style="color: red;">station model</span>:
+
+- A circle at the station, shaded according to cloud cover in oktas.
+- A shaft pointing toward the direction the wind comes from, carrying barbs at its end: a half barb is $5$ knots, a full barb $10$ knots, a pennant $50$ knots ($1$ knot $=0.514\text{ m s}^{-1}$).
+- Temperature at the upper left and dew point at the lower left, with the present-weather symbol between them.
+- Sea-level pressure at the upper right as the last three digits in tenths of hPa: $132$ means $1013.2$ hPa and $987$ means $998.7$ hPa, choosing the leading $9$ or $10$ that gives a value nearest $1000$.
+- Pressure change over the last three hours at the right, and past weather and rainfall below.
+
+A <span style="color: red;">synoptic chart</span> shows sea-level pressure by isobars, usually every $4$ hPa, together with fronts ([Air Masses and Fronts](#air-masses-and-fronts)). Rules for reading it:
+
+- Wind blows nearly along the isobars with low pressure on the left in the Northern Hemisphere, turned $15^\circ$–$35^\circ$ toward low pressure near the ground ([Balanced Flows and the Planetary Boundary Layer](#balanced-flows-and-the-planetary-boundary-layer)).
+- Wind speed is inversely proportional to the isobar spacing; for the same spacing it is stronger at lower latitude because $f$ is smaller.
+- A trough is an elongated region of low pressure, with cyclonic curvature and usually cloud and rain; a ridge is an elongated region of high pressure with settled weather; a col is the saddle between two highs and two lows, with light variable wind.
+- Front symbols are drawn on the side toward which the front moves: triangles for a cold front, semicircles for a warm front, both on the same side for an occlusion, and on opposite sides for a stationary front.
+- Mid-latitude systems are steered eastward by the upper flow at roughly $500$–$1000$ km per day, which allows a forecast for a station from the chart upstream.
+
+Upper-air charts show the height of a pressure surface instead of pressure at a fixed height; the $500$ hPa chart, near $5.5$ km, displays the long waves and the jet stream. A sounding is plotted on a thermodynamic diagram such as the skew-$T$ log-$p$ diagram, on which isotherms slope to the upper right and dry adiabats, moist adiabats and lines of constant saturation mixing ratio are printed. The lifting condensation level is found where the dry adiabat through the surface temperature meets the mixing-ratio line through the surface dew point, and the area between the parcel path and the sounding measures CAPE and CIN ([Adiabatic Lapse Rates and Atmospheric Stability](#adiabatic-lapse-rates-and-atmospheric-stability)).
+
+>[!EXAMPLE]
+>On a chart at latitude $45^\circ$ N two isobars $4$ hPa apart are $200$ km from each other, and the air density is $1.2\text{ kg m}^{-3}$.
+>1. $f=2\Omega\sin45^\circ=1.03\times10^{-4}\text{ s}^{-1}$.
+>2. Geostrophic speed: $V_g=\dfrac{1}{\rho f}\dfrac{\Delta P}{\Delta n}=\dfrac{400}{1.2\times1.03\times10^{-4}\times2\times10^5}=16\text{ m s}^{-1}$, about force 7.
+>3. A station reports a wind barb with one pennant, two full barbs and one half barb: $50+20+5=75$ knots, or $39\text{ m s}^{-1}$.
+>4. A station at $240$ m reads $985.0$ hPa; reduced to sea level this is about $985.0+240/8=1015$ hPa.
+
+# Climatology, Climate Variability, and Climate Change
+
+## Climate Controls and Köppen–Geiger Classification
+
+Regional climate is shaped by six primary controls: latitude (insolation and Hadley/Ferrel circulation), continentality (land vs ocean heat capacity governing annual temperature range), elevation (lapse rate), ocean currents (warm western boundary currents moderate high latitudes; cold eastern boundary currents stabilize coastal air and create coastal fog deserts like the Atacama and Namib), topography (orographic uplift and rain shadows), and semi-permanent pressure systems.
+
+The <span style="color: red;">Köppen–Geiger climate classification</span> groups global climates into five major vegetation-anchored categories using monthly temperature and precipitation thresholds:
+
+| Major group | Defining thermal / moisture criterion | Principal subtypes and diagnostic regimes |
+| --- | --- | --- |
+| A — Tropical | Coldest month $T_{\min} \ge 18^\circ\text{C}$ | Af (rainforest, all months $\ge 60\text{ mm}$), Am (monsoon), Aw/As (savanna, distinct dry season) |
+| B — Arid / Semi-arid | Annual precipitation below evapotranspiration threshold (function of mean $T$ and rainfall seasonality) | BWh/BWk (hot/cold desert), BSh/BSk (hot/cold steppe) |
+| C — Temperate | Coldest month $-3^\circ\text{C}$ (or $0^\circ\text{C}$) $< T_{\min} < 18^\circ\text{C}$, warmest $\ge 10^\circ\text{C}$ | Cfa (humid subtropical), Cfb (oceanic/marine west coast), Csa/Csb (Mediterranean: dry hot/warm summer, winter rain), Cwa (dry-winter subtropical) |
+| D — Continental | Coldest month $T_{\min} \le -3^\circ\text{C}$ (or $0^\circ\text{C}$), warmest $\ge 10^\circ\text{C}$ | Dfa/Dfb (humid continental), Dfc (subarctic/taiga), Dwa/Dwb (monsoonal continental) |
+| E — Polar | Warmest month $T_{\max} < 10^\circ\text{C}$ | ET (tundra, $0^\circ\text{C} \le T_{\max} < 10^\circ\text{C}$), EF (ice cap, $T_{\max} < 0^\circ\text{C}$) |
+
+A climate graph (climograph) plots mean monthly temperature as a line and mean monthly precipitation as bars. It is read in a fixed order:
+
+1. Hemisphere: the warmest months are June–August in the Northern Hemisphere and December–February in the Southern. A nearly flat temperature curve with two weak maxima indicates the equatorial zone.
+2. Latitude zone, from the mean annual temperature and the temperature of the coldest month.
+3. Continentality, from the annual temperature range: below about $10\ ^\circ$C for maritime stations, above $30\ ^\circ$C in continental interiors.
+4. Precipitation regime: total amount, and whether the maximum falls in summer (monsoon and continental climates), in winter (Mediterranean climates) or is spread through the year (equatorial and maritime west-coast climates).
+5. Controls that explain the pattern: seasonal migration of the ITCZ and of the subtropical highs, westerly storm tracks, monsoon reversal, ocean currents, relief and distance from the sea.
+
+>[!EXAMPLE]
+>A station has a warmest month of $25\ ^\circ$C in January and a coldest month of $12\ ^\circ$C in July, with $80\%$ of its $520$ mm of rain falling from May to September. January as the warmest month places it in the Southern Hemisphere; the coldest month between $-3$ and $18\ ^\circ$C gives group C; a dry, hot summer with a wet winter gives Csa, a Mediterranean climate, as at Perth or Cape Town. The winter rain comes from the westerly storm track, which shifts equatorward in winter; in summer the subtropical high covers the station.
+
+## Ecosystems, Biomes, and Biodiversity
+
+On continental scales, mean annual temperature and precipitation organize terrestrial ecosystems into major <span style="color: red;">biomes</span> (Whittaker's climate-envelope diagram): tropical rainforest (evergreen, multi-layered canopy, rapid nutrient cycling locked in biomass rather than soil), tropical savanna (seasonal rainfall, fire-adapted grasses with scattered trees), subtropical desert (xerophytic adaptations), Mediterranean/chaparral (sclerophyllous drought- and fire-adapted shrubs), temperate deciduous forest, temperate grassland/steppe, boreal forest/taiga (conifers, low species richness), and Arctic/alpine tundra (low shrubs, lichens, permafrost).
+
+Ecosystem energy flow is anchored by autotrophic fixation: gross primary productivity (GPP) minus autotrophic respiration ($R_a$) gives <span style="color: red;">net primary productivity</span> ($\mathrm{NPP} = \mathrm{GPP} - R_a$, in $\text{g C m}^{-2}\text{ yr}^{-1}$). NPP peaks in tropical rainforests, swamps/marshes, estuaries, and coral reefs ($\sim 1000$–$2500\text{ g m}^{-2}\text{ yr}^{-1}$) and drops to $<100\text{ g m}^{-2}\text{ yr}^{-1}$ in deserts, tundra, and oligotrophic subtropical ocean gyres. Because respiration dissipates energy at every trophic step (Lindeman's $\sim 10\%$ ecological efficiency rule), biomass and energy pyramids narrow sharply upward, limiting food-chain length to $4$–$5$ trophic levels.
+
+Ecological communities assemble through primary succession (colonizing bare substrate such as new lava or glacial retreat moraines) or secondary succession (recovering after fire, storm, or logging where soil persists). Removing a keystone species (e.g. sea otters or apex predators) triggers disproportionate trophic cascades.
+
+Spatial biodiversity patterns follow two foundational biogeographic models:
+- MacArthur–Wilson equilibrium theory of island biogeography: equilibrium species richness $S^*$ on an island (or fragmented habitat patch) balances immigration rate $I(S)$ (decreasing with distance from mainland source) against extinction rate $E(S)$ (decreasing with island area). Large, well-connected reserves sustain higher richness and lower extinction risk, informing conservation planning (habitat corridors, buffer zones, biosphere reserves).
+- <span style="color: red;">Biodiversity hotspots</span> (Myers): biogeographic regions combining exceptional endemism ($\ge 1500$ endemic vascular plant species) with severe threat ($\ge 70\%$ of primary habitat lost) — covering $<2.5\%$ of Earth's land surface yet harboring $>50\%$ of endemic plant species. Primary global biodiversity drivers are summarized as HIPPO: Habitat loss and fragmentation, Invasive species, Pollution, Population/overexploitation, and climate change.
+
+## Modes of Ocean–Atmosphere Variability
+
+Coupled interactions between upper-ocean heat storage and atmospheric circulation produce quasi-periodic climate oscillations:
+
+- <span style="color: red;">El Niño–Southern Oscillation</span> (ENSO, $2$–$7\text{ yr}$ irregular cycle): the dominant global mode of interannual variability in the tropical Pacific.
+  - Neutral state: easterly trade winds pile warm water in the western Pacific warm pool (high sea level, deep thermocline, intense convection over Indonesia/Australia) while driving equatorial and coastal Peruvian upwelling in the eastern Pacific (cold tongue, shallow thermocline, arid South American coast). Air rises in the west, flows eastward aloft, and sinks in the east, forming the zonal <span style="color: red;">Walker circulation</span>.
+  - El Niño (warm phase): trade winds weaken or reverse; downwelling equatorial oceanic Kelvin waves propagate eastward, depressing the eastern Pacific thermocline and shutting off cold upwelling. Warmer eastern SSTs further reduce the east–west pressure gradient and weaken trade winds — the positive <span style="color: red;">Bjerknes feedback</span>. Convection shifts to the central/eastern Pacific, bringing floods to Peru/Ecuador and droughts/wildfires to Indonesia, Australia, and India, while strengthening vertical wind shear over the tropical Atlantic (suppressing Atlantic hurricanes).
+  - La Niña (cold phase): trade winds intensify, strengthening the Walker circulation, steepening thermocline tilt, and amplifying cold eastern upwelling.
+  - Atmospheric state is tracked by the Southern Oscillation Index ($\mathrm{SOI}\propto P_{\text{Tahiti}} - P_{\text{Darwin}}$; strongly negative during El Niño) and oceanic state by Niño 3.4 SST anomalies.
+- Indian Ocean Dipole (IOD): east–west SST contrast across the tropical Indian Ocean; positive IOD (warm west, cool east) drives East African floods and Australian/Indonesian droughts.
+- North Atlantic Oscillation (NAO): sea-level pressure seesaw between the Icelandic Low and Azores High; positive NAO strengthens North Atlantic westerlies, bringing mild, wet winters to Northern Europe and dry conditions to the Mediterranean.
+- Madden–Julian Oscillation (MJO): eastward-propagating $30$–$60\text{ day}$ intraseasonal envelope of enhanced and suppressed tropical convection across the Indian and Pacific Oceans, modulating monsoon onset and tropical cyclogenesis.
+
+## Paleoclimatology and Orbital Forcing
+
+Quaternary glacial–interglacial cycles over the past $2.6\text{ Ma}$ are paced by periodic variations in Earth's orbital geometry known as <span style="color: red;">Milankovitch cycles</span>:
+
+| Orbital parameter | Range of variation | Dominant period(s) | Primary climatic effect |
+| --- | --- | --- | --- |
+| Eccentricity ($e$) | $0.005$–$0.058$ (now $0.0167$) | $\sim 100\text{ kyr}$, $405\text{ kyr}$ | Modulates precession amplitude and alters annual-mean insolation slightly ($\sim 0.2\%$) |
+| Obliquity ($\varepsilon$, axial tilt) | $22.1^\circ$–$24.5^\circ$ (now $23.44^\circ$) | $\sim 41\text{ kyr}$ | Controls seasonality and high-latitude vs equatorial insolation contrast; lower tilt favours ice-sheet survival |
+| Climatic precession | Perihelion season shifts through calendar | $\sim 19\text{ kyr}$, $23\text{ kyr}$ | Controls hemispheric seasonal contrast (combining axial precession and apsidal precession) |
+
+Milankovitch hypothesized that glacial inception occurs when Northern Hemisphere high-latitude summer insolation ($\sim 65^\circ\text{N}$) is minimized (cool summers allow winter snow over Eurasia and North America to survive year-round, initiating ice–albedo and $\mathrm{CO_2}$ amplification). Prior to the Mid-Pleistocene Transition ($\sim 1.25$–$0.7\text{ Ma}$), glacial cycles followed the $41\text{ kyr}$ obliquity beat; since then, nonlinear ice-sheet and carbon-cycle feedbacks have locked glaciations into sawtooth $\sim 100\text{ kyr}$ cycles (slow glacial build-up followed by rapid deglaciation).
+
+Paleoclimate reconstructions combine independent proxy archives:
+
+| Proxy archive | Timescale / resolution | Measured signal | Climate variable reconstructed |
+| --- | --- | --- | --- |
+| Polar ice cores (Antarctica, Greenland) | Up to $\sim 800\text{ ka}$ (annual to decadal) | $\delta^{18}\mathrm{O}$, $\delta\mathrm{D}$ of ice; trapped air bubbles ($\mathrm{CO_2}, \mathrm{CH_4}$); dust | Local polar temperature, direct greenhouse gas concentrations, atmospheric circulation |
+| Marine sediment cores | Up to $\sim 100\text{ Ma}$ (centennial to millennial) | Benthic/planktonic foraminiferal $\delta^{18}\mathrm{O}$ ([Stable Isotope Proxies in Historical Geology](geology.html#stable-isotope-proxies-in-historical-geology)), $\mathrm{Mg/Ca}$, alkenones | Global ice volume + deep-ocean temperature, SST |
+| Speleothems (cave stalagmites) | Up to $\sim 500\text{ ka}$ (sub-annual to decadal, U–Th dated) | Calcite $\delta^{18}\mathrm{O}$, $\delta^{13}\mathrm{C}$, growth bands | Monsoon intensity, regional rainfall amount |
+| Tree rings (dendroclimatology) | Centuries to $\sim 10\text{ ka}$ (annual) | Ring width, latewood density | Growing-season temperature or moisture stress |
+| Pollen, lake varves, corals | Decades to $\text{Ma}$ | Assemblages, $\mathrm{Sr/Ca}$ and $\delta^{18}\mathrm{O}$ | Biome shifts, tropical SST/ENSO |
+
+Key paleoclimate benchmarks include the Paleocene–Eocene Thermal Maximum (PETM, $56\text{ Ma}$, rapid $+5$–$8^\circ\text{C}$ warming from massive carbon release), the Last Glacial Maximum ($\sim 21\text{ ka}$, global $T$ $\sim 5$–$6^\circ\text{C}$ colder, $\mathrm{CO_2}\approx 185\text{ ppm}$, sea level $\sim 120$–$130\text{ m}$ lower), and the Younger Dryas ($\sim 12.9$–$11.7\text{ ka}$, abrupt NH return to near-glacial cold linked to meltwater disruption of Atlantic overturning circulation).
+
+## Anthropogenic Climate Change and Biogeochemical Cycles
+
+Perturbations to Earth's TOA radiative energy balance (before surface temperature responds) are quantified by <span style="color: red;">radiative forcing</span> $\Delta F$ (in $\text{W m}^{-2}$). Because $\mathrm{CO_2}$ absorption bands near $15\ \mu\text{m}$ are optically thick at band center and widen logarithmically in the wings, $\mathrm{CO_2}$ forcing obeys the logarithmic relation
+$$\boxed{\Delta F_{\mathrm{CO_2}} \approx 5.35\ln\!\left(\frac{C}{C_0}\right)\ \text{W m}^{-2},}$$
+so doubling atmospheric $\mathrm{CO_2}$ ($C = 2C_0$) yields $\Delta F_{2\times}\approx 3.7\text{ W m}^{-2}$. Relative to preindustrial ($1750$), total anthropogenic effective radiative forcing is roughly $+2.7\text{ W m}^{-2}$: positive from well-mixed GHGs ($\mathrm{CO_2}\approx +2.2$, $\mathrm{CH_4}\approx +0.5$, $\mathrm{N_2O}\approx +0.2$, halocarbons $\approx +0.4$) and tropospheric ozone, partially offset by negative aerosol forcing ($\sim -1.1\text{ W m}^{-2}$ from direct sulfate scattering and indirect cloud-brightening/Twomey and cloud-lifetime/Albrecht effects). Individual greenhouse gases are compared by Global Warming Potential ($\mathrm{GWP}_{100}$: $\mathrm{CO_2}=1$, $\mathrm{CH_4}\approx 28$–$30$, $\mathrm{N_2O}\approx 273$, $\mathrm{SF_6}\approx 24\,300$).
+
+An imposed forcing $\Delta F$ drives surface warming $\Delta T$ moderated or amplified by <span style="color: red;">climate feedbacks</span> $\lambda_i$ (in $\text{W m}^{-2}\text{ K}^{-1}$). At steady state, TOA radiative imbalance vanishes:
+$$\Delta F + \lambda\,\Delta T_{\text{eq}} = 0 \implies \boxed{\Delta T_{\text{eq}} = -\frac{\Delta F}{\lambda},\qquad \lambda = \lambda_0 + \sum_i \lambda_i.}$$
+
+- Planck feedback ($\lambda_0 = -4\sigma T_{\text{eq}}^3 \approx -3.2\text{ W m}^{-2}\text{ K}^{-1}$, strongly negative): warmer bodies radiate more IR; alone, $2\times\mathrm{CO_2}$ would warm Earth by only $\sim 1.15\text{ K}$.
+- Water-vapour feedback ($\sim +1.8\text{ W m}^{-2}\text{ K}^{-1}$, strongly positive): warming increases $e_s(T)$ by $\sim 7\%\text{ K}^{-1}$ at roughly constant RH, adding Earth's strongest greenhouse gas.
+- Lapse-rate feedback ($\sim -0.6\text{ W m}^{-2}\text{ K}^{-1}$, negative): tropical upper troposphere warms faster than the surface (along the shallower moist adiabat), enhancing outgoing IR radiation.
+- Surface ice–albedo feedback ($\sim +0.35\text{ W m}^{-2}\text{ K}^{-1}$, positive): melting snow and sea ice expose darker land/ocean, lowering $A$ and driving Arctic amplification ($2$–$4\times$ global mean warming).
+- Cloud feedback (net mildly positive $\sim +0.4\text{ W m}^{-2}\text{ K}^{-1}$, largest uncertainty): high clouds trap IR (warming), low clouds reflect sunlight (cooling).
+- Carbon-cycle / permafrost feedbacks (positive): warming oceans absorb less $\mathrm{CO_2}$, and thawing permafrost releases stored $\mathrm{CO_2}$ and $\mathrm{CH_4}$.
+
+The steady-state warming for a doubling of $\mathrm{CO_2}$ is the <span style="color: red;">equilibrium climate sensitivity</span> (ECS, IPCC AR6 best estimate $\sim 3.0^\circ\text{C}$, likely range $2.5$–$4.0^\circ\text{C}$); warming realized at the moment of doubling under a $1\%\text{ yr}^{-1}$ increase (delayed by deep-ocean heat uptake) is the Transient Climate Response (TCR, $\sim 1.8^\circ\text{C}$).
+
+Atmospheric $\mathrm{CO_2}$ sits inside the coupled global <span style="color: red;">carbon cycle</span> linking four major active reservoirs:
+
+| Reservoir | Approximate carbon stock ($\text{GtC}$) | Dominant exchange timescale |
+| --- | --- | --- |
+| Sedimentary rocks (carbonates, kerogen) | $\sim 6\times 10^7$ | Geological ($10^6$–$10^8\text{ yr}$) via volcanism and silicate weathering |
+| Deep and intermediate ocean (DIC) | $\sim 38\,000$ | Centuries to millennia (ocean overturning, solubility & biological pumps) |
+| Soils, permafrost, and fossil fuels | $\sim 1500$–$2400$ (soils) + $\sim 1400$ (permafrost) | Decades to centuries (microbial respiration, thaw) |
+| Surface ocean and terrestrial biosphere | $\sim 900$ (surface ocean) + $\sim 550$ (vegetation) | Seasonal to decadal (photosynthesis, air–sea gas exchange) |
+| Atmosphere | $\sim 880$ (up from $\sim 590$ preindustrial) | Mixed globally within $\sim 1\text{ yr}$ |
+
+On million-year timescales, atmospheric $\mathrm{CO_2}$ is stabilized by the carbonate–silicate weathering thermostat ($\mathrm{CaSiO_3 + CO_2 \to CaCO_3 + SiO_2}$): warmer, wetter climates accelerate chemical weathering of continental silicate rocks, drawing down $\mathrm{CO_2}$ into marine carbonates, whereas icehouse climates slow weathering until volcanic outgassing rebuilds $\mathrm{CO_2}$. On human timescales, fossil-fuel combustion and land-use change emit $\sim 11\text{ GtC yr}^{-1}$ ($\sim 40\text{ GtCO_2 yr}^{-1}$), of which roughly $46\%$ stays in the atmosphere, $26\%$ enters the ocean (causing acidification), and $29\%$ is absorbed by terrestrial sinks. Closely coupled biogeochemical cycles — nitrogen (Haber–Bosch fertilizer fixation doubling reactive $\mathrm{N}$, $\mathrm{N_2O}$ emissions, eutrophication), phosphorus (mined sedimentary rock, no gaseous phase, limiting nutrient in freshwater), and sulfur (volcanic/industrial $\mathrm{SO_2}$ forming cooling sulfate aerosols and acid rain) — interact strongly with climate and biosphere productivity.
+
+Future climate projections evaluate socioeconomic and emissions trajectories via IPCC <span style="color: red;">SSP scenarios</span> (Shared Socioeconomic Pathways paired with $2100$ forcing levels in $\text{W m}^{-2}$: SSP1-1.9 and SSP1-2.6 consistent with Paris Agreement $1.5^\circ\text{C}$/$2^\circ\text{C}$ goals requiring net-zero $\mathrm{CO_2}$ by mid-century; SSP2-4.5 intermediate; SSP3-7.0 and SSP5-8.5 high-emissions pathways projecting $3$–$5^\circ\text{C}$ warming by $2100$). Because cumulative $\mathrm{CO_2}$ emissions scale nearly linearly with peak warming (TCRE $\approx 0.45^\circ\text{C}$ per $1000\text{ GtCO_2}$), limiting warming requires a finite remaining carbon budget, combining mitigation (renewable electrification, energy efficiency, methane abatement, reforestation, carbon capture and storage) with adaptation (coastal protection, climate-resilient agriculture, urban cooling, early warning systems).
+        </script>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Yang</p>
+        <nav class="footer-links footer-contact-icons" aria-label="Contact links">
+            <a
+                href="mailto:xu_ustc@mail.ustc.edu.cn"
+                class="footer-contact-icon"
+                aria-label="Email Yang"
+                title="Email"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>
+            </a>
+            <a
+                href="https://github.com/jasonxu-cell"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Yang on GitHub"
+                title="GitHub"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+            </a>
+            <a
+                href="https://orcid.org/0009-0004-5519-0849"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="ORCID"
+                title="ORCID"
+            >
+                <svg class="footer-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+            </a>
+            <a
+                href="https://steamcommunity.com/profiles/76561199724275684/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-contact-icon"
+                aria-label="Steam"
+                title="Steam"
+            >
+                <svg class="footer-icon" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.329 10.333A8.01 8.01 0 0 0 7.99 16C12.414 16 16 12.418 16 8s-3.586-8-8.009-8A8.006 8.006 0 0 0 0 7.468l.003.006 4.304 1.769A2.2 2.2 0 0 1 5.62 8.88l1.96-2.844-.001-.04a3.046 3.046 0 0 1 3.042-3.043 3.046 3.046 0 0 1 3.042 3.043 3.047 3.047 0 0 1-3.111 3.044l-2.804 2a2.223 2.223 0 0 1-3.075 2.11 2.22 2.22 0 0 1-1.312-1.568L.33 10.333Z"/><path d="M4.868 12.683a1.715 1.715 0 0 0 1.318-3.165 1.7 1.7 0 0 0-1.263-.02l1.023.424a1.261 1.261 0 1 1-.97 2.33l-.99-.41a1.7 1.7 0 0 0 .882.84Zm3.726-6.687a2.03 2.03 0 0 0 2.027 2.029 2.03 2.03 0 0 0 2.027-2.029 2.03 2.03 0 0 0-2.027-2.027 2.03 2.03 0 0 0-2.027 2.027m2.03-1.527a1.524 1.524 0 1 1-.002 3.048 1.524 1.524 0 0 1 .002-3.048"/></svg>
+            </a>
+        </nav>
+    </footer>
+
+    <script src="../../scripts/markdown-article.js?v=2a052838b5"></script>
+    <script src="../../scripts/comments.js?v=8bf3043e18"></script>
+</body>
+</html>

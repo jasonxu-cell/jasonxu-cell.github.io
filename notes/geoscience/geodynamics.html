@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://jasonxu-cell.github.io/assets/og-image-yang.png">
     <meta name="twitter:image:alt" content="Yang — Geophysics · USTC">
     <title>Geodynamics | Yang</title>
-    <link rel="stylesheet" href="../../style.css?v=8801534efc">
+    <link rel="stylesheet" href="../../style.css?v=0c274bdac1">
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
@@ -49,7 +49,7 @@
                     <span>Rheology</span>
                     <span>Mantle Convection</span>
                 </div>
-                <time datetime="2026-12-26">Dec 26, 2026</time>
+                <time datetime="2027-01-01">Jan 1, 2027</time>
             </div>
         </header>
 
@@ -251,7 +251,7 @@
 <li>$\omega$-effect (differential rotation): azimuthal shear $\mathbf{u}_\phi(r,\theta)$ stretches poloidal field lines $\mathbf{B}_P$ around the rotation axis to generate a strong internal toroidal field $\mathbf{B}_T$.</li>
 <li>$\alpha$-effect (helical convection): Coriolis forces twist rising and sinking convective columns into cyclonic corkscrews with non-zero kinetic helicity $h=\mathbf{u}\cdot(\nabla\times\mathbf{u})$. These helical eddies lift and twist toroidal loops $\mathbf{B}_T$ back into meridional planes, regenerating $\mathbf{B}_P$ (and in an $\alpha^2$ dynamo, regenerating both $\mathbf{B}_P$ and $\mathbf{B}_T$ directly).</li>
 </ul>
-<p>A purely 2D or axisymmetric flow cannot sustain a dynamo: <span class="obsidian-red">Cowling&#039;s anti-dynamo theorem</span> proves that no axisymmetric magnetic field can be maintained indefinitely by fluid motion alone. Near the neutral ring where the poloidal field vanishes, induction $\nabla\times(\mathbf{u}\times\mathbf{B})$ cannot overcome resistive diffusion around the closed loop, so the axisymmetric field decays. Earth&#039;s observed dipole is only the large-scale spatial average of an inherently three-dimensional, time-dependent core field—whose nonlinear chaotic fluctuations naturally produce geomagnetic secular variation, excursions, and full polarity reversals (<a href="geomagnetism_and_geoelectricity.html#geomagnetic-polarity-reversals">Geomagnetic Polarity Reversals</a>).</p>
+<p><span class="obsidian-red">Cowling&#039;s anti-dynamo theorem</span> rules out a strictly axisymmetric magnetic field sustained by fluid motion in an isolated conductor of finite conductivity. When the flow and field share the same symmetry axis, the poloidal flux is subject to advection and Ohmic diffusion, with no source to regenerate it from the toroidal field. An axisymmetric flow can sustain a non-axisymmetric magnetic field. Earth&#039;s axial dipole is the dominant component of a three-dimensional, time-dependent core field. Changes in that field give rise to secular variation, excursions, and <a href="geomagnetism_and_geoelectricity.html#geomagnetic-polarity-reversals">polarity reversals</a>.</p>
 <div class="markdown-callout markdown-callout-example"><div class="callout-title"><span class="callout-icon" aria-hidden="true">E</span><span class="callout-title-text">Example</span><span class="callout-actions"><button type="button" class="callout-copy">Copy</button><button type="button" class="callout-toggle" aria-expanded="true">Collapse</button></span></div><div class="callout-content"><p>Evaluate Earth&#039;s outer-core magnetic diffusivity, free dipole decay time, and magnetic Reynolds number using $R_c=3480\text{ km}$, shell thickness $L=2260\text{ km}$, conductivity $\sigma=5\times 10^5\text{ S m}^{-1}$, and typical core flow speed $U=5\times 10^{-4}\text{ m s}^{-1}$ (inferred from geomagnetic westward drift).</p>
 <ol>
 <li>Magnetic diffusivity:</li>
@@ -575,7 +575,7 @@ Decomposing the solenoidal magnetic field into a poloidal component $\mathbf{B}_
 - $\omega$-effect (differential rotation): azimuthal shear $\mathbf{u}_\phi(r,\theta)$ stretches poloidal field lines $\mathbf{B}_P$ around the rotation axis to generate a strong internal toroidal field $\mathbf{B}_T$.
 - $\alpha$-effect (helical convection): Coriolis forces twist rising and sinking convective columns into cyclonic corkscrews with non-zero kinetic helicity $h=\mathbf{u}\cdot(\nabla\times\mathbf{u})$. These helical eddies lift and twist toroidal loops $\mathbf{B}_T$ back into meridional planes, regenerating $\mathbf{B}_P$ (and in an $\alpha^2$ dynamo, regenerating both $\mathbf{B}_P$ and $\mathbf{B}_T$ directly).
 
-A purely 2D or axisymmetric flow cannot sustain a dynamo: <span style="color: red;">Cowling's anti-dynamo theorem</span> proves that no axisymmetric magnetic field can be maintained indefinitely by fluid motion alone. Near the neutral ring where the poloidal field vanishes, induction $\nabla\times(\mathbf{u}\times\mathbf{B})$ cannot overcome resistive diffusion around the closed loop, so the axisymmetric field decays. Earth's observed dipole is only the large-scale spatial average of an inherently three-dimensional, time-dependent core field—whose nonlinear chaotic fluctuations naturally produce geomagnetic secular variation, excursions, and full polarity reversals ([Geomagnetic Polarity Reversals](geomagnetism_and_geoelectricity.html#geomagnetic-polarity-reversals)).
+<span style="color: red;">Cowling's anti-dynamo theorem</span> rules out a strictly axisymmetric magnetic field sustained by fluid motion in an isolated conductor of finite conductivity. When the flow and field share the same symmetry axis, the poloidal flux is subject to advection and Ohmic diffusion, with no source to regenerate it from the toroidal field. An axisymmetric flow can sustain a non-axisymmetric magnetic field. Earth's axial dipole is the dominant component of a three-dimensional, time-dependent core field. Changes in that field give rise to secular variation, excursions, and [polarity reversals](geomagnetism_and_geoelectricity.html#geomagnetic-polarity-reversals).
 
 >[!EXAMPLE]
 >Evaluate Earth's outer-core magnetic diffusivity, free dipole decay time, and magnetic Reynolds number using $R_c=3480\text{ km}$, shell thickness $L=2260\text{ km}$, conductivity $\sigma=5\times 10^5\text{ S m}^{-1}$, and typical core flow speed $U=5\times 10^{-4}\text{ m s}^{-1}$ (inferred from geomagnetic westward drift).

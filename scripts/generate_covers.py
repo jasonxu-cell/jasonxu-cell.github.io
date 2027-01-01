@@ -703,11 +703,46 @@ def mathematics_notebook():
     return svg(body, glow=(0.88, 0.12), glow2=(0.06, 0.9))
 
 
+def chemistry():
+    flask = "M240 84V161L167 291Q154 316 181 320H349Q376 316 363 291L290 161V84"
+    ring = [
+        (434 + 52 * math.cos(math.radians(60 * index - 90)),
+         174 + 52 * math.sin(math.radians(60 * index - 90)))
+        for index in range(6)
+    ]
+    body = f"""
+<ellipse cx="267" cy="325" rx="124" ry="13" fill="{SKY}" fill-opacity="0.22"/>
+<path d="{flask}Z" fill="{CARD}" fill-opacity="0.88"/>
+<path d="M199 234C226 223 253 242 281 233S320 227 332 236L363 291Q376 316 349 320H181Q154 316 167 291Z"
+    fill="url(#solution)" stroke="{TEAL}" stroke-opacity="0.48" stroke-width="2"/>
+<path d="{flask}" fill="none" stroke="{INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="231" y="71" width="68" height="16" rx="6" fill="{CARD}" stroke="{INK}" stroke-width="3.4"/>
+<path d="M258 98V162L218 234" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<path d="M310 262H323M320 280H334M328 298H345" fill="none" stroke="{TEAL}" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="{CARD}" fill-opacity="0.72" stroke="{TEAL}" stroke-width="1.8">
+    <circle cx="224" cy="271" r="11"/><circle cx="254" cy="291" r="7"/><circle cx="280" cy="252" r="5"/>
+</g>
+<path d="{poly_path(ring)}Z" fill="{BLUSH}" fill-opacity="0.13" stroke="{TEAL}" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="434" cy="174" r="31" fill="none" stroke="{BLUSH}" stroke-width="2.4"/>
+<g fill="{CARD}" stroke="{TEAL}" stroke-width="2.2">
+    {''.join(f'<circle cx="{n(x)}" cy="{n(y)}" r="6"/>' for x, y in ring)}
+</g>
+{sparkle(344, 103, 8, GOLD, 0.9)}{sparkle(506, 231, 8, BLUSH, 0.85)}{sparkle(148, 169, 8, SKY, 0.9)}
+"""
+    defs = f"""
+<linearGradient id="solution" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="{SKY}" stop-opacity="0.46"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0.36"/>
+</linearGradient>
+"""
+    return svg(body, defs)
+
+
 COVERS = {
     "mathematics-notebook.svg": mathematics_notebook,
     "archimedes.svg": archimedes,
     "geoscience.svg": geoscience,
     "physics.svg": physics,
+    "chemistry.svg": chemistry,
     "math.svg": mathematics,
     "cs.svg": cs,
     "electronics.svg": electronics,
